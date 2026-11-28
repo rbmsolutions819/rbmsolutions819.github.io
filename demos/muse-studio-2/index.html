@@ -873,6 +873,63 @@ html{overflow-x:hidden}
 .sv-fotos>div button{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:16px;line-height:1;cursor:pointer}
 .sv-subir{aspect-ratio:1;border:2px dashed var(--oro2);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:26px;color:var(--oro3);cursor:pointer;text-align:center}
 .sv-subir span{font-size:11px;font-weight:600}
+
+/* ===== Muse · versión editorial ===== */
+.hero.mh{display:grid;grid-template-columns:1fr;place-items:stretch;text-align:left;padding:0;min-height:100svh;background:#0c0a08}
+.hero.mh::before{background:radial-gradient(70% 60% at 80% 20%,rgba(201,162,74,.22),transparent 70%),#0c0a08;filter:none;transform:none;animation:none}
+.hero.mh::after{background:linear-gradient(180deg,transparent 30%,rgba(12,10,8,.75) 55%,#0c0a08 78%)}
+.hero.mh::after{display:none}
+.mh-foto{position:absolute;inset:0 0 auto 0;height:62svh;margin:0;z-index:0;overflow:hidden}
+.mh-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,10,8,.15) 0%,transparent 30%,rgba(12,10,8,.6) 72%,#0c0a08 100%)}
+.mh-txt{margin-top:48svh}
+.mh-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;filter:saturate(.85) contrast(1.05);animation:mhzoom 22s ease-in-out infinite alternate}
+@keyframes mhzoom{from{transform:scale(1.02)}to{transform:scale(1.12) translateY(-2%)}}
+.mh-txt{align-self:end;padding:0 22px 46px;position:relative;z-index:1;max-width:620px}
+.mh .kicker{letter-spacing:.28em;color:var(--oro2);font-size:11px;text-shadow:0 1px 8px #000;animation:sube2 1s .2s ease both}
+.mh-marca{font-family:var(--serif)!important;font-weight:500!important;font-size:clamp(96px,30vw,210px)!important;line-height:.82!important;letter-spacing:.14em!important;margin:6px 0 0 -6px}
+.mh-sub{display:flex;align-items:center;gap:14px;font:400 14px var(--sans);letter-spacing:.5em;text-transform:uppercase;color:#e9e2d2;margin-top:14px;animation:sube2 1s .6s ease both}
+.mh-sub i{width:42px;height:1px;background:var(--oro)}
+.mh p.lema{margin:18px 0 0!important;max-width:460px!important;color:#d9d1c2!important;font-size:16.5px!important}
+.mh .acciones{justify-content:flex-start!important}
+.mh-datos{display:flex;gap:26px;margin-top:26px;padding-top:18px;border-top:1px solid rgba(201,162,74,.28);animation:sube2 1s 1.1s ease both}
+.mh-datos b{display:block;font-family:var(--serif);font-size:30px;font-weight:500;color:var(--oro2);line-height:1}
+.mh-datos span{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#a99f8c}
+.mh .estado{margin:18px 0 0!important}
+@media (min-width:900px){
+  .mh-txt{margin-top:0}
+  .mh-foto::after{background:linear-gradient(90deg,#0c0a08 0%,rgba(12,10,8,.3) 35%,transparent 60%)}
+  .hero.mh{grid-template-columns:1.05fr .95fr;align-items:center}
+  .hero.mh::after{background:linear-gradient(90deg,#0c0a08 38%,rgba(12,10,8,.4) 60%,transparent)}
+  .mh-foto{inset:0 0 0 auto;width:52%;height:100%}
+  .mh-txt{align-self:center;padding:90px 0 60px 7vw}
+}
+.mres{background:#0c0a08;padding:70px 0 60px;color:var(--marfil)}
+.mres-cab{max-width:560px}
+.mres-cab .sobre,.maca .sobre{display:block;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--oro);margin-bottom:8px}
+.mres-cab h2,.maca h2{font-family:var(--serif);font-weight:500;font-size:clamp(36px,8vw,56px);line-height:1.05}
+.mres-cab p{color:#a99f8c;margin-top:10px}
+.mres-tira{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:28px 22px 8px;scrollbar-width:none}
+.mres-tira::-webkit-scrollbar{display:none}
+.mres-tira figure{flex:0 0 min(64vw,280px);scroll-snap-align:start;margin:0;position:relative;border-radius:4px;overflow:hidden}
+.mres-tira img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .8s}
+.mres-tira figure:hover img{transform:scale(1.05)}
+.mres-tira figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.75));font:400 12px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#f1e9d8}
+.maca{background:linear-gradient(160deg,#0c0a08,#1b1510 60%,#0c0a08);color:var(--marfil);padding:80px 0}
+.maca-in{display:grid;gap:34px;align-items:center}
+@media (min-width:900px){.maca-in{grid-template-columns:1fr 1fr}}
+.maca h2 em{font-family:var(--script);font-style:normal;font-weight:400;color:var(--oro2);font-size:1.05em}
+.maca-txt p{color:#cfc6b5;margin-top:14px;max-width:460px;font-size:17px}
+.maca-card{border:1px solid rgba(201,162,74,.45);border-radius:6px;padding:30px 26px;background:rgba(255,255,255,.03);box-shadow:0 40px 80px -40px rgba(0,0,0,.9)}
+.maca-top{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--oro)}
+.maca-card h3{font-family:var(--serif);font-weight:500;font-size:44px;line-height:1;margin:14px 0 16px}
+.maca-card ul{list-style:none;display:grid;gap:9px;margin-bottom:20px;color:#e3dbcb}
+.maca-card li{padding-left:22px;position:relative}
+.maca-card li::before{content:"";position:absolute;left:0;top:.7em;width:10px;height:1px;background:var(--oro)}
+.maca-precio{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.maca-precio s{color:#8f8676;font-size:20px}
+.maca-precio b{font-family:var(--serif);font-weight:500;font-size:60px;line-height:1;color:var(--oro2)}
+.maca-precio small{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#a99f8c}
+.maca-prox{margin-top:16px;font-size:13px;color:#8f8676;letter-spacing:.06em}
 </style>
 </head>
 <body>
@@ -903,24 +960,43 @@ html{overflow-x:hidden}
     <a href="#politicas">Políticas</a>
   </div>
 </nav>
-  <section class="hero" id="inicio">
+  <section class="hero mh" id="inicio">
     <canvas id="polvo" aria-hidden="true"></canvas>
-    <div class="ondas" aria-hidden="true"><i></i><i></i><i></i></div>
-    <div class="aro"></div><div class="aro b"></div>
-    <div>
-      <img class="hero-logo" src="img/logo.png" alt="Logo de Muse Studio">
-      <div class="kicker">Muse Studio</div>
-      <h1><span class="oro-txt">Pestañas y cejas</span><em class="oro-txt">Realzamos tu mirada</em></h1>
-      <p class="lema">Extensiones de pestañas, lifting coreano, cejas y la formación de Muse Academy. Reserva tu espacio en línea en menos de un minuto.</p>
+    <figure class="mh-foto" aria-hidden="true"><img src="img/fotos/lindsay.jpg" alt=""></figure>
+    <div class="mh-txt">
+      <div class="kicker">Lash &amp; Brow Studio · Belén, Heredia</div>
+      <h1 class="mh-marca"><span class="oro-txt">MUSE</span></h1>
+      <div class="mh-sub">Studio <i></i> Academy</div>
+      <p class="lema">Especialistas en realzar tu mirada. Extensiones de pestañas, lifting coreano, cejas y formación profesional para lashistas.</p>
       <div class="acciones">
         <button class="btn btn-oro" data-reservar><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Agendar cita</button>
-        <a class="btn btn-linea" href="#servicios">Ver servicios</a>
+        <a class="btn btn-linea" href="#academy">Muse Academy</a>
+      </div>
+      <div class="mh-datos">
+        <div><b>21</b><span>servicios</span></div>
+        <div><b>5.0</b><span>calificación</span></div>
+        <div><b>ILA</b><span>Lash Trainer</span></div>
       </div>
       <div class="estado" id="estado"><i></i><span>Solo con cita</span></div>
     </div>
-    <svg class="bajar" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m6 9 6 6 6-6"/></svg>
   </section>
   <div class="cinta2" aria-hidden="true"><div class="cinta2-in" id="cinta2"></div></div>
+
+  <section class="mres" id="resultados">
+    <div class="wrap">
+      <div class="mres-cab revela"><span class="sobre">Portafolio</span><h2>Resultados reales</h2><p>Cada mirada se diseña a la medida. Desliza para ver algunos trabajos del estudio.</p></div>
+    </div>
+    <div class="mres-tira" id="mres-tira">
+      <figure><img src="img/fotos/lifting.jpg" alt="Lifting coreano" loading="lazy"><figcaption>Lifting Coreano</figcaption></figure>
+      <figure><img src="img/fotos/laminado.jpg" alt="Pestañas y laminado de cejas" loading="lazy"><figcaption>Muse Signature Lamination</figcaption></figure>
+      <figure><img src="img/fotos/wispy.jpg" alt="Pestañas Wispy" loading="lazy"><figcaption>Pestañas Wispy</figcaption></figure>
+      <figure><img src="img/fotos/henna.jpg" alt="Henna Brows" loading="lazy"><figcaption>Henna Brows</figcaption></figure>
+      <figure><img src="img/fotos/lifting-ojo.jpg" alt="Lifting coreano de cerca" loading="lazy"><figcaption>Lifting Coreano</figcaption></figure>
+      <figure><img src="img/fotos/clasicas.jpg" alt="Pestañas clásicas" loading="lazy"><figcaption>Pestañas clásicas</figcaption></figure>
+      <figure><img src="img/fotos/rimel.jpg" alt="Pestañas efecto rímel" loading="lazy"><figcaption>Efecto rímel</figcaption></figure>
+      <figure><img src="img/fotos/volumen.jpg" alt="Brown Lashes" loading="lazy"><figcaption>Brown Lashes</figcaption></figure>
+    </div>
+  </section>
 
   <section class="claro" id="nosotros">
     <div class="wrap bienv">
@@ -928,7 +1004,7 @@ html{overflow-x:hidden}
       <div class="texto revela">
         <div class="flor"><svg><use href="#loto"/></svg></div>
         <div class="titulo" style="margin-bottom:18px"><h2>Especialistas en realzar tu mirada</h2></div>
-        <p>¡Hola! 🤎 Bienvenida a Muse Studio. Será un gusto atenderte y acompañarte a elegir el servicio ideal para ti, con una experiencia bonita, tranquila y dedicada a ti.</p>
+        <p>Bienvenida a Muse Studio. Será un gusto atenderte y acompañarte a elegir el servicio ideal para ti, con una experiencia bonita, tranquila y dedicada a ti.</p>
         <p>Detrás de cada resultado está la artista, los productos que elijo y un espacio creado con mucho cariño para que te relajes mientras realzamos tu mirada.</p>
         <div class="pilares">
           <div><svg><use href="#brillo"/></svg>Diseño personalizado</div>
@@ -953,25 +1029,27 @@ html{overflow-x:hidden}
   </section>
 
 
-  <section class="claro marmol" id="academy">
-    <div class="wrap bienv">
-      <div class="foto revela"><img src="img/fotos/wispy.jpg" alt="Curso de Técnica Clásica de Muse Academy"></div>
-      <div class="texto revela">
-        <div class="flor"><svg><use href="#loto"/></svg></div>
-        <span class="sobre" style="display:block;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--oro3);margin-bottom:6px">Muse Academy</span>
-        <div class="titulo" style="margin-bottom:14px"><h2>Técnica Clásica</h2></div>
-        <p>Aprendé una técnica en alta demanda, creá tu ingreso extra y hacé realidad tus sueños. Formación <b>100% digital</b> con certificado internacional.</p>
-        <div class="pilares">
-          <div><svg><use href="#brillo"/></svg>Clases grabadas</div>
-          <div><svg><use href="#brillo"/></svg>Material didáctico digital</div>
-          <div><svg><use href="#brillo"/></svg>Acompañamiento ilimitado</div>
-          <div><svg><use href="#brillo"/></svg>Acceso a la comunidad</div>
-          <div><svg><use href="#brillo"/></svg>Certificado internacional</div>
-        </div>
-        <p style="margin-top:14px"><s style="opacity:.6">$350</s> &nbsp;<b style="font-family:var(--serif);font-size:34px;color:var(--oro3)">$120 USD</b> <small style="letter-spacing:.12em;text-transform:uppercase;opacity:.7">precio promocional</small></p>
-        <a class="btn btn-oro" style="margin-top:10px" data-wa="Hola Lindsay, quiero inscribirme al curso de Técnica Clásica de Muse Academy." href="#">Quiero inscribirme</a>
-        <span class="cita" style="display:block;margin-top:14px">Próximamente: Lifting Coreano y Volumen</span>
+  <section class="maca" id="academy">
+    <div class="wrap maca-in">
+      <div class="maca-txt revela">
+        <span class="sobre">Muse Academy</span>
+        <h2>Convierte tu pasión<br><em>en tu profesión</em></h2>
+        <p>Formación con Lindsay, Lash Trainer certificada por International Lash Academy. Aprende una técnica en alta demanda y empieza a generar tu propio ingreso.</p>
       </div>
+      <article class="maca-card revela">
+        <div class="maca-top"><span>Formación 100% digital</span><span>Certificado internacional</span></div>
+        <h3>Técnica Clásica</h3>
+        <ul>
+          <li>Clases grabadas, a tu ritmo</li>
+          <li>Material didáctico digital</li>
+          <li>Acompañamiento ilimitado</li>
+          <li>Acceso a la comunidad de alumnas</li>
+          <li>Certificado internacional</li>
+        </ul>
+        <div class="maca-precio"><s>$350</s><b>$120</b><small>USD · precio promocional</small></div>
+        <a class="btn btn-oro" data-wa="Hola Lindsay, quiero inscribirme al curso de Técnica Clásica de Muse Academy." href="#">Inscribirme</a>
+        <p class="maca-prox">Próximamente: Lifting Coreano y Volumen</p>
+      </article>
     </div>
   </section>
 
@@ -980,7 +1058,7 @@ html{overflow-x:hidden}
       <div class="fid-txt">
         <span class="sobre">Programa de fidelidad</span>
         <h2>Tu tarjeta de sellos</h2>
-        <p>Recibe un sello por cada cita. Al completar 8, tu <b>retoque de pestañas es gratis</b> 🤎</p>
+        <p>Recibe un sello por cada cita. Al completar 8, tu <b>retoque de pestañas es gratis</b></p>
         <button class="btn btn-oro" data-abrir="p-sellos">Ver mi tarjeta</button>
       </div>
       <div class="fid-demo" aria-hidden="true"><div class="tsel tsel-deco"><div class="tsel-top"><img src="img/logo.png" alt=""><div><small>Tarjeta de fidelidad</small><b>Muse Studio</b></div></div><div class="tsel-g"><span class="ts on"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 9v16"/><path d="M16 14c-2-6-8-9-11-7s-1 9 5 9c-4 1-6 5-3 7s6-2 9-7"/><path d="M16 14c2-6 8-9 11-7s1 9-5 9c4 1 6 5 3 7s-6-2-9-7"/></svg></span><span class="ts on"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 9v16"/><path d="M16 14c-2-6-8-9-11-7s-1 9 5 9c-4 1-6 5-3 7s6-2 9-7"/><path d="M16 14c2-6 8-9 11-7s1 9-5 9c4 1 6 5 3 7s-6-2-9-7"/></svg></span><span class="ts on"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 9v16"/><path d="M16 14c-2-6-8-9-11-7s-1 9 5 9c-4 1-6 5-3 7s6-2 9-7"/><path d="M16 14c2-6 8-9 11-7s1 9-5 9c4 1 6 5 3 7s-6-2-9-7"/></svg></span><span class="ts on"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 9v16"/><path d="M16 14c-2-6-8-9-11-7s-1 9 5 9c-4 1-6 5-3 7s6-2 9-7"/><path d="M16 14c2-6 8-9 11-7s1 9-5 9c4 1 6 5 3 7s-6-2-9-7"/></svg></span><span class="ts on"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 9v16"/><path d="M16 14c-2-6-8-9-11-7s-1 9 5 9c-4 1-6 5-3 7s6-2 9-7"/><path d="M16 14c2-6 8-9 11-7s1 9-5 9c4 1 6 5 3 7s-6-2-9-7"/></svg></span><span class="ts"><em>6</em></span><span class="ts"><em>7</em></span><span class="ts premio"><em>Premio</em></span></div><div class="tsel-pie"><span>5 de 8 sellos</span><span>Programa de fidelidad</span></div></div></div>
@@ -1632,7 +1710,7 @@ const servDe = id => SERVICIOS.find(s => s.id === id);
 const nuevaOrden = () => "RE-" + (Date.now() % 1e6).toString(36).toUpperCase().padStart(4, "0");
 const ordenDe = c => c.orden || ("RE-" + String(c.id).replace(/^ej[bc]?/, "E").toUpperCase().slice(-5));
 function pintarServicios(){
-$("#mini").innerHTML = [...new Set(servVis().map(s => s.cat || "Servicios"))].map(cat => `<h3 class="mini-cat">${esc(cat)}</h3>` + servVis().filter(s => (s.cat || "Servicios") === cat).map(s => `<button data-serv="${s.id}"><svg><use href="#loto"/></svg><b>${esc(s.nombre)}</b><em style="font-style:normal;font-family:var(--serif);font-size:18px;font-weight:600;color:var(--oro3)">${precioHTML(s)}</em><span>${esc(s.corto)}</span>${(s.fotos || []).length ? `<i class="mini-fotos">📷 ${s.fotos.length} foto${s.fotos.length > 1 ? "s" : ""}</i>` : ""}</button>`).join("")).join("");
+$("#mini").innerHTML = [...new Set(servVis().map(s => s.cat || "Servicios"))].map(cat => `<h3 class="mini-cat">${esc(cat)}</h3>` + servVis().filter(s => (s.cat || "Servicios") === cat).map(s => `<button data-serv="${s.id}"><svg><use href="#loto"/></svg><b>${esc(s.nombre)}</b><em style="font-style:normal;font-family:var(--serif);font-size:18px;font-weight:600;color:var(--oro3)">${precioHTML(s)}</em><span>${esc(s.corto)}</span>${(s.fotos || []).length ? `<i class="mini-fotos">${s.fotos.length} foto${s.fotos.length > 1 ? "s" : ""}</i>` : ""}</button>`).join("")).join("");
 $("#menu-serv").innerHTML = servVis().map(s => `<button class="it" data-serv="${s.id}"><svg><use href="#loto"/></svg>${esc(s.nombre)}</button>`).join("");
 }
 pintarServicios();
