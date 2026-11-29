@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f7efe9">
+<title>Soft Glow · Velas artesanales en Alajuela</title>
+<meta name="description" content="Soft Glow: velas artesanales, ramos de velas, decoración en yeso y recuerdos personalizados en Alajuela. Haz tu pedido en línea.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap">
+<style>
+:root{
+  --crema:#fbf6f2; --nube:#f7efe9; --rubor:#f1ddd6; --rosa:#e6bfb5; --rosa2:#c98e84; --rosa3:#a4665d;
+  --cacao:#4a3433; --suave:#8c7470; --oro:#c4a06a; --blanco:#fffdfb; --verde:#25d366;
+  --t:"Cormorant Garamond",Georgia,serif; --x:"Jost",system-ui,sans-serif; --s:"Pinyon Script",cursive;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--crema);color:var(--cacao);font:300 16px/1.65 var(--x);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+[hidden]{display:none!important}
+img{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--t);font-weight:500;line-height:1.05;margin:0}
+.k{font:400 11.5px var(--x);letter-spacing:.34em;text-transform:uppercase;color:var(--rosa2)}
+em{font-style:italic;color:var(--rosa3)}
+.demo{background:var(--cacao);color:#f3dcd4;font-size:12.5px;text-align:center;padding:7px 12px;letter-spacing:.02em}
+.demo b{color:#fff;font-weight:500}
+
+/* encabezado */
+.top{position:sticky;top:0;z-index:20;background:rgba(251,246,242,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(201,142,132,.18)}
+.top .wrap{display:flex;align-items:center;gap:14px;height:62px}
+.marca{font:500 25px var(--t);font-style:italic;text-decoration:none;letter-spacing:.01em;white-space:nowrap}
+.top nav{margin-left:auto;display:none;gap:4px}
+.top nav a{text-decoration:none;color:var(--suave);font-size:14px;padding:6px 12px;border-radius:999px}
+.top nav a:hover{color:var(--cacao);background:var(--rubor)}
+@media(min-width:860px){.top nav{display:flex}}
+.btn-ped{margin-left:auto;border:0;background:var(--cacao);color:var(--crema);border-radius:999px;padding:9px 16px;font-size:14px;font-weight:400;display:flex;align-items:center;gap:8px;white-space:nowrap}
+@media(min-width:860px){.btn-ped{margin-left:6px}}
+.btn-ped i{font-style:normal;background:var(--rosa);color:var(--cacao);border-radius:999px;min-width:22px;padding:0 6px;text-align:center;font-size:12px;font-weight:500}
+.btn-ped.pulso{animation:pulso .5s ease}
+@keyframes pulso{50%{transform:scale(1.08)}}
+
+/* portada */
+.hero{position:relative;overflow:hidden;padding:44px 0 56px;background:radial-gradient(60% 50% at 85% 10%,rgba(230,191,181,.55),transparent 70%),radial-gradient(50% 40% at 0% 90%,rgba(196,160,106,.18),transparent 70%),var(--nube)}
+.hero .wrap{display:grid;gap:34px;align-items:center}
+@media(min-width:900px){.hero{padding:70px 0 80px}.hero .wrap{grid-template-columns:1.05fr 1fr}}
+.hero h1{font-size:clamp(64px,17vw,128px);font-weight:400;font-style:italic;letter-spacing:-.01em;margin-top:12px;line-height:.92}
+.hero h1 span{display:block;font:500 clamp(12px,3.4vw,16px) var(--x);letter-spacing:.38em;text-transform:uppercase;color:var(--rosa2);margin-top:16px;padding-left:.3em;white-space:nowrap}
+.hero .lema{font:clamp(30px,8vw,44px) var(--s);color:var(--rosa3);margin-top:18px;line-height:1.1}
+.hero p{max-width:470px;color:var(--suave);margin:14px 0 0}
+.acc{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:13px 24px;font-weight:400;font-size:15px;text-decoration:none;border:0;letter-spacing:.02em}
+.b-osc{background:var(--cacao);color:var(--crema)}
+.b-rosa{background:var(--rosa2);color:#fff}
+.b-linea{background:transparent;border:1px solid var(--rosa2);color:var(--cacao)}
+.b-wa{background:var(--verde);color:#08341a;font-weight:500}
+.b-bloque{width:100%}
+.b svg{width:18px;height:18px}
+.collage{position:relative;height:clamp(380px,100vw,520px);max-width:520px;width:100%;justify-self:center}
+.collage figure{position:absolute;margin:0;overflow:hidden;box-shadow:0 30px 60px -28px rgba(74,52,51,.45)}
+.collage img{width:100%;height:100%;object-fit:cover}
+.collage .c1{left:0;top:4%;width:58%;height:78%;border-radius:999px 999px 24px 24px;animation:flota 9s ease-in-out infinite}
+.collage .c2{right:0;top:0;width:44%;height:46%;border-radius:24px;animation:flota 10s ease-in-out -3s infinite}
+.collage .c3{right:4%;bottom:0;width:40%;height:44%;border-radius:50%;animation:flota 11s ease-in-out -6s infinite}
+.collage .sello{position:absolute;left:44%;bottom:6%;width:104px;height:104px;border-radius:50%;background:var(--blanco);display:grid;place-items:center;text-align:center;box-shadow:0 16px 40px -18px rgba(74,52,51,.5);font:italic 500 15px/1.15 var(--t);color:var(--rosa3);z-index:2}
+.collage .sello b{display:block;font:500 9.5px var(--x);letter-spacing:.24em;text-transform:uppercase;color:var(--suave);margin-top:4px}
+@keyframes flota{50%{transform:translateY(-10px)}}
+.brillo{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 14px 6px rgba(255,226,196,.8);animation:titila 3.5s ease-in-out infinite;pointer-events:none}
+@keyframes titila{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:1;transform:scale(1)}}
+
+/* cinta */
+.cinta{background:var(--cacao);color:#f3dcd4;overflow:hidden;white-space:nowrap;padding:13px 0}
+.cinta div{display:inline-block;animation:cinta 38s linear infinite;font:italic 400 20px var(--t)}
+.cinta span{margin:0 22px}
+.cinta i{font-style:normal;color:var(--oro)}
+@keyframes cinta{to{transform:translateX(-50%)}}
+
+section{padding:64px 0}
+.cab{margin-bottom:26px;max-width:640px}
+.cab h2{font-size:clamp(40px,9vw,60px);margin-top:10px}
+.cab p{color:var(--suave);margin:10px 0 0}
+.centro{text-align:center;margin-left:auto;margin-right:auto}
+
+/* catálogo */
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0 6px;margin-bottom:22px}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;border:1px solid var(--rosa);background:var(--blanco);border-radius:999px;padding:8px 18px;font-size:14px;color:var(--suave);transition:.25s}
+.chips button.si{background:var(--cacao);border-color:var(--cacao);color:var(--crema)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(3,1fr);gap:22px}}
+@media(min-width:1060px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{background:var(--blanco);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;position:relative;box-shadow:0 14px 34px -22px rgba(74,52,51,.35);cursor:pointer;transition:transform .35s ease, box-shadow .35s ease;text-align:left;border:0;padding:0}
+.card:hover{transform:translateY(-4px);box-shadow:0 22px 44px -24px rgba(74,52,51,.45)}
+.card .ft{aspect-ratio:4/5;overflow:hidden;background:var(--rubor)}
+.card .ft img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.card:hover .ft img{transform:scale(1.05)}
+.card .in{padding:12px 14px 15px;display:flex;flex-direction:column;flex:1}
+.card h3{font-size:22px;font-weight:500}
+.card .d{font-size:13px;color:var(--suave);margin-top:3px;line-height:1.45}
+.card .pie{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:10px;gap:8px}
+.card .pr{font:500 22px var(--t);color:var(--rosa3)}
+.card .pr small{font:400 11px var(--x);color:var(--suave);letter-spacing:.04em}
+.card .mas{width:36px;height:36px;border-radius:50%;background:var(--cacao);color:var(--crema);display:grid;place-items:center;flex:none;font-size:20px;line-height:1}
+.tag{position:absolute;top:10px;left:10px;font:500 10.5px var(--x);letter-spacing:.14em;text-transform:uppercase;padding:5px 11px;border-radius:999px;background:rgba(255,253,251,.92);color:var(--rosa3)}
+.tag.osc{background:var(--cacao);color:#fff}
+.card.agotado .ft{filter:grayscale(.6) opacity(.75)}
+.vacio{grid-column:1/-1;text-align:center;color:var(--suave);padding:30px}
+
+/* personaliza */
+.perso{background:var(--rubor);position:relative;overflow:hidden}
+.perso .wrap{display:grid;gap:34px;align-items:center}
+@media(min-width:900px){.perso .wrap{grid-template-columns:1fr 1.1fr}}
+.perso-foto{border-radius:999px 999px 28px 28px;overflow:hidden;aspect-ratio:4/5;max-width:440px;width:100%;justify-self:center;box-shadow:0 30px 60px -30px rgba(74,52,51,.5)}
+.perso-foto img{width:100%;height:100%;object-fit:cover}
+.pasos-p{display:grid;gap:12px;margin:20px 0 26px}
+.pasos-p div{display:flex;gap:16px;align-items:flex-start;background:rgba(255,253,251,.7);border-radius:18px;padding:14px 18px}
+.pasos-p b{font:italic 500 30px/1 var(--t);color:var(--rosa2);min-width:30px}
+.pasos-p strong{display:block;font-weight:500}
+.pasos-p span{font-size:14.5px;color:var(--suave)}
+.aromas{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.aromas span{border:1px solid rgba(164,102,93,.35);border-radius:999px;padding:5px 14px;font-size:13.5px;background:rgba(255,253,251,.55)}
+
+/* eventos */
+.eventos{background:var(--cacao);color:var(--crema)}
+.eventos .k{color:var(--rosa)}
+.eventos em{color:var(--rosa)}
+.eventos .cab p{color:#d8c3bd}
+.ev-grid{display:grid;gap:16px}
+@media(min-width:760px){.ev-grid{grid-template-columns:repeat(3,1fr)}}
+.ev{border-radius:24px;overflow:hidden;background:rgba(255,255,255,.05);border:1px solid rgba(230,191,181,.18)}
+.ev img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.ev div{padding:16px 18px 20px}
+.ev h3{font-size:28px}
+.ev p{color:#d8c3bd;font-size:14.5px;margin:6px 0 0}
+
+/* galería */
+.gal{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:760px){.gal{grid-template-columns:repeat(4,1fr);gap:14px}}
+.gal button{border:0;padding:0;border-radius:18px;overflow:hidden;aspect-ratio:1;background:var(--rubor)}
+.gal button:nth-child(5n+1){grid-row:span 2;aspect-ratio:auto}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.gal button:hover img{transform:scale(1.05)}
+.lb{position:fixed;inset:0;z-index:80;background:rgba(30,20,20,.92);display:grid;place-items:center;padding:20px}
+.lb img{max-width:min(92vw,620px);max-height:82vh;border-radius:16px}
+.lb button{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:24px}
+
+/* cómo pedir */
+.pasos{display:grid;gap:12px}
+@media(min-width:760px){.pasos{grid-template-columns:repeat(4,1fr)}}
+.pasos div{background:var(--blanco);border-radius:22px;padding:22px 20px;box-shadow:0 14px 34px -26px rgba(74,52,51,.4)}
+.pasos b{font:italic 500 40px/1 var(--t);color:var(--rosa)}
+.pasos strong{display:block;font-weight:500;margin-top:10px}
+.pasos span{font-size:14.5px;color:var(--suave)}
+.cuidados{display:grid;gap:10px;margin-top:20px}
+@media(min-width:760px){.cuidados{grid-template-columns:repeat(3,1fr)}}
+.cuidados div{border-top:1px solid var(--rosa);padding-top:12px;font-size:14.5px;color:var(--suave)}
+.cuidados strong{display:block;color:var(--cacao);font-weight:500}
+
+footer{background:var(--nube);text-align:center;padding:50px 20px 120px;font-size:14px;color:var(--suave);border-top:1px solid rgba(201,142,132,.2)}
+footer .marca{font-size:40px;color:var(--cacao)}
+footer .v{font:30px var(--s);color:var(--rosa3);margin-top:2px}
+footer .ad{background:none;border:0;color:var(--suave);font-size:13px;margin-top:18px;text-decoration:underline}
+.wa-flot{position:fixed;right:16px;bottom:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:var(--verde);display:grid;place-items:center;box-shadow:0 12px 30px rgba(0,0,0,.22)}
+.wa-flot svg{width:30px;height:30px}
+
+/* hojas */
+.velo{position:fixed;inset:0;background:rgba(58,38,37,.5);z-index:60;display:flex;align-items:flex-end;justify-content:center;animation:fade .25s ease}
+@media(min-width:720px){.velo{align-items:center}}
+@keyframes fade{from{opacity:0}}
+.hoja{background:var(--crema);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:26px 26px 0 0;padding:20px 20px 28px;animation:sube .35s cubic-bezier(.2,.8,.2,1)}
+@media(min-width:720px){.hoja{border-radius:26px}}
+@keyframes sube{from{transform:translateY(40px);opacity:.4}}
+.hoja-cab{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.hoja-cab h3{font-size:30px}
+.x{border:0;background:var(--rubor);width:38px;height:38px;border-radius:50%;font-size:20px;flex:none;color:var(--cacao)}
+.det-ft{border-radius:20px;overflow:hidden;aspect-ratio:1;margin-bottom:14px;background:var(--rubor)}
+.det-ft img{width:100%;height:100%;object-fit:cover}
+.det-d{color:var(--suave);margin:0 0 6px}
+.det-pr{font:500 30px var(--t);color:var(--rosa3)}
+.campo{display:grid;gap:6px;margin-bottom:12px}
+.campo label{font-size:13px;color:var(--suave);font-weight:400}
+.campo input,.campo select,.campo textarea{width:100%;border:1px solid var(--rosa);background:var(--blanco);border-radius:14px;padding:11px 13px;font-size:16px}
+.campo textarea{min-height:70px;resize:vertical}
+.op-chips{display:flex;flex-wrap:wrap;gap:8px}
+.op-chips button{border:1px solid var(--rosa);background:var(--blanco);border-radius:999px;padding:7px 14px;font-size:14px}
+.op-chips button.si{background:var(--rosa2);border-color:var(--rosa2);color:#fff}
+.cant{display:flex;align-items:center;gap:14px;margin:14px 0}
+.cant button{width:42px;height:42px;border-radius:50%;border:1px solid var(--rosa);background:var(--blanco);font-size:20px}
+.cant b{font-size:20px;min-width:26px;text-align:center;font-weight:500}
+.linea-p{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--rubor)}
+.linea-p small{display:block;color:var(--suave)}
+.linea-p button{border:0;background:none;color:var(--rosa3);font-size:13px;padding:0;text-decoration:underline}
+.total{display:flex;justify-content:space-between;font:500 28px var(--t);margin:14px 0}
+.nota{font-size:13px;color:var(--suave);text-align:center;margin-top:10px}
+.err{color:#a0463d;font-size:14px;min-height:20px}
+
+/* admin */
+.admin{position:fixed;inset:0;z-index:50;background:var(--crema);overflow:auto}
+.admin-top{position:sticky;top:0;background:var(--cacao);color:var(--crema);z-index:2}
+.admin-top .wrap{display:flex;align-items:center;gap:10px;height:58px}
+.admin-top b{font:italic 500 22px var(--t)}
+.admin-top button{margin-left:auto;border:1px solid rgba(230,191,181,.5);background:none;color:#f3dcd4;border-radius:999px;padding:7px 14px;font-size:14px}
+.aviso{background:var(--rubor);border-radius:14px;padding:12px 14px;font-size:14px;margin:14px 0}
+.alist{display:grid;gap:10px;margin:12px 0 40px}
+.arow{display:flex;gap:12px;align-items:center;background:var(--blanco);border-radius:16px;padding:10px 12px}
+.arow img{width:56px;height:56px;border-radius:12px;object-fit:cover;flex:none}
+.arow .t{flex:1;min-width:0}
+.arow .t b{display:block;font:500 19px var(--t);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.arow .t span{font-size:13px;color:var(--suave)}
+.arow button{border:1px solid var(--rosa);background:none;border-radius:999px;padding:6px 12px;font-size:13px}
+.check{display:flex;gap:8px;align-items:center;font-size:15px;margin:6px 0}
+.check input{width:20px;height:20px;accent-color:var(--rosa2)}
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--cacao);color:var(--crema);padding:10px 20px;border-radius:999px;font-size:14px;z-index:90;box-shadow:0 10px 30px rgba(0,0,0,.25);white-space:nowrap}
+
+.revela{opacity:0;transform:translateY(22px);transition:opacity .9s ease, transform .9s ease}
+.revela.si{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.revela{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="demo"><b>Página de ejemplo</b> hecha por RBM Solutions CR · precios de prueba</div>
+
+<header class="top"><div class="wrap">
+  <a class="marca" href="#inicio">Soft Glow</a>
+  <nav><a href="#catalogo">Catálogo</a><a href="#personaliza">Personaliza</a><a href="#eventos">Eventos</a><a href="#galeria">Galería</a><a href="#pedir">Cómo pedir</a></nav>
+  <button class="btn-ped" data-pedido id="btn-ped">Mi pedido <i id="n-ped">0</i></button>
+</div></header>
+
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <div class="k">Velas artesanales · Alajuela</div>
+      <h1>Soft Glow<span>Detalles que iluminan</span></h1>
+      <div class="lema">Calma en forma de luz</div>
+      <p>Ramos de velas, flores que no se marchitan, decoración en yeso y recuerdos hechos a mano. Escoge tus colores y aromas favoritos y te lo preparamos con todo el cariño.</p>
+      <div class="acc"><a class="b b-osc" href="#catalogo">Ver catálogo</a><a class="b b-linea" href="#personaliza">Personaliza tu vela</a></div>
+    </div>
+    <div class="collage" aria-hidden="true">
+      <figure class="c1"><img src="img/ramo-mariposa.jpg" alt=""></figure>
+      <figure class="c2"><img src="img/sol-luna.jpg" alt=""></figure>
+      <figure class="c3"><img src="img/peonia.jpg" alt=""></figure>
+      <div class="sello">Hecho<br>a mano<b>Costa Rica</b></div>
+      <i class="brillo" style="left:18%;top:10%"></i><i class="brillo" style="left:62%;top:52%;animation-delay:-1.2s"></i><i class="brillo" style="left:90%;top:58%;animation-delay:-2.4s"></i>
+    </div>
+  </div>
+</section>
+
+<div class="cinta" aria-hidden="true"><div id="cinta"></div></div>
+
+<section id="catalogo"><div class="wrap">
+  <div class="cab revela"><div class="k">Catálogo</div><h2>Hechas a mano, <em>pensadas para ti</em></h2><p>Toca un producto para escoger color, aroma y cantidad, y agregarlo a tu pedido.</p></div>
+  <div class="chips" id="filtros"></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="perso" id="personaliza"><div class="wrap">
+  <div class="perso-foto revela"><img src="img/ramo-lila.jpg" alt="Ramo de velas en tonos lila y durazno" loading="lazy"></div>
+  <div class="revela">
+    <div class="k">Personaliza</div>
+    <h2 style="font-size:clamp(40px,9vw,58px);margin-top:10px">Tu vela, <em>a tu manera</em></h2>
+    <div class="pasos-p">
+      <div><b>1</b><span><strong>Escoge el diseño</strong>Ramo, flor, vela en recipiente, figura o una pieza de yeso.</span></div>
+      <div><b>2</b><span><strong>Elige colores</strong>Combinamos los tonos que más te gusten o los de tu evento.</span></div>
+      <div><b>3</b><span><strong>Escoge el aroma</strong>O sin aroma, si es para decorar.</span></div>
+      <div><b>4</b><span><strong>Agrega un mensaje</strong>Tarjeta con nombre, fecha o una frase especial.</span></div>
+    </div>
+    <div class="k" style="margin-bottom:8px">Aromas disponibles</div>
+    <div class="aromas" id="aromas"></div>
+    <div class="acc"><a class="b b-wa" href="#" data-wa="Hola Soft Glow, quisiera una vela personalizada.">Pedir una personalizada</a></div>
+  </div>
+</div></section>
+
+<section class="eventos" id="eventos"><div class="wrap">
+  <div class="cab revela"><div class="k">Recuerdos para eventos</div><h2>Momentos que <em>se quedan</em></h2><p>Detalles para baby showers, bodas, cumpleaños, Día de la Madre y empresas, con tus colores y tu mensaje.</p></div>
+  <div class="ev-grid">
+    <article class="ev revela"><img src="img/osito.jpg" alt="Recuerdo de baby shower: osito de cera" loading="lazy"><div><h3>Baby shower</h3><p>Ositos y figuritas de cera con tarjeta personalizada para tus invitados.</p></div></article>
+    <article class="ev revela"><img src="img/dia-madre.jpg" alt="Velas para el Día de la Madre" loading="lazy"><div><h3>Día de la Madre</h3><p>Rosas de vela en bolsita de organza con tarjeta, ideales para regalar en cantidad.</p></div></article>
+    <article class="ev revela"><img src="img/copa.jpg" alt="Vela en copa para brindis" loading="lazy"><div><h3>Bodas y celebraciones</h3><p>Velas en copa, corazones de yeso y detalles para brindar por los momentos especiales.</p></div></article>
+  </div>
+  <div class="acc" style="margin-top:28px"><a class="b b-wa" href="#" data-wa="Hola Soft Glow, quisiera cotizar recuerdos para un evento.">Cotizar recuerdos por WhatsApp</a></div>
+</div></section>
+
+<section id="galeria"><div class="wrap">
+  <div class="cab revela"><div class="k">Galería</div><h2>Pedidos <em>entregados con amor</em></h2><p>Algunos de los detalles que hemos preparado para nuestras clientas.</p></div>
+  <div class="gal" id="gal"></div>
+</div></section>
+
+<section id="pedir" style="background:var(--nube)"><div class="wrap">
+  <div class="cab revela"><div class="k">Cómo pedir</div><h2>Tu pedido en <em>4 pasos</em></h2></div>
+  <div class="pasos">
+    <div class="revela"><b>01</b><strong>Arma tu pedido</strong><span>Escoge tus productos con su color y aroma.</span></div>
+    <div class="revela"><b>02</b><strong>Envíalo por WhatsApp</strong><span>El mensaje se arma solo con todo lo que escogiste.</span></div>
+    <div class="revela"><b>03</b><strong>Paga por SINPE Móvil</strong><span id="p-sinpe">Confirmamos tu pedido al recibir el adelanto.</span></div>
+    <div class="revela"><b>04</b><strong>Recíbelo</strong><span id="p-entrega">Entregas en Alajuela y envíos a todo el país.</span></div>
+  </div>
+  <div class="cab revela" style="margin-top:50px"><div class="k">Cuidados</div><h2 style="font-size:clamp(34px,7vw,46px)">Para que tu vela <em>dure más</em></h2></div>
+  <div class="cuidados">
+    <div class="revela"><strong>Primer encendido largo</strong>De 2 a 3 horas, para que la cera se derrita pareja.</div>
+    <div class="revela"><strong>Mecha corta</strong>Córtala a 5 mm antes de cada uso para una llama limpia.</div>
+    <div class="revela"><strong>Siempre a la vista</strong>Nunca la dejes encendida sola, ni cerca de cortinas o mascotas.</div>
+  </div>
+</div></section>
+
+<footer>
+  <div class="marca">Soft Glow</div>
+  <div class="v">Calma en forma de luz</div>
+  <div id="f-datos" style="margin-top:10px"></div>
+  <button class="ad" id="abrir-admin">Administrar catálogo</button>
+  <div style="margin-top:14px;font-size:12px;opacity:.75">Hecho por <a href="https://rbmsolutionscr.com">RBM Solutions CR</a></div>
+</footer>
+<a class="wa-flot" href="#" data-wa="Hola Soft Glow, quisiera hacer una consulta." aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>
+
+<div class="admin" id="admin" hidden>
+  <div class="admin-top"><div class="wrap"><b>Panel de Soft Glow</b><button id="cerrar-admin">Ver la página</button></div></div>
+  <div class="wrap">
+    <div class="aviso">Versión de prueba: los cambios se guardan <b>solo en este celular</b>. En la versión final se guardan en la nube y tus clientas los ven al instante.</div>
+    <button class="b b-osc" id="nuevo-p">Agregar producto</button>
+    <div class="alist" id="a-lista"></div>
+    <div class="campo"><label>Aromas (separados por coma)</label><input id="a-aromas"></div>
+    <div class="campo"><label>WhatsApp (con 506)</label><input id="a-wa" inputmode="numeric"></div>
+    <div class="campo"><label>SINPE Móvil</label><input id="a-sinpe"></div>
+    <div class="campo"><label>Entregas</label><input id="a-entrega"></div>
+    <button class="b b-rosa" id="a-guardar">Guardar datos</button>
+    <button class="b b-linea" id="a-reset" style="margin:0 0 60px 6px">Volver al ejemplo</button>
+  </div>
+</div>
+
+<script>
+const CLAVE_DEMO = "demo1234";
+const KEY = "sg_demo_v1";
+const BASE = {
+  negocio: { nombre:"Soft Glow", whatsapp:"50661061302", instagram:"itssoftglow_", sinpe:"6106-1302 a nombre de Soft Glow", entrega:"Entregas en Alajuela (Sabanilla y alrededores) y envíos a todo el país por Correos." },
+  categorias: ["Ramos de velas","Velas decorativas","Yeso y decoración","Wax melts","Navidad","Recuerdos"],
+  aromas: ["Vainilla","Rosas","Fresa","Piña colada","Lavanda","Coco","Canela","Frutos rojos","Sin aroma"],
+  colores: ["Rosa","Blanco","Lila","Durazno","Rojo","Personalizado"],
+  productos: [
+    {id:"p1", nombre:"Ramo de velas mariposa", cat:"Ramos de velas", desc:"Rosas de vela con mariposa dorada y flores secas.", precio:22000, foto:"img/ramo-mariposa.jpg", tag:"Nuevo", agotado:false, oculto:false},
+    {id:"p2", nombre:"Ramo de rosas blancas y rojas", cat:"Ramos de velas", desc:"Rosas de cera con baby's breath. Flores que no se marchitan.", precio:18000, foto:"img/ramo-blanco.jpg", tag:"Favorito", agotado:false, oculto:false},
+    {id:"p3", nombre:"Ramo lila y durazno", cat:"Ramos de velas", desc:"Tonos suaves, ideal para cumpleaños y aniversarios.", precio:18000, foto:"img/ramo-lila.jpg", tag:"", agotado:false, oculto:false},
+    {id:"p4", nombre:"Ramo de colores", cat:"Ramos de velas", desc:"Margaritas y rosas de vela llenas de color.", precio:18000, foto:"img/ramo-color.jpg", tag:"", agotado:false, oculto:false},
+    {id:"p5", nombre:"Ramo rosa pastel", cat:"Ramos de velas", desc:"Delicado y romántico, con flores secas.", precio:16000, foto:"img/ramo-rosa.jpg", tag:"", agotado:false, oculto:false},
+    {id:"p6", nombre:"Tulipanes de vela", cat:"Ramos de velas", desc:"Tulipanes de cera hechos a mano, en el color que quieras.", precio:15000, foto:"img/tulipanes.jpg", tag:"", agotado:false, oculto:false},
+    {id:"p7", nombre:"Rosa en recipiente", cat:"Velas decorativas", desc:"Vela aromática con rosa de cera sobre recipiente de vidrio.", precio:8500, foto:"img/rosa-recipiente.jpg", tag:"Nuevo", agotado:false, oculto:false},
+    {id:"p8", nombre:"Peonía en vidrio", cat:"Velas decorativas", desc:"Flor de cera sobre vela aromática en vaso de vidrio.", precio:9500, foto:"img/peonia.jpg", tag:"", agotado:false, oculto:false},
+    {id:"p9", nombre:"Vela cóctel", cat:"Velas decorativas", desc:"Fresa o piña colada, con sombrillita. Tan bonita que enamora.", precio:7500, foto:"img/coctel.jpg", tag:"Favorito", agotado:false, oculto:false},
+    {id:"p10", nombre:"Vela en copa", cat:"Velas decorativas", desc:"Vela aromática en copa de vino. Perfecta para brindar.", precio:9000, foto:"img/copa.jpg", tag:"", agotado:false, oculto:false},
+    {id:"p11", nombre:"Sol y Luna", cat:"Velas decorativas", desc:"Dos energías que se complementan. Ideal para regalar en pareja.", precio:6500, foto:"img/sol-luna.jpg", tag:"", agotado:false, oculto:false},
+    {id:"p12", nombre:"Vela de conchas", cat:"Velas decorativas", desc:"Vela en vaso con conchitas y detalles de mar.", precio:9000, foto:"img/conchas-vaso.jpg", tag:"", agotado:false, oculto:false},
+    {id:"p13", nombre:"Corazón de yeso con vela", cat:"Yeso y decoración", desc:"Bandejita en forma de corazón con vela aromática.", precio:7000, foto:"img/corazon.jpg", tag:"", agotado:false, oculto:false},
+    {id:"p14", nombre:"Conchas de yeso con vela", cat:"Yeso y decoración", desc:"Un pedacito del mar para decorar tus espacios.", precio:6000, foto:"img/conchas-yeso.jpg", tag:"", agotado:false, oculto:false},
+    {id:"p15", nombre:"Bandejita ondulada", cat:"Yeso y decoración", desc:"Bandeja decorativa de yeso para joyas, velas o perfumes.", precio:5500, foto:"img/bandeja-2.jpg", tag:"", agotado:false, oculto:false},
+    {id:"p16", nombre:"Bandeja rectangular", cat:"Yeso y decoración", desc:"Elegante y minimalista, en el color que prefieras.", precio:6500, foto:"img/bandeja-1.jpg", tag:"", agotado:false, oculto:false},
+    {id:"p17", nombre:"Wax melts", cat:"Wax melts", desc:"Set de figuritas aromáticas para tu quemador.", precio:4500, foto:"img/wax-melts.jpg", tag:"", agotado:false, oculto:false},
+    {id:"p18", nombre:"Bandejita + velita navideña", cat:"Navidad", desc:"Bandeja de yeso con estrella de vela. El detalle perfecto para estas fiestas.", precio:8000, foto:"img/bandeja-navidad.jpg", tag:"Navidad", agotado:false, oculto:false},
+    {id:"p19", nombre:"Esferas y copos navideños", cat:"Navidad", desc:"Velitas en forma de esfera, copo de nieve y galleta de jengibre.", precio:3500, foto:"img/navidad.jpg", tag:"Navidad", agotado:false, oculto:false},
+    {id:"p20", nombre:"Osito de cera", cat:"Recuerdos", desc:"Recuerdo para baby shower, precio por unidad. Pedido mínimo 10.", precio:2500, foto:"img/osito.jpg", tag:"", agotado:false, oculto:false},
+    {id:"p21", nombre:"Rosita en organza", cat:"Recuerdos", desc:"Rosa de vela en bolsita con tarjeta, precio por unidad.", precio:3000, foto:"img/dia-madre.jpg", tag:"", agotado:false, oculto:false}
+  ],
+  galeria: ["ramo-mariposa","dia-madre","coctel","corazon","sol-luna","peonia","osito","ramo-color","conchas-vaso","angelitos","tulipanes","navidad"]
+};
+const lsGet = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } };
+const lsSet = v => { try { localStorage.setItem(KEY, JSON.stringify(v)); return true; } catch { return false; } };
+let DB = lsGet() || structuredClone(BASE);
+const guardar = () => { if (!lsSet(DB)) toast("No se pudo guardar. Prueba con una foto más liviana."); };
+let pedido = [];
+
+const $ = (s, r = document) => r.querySelector(s);
+const esc = t => String(t ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const col = n => "₡" + String(Math.round(+n || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+const waLink = m => `https://wa.me/${String(DB.negocio.whatsapp).replace(/\D/g, "")}?text=${encodeURIComponent(m)}`;
+const telBonito = () => { const d = String(DB.negocio.whatsapp).replace(/\D/g, "").slice(-8); return d.slice(0,4) + "-" + d.slice(4); };
+function toast(t){ document.querySelectorAll(".toast").forEach(x => x.remove()); const d = document.createElement("div"); d.className = "toast"; d.textContent = t; document.body.append(d); setTimeout(() => d.remove(), 2600); }
+
+/* ---------- página ---------- */
+let filtro = "Todo";
+function pintar(){
+  const n = DB.negocio;
+  const vis = DB.productos.filter(p => !p.oculto);
+  const cats = ["Todo", ...DB.categorias.filter(c => vis.some(p => p.cat === c))];
+  if (!cats.includes(filtro)) filtro = "Todo";
+  $("#filtros").innerHTML = cats.map(c => `<button class="${c === filtro ? "si" : ""}" data-f="${esc(c)}">${esc(c)}</button>`).join("");
+  const lista = vis.filter(p => filtro === "Todo" || p.cat === filtro);
+  $("#grid").innerHTML = lista.length ? lista.map(p => `<button class="card revela si${p.agotado ? " agotado" : ""}" data-p="${p.id}" aria-label="${esc(p.nombre)}">
+      ${p.agotado ? `<span class="tag osc">Agotado</span>` : p.tag ? `<span class="tag">${esc(p.tag)}</span>` : ""}
+      <div class="ft"><img src="${p.foto}" alt="${esc(p.nombre)}" loading="lazy"></div>
+      <div class="in"><h3>${esc(p.nombre)}</h3><div class="d">${esc(p.desc)}</div>
+      <div class="pie"><div class="pr">${col(p.precio)}</div><span class="mas" aria-hidden="true">+</span></div></div></button>`).join("")
+    : `<div class="vacio">No hay productos en esta categoría por ahora.</div>`;
+  $("#aromas").innerHTML = DB.aromas.map(a => `<span>${esc(a)}</span>`).join("");
+  $("#gal").innerHTML = DB.galeria.map(g => `<button data-lb="img/${g}.jpg" aria-label="Ver foto"><img src="img/${g}.jpg" alt="Pedido de Soft Glow" loading="lazy"></button>`).join("");
+  $("#p-sinpe").textContent = `SINPE Móvil ${n.sinpe}. Confirmamos tu pedido al recibir el adelanto.`;
+  $("#p-entrega").textContent = n.entrega;
+  $("#f-datos").innerHTML = `Sabanilla, Alajuela · WhatsApp ${esc(telBonito())} · <a href="https://instagram.com/${esc(n.instagram)}" target="_blank" rel="noopener">@${esc(n.instagram)}</a>`;
+  document.querySelectorAll("[data-wa]").forEach(a => { a.href = waLink(a.dataset.wa); a.target = "_blank"; a.rel = "noopener"; });
+  $("#n-ped").textContent = pedido.reduce((s, x) => s + x.cant, 0);
+}
+const frases = ["Velas artesanales","Ramos que no se marchitan","Decoración en yeso","Recuerdos para eventos","Hecho a mano en Alajuela","Colores y aromas a tu gusto"];
+$("#cinta").innerHTML = [...frases, ...frases].map(f => `<span>${f}</span><i>·</i>`).join("");
+
+document.addEventListener("click", e => {
+  const f = e.target.closest("[data-f]"); if (f) { filtro = f.dataset.f; pintar(); return; }
+  const c = e.target.closest(".card"); if (c) { if (c.classList.contains("agotado")) toast("Este producto está agotado por ahora"); else elegir(c.dataset.p); return; }
+  if (e.target.closest("[data-pedido]")) { verPedido(); return; }
+  const g = e.target.closest("[data-lb]"); if (g) { const d = document.createElement("div"); d.className = "lb"; d.innerHTML = `<img src="${g.dataset.lb}" alt=""><button aria-label="Cerrar">×</button>`; d.onclick = () => d.remove(); document.body.append(d); }
+});
+
+function hoja(html, alAbrir){
+  const v = document.createElement("div"); v.className = "velo"; v.innerHTML = `<div class="hoja">${html}</div>`;
+  document.body.append(v); document.body.style.overflow = "hidden";
+  const cerrar = () => { v.remove(); if (!$(".velo")) document.body.style.overflow = ""; };
+  v.addEventListener("click", e => { if (e.target === v || e.target.closest("[data-cerrar]")) cerrar(); });
+  alAbrir?.(v.firstElementChild, cerrar); return cerrar;
+}
+function elegir(id){
+  const p = DB.productos.find(x => x.id === id); if (!p) return;
+  let color = DB.colores[0], aroma = DB.aromas[0], cant = p.cat === "Recuerdos" ? 10 : 1;
+  hoja(`<div class="hoja-cab"><h3>${esc(p.nombre)}</h3><button class="x" data-cerrar aria-label="Cerrar">×</button></div>
+    <div class="det-ft"><img src="${p.foto}" alt="${esc(p.nombre)}"></div>
+    <p class="det-d">${esc(p.desc)}</p><div class="det-pr">${col(p.precio)}${p.cat === "Recuerdos" ? ` <small style="font:400 13px var(--x);color:var(--suave)">por unidad</small>` : ""}</div>
+    <div class="campo" style="margin-top:14px"><label>Color</label><div class="op-chips" id="e-col"></div></div>
+    <div class="campo"><label>Aroma</label><div class="op-chips" id="e-aro"></div></div>
+    <div class="campo"><label>Mensaje o detalle (opcional)</label><input id="e-msg" maxlength="80" placeholder="Ej.: tarjeta que diga Feliz cumpleaños, Ana"></div>
+    <div class="cant"><button data-c="-1" aria-label="Menos">−</button><b id="e-n"></b><button data-c="1" aria-label="Más">+</button><span style="margin-left:auto;font:500 24px var(--t);color:var(--rosa3)" id="e-sub"></span></div>
+    <button class="b b-osc b-bloque" id="e-ok">Agregar al pedido</button>`, (h, cerrar) => {
+    const pint = () => {
+      $("#e-col", h).innerHTML = DB.colores.map(c => `<button class="${c === color ? "si" : ""}" data-co="${esc(c)}">${esc(c)}</button>`).join("");
+      $("#e-aro", h).innerHTML = DB.aromas.map(a => `<button class="${a === aroma ? "si" : ""}" data-ar="${esc(a)}">${esc(a)}</button>`).join("");
+      $("#e-n", h).textContent = cant; $("#e-sub", h).textContent = col(p.precio * cant);
+    };
+    pint();
+    h.addEventListener("click", e => {
+      const a = e.target.closest("[data-co]"); if (a) { color = a.dataset.co; pint(); }
+      const r = e.target.closest("[data-ar]"); if (r) { aroma = r.dataset.ar; pint(); }
+      const c = e.target.closest("[data-c]"); if (c) { cant = Math.max(1, Math.min(200, cant + +c.dataset.c)); pint(); }
+      if (e.target.closest("#e-ok")) {
+        const msg = $("#e-msg", h).value.trim();
+        const ex = pedido.find(x => x.p === id && x.color === color && x.aroma === aroma && x.msg === msg);
+        if (ex) ex.cant += cant; else pedido.push({ p:id, color, aroma, msg, cant });
+        cerrar(); pintar(); const b = $("#btn-ped"); b.classList.remove("pulso"); void b.offsetWidth; b.classList.add("pulso");
+        toast(`${p.nombre} agregado a tu pedido`);
+      }
+    });
+  });
+}
+function verPedido(){
+  hoja(`<div class="hoja-cab"><h3>Mi pedido</h3><button class="x" data-cerrar aria-label="Cerrar">×</button></div><div id="pp"></div>`, (h) => {
+    const pint = () => {
+      if (!pedido.length) { $("#pp", h).innerHTML = `<p style="color:var(--suave)">Todavía no has agregado productos. Toca uno del catálogo para empezar.</p><button class="b b-linea b-bloque" data-cerrar>Ver catálogo</button>`; return; }
+      let total = 0;
+      const filas = pedido.map((x, i) => { const p = DB.productos.find(q => q.id === x.p); if (!p) return ""; const sub = p.precio * x.cant; total += sub;
+        return `<div class="linea-p"><span><b style="font-weight:500">${x.cant} × ${esc(p.nombre)}</b><small>${esc(x.color)} · ${esc(x.aroma)}${x.msg ? " · " + esc(x.msg) : ""}</small></span><span style="text-align:right;white-space:nowrap">${col(sub)}<br><button data-q="${i}">Quitar</button></span></div>`; }).join("");
+      $("#pp", h).innerHTML = `${filas}<div class="total"><span>Total</span><span>${col(total)}</span></div>
+        <div class="campo"><label>Tu nombre</label><input id="pp-n" autocomplete="name"></div>
+        <div class="campo"><label>¿Para cuándo lo necesitas?</label><input id="pp-f" type="date"></div>
+        <div class="campo"><label>Entrega</label><select id="pp-e"><option>Entrega en Alajuela</option><option>Envío por Correos</option><option>Retiro en persona</option></select></div>
+        <a class="b b-wa b-bloque" id="pp-wa" href="#" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
+        <p class="nota">Se abre WhatsApp con tu pedido listo. Los pedidos personalizados se confirman con un adelanto por SINPE.</p>`;
+      const armar = () => {
+        const lin = pedido.map(x => { const p = DB.productos.find(q => q.id === x.p); return p ? `- ${x.cant} x ${p.nombre} (${x.color}, ${x.aroma}${x.msg ? ", mensaje: " + x.msg : ""}): ${col(p.precio * x.cant)}` : ""; }).filter(Boolean);
+        const nom = $("#pp-n", h).value.trim(), f = $("#pp-f", h).value;
+        $("#pp-wa", h).href = waLink(`Hola Soft Glow, quiero hacer este pedido:\n${lin.join("\n")}\nTotal: ${col(total)}\n${$("#pp-e", h).value}${f ? "\nPara el: " + f.split("-").reverse().join("/") : ""}${nom ? "\nA nombre de: " + nom : ""}`);
+      };
+      armar(); ["#pp-n","#pp-f","#pp-e"].forEach(s => $(s, h).addEventListener("input", armar));
+    };
+    pint();
+    h.addEventListener("click", e => { const q = e.target.closest("[data-q]"); if (q) { pedido.splice(+q.dataset.q, 1); pint(); pintar(); } });
+  });
+}
+
+/* ---------- administración ---------- */
+let admin = false;
+$("#abrir-admin").addEventListener("click", () => {
+  if (admin) return abrirAdmin();
+  hoja(`<div class="hoja-cab"><h3>Administrar</h3><button class="x" data-cerrar aria-label="Cerrar">×</button></div>
+    <div class="campo"><label for="ac">Contraseña</label><input id="ac" type="password" autocomplete="current-password"></div>
+    <p class="err" id="ae"></p><button class="b b-osc b-bloque" id="aok">Entrar</button>
+    <p class="nota">Versión de prueba · contraseña: <b style="user-select:all">${CLAVE_DEMO}</b></p>`, (h, cerrar) => {
+    const ir = () => { if ($("#ac", h).value === CLAVE_DEMO) { admin = true; cerrar(); abrirAdmin(); } else $("#ae", h).textContent = "Contraseña incorrecta."; };
+    $("#aok", h).addEventListener("click", ir); $("#ac", h).addEventListener("keydown", e => { if (e.key === "Enter") ir(); });
+  });
+});
+function abrirAdmin(){ $("#admin").hidden = false; document.body.style.overflow = "hidden"; pintarAdmin(); }
+$("#cerrar-admin").onclick = () => { $("#admin").hidden = true; document.body.style.overflow = ""; pintar(); };
+function pintarAdmin(){
+  $("#a-lista").innerHTML = DB.productos.map(p => `<div class="arow"><img src="${p.foto}" alt=""><div class="t"><b>${esc(p.nombre)}</b><span>${col(p.precio)} · ${esc(p.cat)}${p.agotado ? " · Agotado" : ""}${p.oculto ? " · Oculto" : ""}</span></div><button data-ed="${p.id}">Editar</button></div>`).join("");
+  $("#a-aromas").value = DB.aromas.join(", "); $("#a-wa").value = DB.negocio.whatsapp; $("#a-sinpe").value = DB.negocio.sinpe; $("#a-entrega").value = DB.negocio.entrega;
+  document.querySelectorAll("[data-ed]").forEach(b => b.onclick = () => editar(b.dataset.ed));
+}
+$("#nuevo-p").onclick = () => editar(null);
+$("#a-guardar").onclick = () => { DB.aromas = $("#a-aromas").value.split(",").map(s => s.trim()).filter(Boolean); Object.assign(DB.negocio, { whatsapp:$("#a-wa").value.replace(/\D/g, ""), sinpe:$("#a-sinpe").value.trim(), entrega:$("#a-entrega").value.trim() }); guardar(); pintar(); toast("Datos guardados"); };
+$("#a-reset").onclick = () => { if (!confirm("¿Volver a los datos de ejemplo? Se borran tus cambios de prueba.")) return; DB = structuredClone(BASE); guardar(); pintar(); pintarAdmin(); toast("Listo"); };
+function editar(id){
+  const nuevo = !id, p = nuevo ? { id:"p" + Date.now(), nombre:"", cat:DB.categorias[0], desc:"", precio:0, foto:"img/peonia.jpg", tag:"Nuevo", agotado:false, oculto:false } : structuredClone(DB.productos.find(x => x.id === id));
+  hoja(`<div class="hoja-cab"><h3>${nuevo ? "Nuevo producto" : "Editar producto"}</h3><button class="x" data-cerrar aria-label="Cerrar">×</button></div>
+    <div style="display:flex;gap:14px;align-items:center;margin-bottom:12px"><img id="ed-ft" src="${p.foto}" alt="" style="width:92px;height:92px;border-radius:16px;object-fit:cover">
+      <label class="b b-linea" style="padding:9px 16px;font-size:14px;cursor:pointer">Cambiar foto<input type="file" accept="image/*" id="ed-file" hidden></label></div>
+    <div class="campo"><label>Nombre</label><input id="ed-n" value="${esc(p.nombre)}"></div>
+    <div class="campo"><label>Descripción</label><input id="ed-d" value="${esc(p.desc)}"></div>
+    <div class="campo"><label>Precio (colones)</label><input id="ed-p" inputmode="numeric" value="${p.precio || ""}"></div>
+    <div class="campo"><label>Categoría</label><select id="ed-c">${DB.categorias.map(c => `<option ${c === p.cat ? "selected" : ""}>${esc(c)}</option>`).join("")}</select></div>
+    <div class="campo"><label>Etiqueta (opcional)</label><input id="ed-t" value="${esc(p.tag)}" placeholder="Nuevo, Favorito, Navidad"></div>
+    <label class="check"><input type="checkbox" id="ed-ag" ${p.agotado ? "checked" : ""}> <b style="font-weight:500">Agotado</b> (se ve, pero no se puede pedir)</label>
+    <label class="check"><input type="checkbox" id="ed-oc" ${p.oculto ? "checked" : ""}> <b style="font-weight:500">Ocultar</b> del catálogo</label>
+    <p class="err" id="ed-e"></p>
+    <button class="b b-osc b-bloque" id="ed-g">Guardar</button>
+    ${nuevo ? "" : `<button class="b b-bloque" id="ed-b" style="background:none;color:#a0463d;margin-top:6px">Borrar este producto</button>`}`, (h, cerrar) => {
+    $("#ed-file", h).addEventListener("change", async e => { const f = e.target.files[0]; if (!f) return; try { p.foto = await comprimir(f); $("#ed-ft", h).src = p.foto; } catch { toast("No se pudo leer la foto."); } });
+    $("#ed-g", h).addEventListener("click", () => {
+      Object.assign(p, { nombre:$("#ed-n", h).value.trim(), desc:$("#ed-d", h).value.trim(), precio:+$("#ed-p", h).value.replace(/\D/g, "") || 0, cat:$("#ed-c", h).value, tag:$("#ed-t", h).value.trim(), agotado:$("#ed-ag", h).checked, oculto:$("#ed-oc", h).checked });
+      if (p.nombre.length < 2) { $("#ed-e", h).textContent = "Escribe el nombre del producto."; return; }
+      if (nuevo) DB.productos.unshift(p); else DB.productos[DB.productos.findIndex(x => x.id === p.id)] = p;
+      guardar(); cerrar(); pintar(); pintarAdmin(); toast("Guardado");
+    });
+    $("#ed-b", h)?.addEventListener("click", () => { if (!confirm(`¿Borrar "${p.nombre}"?`)) return; DB.productos = DB.productos.filter(x => x.id !== p.id); guardar(); cerrar(); pintar(); pintarAdmin(); toast("Borrado"); });
+  });
+}
+function comprimir(file, max = 900, q = .82){
+  return new Promise((ok, mal) => { const r = new FileReader(); r.onload = () => { const im = new Image(); im.onload = () => {
+    const s = Math.min(1, max / Math.max(im.width, im.height)), cv = document.createElement("canvas"); cv.width = Math.round(im.width * s); cv.height = Math.round(im.height * s);
+    cv.getContext("2d").drawImage(im, 0, 0, cv.width, cv.height); ok(cv.toDataURL("image/jpeg", q)); }; im.onerror = mal; im.src = r.result; }; r.onerror = mal; r.readAsDataURL(file); });
+}
+
+pintar();
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("si"); io.unobserve(e.target); } }), { threshold:.12 });
+  document.querySelectorAll(".revela:not(.si)").forEach(el => io.observe(el));
+} else document.querySelectorAll(".revela").forEach(el => el.classList.add("si"));
+if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+</script>
+</body>
+</html>
