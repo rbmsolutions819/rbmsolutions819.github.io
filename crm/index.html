@@ -191,7 +191,7 @@ html,body{min-height:100%}
     <div><h1>RBM CRM</h1><div class="aviso" id="estado">Cargando…</div></div>
     <div class="cifras" id="cifras"></div>
   </div>
-  <div class="tabs" role="tablist"><button class="tab" role="tab" data-v="oficina">La oficina</button><button class="tab" role="tab" data-v="prospectos">Prospectos</button><button class="salir" id="salirBtn" type="button">Salir</button></div>
+  <div class="tabs" role="tablist"><button class="tab" role="tab" data-v="oficina">La oficina</button><button class="tab" role="tab" data-v="prospectos">Prospectos</button><button class="salir" id="avisosBtn" type="button" title="Recibir avisos en este dispositivo">🔔 Activar avisos</button><button class="salir" id="salirBtn" type="button" style="margin-left:8px">Salir</button></div>
 </div>
 <div class="band" id="vOficina">
   <div style="display:flex;justify-content:flex-end;margin-bottom:10px"><button class="btn l s" id="tvBtn" type="button">Modo TV</button></div>
@@ -662,7 +662,7 @@ $("#plantillasBtn").addEventListener("click",abrirPlantillas);
 render();verVista(vista);
 const roOfi=new ResizeObserver(()=>{if(vista==="oficina"){const c=$("#ofi").clientWidth<640?2:4;if(c!==roOfi.c){roOfi.c=c;renderOficina()}}});roOfi.observe($("#ofi"));
 const FB={apiKey:"AIzaSyCdNwaEKRzhLAXf-vG5WJkf7qbrQJ4lkWg",authDomain:"rbm-solutions-2a4ce.firebaseapp.com",projectId:"rbm-solutions-2a4ce",storageBucket:"rbm-solutions-2a4ce.firebasestorage.app",messagingSenderId:"602522235911",appId:"1:602522235911:web:bd4fe58dcecb79edefe6a2"};
-const ADMIN="rbmsolutions819@gmail.com",COL={prospectos:"crm_prospectos",equipo:"crm_equipo",config:"crm_config"};
+const ADMIN="rbmsolutions819@gmail.com",COL={prospectos:"crm_prospectos",equipo:"crm_equipo",config:"crm_config",avisos:"crm_avisos"};
 const enBuzon=new Set();let FBX=null,equipoFS={},equipoPub={},hechos={},quitar=[],listaLista=false;
 function crearDb(){const {F,fs}=FBX;const dref=p=>{const [c,id]=p.split("/");return F.doc(fs,COL[c],id)};
   return{collection:n=>({onSnapshot:(ok,err)=>F.onSnapshot(F.collection(fs,COL[n]),s=>ok({docs:s.docs.map(d=>({id:d.id,data:()=>d.data()})),metadata:s.metadata}),err),
@@ -722,6 +722,27 @@ $("#lgOlvido").addEventListener("click",async()=>{try{await FBX.A.sendPasswordRe
   $("#instOk").addEventListener("click",async()=>{if(!evInst)return;evInst.prompt();const r=await evInst.userChoice.catch(()=>null);evInst=null;$("#instalar").hidden=true});
   $("#instNo").addEventListener("click",()=>{$("#instalar").hidden=true;try{localStorage.setItem("crm_inst_no",String(Date.now()+3*864e5))}catch{}});}
 if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+// Avisos al celular (Web Push). Los manda GitHub Actions cada pocos minutos (ver .github/scripts/avisos.mjs).
+const pushOk=()=>"serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window;
+const b64aU8=s=>{s=s.replace(/-/g,"+").replace(/_/g,"/");s+="===".slice((s.length+3)%4);return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
+async function estadoAvisos(){const b=$("#avisosBtn");if(!pushOk()){b.hidden=true;return}
+  try{const reg=await navigator.serviceWorker.ready,s=await reg.pushManager.getSubscription();if(s&&Notification.permission==="granted")b.textContent="🔔 Avisos activos"}catch{}}
+$("#avisosBtn").addEventListener("click",async()=>{const b=$("#avisosBtn");
+  if(!pushOk()){alert("Este navegador no permite avisos. En iPhone, primero instalá el CRM en la pantalla de inicio y abrilo desde ahí.");return}
+  try{b.disabled=true;b.textContent="Activando…";
+    const p=await Notification.requestPermission();if(p!=="granted"){alert("Para recibir avisos, permití las notificaciones de esta página en la configuración del navegador.");b.textContent="🔔 Activar avisos";return}
+    await fbPromesa;const reg=await navigator.serviceWorker.ready;
+    const clave=(await (await fetch("avisos-clave.txt?"+Date.now(),{cache:"no-store"})).text()).trim();
+    let s=await reg.pushManager.getSubscription();
+    if(s){const k=s.options?.applicationServerKey;const act=k?btoa(String.fromCharCode(...new Uint8Array(k))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""):"";if(act&&act!==clave){await s.unsubscribe();s=null}}
+    if(!s)s=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64aU8(clave)});
+    const j=s.toJSON(),id=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(j.endpoint)))).slice(0,16).map(x=>x.toString(16).padStart(2,"0")).join("");
+    await db.collection("avisos").doc(id).set({endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth,equipo:navigator.userAgent.slice(0,120),desde:new Date().toISOString()});
+    await db.doc("config/avisos_prueba").set({pedido:new Date().toISOString()});
+    b.textContent="🔔 Avisos activos";alert("¡Listo! En unos minutos te llega un aviso de prueba. Desde ahora te aviso cuando el equipo termine algo, cuando alguien te escriba y cuando haya muestras nuevas.");
+  }catch(e){console.error(e);b.textContent="🔔 Activar avisos";alert("No se pudieron activar los avisos. Revisá que tengás la sesión iniciada e intentá de nuevo.")}
+  finally{b.disabled=false}});
+estadoAvisos();
 }
 </script>
 </body>

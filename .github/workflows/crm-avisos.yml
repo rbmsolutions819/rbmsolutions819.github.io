@@ -1,0 +1,36 @@
+# Avisos al celular del CRM (ver .github/scripts/avisos.mjs). Revisa cada 5 minutos y cada vez que cambia algo del equipo.
+name: Avisos del CRM
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  push:
+    branches: [main]
+    paths: ["crm/equipo/*.json", ".github/scripts/avisos.mjs", ".github/workflows/crm-avisos.yml"]
+  workflow_run:
+    workflows: ["Buzón del CRM"]
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: crm-avisos, cancel-in-progress: false }
+jobs:
+  avisos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Revisar y avisar
+        env:
+          LLAVE: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          node .github/scripts/avisos.mjs clave
+          node .github/scripts/avisos.mjs revisar
+      - name: Guardar clave pública
+        run: |
+          git config user.name "RBM Avisos"; git config user.email "bot@rbmsolutionscr.com"
+          git add crm/avisos-clave.txt
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Avisos del CRM: clave pública"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; sleep 5; done; exit 1

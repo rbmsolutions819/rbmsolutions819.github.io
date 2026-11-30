@@ -665,6 +665,7 @@ service cloud.firestore {
     match /crm_prospectos/{id} { allow read, write: if esAdmin(); }
     match /crm_equipo/{id} { allow read, write: if esAdmin(); }
     match /crm_config/{id} { allow read, write: if esAdmin(); }
+    match /crm_avisos/{id} { allow read, write: if esAdmin(); }
     // Buzón: las tareas del equipo dejan reportes o prospectos nuevos; solo el administrador los lee y los borra.
     match /crm_buzon/{id} {
       allow read, delete: if esAdmin();
