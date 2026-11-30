@@ -2,7 +2,7 @@
  "id": "./",
  "name": "Victoria Beauty",
  "short_name": "Victoria Beauty",
- "description": "Victoria Beauty: pestañas, cejas y maquillaje. Reserva tu cita en línea.",
+ "description": "Victoria Beauty: pestañas, cejas y maquillaje. Agenda tu cita en línea.",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
