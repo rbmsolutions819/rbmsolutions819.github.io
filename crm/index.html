@@ -116,7 +116,27 @@ label{font-size:14px;color:var(--soft);display:grid;gap:4px}
 .pulso{animation:pulso 1.4s ease-in-out infinite}
 @keyframes pulso{50%{opacity:.3}}
 @keyframes bob{50%{transform:translateY(-5px)}}
-@media(prefers-reduced-motion:reduce){.ojo,.mira .cabeza,.festejando,.saludando .brazo,.vapor path,.confeti rect,.globo,.caminando,.caminando .p1,.caminando .p2,.tecleando .brazo,.zzz text,.pulso{animation:none}}
+.esp-orb{animation:orbita 7s ease-in-out infinite}
+.esp-orb.lento{animation-duration:12s}
+@keyframes orbita{0%,100%{transform:translate(-54px,10px)}25%{transform:translate(0,-22px)}50%{transform:translate(54px,10px)}75%{transform:translate(0,-6px)}}
+.esp-flota{animation:bob 1.6s ease-in-out infinite}
+.sacude{animation:sacude .22s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes sacude{from{transform:rotate(-14deg) translateY(-3px)}to{transform:rotate(14deg) translateY(3px)}}
+.luz{animation:luz 1.8s ease-in-out infinite}
+@keyframes luz{50%{opacity:.35}}
+.late{animation:late 1.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes late{50%{transform:scale(1.15)}}
+.sube{animation:sube 9s linear infinite;opacity:0}
+@keyframes sube{0%{opacity:0;transform:translateY(0)}10%{opacity:.8}100%{opacity:0;transform:translateY(-700px)}}
+.ondea{animation:ondea 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:0 50%}
+@keyframes ondea{50%{transform:skewY(5deg) scaleX(.94)}}
+.vuela{animation:vuela 3s ease-in-out infinite alternate}
+@keyframes vuela{to{transform:translate(30px,-14px)}}
+.balancea{animation:balancea 3s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 0}
+@keyframes balancea{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.llama{animation:llama .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes llama{to{transform:scaleY(1.25)}}
+@media(prefers-reduced-motion:reduce){.esp-orb,.esp-flota,.sacude,.luz,.late,.sube,.ondea,.vuela,.balancea,.llama,.ojo,.mira .cabeza,.festejando,.saludando .brazo,.vapor path,.confeti rect,.globo,.caminando,.caminando .p1,.caminando .p2,.tecleando .brazo,.zzz text,.pulso{animation:none}}
 body.tv{overflow:hidden;background:#000}
 body.tv .band:not(#vOficina),body.tv .tabs,body.tv #vProspectos,body.tv #eqc,body.tv #ofiNota,body.tv #tvBtn{display:none!important}
 body.tv #vOficina{position:fixed;inset:0;padding:0;max-width:none;display:grid;grid-template-rows:minmax(0,1fr) auto;background:#000}
@@ -194,6 +214,7 @@ html,body{min-height:100%}
 <input type="file" id="impArchivo" accept="application/json,.json" hidden>
 <div id="instalar" hidden><img src="icon-192.png" alt=""><div><b>Instalá RBM CRM</b><span id="instTxt">Tenelo como app en tu celular o tu compu, a un toque.</span></div><button class="btn s" id="instOk" type="button">Instalar</button><button class="x" id="instNo" type="button" aria-label="Cerrar">×</button></div>
 
+<script src="personajes.js"></script>
 <script>
 {
 const ETAPAS=[
@@ -231,66 +252,31 @@ try{vista=localStorage.getItem("rbm_vista")||"oficina"}catch{}
 const diasDesde=f=>f?Math.floor((Date.now()-new Date(f))/864e5):999;
 const corta=(t,n)=>{t=String(t||"");return t.length>n?t.slice(0,n-1)+"…":t};
 // ===== Oficina animada: personajes, escritorios, sala de descanso =====
-const LOOK={
-  "estratega":{piel:"#f1c7a5",pelo:"#2b1d14",tipo:"corto",extra:["lentes","corbata"]},
-  "copywriter":{piel:"#c68a62",pelo:"#3a2416",tipo:"mono",extra:["lapiz"]},
-  "creativo":{piel:"#e8b48f",pelo:"#e46aa0",tipo:"cresta",extra:["audifonos"]},
-  "media-buyer":{piel:"#8d5a3b",pelo:"#1c1410",tipo:"corto",extra:["gorra"]},
-  "optimizador":{piel:"#f3d2b3",pelo:"#b5482c",tipo:"cola",extra:["banda"]},
-  "analista":{piel:"#d9a07a",pelo:"#8a8f99",tipo:"bob",extra:["lentesR"]},
-  "account":{piel:"#f0c39b",pelo:"#5a3a22",tipo:"largo",extra:["diadema"]}};
 const DIAS_ROL={"estratega":[1],"copywriter":[1,3,5],"creativo":[1,3,5],"media-buyer":[1],"optimizador":[2,5],"analista":[2,5],"account":[0]};
 const CUMPLE={"estratega":"03-14","copywriter":"06-22","creativo":"09-09","media-buyer":"01-27","optimizador":"05-05","analista":"11-30","account":"08-18"};
 const FRASES_CUMPLE=[["¡Feliz cumple!","¡Gracias equipo!"],["¡Sos la mejor colaboradora del equipo!","¡Ay, gracias!"],["¡Que cumplas muchos más!","¡Gracias!"],["¡Hay pastel!","¡Sírvanse!"]];
-const cumpleHoy=()=>{const q=(location.search.match(/[?&]cumple=([\w-]+)/)||[])[1];if(q&&CUMPLE[q])return q;const d=new Date(Date.now()-6*36e5),k=String(d.getUTCMonth()+1).padStart(2,"0")+"-"+String(d.getUTCDate()).padStart(2,"0");return Object.keys(CUMPLE).find(x=>CUMPLE[x]===k)||null};
+const cumpleHoy=()=>{const q=(location.search.match(/[?&]cumple=([\w-]+)/)||[])[1];if(q&&CUMPLE[q])return q;const n=ANIME.ahoraCR(),k=String(n.m).padStart(2,"0")+"-"+String(n.d).padStart(2,"0");return Object.keys(CUMPLE).find(x=>CUMPLE[x]===k)||null};
 const SIG={"estratega":["copywriter","media-buyer"],"copywriter":["creativo"],"creativo":["yo"],"media-buyer":["yo"],"analista":["optimizador"],"optimizador":["account"],"account":["yo"]};
 const FRASES_CHARLA=[["¿Cómo vas?","¡Avanzando!"],["¿Un cafecito?","¡Dale!"],["¿Viste los números?","¡Van subiendo!"],["Buen gancho el de hoy","¡Gracias!"]];
-const crHora=()=>{const d=new Date(Date.now()-6*36e5);return{h:d.getUTCHours(),dia:d.getUTCDay()}};
-function personaje(id,c,pose,fiesta){
-  const L=LOOK[id],P="#2d3142",S=L.piel,H=L.pelo,e=L.extra;
-  let pelo="";
-  if(L.tipo==="corto")pelo=`<path d="M-19 -96a19 19 0 0 1 38 -4c-6 -6 -18 -8 -26 -4c-4 2 -8 6 -12 8z" fill="${H}"/>`;
-  if(L.tipo==="mono")pelo=`<path d="M-20 -94a20 20 0 0 1 40 0c-8 -8 -30 -8 -40 0z" fill="${H}"/><circle cx="-12" cy="-112" r="9" fill="${H}"/>`;
-  if(L.tipo==="cresta")pelo=`<path d="M-14 -104l4 -14l6 10l4 -14l6 12l5 -10l3 14a20 20 0 0 0 -28 2z" fill="${H}"/>`;
-  if(L.tipo==="cola")pelo=`<path d="M-20 -92a20 20 0 0 1 40 -4c-10 -6 -28 -6 -40 4z" fill="${H}"/><path d="M-18 -98c-14 4 -16 22 -8 30c0 -10 4 -20 8 -26z" fill="${H}"/>`;
-  if(L.tipo==="bob")pelo=`<path d="M-22 -88a22 22 0 0 1 44 -6l0 14c-4 -10 -10 -16 -20 -16c-8 0 -16 6 -18 16l-6 4z" fill="${H}"/>`;
-  if(L.tipo==="largo")pelo=`<path d="M-21 -92a21 21 0 0 1 42 -2c-8 -8 -26 -8 -36 0l-2 30l-6 -2z" fill="${H}"/>`;
-  let acc="";
-  if(e.includes("lentes"))acc+=`<rect x="3" y="-98" width="11" height="8" rx="2" fill="none" stroke="#1d1d1d" stroke-width="2"/>`;
-  if(e.includes("lentesR"))acc+=`<circle cx="9" cy="-94" r="6" fill="none" stroke="#1d1d1d" stroke-width="2"/>`;
-  const accC=e.includes("corbata")?`<path d="M0 -70l5 6l-5 22l-5 -22z" fill="#c0392b"/>`:"";
-  if(e.includes("lapiz"))acc+=`<rect x="12" y="-112" width="4" height="18" rx="1" transform="rotate(30 14 -103)" fill="#f2c14e"/>`;
-  if(e.includes("audifonos"))acc+=`<path d="M-20 -94a20 20 0 0 1 40 0" fill="none" stroke="#222" stroke-width="4"/><rect x="-24" y="-98" width="8" height="14" rx="3" fill="#222"/><rect x="16" y="-98" width="8" height="14" rx="3" fill="#222"/>`;
-  if(e.includes("gorra"))acc+=`<path d="M-20 -98a20 18 0 0 1 40 0z" fill="${c}"/><rect x="-30" y="-100" width="16" height="5" rx="2" fill="${c}"/>`;
-  if(e.includes("banda"))acc+=`<rect x="-20" y="-106" width="40" height="6" rx="3" fill="${c}"/>`;
-  if(e.includes("diadema"))acc+=`<path d="M-20 -96a20 20 0 0 1 40 0" fill="none" stroke="#333" stroke-width="3"/><path d="M19 -92q8 8 -2 16" fill="none" stroke="#333" stroke-width="2.5"/><circle cx="16" cy="-76" r="3" fill="#333"/>`;
-  const ojo=pose==="duerme"?`<path d="M5 -93h7" stroke="#1d1d1d" stroke-width="2" stroke-linecap="round"/>`:`<circle class="ojo" cx="9" cy="-93" r="2.4" fill="#1d1d1d" style="animation-delay:${(id.length*0.37)%4}s"/>`;
-  const boca=pose==="duerme"?"":`<path d="M8 -84q4 3 8 0" fill="none" stroke="#7a3b2e" stroke-width="1.8" stroke-linecap="round"/>`;
-  const cabeza=`<g class="cabeza"><circle cx="0" cy="-92" r="20" fill="${S}"/>${pelo}<circle cx="-2" cy="-90" r="4" fill="${S}" opacity=".9"/>${ojo}${boca}${acc}${fiesta?`<path d="M-12 -108l12 -34l12 34z" fill="#ff5c8a"/><circle cx="0" cy="-143" r="5" fill="#ffd36b"/><path d="M-8 -116h16M-5 -126h10" stroke="#fff" stroke-width="3"/>`:""}</g>`;
-  const piernas=`<g class="pierna p1"><rect x="-10" y="-32" width="9" height="30" rx="4" fill="${P}"/><rect x="-11" y="-6" width="13" height="6" rx="3" fill="#1b1b1b"/></g><g class="pierna p2"><rect x="1" y="-32" width="9" height="30" rx="4" fill="${P}"/><rect x="0" y="-6" width="13" height="6" rx="3" fill="#1b1b1b"/></g>`;
-  const cuerpo=`<rect x="-18" y="-72" width="36" height="44" rx="13" fill="${c}"/><rect x="-18" y="-40" width="36" height="12" rx="5" fill="#000" opacity=".12"/>`;
-  const brazo=`<g class="brazo"><rect x="12" y="-68" width="9" height="30" rx="4.5" fill="${c}"/><circle cx="16.5" cy="-38" r="5" fill="${S}"/></g>`;
-  const brazoAtras=`<rect x="-22" y="-68" width="9" height="28" rx="4.5" fill="${c}" opacity=".85"/>`;
-  return `${brazoAtras}${piernas}${cuerpo}${accC}${brazo}${cabeza}`;
-}
+const crHora=()=>{const n=ANIME.ahoraCR();return{h:n.h,dia:n.dia}};
 let OF=null, ofRaf=0;
+let ofTimer=0;
 function renderOficina(){
-  cancelAnimationFrame(ofRaf);
+  cancelAnimationFrame(ofRaf);clearInterval(ofTimer);
   const ang=$("#ofi").clientWidth||1000,L=ang>=640,W=L?1400:700;ofW=W;
-  const {h,dia}=crHora(),noche=h>=21||h<6;
-  const piso=L?300:300;
+  const F=ANIME.ahoraCR(),h=F.h,dia=F.dia,noche=h>=21||h<6,PA=ANIME.paleta(noche);
+  const piso=300;
   // escritorios: 8 puestos (7 del equipo + Ricardo)
-  const cols=L?4:2,dxs=L?[150,385,620,855]:[180,470],dy0=L?400:400,ddy=L?225:235;
+  const cols=L?4:2,dxs=L?[150,385,620,855]:[180,470],dy0=400,ddy=L?225:235;
   const puestos=[...Array(8)].map((_,k)=>({dx:dxs[k%cols],dy:dy0+Math.floor(k/cols)*ddy}));
   const filas=Math.ceil(8/cols),corrX=L?1010:640;
   const salaY=L?0:dy0+filas*ddy+10;
   const H=L?810:salaY+330;
-  // sala de descanso
   const S=L?{sofa:[1212,420],sofaW:150,puff:[1290,700],cafe:[1085,330],planta:[1355,600]}
            :{sofa:[90,salaY+150],sofaW:150,puff:[470,salaY+280],cafe:[470,salaY+60],planta:[40,salaY+300]};
   const spots={cafe:{x:S.cafe[0]+10,y:S.cafe[1]+110},sofa1:{x:S.sofa[0]+S.sofaW/2+56,y:S.sofa[1]-30},puff:{x:S.puff[0],y:S.puff[1]},ventana:{x:L?1240:330,y:L?470:salaY+230}};
-  const aisle=p=>p.dy+150, side=p=>({x:p.dx-118,y:p.dy+48}), chair=p=>({x:p.dx-22,y:p.dy+52});
-  const rutaDesde=(lugar)=>{ // de un lugar al corredor
+  const aisle=p=>p.dy+150,side=p=>({x:p.dx-118,y:p.dy+48}),chair=p=>({x:p.dx-22,y:p.dy+52});
+  const rutaDesde=lugar=>{
     if(lugar.t==="mesa"){const p=puestos[lugar.k];return[chair(p),side(p),{x:p.dx-118,y:aisle(p)},{x:corrX,y:aisle(p)}];}
     if(lugar.t==="lado"){const p=puestos[lugar.k];return[side(p),{x:p.dx-118,y:aisle(p)},{x:corrX,y:aisle(p)}];}
     const s=spots[lugar.s];return[{x:s.x,y:s.y},{x:corrX,y:s.y}];
@@ -298,12 +284,17 @@ function renderOficina(){
   const ruta=(a,b)=>{const A=rutaDesde(a),B=rutaDesde(b).reverse();
     if(a.t!=="sala"&&b.t!=="sala"&&A[A.length-2].y===B[1].y)return[...A.slice(0,-1),...B.slice(1)];
     return[...A,...B];};
+  // decoración del mes (Costa Rica)
+  const cumple=cumpleHoy();
+  const DEC=ANIME.decoracion({W,H,L,noche,F,pared:L?[1100,140,30]:[175,244,22],sala:L?[1120,640]:[590,salaY+310],sala2:L?[1368,782]:[165,salaY+318],mesaYo:[puestos[7].dx,puestos[7].dy]});
   // fondo
-  let bg=`<defs><linearGradient id="pared" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${noche?"#2a3145":"#f3ece2"}"/><stop offset="1" stop-color="${noche?"#232a3c":"#e9dfd1"}"/></linearGradient>
-   <pattern id="tablas" width="160" height="28" patternUnits="userSpaceOnUse"><rect width="160" height="28" fill="${noche?"#6b5340":"#caa177"}"/><rect y="26" width="160" height="2" fill="#000" opacity=".1"/><rect x="${80}" width="2" height="28" fill="#000" opacity=".08"/></pattern>
-   <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${noche?"#0e1733":"#8fd0ff"}"/><stop offset="1" stop-color="${noche?"#25325a":"#d8f0ff"}"/></linearGradient></defs>
-   <rect width="${W}" height="${piso}" fill="url(#pared)"/><rect y="${piso}" width="${W}" height="${H-piso}" fill="url(#tablas)"/><rect y="${piso-10}" width="${W}" height="10" fill="${noche?"#1b2030":"#d8c9b5"}"/>`;
-  const ventana=(x,y,w,hh)=>`<rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="6" fill="url(#cielo)" stroke="#fff" stroke-width="8"/><line x1="${x+w/2}" y1="${y}" x2="${x+w/2}" y2="${y+hh}" stroke="#fff" stroke-width="6"/>${noche?`<circle cx="${x+w-30}" cy="${y+28}" r="12" fill="#f6f1d5"/>`:`<circle cx="${x+w-34}" cy="${y+30}" r="14" fill="#ffe28a"/>`}<path d="M${x} ${y+hh}l${w*.2} -${hh*.35}l${w*.18} ${hh*.2}l${w*.25} -${hh*.42}l${w*.37} ${hh*.57}z" fill="${noche?"#1c2a4a":"#7fb77e"}" opacity=".9"/>`;
+  let bg=`<defs><linearGradient id="pared" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${PA.pared1}"/><stop offset="1" stop-color="${PA.pared2}"/></linearGradient>
+   <pattern id="tablas" width="120" height="30" patternUnits="userSpaceOnUse"><rect width="120" height="30" fill="${PA.piso}"/><rect width="60" height="15" fill="${PA.piso2}"/><rect x="60" y="15" width="60" height="15" fill="${PA.piso2}"/><rect y="29" width="120" height="1" fill="#000" opacity=".06"/></pattern>
+   <pattern id="motivo" width="46" height="46" patternUnits="userSpaceOnUse"><circle cx="23" cy="23" r="2.2" fill="${noche?"#fff":"#e6b89a"}" opacity="${noche?.08:.45}"/></pattern>
+   <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${noche?"#0e1733":"#7fc8ff"}"/><stop offset="1" stop-color="${noche?"#25325a":"#ffe3c8"}"/></linearGradient></defs>
+   <rect width="${W}" height="${piso}" fill="url(#pared)"/><rect width="${W}" height="${piso-70}" fill="url(#motivo)"/><rect y="${piso-70}" width="${W}" height="60" fill="${PA.zocalo}"/><rect y="${piso-72}" width="${W}" height="5" fill="#fff" opacity=".55"/>
+   <rect y="${piso}" width="${W}" height="${H-piso}" fill="url(#tablas)"/><rect y="${piso-10}" width="${W}" height="10" fill="${PA.borde}"/>`;
+  const ventana=(x,y,w,hh)=>`<rect x="${x-6}" y="${y-6}" width="${w+12}" height="${hh+12}" rx="10" fill="${noche?"#3a3d70":"#fff"}"/><rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="6" fill="url(#cielo)"/><line x1="${x+w/2}" y1="${y}" x2="${x+w/2}" y2="${y+hh}" stroke="${noche?"#3a3d70":"#fff"}" stroke-width="6"/>${noche?`<circle cx="${x+w-30}" cy="${y+28}" r="12" fill="#f6f1d5"/><circle cx="${x+30}" cy="${y+22}" r="1.6" fill="#fff"/><circle cx="${x+70}" cy="${y+40}" r="1.3" fill="#fff"/>`:`<circle cx="${x+w-34}" cy="${y+30}" r="14" fill="#ffe28a"/><ellipse cx="${x+50}" cy="${y+34}" rx="22" ry="8" fill="#fff" opacity=".85"/>`}<path d="M${x} ${y+hh}l${w*.2} -${hh*.35}l${w*.18} ${hh*.2}l${w*.25} -${hh*.42}l${w*.37} ${hh*.57}z" fill="${noche?"#1c2a4a":"#5fb98a"}" opacity=".9"/><rect x="${x-10}" y="${y+hh+4}" width="${w+20}" height="8" rx="4" fill="${noche?"#3a3d70":"#f3dcc8"}"/>`;
   if(L){bg+=ventana(60,60,240,150)+ventana(1180,60,190,150);
     bg+=`<rect x="380" y="50" width="560" height="190" rx="14" fill="#14203a" stroke="#2f6bff" stroke-opacity=".5" stroke-width="3"/>`;}
   else{bg+=ventana(30,40,200,130);bg+=`<rect x="260" y="36" width="410" height="200" rx="14" fill="#14203a" stroke="#2f6bff" stroke-opacity=".5" stroke-width="3"/>`;}
@@ -312,59 +303,80 @@ function renderOficina(){
   bg+=`<g class="rob" data-r="estratega"><text x="${scr[0]+24}" y="${scr[1]+36}" font-size="15" font-weight="600" fill="#7cc4ff" letter-spacing="1">PLAN DE LA SEMANA</text>
    <foreignObject x="${scr[0]+22}" y="${scr[1]+46}" width="${scr[2]-44}" height="${scr[3]-80}"><div xmlns="http://www.w3.org/1999/xhtml" style="font:600 ${L?28:24}px/1.2 Jost,sans-serif;color:#fff;overflow:hidden;height:100%">${esc(corta(plan,70))}</div></foreignObject>
    <text x="${scr[0]+24}" y="${scr[1]+scr[3]-18}" font-size="14" fill="#9fb0c8">RBM Solutions · Equipo de marketing</text></g>`;
-  // reloj
   const ck=L?[1020,120]:[60,215];
-  bg+=`<g><circle cx="${ck[0]}" cy="${ck[1]}" r="28" fill="#fff" stroke="#333" stroke-width="4"/><line x1="${ck[0]}" y1="${ck[1]}" x2="${ck[0]+14*Math.sin(h%12/12*6.283)}" y2="${ck[1]-14*Math.cos(h%12/12*6.283)}" stroke="#333" stroke-width="4" stroke-linecap="round"/><line x1="${ck[0]}" y1="${ck[1]}" x2="${ck[0]}" y2="${ck[1]-20}" stroke="#333" stroke-width="2"/></g>`;
+  bg+=`<g><circle cx="${ck[0]}" cy="${ck[1]}" r="28" fill="#fff" stroke="${noche?"#9aa3c8":"#5a4a3a"}" stroke-width="4"/><line x1="${ck[0]}" y1="${ck[1]}" x2="${ck[0]+14*Math.sin(h%12/12*6.283)}" y2="${ck[1]-14*Math.cos(h%12/12*6.283)}" stroke="#333" stroke-width="4" stroke-linecap="round"/><line x1="${ck[0]}" y1="${ck[1]}" x2="${ck[0]}" y2="${ck[1]-20}" stroke="#333" stroke-width="2"/></g>`;
+  bg+=DEC.pared;
   // sala: alfombra, sofá, café, planta
   const sala=[];
-  sala.push({y:-1,svg:`<ellipse cx="${S.sofa[0]+100}" cy="${S.sofa[1]+(L?200:90)}" rx="${L?170:150}" ry="${L?60:50}" fill="#b5654a" opacity=".35"/>`});
-  sala.push({y:S.sofa[1]-45,svg:`<g><rect x="${S.sofa[0]-10}" y="${S.sofa[1]-70}" width="${S.sofaW+20}" height="50" rx="16" fill="#3d6b8f"/><rect x="${S.sofa[0]-24}" y="${S.sofa[1]-40}" width="${S.sofaW+48}" height="62" rx="16" fill="#4a7fa8"/><rect x="${S.sofa[0]-30}" y="${S.sofa[1]-46}" width="26" height="70" rx="12" fill="#3d6b8f"/><rect x="${S.sofa[0]+S.sofaW+4}" y="${S.sofa[1]-46}" width="26" height="70" rx="12" fill="#3d6b8f"/></g>`});
-  sala.push({y:S.cafe[1]+90,svg:`<g><rect x="${S.cafe[0]-40}" y="${S.cafe[1]+20}" width="110" height="70" rx="6" fill="#8a6a50"/><rect x="${S.cafe[0]-30}" y="${S.cafe[1]-30}" width="44" height="52" rx="6" fill="#2b2f3a"/><rect x="${S.cafe[0]-24}" y="${S.cafe[1]-22}" width="32" height="14" rx="3" fill="#7cc4ff"/><rect x="${S.cafe[0]+26}" y="${S.cafe[1]+2}" width="16" height="18" rx="3" fill="#fff"/><text x="${S.cafe[0]-20}" y="${S.cafe[1]+60}" font-size="14" font-weight="700" fill="#f3ece2">CAFÉ</text></g>`});
-  sala.push({y:S.planta[1]+10,svg:`<g><rect x="${S.planta[0]-18}" y="${S.planta[1]-30}" width="36" height="40" rx="6" fill="#c9764b"/><circle cx="${S.planta[0]-12}" cy="${S.planta[1]-52}" r="20" fill="#2f9e5b"/><circle cx="${S.planta[0]+14}" cy="${S.planta[1]-60}" r="22" fill="#38b26a"/><circle cx="${S.planta[0]}" cy="${S.planta[1]-82}" r="18" fill="#2f9e5b"/></g>`});
-  sala.push({y:S.puff[1]-5,svg:`<ellipse cx="${S.puff[0]}" cy="${S.puff[1]-18}" rx="46" ry="30" fill="#e0a43a"/><ellipse cx="${S.puff[0]}" cy="${S.puff[1]-30}" rx="30" ry="12" fill="#f0bb57"/>`});
+  sala.push({y:-1,svg:`<ellipse cx="${S.sofa[0]+100}" cy="${S.sofa[1]+(L?200:90)}" rx="${L?170:150}" ry="${L?60:50}" fill="${PA.alfombra}" opacity=".55"/><ellipse cx="${S.sofa[0]+100}" cy="${S.sofa[1]+(L?200:90)}" rx="${L?140:122}" ry="${L?44:36}" fill="none" stroke="#fff" stroke-width="3" opacity=".5" stroke-dasharray="10 8"/>`});
+  sala.push({y:S.sofa[1]-45,svg:`<g><rect x="${S.sofa[0]-10}" y="${S.sofa[1]-70}" width="${S.sofaW+20}" height="50" rx="16" fill="${PA.sofa2}"/><rect x="${S.sofa[0]-24}" y="${S.sofa[1]-40}" width="${S.sofaW+48}" height="62" rx="16" fill="${PA.sofa}"/><rect x="${S.sofa[0]-30}" y="${S.sofa[1]-46}" width="26" height="70" rx="12" fill="${PA.sofa2}"/><rect x="${S.sofa[0]+S.sofaW+4}" y="${S.sofa[1]-46}" width="26" height="70" rx="12" fill="${PA.sofa2}"/><rect x="${S.sofa[0]+8}" y="${S.sofa[1]-62}" width="34" height="28" rx="9" fill="#ffd36b" transform="rotate(-8 ${S.sofa[0]+25} ${S.sofa[1]-48})"/></g>`});
+  sala.push({y:S.cafe[1]+90,svg:`<g><rect x="${S.cafe[0]-40}" y="${S.cafe[1]+20}" width="110" height="70" rx="6" fill="${PA.cafe}"/><rect x="${S.cafe[0]-44}" y="${S.cafe[1]+16}" width="118" height="8" rx="4" fill="${PA.mesa}"/><rect x="${S.cafe[0]-30}" y="${S.cafe[1]-30}" width="44" height="52" rx="6" fill="#2b2f3a"/><rect x="${S.cafe[0]-24}" y="${S.cafe[1]-22}" width="32" height="14" rx="3" fill="#7cc4ff"/><rect x="${S.cafe[0]+26}" y="${S.cafe[1]+2}" width="16" height="18" rx="3" fill="#fff"/><text x="${S.cafe[0]-20}" y="${S.cafe[1]+60}" font-size="14" font-weight="700" fill="#fff6ea">CAFÉ</text></g>`});
+  sala.push({y:S.planta[1]+10,svg:`<g><rect x="${S.planta[0]-18}" y="${S.planta[1]-30}" width="36" height="40" rx="6" fill="#f2f2f2" stroke="#d9d9d9" stroke-width="2"/><circle cx="${S.planta[0]-12}" cy="${S.planta[1]-52}" r="20" fill="#2f9e5b"/><circle cx="${S.planta[0]+14}" cy="${S.planta[1]-60}" r="22" fill="#38b26a"/><circle cx="${S.planta[0]}" cy="${S.planta[1]-82}" r="18" fill="#2f9e5b"/></g>`});
+  sala.push({y:S.puff[1]-5,svg:`<ellipse cx="${S.puff[0]}" cy="${S.puff[1]-18}" rx="46" ry="30" fill="#b48cff"/><ellipse cx="${S.puff[0]}" cy="${S.puff[1]-30}" rx="30" ry="12" fill="#c9a6ff"/>`});
+  sala.push(...DEC.items);
   // escritorios
-  const cumple=cumpleHoy();
-  const pastel=k=>{if(!cumple||noche||EQUIPO[k]?.id!==cumple)return"";const p=puestos[k];return `<g><rect x="${p.dx-74}" y="${p.dy-26}" width="44" height="26" rx="4" fill="#f7d6e0"/><rect x="${p.dx-74}" y="${p.dy-14}" width="44" height="5" fill="#ff5c8a"/><rect x="${p.dx-55}" y="${p.dy-40}" width="4" height="14" fill="#7cc4ff"/><ellipse cx="${p.dx-53}" cy="${p.dy-43}" rx="3" ry="5" fill="#ffb02e"/></g>`};
-  const mesas=puestos.map((p,k)=>{const r=EQUIPO[k],nom=r?r.n:"Ricardo",c=r?r.c:"#f2f6fb";
+  const pastel=k=>{if(!cumple||noche||EQUIPO[k]?.id!==cumple)return"";const p=puestos[k];return `<g><rect x="${p.dx-74}" y="${p.dy-26}" width="44" height="26" rx="4" fill="#f7d6e0"/><rect x="${p.dx-74}" y="${p.dy-14}" width="44" height="5" fill="#ff5c8a"/><rect x="${p.dx-55}" y="${p.dy-40}" width="4" height="14" fill="#7cc4ff"/><ellipse class="llama" cx="${p.dx-53}" cy="${p.dy-43}" rx="3" ry="5" fill="#ffb02e"/></g>`};
+  const mesas=puestos.map((p,k)=>{const r=EQUIPO[k],nom=r?r.n:"Ricardo",c=r?r.c:"#2f6bff";
     const pend=r?equipo[r.id]?.pendiente&&!equipo[r.id]?.hecho:false;
     const nPend=EQUIPO.filter(x=>equipo[x.id]?.pendiente&&!equipo[x.id]?.hecho).length;
     return{y:p.dy+72,svg:`<g class="rob" data-r="${r?r.id:"yo"}">
-      <rect x="${p.dx+12}" y="${p.dy-58}" width="70" height="46" rx="5" fill="#1d2433"/><rect x="${p.dx+16}" y="${p.dy-54}" width="62" height="36" rx="3" fill="${r?c:"#0b1220"}" opacity="${r?.35:1}"/><rect x="${p.dx+42}" y="${p.dy-12}" width="10" height="12" fill="#1d2433"/>
+      <rect x="${p.dx+12}" y="${p.dy-58}" width="70" height="46" rx="5" fill="#1d2433"/><rect x="${p.dx+16}" y="${p.dy-54}" width="62" height="36" rx="3" fill="${r?c:"#0b1220"}" opacity="${r?.45:1}"/><rect x="${p.dx+42}" y="${p.dy-12}" width="10" height="12" fill="#1d2433"/>
       ${r?"":`<text x="${p.dx+47}" y="${p.dy-30}" text-anchor="middle" font-size="${nPend?18:12}" font-weight="700" fill="${nPend?"#ff7a85":"#3fd68c"}">${nPend||"Al día"}</text>`}
-      <rect x="${p.dx-92}" y="${p.dy}" width="184" height="12" rx="4" fill="#e8d7c0"/><rect x="${p.dx-86}" y="${p.dy+12}" width="172" height="60" rx="6" fill="#b88a62"/><rect x="${p.dx-86}" y="${p.dy+66}" width="172" height="6" rx="3" fill="${c}"/>
-      <rect x="${p.dx-62}" y="${p.dy+26}" width="124" height="26" rx="5" fill="#fff" opacity=".93"/><text x="${p.dx}" y="${p.dy+44}" text-anchor="middle" font-size="14" font-weight="700" fill="#2d2116">${nom}</text>
+      <rect x="${p.dx-92}" y="${p.dy}" width="184" height="12" rx="4" fill="${PA.mesa}"/><rect x="${p.dx-86}" y="${p.dy+12}" width="172" height="60" rx="8" fill="${PA.mesa2}"/><rect x="${p.dx-86}" y="${p.dy+66}" width="172" height="6" rx="3" fill="${c}"/>
+      <rect x="${p.dx-62}" y="${p.dy+26}" width="124" height="26" rx="13" fill="#fff" opacity=".95"/><text x="${p.dx}" y="${p.dy+44}" text-anchor="middle" font-size="14" font-weight="700" fill="#2d2116">${nom}</text>
       ${pend?`<g><circle cx="${p.dx+78}" cy="${p.dy+20}" r="13" fill="#ff5c6a"/><text x="${p.dx+78}" y="${p.dy+25}" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">!</text></g>`:""}
       <g class="pila" data-pila="${k}"></g>${pastel(k)}</g>`};});
   // estado de cada personaje
   const reciente=id=>equipo[id]&&diasDesde(equipo[id].fecha)<1;
-  const despierto=id=>!noche&&(!!cumple||DIAS_ROL[id].includes(dia)||reciente(id));
+  const fiestaGeneral=!!cumple||DEC.cumpleYo||DEC.fiesta;
+  const despierto=id=>{const n=ANIME.ahoraCR(),noc=n.h>=21||n.h<6;return !noc&&(fiestaGeneral||DIAS_ROL[id].includes(n.dia)||reciente(id))};
+  const prueba=/[?&]despertar=1/.test(location.search);
   const camasLibres=["sofa1","puff"];
-  const ag=EQUIPO.map((r,k)=>{const d=despierto(r.id);let lugar={t:"mesa",k},pose="sentado";
+  const ag=EQUIPO.map((r,k)=>{const d=!prueba&&despierto(r.id);let lugar={t:"mesa",k},pose="sentado";
     if(!d){const cama=camasLibres.shift();if(cama){lugar={t:"sala",s:cama};pose=cama==="puff"?"puff":"acostado";}else pose="duermeMesa";}
     const pos=lugar.t==="mesa"?chair(puestos[k]):{x:spots[lugar.s].x,y:spots[lugar.s].y};
-    return{id:r.id,r,k,c:r.c,x:pos.x,y:pos.y,lugar,casa:lugar,pose,despierto:d,ruta:[],dir:1,ocupado:false,entregado:false,burbuja:"",fiesta:r.id===cumple,anim:""};});
-  // fiesta de cumpleaños: pastel en el escritorio, globos, cartel y confeti
-  let fiestaSvg="";
+    return{id:r.id,r,k,c:r.c,x:pos.x,y:pos.y,lugar,casa:lugar,pose,despierto:d,ruta:[],dir:1,fase:0,cuadro:-1,ocupado:false,entregado:false,burbuja:"",espBurbuja:"",esp:"",fiesta:r.id===cumple,anim:""};});
+  // fiesta de cumpleaños de alguien del equipo
+  let fiestaSvg="",cartelSvg="";
+  const cart=L?[380,250,560]:[260,244,410];
   if(cumple&&!noche){const k=EQUIPO.findIndex(r=>r.id===cumple),p=puestos[k],r=EQUIPO[k];
-    const cart=L?[380,250,560]:[260,244,410];
-    fiestaSvg=`<g><rect x="${cart[0]}" y="${cart[1]}" width="${cart[2]}" height="40" rx="8" fill="#ff5c8a"/><text x="${cart[0]+cart[2]/2}" y="${cart[1]+27}" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">${L?`¡Feliz cumpleaños, ${r.n}! Gracias por ser de lo mejor del equipo`:`¡Feliz cumpleaños, ${r.n}!`}</text></g>`;
+    cartelSvg=`<g><rect x="${cart[0]}" y="${cart[1]}" width="${cart[2]}" height="40" rx="20" fill="#ff5c8a"/><text x="${cart[0]+cart[2]/2}" y="${cart[1]+27}" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">${L?`¡Feliz cumpleaños, ${r.n}! Gracias por ser de lo mejor del equipo`:`¡Feliz cumpleaños, ${r.n}!`}</text></g>`;
     const glob=[[p.dx-80,p.dy-90,"#ff5c8a"],[p.dx-55,p.dy-110,"#ffd36b"],[p.dx+95,p.dy-100,"#7cc4ff"]];
     fiestaSvg+=glob.map(([x,y,c],i)=>`<g class="globo" style="animation-delay:${i*.6}s"><line x1="${x}" y1="${y+22}" x2="${x+4}" y2="${p.dy}" stroke="#666"/><ellipse cx="${x}" cy="${y}" rx="16" ry="20" fill="${c}"/></g>`).join("");
-    let conf="";const cols=["#ff5c8a","#ffd36b","#7cc4ff","#3fd68c","#a78bfa"];for(let i=0;i<46;i++){conf+=`<rect x="${(i*137)%W}" y="${-20-(i*53)%120}" width="${6+i%4}" height="${10+i%5}" fill="${cols[i%5]}" style="animation-duration:${4+(i%7)*.7}s;animation-delay:${(i%11)*.45}s"/>`}
-    fiestaSvg+=`<g class="confeti" pointer-events="none">${conf}</g>`;}
+    fiestaSvg+=ANIME.confeti(W,["#ff5c8a","#ffd36b","#7cc4ff","#3fd68c","#a78bfa"]);}
+  else if(DEC.cartel){const t=DEC.cartel.txt,corto=!L&&t.length>34?t.split(/[!·]/)[0]+(t.startsWith("¡")?"!":""):t;
+    cartelSvg=`<g><rect x="${cart[0]}" y="${cart[1]}" width="${cart[2]}" height="40" rx="20" fill="${DEC.cartel.c}"/><text x="${cart[0]+cart[2]/2}" y="${cart[1]+27}" text-anchor="middle" font-size="${L?19:17}" font-weight="800" fill="#fff">${esc(corto)}</text></g>`;}
   const capa=[...sala,...mesas].map(o=>`<g data-y="${o.y}">${o.svg}</g>`).join("")+ag.map(a=>`<g class="per rob" data-r="${a.id}" data-ag="${a.id}" tabindex="0" role="button" aria-label="${a.r.n}"></g>`).join("");
-  $("#ofi").innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Oficina del equipo de RBM">${bg}<g id="capa">${capa}</g>${fiestaSvg.includes("confeti")?fiestaSvg.slice(fiestaSvg.indexOf('<g class="confeti"')):""}${fiestaSvg.slice(0,fiestaSvg.includes("confeti")?fiestaSvg.indexOf('<g class="confeti"'):fiestaSvg.length)}</svg>`;
+  $("#ofi").innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Oficina del equipo de RBM">${bg}<g id="capa">${capa}</g>${fiestaSvg}${cartelSvg}${noche?"":DEC.encima}</svg>`;
   const capaEl=$("#capa"),gEl=Object.fromEntries(ag.map(a=>[a.id,capaEl.querySelector(`[data-ag="${a.id}"]`)]));
-  const dibujar=a=>{const g=gEl[a.id];const pose=a.ruta.length?"camina":a.pose;
-    let inner=personaje(a.id,a.c,pose==="acostado"||pose==="duermeMesa"||pose==="puff"?"duerme":pose,a.fiesta);
-    if(a.carga)inner+=`<rect x="14" y="-56" width="20" height="15" rx="2" fill="#f5d27a" stroke="#b8902e"/>`;
-    if(a.taza)inner+=`<rect x="14" y="-50" width="12" height="13" rx="3" fill="#fff" stroke="#999"/><g class="vapor"><path d="M18 -54q-3 -5 0 -10" fill="none" stroke="#bbb" stroke-width="2"/><path d="M23 -54q3 -5 0 -10" fill="none" stroke="#bbb" stroke-width="2"/></g>`;
+  const SC=.6;
+  const burbuja=(txt,y,borde="#1d2433",ax=W/2)=>{const w=Math.min(250,txt.length*8.2+26),sx=Math.min(0,W-6-(ax+w/2))+Math.max(0,6-(ax-w/2));return `<g><rect x="${-w/2+sx}" y="${y}" width="${w}" height="32" rx="12" fill="#fff" stroke="${borde}" stroke-width="2"/><path d="M-6 ${y+31}l6 9l6 -9z" fill="#fff"/><text x="${sx}" y="${y+21}" text-anchor="middle" font-size="14" font-weight="600" fill="#1d2433">${esc(txt)}</text></g>`};
+  const dibujar=a=>{const g=gEl[a.id],camina=a.ruta.length>0,pose=camina?"camina":a.pose,dorm=!a.despierto&&!camina;
+    let vistaA="frente",flip=1,paso=0;
+    if(camina){const o=a.ruta[0],dx=o.x-a.x,dy=o.y-a.y;if(Math.abs(dy)>Math.abs(dx))vistaA=dy>0?"frente":"espalda";else{vistaA="lado";flip=dx>=0?1:-1;}paso=Math.round(Math.sin(a.fase)*3)/3;}
+    const feliz=a.anim==="festejando"||a.anim==="saludando"||a.feliz;
+    const o={vista:vistaA,paso,expr:dorm?"duerme":feliz?"feliz":"normal",gorro:DEC.gorro||(a.fiesta||DEC.cumpleYo?"fiesta":null)};
+    if(pose==="puff")o.sinPiernas=true;
+    if(pose==="duermeMesa")o.cabeza="abajo";
+    if(pose==="sentado"||pose==="duermeMesa"||pose==="acostado")o.sinSombra=true;
+    if(a.carga||a.taza)o.sinObjeto=true;
+    let inner=ANIME.chibi(a.id,o);
+    const mano=vistaA==="lado"?[3,-48]:[37,-44];
+    if(a.carga&&vistaA!=="espalda")inner+=`<rect x="${mano[0]-6}" y="${mano[1]-20}" width="30" height="24" rx="3" fill="#f5d27a" stroke="#b8902e" stroke-width="2"/>`;
+    if(a.taza&&vistaA!=="espalda")inner+=`<rect x="${mano[0]-6}" y="${mano[1]-14}" width="20" height="22" rx="4" fill="#fff" stroke="#999" stroke-width="2"/><g class="vapor"><path d="M${mano[0]-1} ${mano[1]-20}q-4 -7 0 -14" fill="none" stroke="#bbb" stroke-width="3"/><path d="M${mano[0]+7} ${mano[1]-20}q4 -7 0 -14" fill="none" stroke="#bbb" stroke-width="3"/></g>`;
     let t="";
-    if(pose==="acostado")t=`rotate(-90)`;
-    if(pose==="puff"){t=`translate(0,8)`;inner=inner.replace(/<g class="pierna p1">.*?<\/g><g class="pierna p2">.*?<\/g>/,"");}
-    let html=`<g class="${pose==="camina"?"caminando":a.anim?a.anim:pose==="sentado"&&a.despierto&&reciente(a.id)?"tecleando":pose==="sentado"&&a.despierto?"mira":""}"><g transform="${t}"><g transform="scale(${a.dir},1)">${pose==="duermeMesa"?inner.replace('<g class="cabeza">','<g class="cabeza" transform="translate(6,22) rotate(24)">'):inner}</g></g></g>`;
-    if(!a.despierto&&!a.ruta.length)html+=`<g class="zzz"><text x="${pose==="acostado"?-100:16}" y="${pose==="acostado"?-30:-118}" font-size="22" font-weight="800" fill="${a.c}">z</text><text x="${pose==="acostado"?-86:30}" y="${pose==="acostado"?-50:-138}" font-size="16" font-weight="800" fill="${a.c}">z</text></g>`;
-    if(a.burbuja){const w=Math.min(230,a.burbuja.length*8.2+26);html+=`<g><rect x="${-w/2}" y="-168" width="${w}" height="32" rx="10" fill="#fff" stroke="#1d2433" stroke-width="1.5"/><path d="M-6 -137l6 9l6 -9z" fill="#fff"/><text x="0" y="-147" text-anchor="middle" font-size="14" font-weight="600" fill="#1d2433">${esc(a.burbuja)}</text></g>`;}
+    if(pose==="acostado")t="rotate(-90)";
+    if(pose==="puff")t="translate(0,6)";
+    if(pose==="sentado"||pose==="duermeMesa")t="translate(0,-14)";
+    const cls=camina?"":a.anim?a.anim:pose==="sentado"&&a.despierto&&reciente(a.id)?"tecleando":pose==="sentado"&&a.despierto?"mira":"";
+    let html=`<g class="${cls}"><g transform="${t}"><g transform="scale(${(SC*flip).toFixed(2)},${SC})">${inner}</g></g></g>`;
+    // espíritu
+    const desp=a.esp==="despierta";
+    let ep=pose==="acostado"?[-60,-62]:pose==="puff"?[0,-122]:pose==="sentado"||pose==="duermeMesa"?[0,-142]:[0,-130];
+    if(desp)ep=pose==="acostado"?[-70,-34]:pose==="duermeMesa"?[34,-58]:[36,-92];
+    html+=`<g transform="translate(${ep[0]},${ep[1]})" pointer-events="none"><g class="${desp?"sacude":"esp-orb"+(dorm?" lento":"")}" style="animation-delay:-${(a.k*.9).toFixed(1)}s"><g class="esp-flota"><g transform="scale(${desp?1:.8})">${ANIME.espiritu(a.id,false)}</g></g></g>${a.espBurbuja?burbuja(a.espBurbuja,-80,ANIME.ESP[a.id].c==="#ffffff"?"#ff6fa8":ANIME.ESP[a.id].c,a.x+ep[0]):""}</g>`;
+    if(dorm)html+=`<g class="zzz"><text x="${pose==="acostado"?-100:20}" y="${pose==="acostado"?-30:-110}" font-size="22" font-weight="800" fill="${a.c}">z</text><text x="${pose==="acostado"?-86:34}" y="${pose==="acostado"?-50:-130}" font-size="16" font-weight="800" fill="${a.c}">z</text></g>`;
+    if(a.burbuja)html+=burbuja(a.burbuja,o.gorro?-200:-176,"#1d2433",a.x);
     g.innerHTML=html;g.setAttribute("transform",`translate(${a.x.toFixed(1)},${a.y.toFixed(1)})`);g.dataset.y=a.y;};
   ag.forEach(dibujar);
   const ordenar=()=>{const hijos=[...capaEl.children];const ord=[...hijos].sort((p,q)=>(+p.dataset.y)-(+q.dataset.y));if(ord.some((e,i)=>e!==hijos[i]))ord.forEach(e=>capaEl.appendChild(e));};
@@ -374,13 +386,37 @@ function renderOficina(){
   const caminar=(a,destino)=>new Promise(res=>{a.ruta=ruta(a.lugar,destino).slice(1);a.lugar=destino;a.alLlegar=res;dibujar(a);});
   const decir=async(a,txt,ms=1800)=>{a.burbuja=txt;dibujar(a);await pausa(ms);a.burbuja="";dibujar(a);};
   const lugarDe=id=>id==="yo"?{t:"lado",k:7}:{t:"lado",k:EQUIPO.findIndex(r=>r.id===id)};
+  const azar=l=>l[Math.floor(Math.random()*l.length)];
+  // el espíritu despierta a su compañero cuando ya es hora, y lo manda a descansar en la noche
+  async function despertar(a){
+    if(a.ocupado)return;a.ocupado=true;
+    a.esp="despierta";a.espBurbuja=azar(["¡Despertá, ya es hora!","¡Arriba, dormilón!","¡A trabajar se ha dicho!","¡Hoy hay mucho por hacer!"]);dibujar(a);await pausa(2400);
+    a.esp="";a.espBurbuja="";a.despierto=true;a.feliz=true;
+    if(a.lugar.t==="sala"){camasLibres.push(a.lugar.s);a.pose="parado";await decir(a,azar(["¡Ya voy, ya voy!","¡Buenos días!","¡Uy, me dormí!"]),1500);await caminar(a,{t:"mesa",k:a.k});}
+    else{a.pose="sentado";await decir(a,azar(["¡Ya desperté!","¡Buenos días!"]),1400);}
+    a.casa={t:"mesa",k:a.k};a.pose="sentado";a.feliz=false;a.ocupado=false;dibujar(a);ordenar();
+  }
+  async function dormir(a){
+    if(a.ocupado)return;a.ocupado=true;
+    a.espBurbuja=azar(["A descansar, buen trabajo","Hora de dormir"]);dibujar(a);await pausa(1800);a.espBurbuja="";
+    const cama=camasLibres.shift();a.despierto=false;
+    if(cama){a.despierto=true;await caminar(a,{t:"sala",s:cama});a.despierto=false;a.pose=cama==="puff"?"puff":"acostado";a.casa={t:"sala",s:cama};}
+    else a.pose="duermeMesa";
+    a.ocupado=false;dibujar(a);ordenar();
+  }
+  const revisar=()=>{let n=0;for(const a of ag){if(a.ocupado)continue;const d=despierto(a.id);
+    if(d&&!a.despierto)setTimeout(()=>despertar(a),n++*1700);else if(!d&&a.despierto)setTimeout(()=>dormir(a),n++*1700);}};
+  ofTimer=setInterval(revisar,30000);setTimeout(revisar,prueba?2500:4000);
   async function accion(a){
     a.ocupado=true;a.pose="parado";
     const otros=ag.filter(x=>x!==a&&x.despierto&&!x.ocupado);
     const datos=equipo[a.id];
     try{
       const fest=ag.find(x=>x.fiesta);
-      if(fest&&fest!==a&&Math.random()<.55){
+      if(DEC.cumpleYo&&Math.random()<.55){
+        await caminar(a,lugarDe("yo"));const f=azar(DEC.frases);a.anim="festejando";await decir(a,f[0],2000);a.anim="";
+        const b=otros.find(x=>!x.ocupado);if(b){b.anim="festejando";await decir(b,f[1],1600);b.anim="";dibujar(b);}
+      }else if(fest&&fest!==a&&Math.random()<.55){
         await caminar(a,lugarDe(fest.id));const f=FRASES_CUMPLE[Math.floor(Math.random()*FRASES_CUMPLE.length)];
         a.anim="saludando";await decir(a,f[0].replace("colaboradora",fest.id==="estratega"||fest.id==="media-buyer"||fest.id==="creativo"?"colaborador":"colaboradora"),1900);a.anim="";
         if(!fest.ocupado){fest.anim="festejando";await decir(fest,f[1],1800);fest.anim="";dibujar(fest);}
@@ -394,9 +430,9 @@ function renderOficina(){
         if(dest&&dest.despierto&&!dest.ocupado){dest.anim="saludando";await decir(dest,"¡Gracias! Me pongo",1500);dest.anim="";dibujar(dest);a.anim="festejando";dibujar(a);await pausa(700);a.anim="";}else{const k=destId==="yo"?7:dest.k;pilas[k]=(pilas[k]||0)+1;const pg=capaEl.querySelector(`[data-pila="${k}"]`);const p=puestos[k];if(pg)pg.innerHTML=[...Array(Math.min(4,pilas[k]))].map((_,i)=>`<rect x="${p.dx-70}" y="${p.dy-6-i*5}" width="30" height="6" rx="1" fill="#f5d27a" stroke="#b8902e"/>`).join("");}
       }else{
         const r=Math.random();
-        if(r<.4){await caminar(a,{t:"sala",s:"cafe"});a.taza=true;await decir(a,"Un cafecito",2200);}
-        else if(r<.75&&otros.length){const b=otros[Math.floor(Math.random()*otros.length)];await caminar(a,lugarDe(b.id));const f=FRASES_CHARLA[Math.floor(Math.random()*FRASES_CHARLA.length)];a.anim="saludando";await decir(a,f[0],1600);a.anim="";b.anim="saludando";await decir(b,f[1],1500);b.anim="";dibujar(b);}
-        else{await caminar(a,{t:"sala",s:"ventana"});await decir(a,"Qué día tan bonito",1800);}
+        if(r<.35){await caminar(a,{t:"sala",s:"cafe"});a.taza=true;await decir(a,"Un cafecito",2200);}
+        else if(r<.75&&otros.length){const b=azar(otros);await caminar(a,lugarDe(b.id));const f=DEC.frases&&Math.random()<.6?azar(DEC.frases):azar(FRASES_CHARLA);a.anim="saludando";await decir(a,f[0],1700);a.anim="";b.anim="saludando";await decir(b,f[1],1500);b.anim="";dibujar(b);}
+        else{await caminar(a,{t:"sala",s:"ventana"});await decir(a,DEC.tema==="navidad"?"¡Qué lindo el arbolito!":"Qué día tan bonito",1800);}
       }
       await caminar(a,a.casa);
     }catch{}
@@ -407,9 +443,9 @@ function renderOficina(){
   const paso=t=>{const dt=Math.min(.05,(t-ult)/1000);ult=t;
     if(vista==="oficina"&&!document.hidden){
       for(const a of ag){if(!a.ruta.length)continue;const o=a.ruta[0],dx=o.x-a.x,dy=o.y-a.y,d=Math.hypot(dx,dy),v=(L?120:100)*dt;
-        if(Math.abs(dx)>1)a.dir=dx>0?1:-1;
-        if(d<=v){a.x=o.x;a.y=o.y;a.ruta.shift();if(!a.ruta.length){dibujar(a);a.alLlegar&&a.alLlegar();}}
-        else{a.x+=dx/d*v;a.y+=dy/d*v;}
+        a.fase+=dt*9;const cu=Math.round(Math.sin(a.fase)*3)+(Math.abs(dy)>Math.abs(dx)?(dy>0?10:20):(dx>=0?30:40));
+        if(d<=v){a.x=o.x;a.y=o.y;a.ruta.shift();dibujar(a);if(!a.ruta.length){a.alLlegar&&a.alLlegar();}}
+        else{a.x+=dx/d*v;a.y+=dy/d*v;if(cu!==a.cuadro){a.cuadro=cu;dibujar(a);}}
         gEl[a.id].setAttribute("transform",`translate(${a.x.toFixed(1)},${a.y.toFixed(1)})`);gEl[a.id].dataset.y=a.y;}
       ordenar();
       if(!reducir&&t>prox){prox=t+2500+Math.random()*3500;const libres=ag.filter(a=>a.despierto&&!a.ocupado);
@@ -417,8 +453,8 @@ function renderOficina(){
     }
     ofRaf=requestAnimationFrame(paso);};
   ofRaf=requestAnimationFrame(paso);
-  OF={ag};
-  $("#ofiNota").textContent=cumple&&!noche?`Hoy es el cumpleaños de ${EQUIPO.find(r=>r.id===cumple).n}: el equipo lo está celebrando.`:Object.keys(equipo).length?"Tocá a cualquiera del equipo para ver su último trabajo. El que dice “Ver” te dejó algo para aprobar.":"El equipo empieza a trabajar este lunes. Mientras tanto están dormidos.";
+  OF={ag,DEC};
+  $("#ofiNota").textContent=cumple&&!noche?`Hoy es el cumpleaños de ${EQUIPO.find(r=>r.id===cumple).n}: el equipo lo está celebrando.`:DEC.cumpleYo?"¡Hoy es tu cumpleaños! El equipo te está celebrando.":DEC.cartel&&!noche?DEC.cartel.txt+". Tocá a cualquiera del equipo para ver su último trabajo.":Object.keys(equipo).length?"Tocá a cualquiera del equipo para ver su último trabajo. Cada uno tiene su espíritu que lo despierta cuando le toca trabajar.":"El equipo empieza a trabajar este lunes. Mientras tanto están dormidos.";
   $("#eqc").innerHTML=EQUIPO.map(r=>{const e=equipo[r.id];return `<div class="eq" style="--c:${r.c}" data-r="${r.id}"><h3>${r.n}</h3><div class="q">${e?"Último trabajo: "+fCorta(e.fecha?.slice(0,10)):"Trabaja: "+r.dia}</div><div>${esc(e?e.titulo:r.hace)}</div>${e&&e.pendiente&&!e.hecho?`<div class="tu"><b>Tu parte:</b> ${esc(e.pendiente)}</div>`:""}</div>`}).join("");
 }
 function abrirRol(id){
