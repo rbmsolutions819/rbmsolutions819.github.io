@@ -1,0 +1,14 @@
+{
+  "fecha": "2026-11-30T13:12:28-06:00",
+  "titulo": "Reel de 24 s + 3 historias",
+  "resumen": "Reel vertical que muestra la agenda en línea (servicio, espacios libres, depósito SINPE, aviso al celular, tarjeta de sellos) con nombres y logos genéricos, más 3 historias de apoyo.",
+  "puntos": [
+    "reel_agenda_sola.mp4 (1080x1920, 24 s, 30 fps)",
+    "historia_1_encuesta.jpg: sticker de ENCUESTA en el espacio central (Menos de 10 / 10 a 30 / Más de 30 / Ni los cuento)",
+    "historia_2_funciones.jpg: sin sticker (opcional: sticker de mención @rbmsolutionscr)",
+    "historia_3_demo.jpg: sticker de ENLACE a wa.me/50661572339 con el texto Pedir demo"
+  ],
+  "links": [],
+  "pendiente": "Publicar hoy entre 6 y 8 p. m.",
+  "hecho": false
+}
