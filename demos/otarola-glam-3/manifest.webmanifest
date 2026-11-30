@@ -1,0 +1,52 @@
+{
+ "id": "./",
+ "name": "Otarola Glam",
+ "short_name": "Otarola Glam",
+ "description": "Otarola Glam en Desamparados: uñas, pestañas y cejas, maquillaje, cabello, faciales y masajes. Todo en un solo lugar. Ag",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#fbe3ec",
+ "theme_color": "#fbe3ec",
+ "lang": "es",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-maskable-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Otarola Glam",
+   "short_name": "Otarola Glam",
+   "url": "./#agendar",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  }
+ ]
+}
