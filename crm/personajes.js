@@ -47,10 +47,12 @@ function peloLado(p){
 function cara(p,expr){
   const O=p.ojos;
   if(expr==="duerme")return `<path d="M-28 -130 q10 7 20 0 M8 -130 q10 7 20 0" stroke="${LN}" stroke-width="3.5" fill="none" stroke-linecap="round"/><ellipse cx="-30" cy="-114" rx="8" ry="4" fill="#ff7a9a" opacity=".4"/><ellipse cx="30" cy="-114" rx="8" ry="4" fill="#ff7a9a" opacity=".4"/><ellipse cx="0" cy="-108" rx="4" ry="5" fill="#8a2f2f" opacity=".8"/>`;
-  if(expr==="feliz"&&false)return "";
+  if(expr==="cansado")return `<g><path d="M-30 -130 h24 M6 -130 h24" stroke="${LN}" stroke-width="4" stroke-linecap="round"/><ellipse cx="-18" cy="-126" rx="8" ry="5" fill="${O}"/><ellipse cx="18" cy="-126" rx="8" ry="5" fill="${O}"/><path d="M-26 -118 q8 4 16 0 M10 -118 q8 4 16 0" stroke="#9a7aa8" stroke-width="2" fill="none" opacity=".6"/></g><ellipse cx="0" cy="-108" rx="5" ry="4" fill="#7a3b2e"/>`;
   const ojo=x=>`<g class="ojo"><ellipse cx="${x}" cy="-130" rx="12" ry="15" fill="#fff"/><ellipse cx="${x}" cy="-128" rx="9" ry="12.5" fill="${O}"/><ellipse cx="${x}" cy="-124" rx="7" ry="6" fill="${osc(O,1.35)}" opacity=".7"/><ellipse cx="${x}" cy="-127" rx="5" ry="7.5" fill="#151515"/><circle cx="${x+4}" cy="-135" r="4" fill="#fff"/><circle cx="${x-4}" cy="-121" r="2" fill="#fff" opacity=".85"/><path d="M${x-14} -142 q14 -10 28 -1" stroke="${LN}" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M${x+(x<0?-13:13)} -140 l${x<0?-5:5} -4" stroke="${LN}" stroke-width="3" stroke-linecap="round"/></g>`;
-  const boca=expr==="feliz"?`<path d="M-9 -112 q9 12 18 0 z" fill="#8a2f2f"/><path d="M-5 -106 q5 3 10 0" fill="#ff8a9a"/>`:`<path d="M-5 -110 q5 4 10 0" stroke="#7a3b2e" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
-  return `${ojo(-18)}${ojo(18)}<path d="M-30 -160 q8 -4 16 -2 M14 -162 q8 -2 16 2" stroke="${osc(p.pelo,.7)}" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="-31" cy="-113" rx="8" ry="4" fill="#ff7a9a" opacity=".4"/><ellipse cx="31" cy="-113" rx="8" ry="4" fill="#ff7a9a" opacity=".4"/>${boca}`;
+  const triste=expr==="triste",enojado=expr==="enojado";
+  const boca=triste?`<path d="M-8 -106 q8 -8 16 0" stroke="#7a3b2e" stroke-width="3" fill="none" stroke-linecap="round"/>`:enojado?`<path d="M-9 -106 q9 -7 18 0 z" fill="#8a2f2f"/>`:expr==="feliz"?`<path d="M-9 -112 q9 12 18 0 z" fill="#8a2f2f"/><path d="M-5 -106 q5 3 10 0" fill="#ff8a9a"/>`:`<path d="M-5 -110 q5 4 10 0" stroke="#7a3b2e" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+  const cejas=triste?`<path d="M-30 -150 q10 -2 16 -10 M14 -160 q6 8 16 10" stroke="${LN}" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M-30 -116 q-3 8 0 12 q3 -4 0 -12z" fill="#7cc4ff"/>`:enojado?`<path d="M-32 -158 l20 9 M32 -158 l-20 9" stroke="${LN}" stroke-width="5" stroke-linecap="round"/>`:`<path d="M-30 -160 q8 -4 16 -2 M14 -162 q8 -2 16 2" stroke="${osc(p.pelo,.7)}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  return `${ojo(-18)}${ojo(18)}${cejas}<ellipse cx="-31" cy="-113" rx="8" ry="4" fill="#ff7a9a" opacity=".4"/><ellipse cx="31" cy="-113" rx="8" ry="4" fill="#ff7a9a" opacity=".4"/>${boca}`;
 }
 function caraLado(p,expr){
   const O=p.ojos;
@@ -288,5 +290,16 @@ function paleta(noche){
   return noche?{pared1:"#2b2d55",pared2:"#232548",zocalo:"#3a3d70",piso:"#5b4a6e",piso2:"#52425f",alfombra:"#3fb5a5",sofa:"#d86a7a",sofa2:"#bf5466",cafe:"#7a5a74",mesa:"#d9c2ff",mesa2:"#8e74b8",borde:"#1d1f3a"}
               :{pared1:"#fff6ea",pared2:"#ffe9dc",zocalo:"#bfe8df",piso:"#efc69b",piso2:"#e9bf93",alfombra:"#5fc9b6",sofa:"#ff8a7a",sofa2:"#f06d63",cafe:"#a77c63",mesa:"#fff1dc",mesa2:"#d9a87c",borde:"#e9d3bd"};
 }
-window.ANIME={CH,chibi,espiritu,ESP,ahoraCR,temporada,decoracion,paleta,pascua,confeti};
+const ANIMOS={feliz:{n:"Feliz",c:"#3fd68c"},bien:{n:"Bien",c:"#7cc4ff"},cansado:{n:"Cansado",c:"#c9a6ff"},triste:{n:"Triste",c:"#5a8dee"},enojado:{n:"Enojado",c:"#ff5c5c"},dormido:{n:"Descansando",c:"#9aa7bd"}};
+function iconoAnimo(k){const a=ANIMOS[k];if(!a)return "";const L="#2d2116";let cara="";
+  if(k==="feliz")cara=`<path d="M-5 -2 q2 -3 4 0 M1 -2 q2 -3 4 0" stroke="${L}" stroke-width="1.6" fill="none"/><path d="M-5 3 q5 6 10 0z" fill="${L}"/>`;
+  if(k==="bien")cara=`<circle cx="-3.5" cy="-2" r="1.4" fill="${L}"/><circle cx="3.5" cy="-2" r="1.4" fill="${L}"/><path d="M-4 3 q4 3 8 0" stroke="${L}" stroke-width="1.6" fill="none"/>`;
+  if(k==="cansado")cara=`<path d="M-6 -2 h4 M2 -2 h4" stroke="${L}" stroke-width="1.6"/><ellipse cx="0" cy="4" rx="2" ry="1.6" fill="${L}"/>`;
+  if(k==="triste")cara=`<circle cx="-3.5" cy="-2" r="1.4" fill="${L}"/><circle cx="3.5" cy="-2" r="1.4" fill="${L}"/><path d="M-4 5 q4 -4 8 0" stroke="${L}" stroke-width="1.6" fill="none"/><path d="M-6 0 q-1 3 0 4 q1 -1 0 -4z" fill="#1d5fd0"/>`;
+  if(k==="enojado")cara=`<path d="M-6 -5 l4 2 M6 -5 l-4 2" stroke="${L}" stroke-width="1.6"/><circle cx="-3.5" cy="-1" r="1.3" fill="${L}"/><circle cx="3.5" cy="-1" r="1.3" fill="${L}"/><path d="M-4 5 q4 -4 8 0" stroke="${L}" stroke-width="1.6" fill="none"/>`;
+  if(k==="dormido")cara=`<path d="M-6 -1 q2 2 4 0 M2 -1 q2 2 4 0" stroke="${L}" stroke-width="1.6" fill="none"/>`;
+  return `<g class="animo-ic"><circle r="11" fill="${a.c}" stroke="#fff" stroke-width="2.5"/>${cara}</g>`;}
+const enojo=()=>`<g class="enojo"><path d="M-6 -6 q4 2 2 6 M6 -6 q-4 2 -2 6 M-6 6 q4 -2 2 -6 M6 6 q-4 -2 -2 -6" stroke="#ff3b3b" stroke-width="2.6" fill="none" stroke-linecap="round"/></g>`;
+const nube=()=>`<g class="nube"><ellipse cx="0" cy="0" rx="20" ry="10" fill="#8fa3c4"/><circle cx="-8" cy="-6" r="9" fill="#8fa3c4"/><circle cx="7" cy="-7" r="10" fill="#8fa3c4"/><g class="gotas"><path d="M-10 14 v6 M0 16 v6 M10 14 v6" stroke="#5ab0ff" stroke-width="2.5" stroke-linecap="round"/></g></g>`;
+window.ANIME={ANIMOS,iconoAnimo,enojo,nube,CH,chibi,espiritu,ESP,ahoraCR,temporada,decoracion,paleta,pascua,confeti};
 })();

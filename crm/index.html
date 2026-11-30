@@ -116,6 +116,14 @@ label{font-size:14px;color:var(--soft);display:grid;gap:4px}
 .pulso{animation:pulso 1.4s ease-in-out infinite}
 @keyframes pulso{50%{opacity:.3}}
 @keyframes bob{50%{transform:translateY(-5px)}}
+.animo{border:1px solid var(--line);border-radius:16px;padding:12px;margin-top:8px;background:color-mix(in srgb,var(--ac) 10%,transparent)}
+.animo-top{display:flex;gap:10px;align-items:center}.animo-top>div{flex:1}
+.barra{height:8px;border-radius:9px;background:rgb(127 127 127 / .25);margin-top:6px;overflow:hidden}.barra i{display:block;height:100%;background:var(--ac);border-radius:9px}
+.regalos{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}.regalos span{font-weight:600;margin-right:4px}.regalo{font-size:14px;padding:6px 10px}
+.enojo{animation:late .7s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.nube .gotas{animation:gotas 1s linear infinite}
+@keyframes gotas{from{transform:translateY(-3px);opacity:1}to{transform:translateY(8px);opacity:0}}
+.animo-ic{animation:bob 2.4s ease-in-out infinite}
 .esp-orb{animation:orbita 7s ease-in-out infinite}
 .esp-orb.lento{animation-duration:12s}
 @keyframes orbita{0%,100%{transform:translate(-54px,10px)}25%{transform:translate(0,-22px)}50%{transform:translate(54px,10px)}75%{transform:translate(0,-6px)}}
@@ -250,6 +258,22 @@ const EQUIPO=[
 let ofW=1200,equipo={},vista="oficina";
 try{vista=localStorage.getItem("rbm_vista")||"oficina"}catch{}
 const diasDesde=f=>f?Math.floor((Date.now()-new Date(f))/864e5):999;
+let animo={};
+const REGALOS={cafe:{n:"Cafecito",e:"☕",d:"¡Gracias por el cafecito!"},pizza:{n:"Pizza",e:"🍕",d:"¡Pizza! ¡Sos el mejor jefe!"},chocolate:{n:"Chocolate",e:"🍫",d:"¡Qué rico, gracias!"},queque:{n:"Queque",e:"🧁",d:"¡Un queque! ¡Gracias!"},juego:{n:"Ratito de juego",e:"🎮",d:"¡Un descansito! ¡Gracias!"},felicitar:{n:"Felicitarlo",e:"👏",d:"¡Gracias! Me motiva mucho"}};
+function animoDe(id){
+  const e=equipo[id],por=[];let s=58;
+  if(typeof cumpleHoy==="function"&&cumpleHoy()===id)return{k:"feliz",s:100,por:["Hoy es su cumpleaños"]};
+  if(e&&e.hecho&&diasDesde(e.fecha)<4){s+=24;por.push("Aprobaste su último trabajo");}
+  if(e&&e.pendiente&&!e.hecho){const d=diasDesde(e.fecha);if(d>=3){s-=42;por.push(`Su trabajo espera tu revisión hace ${d} días`);}else if(d>=1){s-=16;por.push("Tiene algo esperando tu revisión");}}
+  const rs=(animo[id]||[]).map(g=>({...g,h:(Date.now()-new Date(g.f))/36e5})).filter(g=>g.h<72);
+  let extra=0;for(const g of rs)extra+=22*(1-g.h/72);
+  if(rs.length){s+=Math.min(45,extra);por.push(`Le diste ${REGALOS[rs[0].t]?.n.toLowerCase()||"un detalle"}`);}
+  else{const ult=(animo[id]||[])[0];if(!ult||diasDesde(ult.f)>7){s-=10;por.push("Hace rato nadie le da un detalle");}}
+  if(e&&diasDesde(e.fecha)<1&&!rs.length){s-=6;por.push("Trabajó bastante hoy");}
+  s=Math.max(0,Math.min(100,Math.round(s)));
+  const k=s>=80?"feliz":s>=60?"bien":s>=45?"cansado":(e&&e.pendiente&&!e.hecho&&diasDesde(e.fecha)>=3)?"enojado":"triste";
+  return{k,s,por};
+}
 const corta=(t,n)=>{t=String(t||"");return t.length>n?t.slice(0,n-1)+"…":t};
 // ===== Oficina animada: personajes, escritorios, sala de descanso =====
 const DIAS_ROL={"estratega":[1],"copywriter":[1,3,5],"creativo":[1,3,5],"media-buyer":[1],"optimizador":[2,5],"analista":[2,5],"account":[0]};
@@ -260,6 +284,15 @@ const SIG={"estratega":["copywriter","media-buyer"],"copywriter":["creativo"],"c
 const FRASES_CHARLA=[["¿Cómo vas?","¡Avanzando!"],["¿Un cafecito?","¡Dale!"],["¿Viste los números?","¡Van subiendo!"],["Buen gancho el de hoy","¡Gracias!"]];
 const crHora=()=>{const n=ANIME.ahoraCR();return{h:n.h,dia:n.dia}};
 let OF=null, ofRaf=0;
+function itemSvg(t,[x,y]){
+  if(t==="cafe")return `<rect x="${x-8}" y="${y-16}" width="22" height="24" rx="4" fill="#fff" stroke="#999" stroke-width="2"/><path d="M${x+14} ${y-10} q8 0 6 8 q-2 4 -6 4" stroke="#999" stroke-width="3" fill="none"/><g class="vapor"><path d="M${x-2} ${y-22}q-4 -7 0 -14" fill="none" stroke="#bbb" stroke-width="3"/><path d="M${x+7} ${y-22}q4 -7 0 -14" fill="none" stroke="#bbb" stroke-width="3"/></g>`;
+  if(t==="pizza")return `<path d="M${x-12} ${y-30} L${x+22} ${y-26} L${x+2} ${y+8}Z" fill="#ffcf5a" stroke="#d98b2b" stroke-width="3" stroke-linejoin="round"/><circle cx="${x+2}" cy="${y-18}" r="4" fill="#e5484d"/><circle cx="${x+10}" cy="${y-22}" r="3.5" fill="#e5484d"/><circle cx="${x+4}" cy="${y-6}" r="3" fill="#e5484d"/>`;
+  if(t==="chocolate")return `<rect x="${x-8}" y="${y-26}" width="22" height="30" rx="3" fill="#6b3b22" stroke="#3f2010" stroke-width="2"/><rect x="${x-8}" y="${y-10}" width="22" height="14" rx="2" fill="#d7263d"/><path d="M${x-8} ${y-18} h22 M${x+3} ${y-26} v8" stroke="#3f2010" stroke-width="1.5"/>`;
+  if(t==="queque")return `<path d="M${x-10} ${y-12} h24 l-4 16 h-16z" fill="#ff8ab5"/><path d="M${x-12} ${y-12} q2 -16 14 -16 q12 0 14 16z" fill="#fff4d6" stroke="#e8c98a" stroke-width="2"/><circle cx="${x+2}" cy="${y-30}" r="4" fill="#e5484d"/>`;
+  if(t==="juego")return `<rect x="${x-14}" y="${y-18}" width="34" height="18" rx="9" fill="#3a3d70"/><path d="M${x-7} ${y-9} h8 M${x-3} ${y-13} v8" stroke="#fff" stroke-width="2.5"/><circle cx="${x+10}" cy="${y-12}" r="2.5" fill="#ff5c8a"/><circle cx="${x+15}" cy="${y-7}" r="2.5" fill="#3fd68c"/>`;
+  if(t==="felicitar")return `<path d="M${x} ${y-34} l3 7 l8 1 l-6 5 l2 8 l-7 -4 l-7 4 l2 -8 l-6 -5 l8 -1z" fill="#ffd36b" stroke="#d9a520" stroke-width="2"/>`;
+  return "";
+}
 let ofTimer=0;
 function renderOficina(){
   cancelAnimationFrame(ofRaf);clearInterval(ofTimer);
@@ -355,7 +388,8 @@ function renderOficina(){
     let vistaA="frente",flip=1,paso=0;
     if(camina){const o=a.ruta[0],dx=o.x-a.x,dy=o.y-a.y;if(Math.abs(dy)>Math.abs(dx))vistaA=dy>0?"frente":"espalda";else{vistaA="lado";flip=dx>=0?1:-1;}paso=Math.round(Math.sin(a.fase)*3)/3;}
     const feliz=a.anim==="festejando"||a.anim==="saludando"||a.feliz;
-    const o={vista:vistaA,paso,expr:dorm?"duerme":feliz?"feliz":"normal",gorro:DEC.gorro||(a.fiesta||DEC.cumpleYo?"fiesta":null)};
+    const am=animoDe(a.id),exAn={feliz:"feliz",cansado:"cansado",triste:"triste",enojado:"enojado"}[am.k]||"normal";
+    const o={vista:vistaA,paso,expr:dorm?"duerme":feliz||a.item?"feliz":camina&&am.k==="cansado"?"normal":exAn,gorro:DEC.gorro||(a.fiesta||DEC.cumpleYo?"fiesta":null)};
     if(pose==="puff")o.sinPiernas=true;
     if(pose==="duermeMesa")o.cabeza="abajo";
     if(pose==="sentado"||pose==="duermeMesa"||pose==="acostado")o.sinSombra=true;
@@ -363,6 +397,7 @@ function renderOficina(){
     let inner=ANIME.chibi(a.id,o);
     const mano=vistaA==="lado"?[3,-48]:[37,-44];
     if(a.carga&&vistaA!=="espalda")inner+=`<rect x="${mano[0]-6}" y="${mano[1]-20}" width="30" height="24" rx="3" fill="#f5d27a" stroke="#b8902e" stroke-width="2"/>`;
+    if(a.item&&vistaA!=="espalda")inner+=itemSvg(a.item,mano);
     if(a.taza&&vistaA!=="espalda")inner+=`<rect x="${mano[0]-6}" y="${mano[1]-14}" width="20" height="22" rx="4" fill="#fff" stroke="#999" stroke-width="2"/><g class="vapor"><path d="M${mano[0]-1} ${mano[1]-20}q-4 -7 0 -14" fill="none" stroke="#bbb" stroke-width="3"/><path d="M${mano[0]+7} ${mano[1]-20}q4 -7 0 -14" fill="none" stroke="#bbb" stroke-width="3"/></g>`;
     let t="";
     if(pose==="acostado")t="rotate(-90)";
@@ -375,6 +410,10 @@ function renderOficina(){
     let ep=pose==="acostado"?[-60,-62]:pose==="puff"?[0,-122]:pose==="sentado"||pose==="duermeMesa"?[0,-142]:[0,-130];
     if(desp)ep=pose==="acostado"?[-70,-34]:pose==="duermeMesa"?[34,-58]:[36,-92];
     html+=`<g transform="translate(${ep[0]},${ep[1]})" pointer-events="none"><g class="${desp?"sacude":"esp-orb"+(dorm?" lento":"")}" style="animation-delay:-${(a.k*.9).toFixed(1)}s"><g class="esp-flota"><g transform="scale(${desp?1:.8})">${ANIME.espiritu(a.id,false)}</g></g></g>${a.espBurbuja?burbuja(a.espBurbuja,-80,ANIME.ESP[a.id].c==="#ffffff"?"#ff6fa8":ANIME.ESP[a.id].c,a.x+ep[0]):""}</g>`;
+    {const hy=pose==="sentado"||pose==="duermeMesa"?-128:pose==="acostado"?-40:pose==="puff"?-112:-118,hx=pose==="acostado"?-120:30;
+     if(!camina&&!a.item&&!feliz&&!dorm&&am.k==="enojado")html+=`<g transform="translate(${hx-60},${hy-6})">${ANIME.enojo()}</g>`;
+     if(!camina&&!a.item&&!feliz&&!dorm&&am.k==="triste")html+=`<g transform="translate(0,${hy-34})" pointer-events="none">${ANIME.nube()}</g>`;
+     html+=`<g transform="translate(${hx},${hy})">${ANIME.iconoAnimo(dorm?"dormido":a.item||feliz?"feliz":am.k)}</g>`;}
     if(dorm)html+=`<g class="zzz"><text x="${pose==="acostado"?-100:20}" y="${pose==="acostado"?-30:-110}" font-size="22" font-weight="800" fill="${a.c}">z</text><text x="${pose==="acostado"?-86:34}" y="${pose==="acostado"?-50:-130}" font-size="16" font-weight="800" fill="${a.c}">z</text></g>`;
     if(a.burbuja)html+=burbuja(a.burbuja,o.gorro?-200:-176,"#1d2433",a.x);
     g.innerHTML=html;g.setAttribute("transform",`translate(${a.x.toFixed(1)},${a.y.toFixed(1)})`);g.dataset.y=a.y;};
@@ -421,6 +460,8 @@ function renderOficina(){
         a.anim="saludando";await decir(a,f[0].replace("colaboradora",fest.id==="estratega"||fest.id==="media-buyer"||fest.id==="creativo"?"colaborador":"colaboradora"),1900);a.anim="";
         if(!fest.ocupado){fest.anim="festejando";await decir(fest,f[1],1800);fest.anim="";dibujar(fest);}
       }else if(fest===a&&Math.random()<.5){a.anim="festejando";await decir(a,"¡Hoy cumplo años!",2200);a.anim="";dibujar(a);a.ocupado=false;a.pose="sentado";return;}
+      else if(["triste","enojado","cansado"].includes(animoDe(a.id).k)&&Math.random()<.4){const k=animoDe(a.id).k;
+        a.pose="sentado";await decir(a,azar(k==="enojado"?["¡Nadie revisa lo mío!","Llevo días esperando…","Grrr…"]:k==="triste"?["Ando un poco bajoneado…","Nadie se acuerda de mí…","Qué día más gris…"]:["Uff, qué cansado estoy…","Necesito un cafecito…","*bosteza*"]),2200);a.ocupado=false;return;}
       else if(datos&&diasDesde(datos.fecha)<2&&!a.entregado&&SIG[a.id]){
         const destId=SIG[a.id][Math.floor(Math.random()*SIG[a.id].length)];a.entregado=Math.random()<.5;
         a.carga=true;await caminar(a,lugarDe(destId));
@@ -453,21 +494,30 @@ function renderOficina(){
     }
     ofRaf=requestAnimationFrame(paso);};
   ofRaf=requestAnimationFrame(paso);
-  OF={ag,DEC};
+  async function recibir(a,t,intentos=0){
+    if(!a.despierto){a.espBurbuja="Se lo guardo para cuando despierte";dibujar(a);await pausa(2600);a.espBurbuja="";dibujar(a);return;}
+    if(a.ocupado){if(intentos<8)setTimeout(()=>recibir(a,t,intentos+1),1500);return;}
+    a.ocupado=true;a.item=t;a.anim="festejando";dibujar(a);await decir(a,REGALOS[t].d,2400);a.anim="";dibujar(a);await pausa(3500);a.item=null;a.ocupado=false;dibujar(a);
+  }
+  OF={ag,DEC,regalo:(id,t)=>{const a=ag.find(x=>x.id===id);if(a)recibir(a,t)}};
   $("#ofiNota").textContent=cumple&&!noche?`Hoy es el cumpleaños de ${EQUIPO.find(r=>r.id===cumple).n}: el equipo lo está celebrando.`:DEC.cumpleYo?"¡Hoy es tu cumpleaños! El equipo te está celebrando.":DEC.cartel&&!noche?DEC.cartel.txt+". Tocá a cualquiera del equipo para ver su último trabajo.":Object.keys(equipo).length?"Tocá a cualquiera del equipo para ver su último trabajo. Cada uno tiene su espíritu que lo despierta cuando le toca trabajar.":"El equipo empieza a trabajar este lunes. Mientras tanto están dormidos.";
-  $("#eqc").innerHTML=EQUIPO.map(r=>{const e=equipo[r.id];return `<div class="eq" style="--c:${r.c}" data-r="${r.id}"><h3>${r.n}</h3><div class="q">${e?"Último trabajo: "+fCorta(e.fecha?.slice(0,10)):"Trabaja: "+r.dia}</div><div>${esc(e?e.titulo:r.hace)}</div>${e&&e.pendiente&&!e.hecho?`<div class="tu"><b>Tu parte:</b> ${esc(e.pendiente)}</div>`:""}</div>`}).join("");
+  $("#eqc").innerHTML=EQUIPO.map(r=>{const e=equipo[r.id];return `<div class="eq" style="--c:${r.c}" data-r="${r.id}"><h3>${r.n}</h3><div class="q">${e?"Último trabajo: "+fCorta(e.fecha?.slice(0,10)):"Trabaja: "+r.dia}</div><div>${esc(e?e.titulo:r.hace)}</div><div class="q" style="color:${ANIME.ANIMOS[animoDe(r.id).k].c}">Ánimo: ${ANIME.ANIMOS[animoDe(r.id).k].n}</div>${e&&e.pendiente&&!e.hecho?`<div class="tu"><b>Tu parte:</b> ${esc(e.pendiente)}</div>`:""}</div>`}).join("");
 }
 function abrirRol(id){
   if(id==="yo"){const l=EQUIPO.filter(r=>equipo[r.id]?.pendiente&&!equipo[r.id]?.hecho);
     $("#formE").innerHTML=`<div class="dlg rep"><h2 style="font-size:26px;margin:0">Tu escritorio</h2>${l.length?l.map(r=>`<div class="tu" style="--c:${r.c};font-size:15px;background:color-mix(in srgb,${r.c} 14%,transparent);border-radius:12px;padding:10px"><b>${r.n}:</b> ${esc(equipo[r.id].pendiente)} <button type="button" class="btn s" data-listo="${r.id}" style="margin-top:6px">Listo</button></div>`).join(""):"<p>No tenés nada pendiente del equipo.</p>"}</div><div class="pie"><span></span><button type="button" class="btn l" data-cerrar>Cerrar</button></div>`;
     $("#dlgE").showModal();return}
-  const r=EQUIPO.find(x=>x.id===id),e=equipo[id];
-  $("#formE").innerHTML=`<div class="dlg rep"><h2 style="font-size:28px;margin:0;color:${r.c}">${r.n}</h2><p class="aviso" style="margin:0">${r.hace} Trabaja: ${r.dia}.</p>
+  const r=EQUIPO.find(x=>x.id===id),e=equipo[id],am=animoDe(id),AN=ANIME.ANIMOS[am.k];
+  const animoHtml=`<div class="animo" style="--ac:${AN.c}"><div class="animo-top"><svg viewBox="-13 -13 26 26" width="34" height="34" aria-hidden="true">${ANIME.iconoAnimo(am.k)}</svg><div><b>Se siente: ${AN.n}</b><div class="barra"><i style="width:${am.s}%"></i></div></div></div>${am.por.length?`<div class="aviso" style="margin:6px 0 0">${am.por.map(esc).join(" · ")}</div>`:""}
+    <div class="regalos"><span>Darle algo:</span>${Object.entries(REGALOS).map(([k,g])=>`<button type="button" class="btn s regalo" data-regalo="${k}" data-rol="${id}" title="${g.n}">${g.e} ${g.n}</button>`).join("")}</div></div>`;
+  $("#formE").innerHTML=`<div class="dlg rep"><h2 style="font-size:28px;margin:0;color:${r.c}">${r.n}</h2><p class="aviso" style="margin:0">${r.hace} Trabaja: ${r.dia}.</p>${animoHtml}
    ${e?`<h3 style="margin:6px 0 0;font-size:20px">${esc(e.titulo)}</h3><p class="aviso" style="margin:0">${fCorta(String(e.fecha||"").slice(0,10))}</p><div class="resu">${esc(e.resumen)}</div>${Array.isArray(e.puntos)&&e.puntos.length?`<ul>${e.puntos.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}${(e.links||[]).filter(urlOk).map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener" style="color:var(--cel);overflow-wrap:anywhere">${esc(u)}</a>`).join("<br>")}${e.pendiente?`<div class="tu" style="background:color-mix(in srgb,${r.c} 14%,transparent);border-radius:12px;padding:10px"><b>Tu parte:</b> ${esc(e.pendiente)}${e.hecho?" (hecho)":` <button type="button" class="btn s" data-listo="${id}">Listo</button>`}</div>`:""}`:`<p>Todavía no ha entregado nada. Empieza el ${r.dia.toLowerCase()}.</p>`}
    </div><div class="pie"><span></span><button type="button" class="btn l" data-cerrar>Cerrar</button></div>`;
   $("#dlgE").showModal();
 }
 $("#formE").addEventListener("click",async ev=>{const b=ev.target.closest("button");if(!b)return;if(b.dataset.cerrar!==undefined)$("#dlgE").close();
+  if(b.dataset.regalo){const id=b.dataset.rol,t=b.dataset.regalo;$("#dlgE").close();OF?.regalo?.(id,t);
+    try{const l=[{t,f:new Date().toISOString()},...(animo[id]||[])].slice(0,12);animo={...animo,[id]:l};await db.doc("config/animo").set(animo);}catch{}return;}
   if(b.dataset.listo){const id=b.dataset.listo;try{hechos={...hechos,[id]:equipo[id]?.fecha||""};await db.doc("config/hechos").set(hechos);mezclarEquipo();b.textContent="Hecho";b.disabled=true}catch{b.textContent="No se pudo guardar"}}});
 function verVista(v){vista=v;try{localStorage.setItem("rbm_vista",v)}catch{}document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.v===v));$("#vOficina").hidden=v!=="oficina";$("#vProspectos").hidden=v!=="prospectos";if(v==="oficina")renderOficina()}
 let tvIdx=0,tvTimer=0;
@@ -605,6 +655,7 @@ function iniciar(){const {F,fs}=FBX;db=crearDb();quitar.forEach(f=>f());quitar=[
   quitar.push(db.collection("equipo").onSnapshot(s=>{equipoFS=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));mezclarEquipo()},()=>{}));
   quitar.push(db.doc("config/plantillas").onSnapshot(s=>{const l=s.exists&&s.data()?.lista;if(Array.isArray(l)&&l.length)plant=l},()=>{}));
   quitar.push(db.doc("config/hechos").onSnapshot(s=>{hechos=(s.exists&&s.data())||{};mezclarEquipo()},()=>{}));
+  quitar.push(db.doc("config/animo").onSnapshot(s=>{animo=(s.exists&&s.data())||{};if(vista==="oficina")renderOficina()},()=>{}));
   cargarPub();setInterval(cargarPub,10*60*1000);
   if(/[?&]tv=1/.test(location.search)||location.hash==="#tv"){verVista("oficina");modoTV(true)}}
 // importar respaldo (JSON exportado del CRM anterior)
