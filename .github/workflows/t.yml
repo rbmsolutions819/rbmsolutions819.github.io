@@ -1,0 +1,24 @@
+name: Transcribir audio
+on: { push: { branches: [transcribir], paths: ["t/audio.enc"] } }
+permissions: { contents: write }
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - env: { LLAVE: "${{ secrets.FIREBASE_SERVICE_ACCOUNT }}" }
+        run: |
+          sudo apt-get -qq install -y ffmpeg >/dev/null
+          pip install -q faster-whisper
+          node t/run.js des
+          python -c "
+          from faster_whisper import WhisperModel
+          m=WhisperModel('medium',compute_type='int8')
+          s,_=m.transcribe('/tmp/a.opus',language='es')
+          open('/tmp/a.txt','w').write(' '.join(x.text.strip() for x in s))"
+          node t/run.js enc
+          rm -f /tmp/a.opus /tmp/a.txt
+          git config user.name bot; git config user.email bot@rbmsolutionscr.com
+          git add -A t; git commit -qm "texto"; git push -q origin HEAD:transcribir
