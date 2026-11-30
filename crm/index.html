@@ -146,6 +146,11 @@ img{max-width:100%}
 .lg-card input{background:#0f1726;color:#fff;border-color:#25324d;text-align:center}
 .salir{font:inherit;font-size:14px;background:none;border:1px solid var(--line);color:var(--soft);border-radius:999px;padding:6px 12px;cursor:pointer;margin-left:auto;align-self:center}
 html,body{min-height:100%}
+#instalar{position:fixed;z-index:60;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(460px,calc(100% - 24px));display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:18px;background:#0f1726;color:#f2f6fb;box-shadow:0 10px 30px rgb(0 0 0 / .35);border:1px solid #25324d}
+#instalar img{width:46px;height:46px;border-radius:12px;flex:none}
+#instalar div{flex:1;min-width:0;font-size:14px;line-height:1.35}
+#instalar b{display:block;font-size:16px}
+#instalar .x{background:none;border:0;color:#9fb0c8;font-size:22px;cursor:pointer;padding:4px 8px}
 </style>
 </head>
 <body>
@@ -187,6 +192,7 @@ html,body{min-height:100%}
 <dialog id="dlg"><form method="dialog" id="form"></form></dialog>
 <dialog id="dlgP"><form method="dialog" id="formP"></form></dialog>
 <input type="file" id="impArchivo" accept="application/json,.json" hidden>
+<div id="instalar" hidden><img src="icon-192.png" alt=""><div><b>Instalá RBM CRM</b><span id="instTxt">Tenelo como app en tu celular o tu compu, a un toque.</span></div><button class="btn s" id="instOk" type="button">Instalar</button><button class="x" id="instNo" type="button" aria-label="Cerrar">×</button></div>
 
 <script>
 {
@@ -582,6 +588,16 @@ $("#lgOlvido").addEventListener("click",async()=>{try{await FBX.A.sendPasswordRe
     const app=initializeApp(FB);FBX={F,A,fs:F.getFirestore(app),auth:A.getAuth(app)};fbListo();
     A.onAuthStateChanged(FBX.auth,u=>{if(u&&u.email===ADMIN){$("#login").hidden=true;iniciar()}else{db=null;quitar.forEach(f=>f());quitar=[];listaLista=false;lista=[];render();$("#login").hidden=false;setTimeout(()=>$("#lgClave").focus(),100)}});
   }catch(ex){console.warn(ex);$("#estado").textContent="No se pudo conectar. Revisá tu internet."}})();
+// Ofrecer instalar la app (Chrome/Edge/Android: botón directo; iPhone: cómo hacerlo)
+{let evInst=null;const yaApp=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+  const cerrado=()=>{try{return +localStorage.getItem("crm_inst_no")>Date.now()}catch{return false}};
+  const mostrar=()=>{if(!yaApp&&!cerrado()&&!/[?&]tv=1/.test(location.search))$("#instalar").hidden=false};
+  addEventListener("beforeinstallprompt",e=>{e.preventDefault();evInst=e;mostrar()});
+  addEventListener("appinstalled",()=>{$("#instalar").hidden=true});
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!/crios|fxios/i.test(navigator.userAgent);
+  if(ios){$("#instTxt").innerHTML="En Safari tocá <b style=\"display:inline\">Compartir</b> y luego <b style=\"display:inline\">Agregar a pantalla de inicio</b>.";$("#instOk").hidden=true;setTimeout(mostrar,1500)}
+  $("#instOk").addEventListener("click",async()=>{if(!evInst)return;evInst.prompt();const r=await evInst.userChoice.catch(()=>null);evInst=null;$("#instalar").hidden=true});
+  $("#instNo").addEventListener("click",()=>{$("#instalar").hidden=true;try{localStorage.setItem("crm_inst_no",String(Date.now()+3*864e5))}catch{}});}
 if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }
 </script>
