@@ -232,6 +232,13 @@ body.cb .ib.cbon{background:rgba(47,158,68,.75)}
 .prev.bgp{height:70px;align-items:flex-end;justify-content:flex-start;padding:8px}
 .prev.pwp{flex-direction:column;align-items:center;gap:4px;color:#fff;font:900 12px Nunito}
 .prev.pwp svg{width:30px;height:30px;fill:none;stroke:#ffcf4d;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+/* ---------- panel inferior del juego ---------- */
+#game{padding-bottom:0}
+.gpanel{flex:none;width:calc(100% + 32px);margin:8px -16px 0;padding:12px max(16px,calc((100% - 620px)/2)) max(10px,env(safe-area-inset-bottom));background:linear-gradient(#4a2c18,#2a170b);border-top:3px solid #a0673a;box-shadow:0 -6px 18px rgba(0,0,0,.35);position:relative;z-index:2}
+.gpanel::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 46px,rgba(0,0,0,.08) 46px 48px);pointer-events:none}
+.gpanel .pwbar{max-width:620px;margin:0 auto;position:relative}
+.gpanel footer{padding-top:10px;position:relative}
+body.ingame .scenes{bottom:var(--panelH,0px);transition:bottom .3s}
 /* ---------- ver tablero tras perder ---------- */
 .win.peekmode{opacity:0!important;pointer-events:none!important}
 .viewbar{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 14px);transform:translate(-50%,140%);z-index:45;display:flex;flex-direction:column;gap:8px;align-items:center;width:min(380px,92vw);background:#fff;color:var(--wine);border-radius:18px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.4);font-weight:800;font-size:14px;text-align:center;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
@@ -386,9 +393,10 @@ canvas#fx{position:fixed;inset:0;z-index:50;pointer-events:none;width:100%;heigh
 <button class="ib cbon" data-cb aria-label="Modo daltonismo"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button><button class="ib" id="snd" aria-label="Sonido"></button></div>
 <div class="hud2"><span id="hardChip"></span><div class="timer" id="timer"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span id="tLeft">0:00</span></div><div class="coins" data-coins id="hudCoins"></div></div>
 <div class="board" id="board" role="group" aria-label="Botellas"></div>
-<div class="pwbar"><button class="pw" data-pw="undo"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 010 11H11"/></svg><span>Deshacer</span><i class="bd"></i></button><button class="pw" data-pw="hint"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 00-4 12.7V17h8v-2.3A7 7 0 0012 2z"/></svg><span>Pista</span><i class="bd"></i></button><button class="pw" data-pw="mag"><svg viewBox="0 0 24 24"><path d="M6 3v8a6 6 0 0012 0V3h-4v8a2 2 0 01-4 0V3z"/><path d="M6 7h4M14 7h4"/></svg><span>Imán</span><i class="bd"></i></button><button class="pw" data-pw="tube"><svg viewBox="0 0 24 24"><path d="M8 3h8M9 3v15a3 3 0 006 0V3"/><path d="M12 8v6M9 11h6"/></svg><span>Frasco</span><i class="bd"></i></button><button class="pw" data-pw="time"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span>Tiempo</span><i class="bd"></i></button></div>
 </div>
+<div class="gpanel" id="gpanel"><div class="pwbar"><button class="pw" data-pw="undo"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 010 11H11"/></svg><span>Deshacer</span><i class="bd"></i></button><button class="pw" data-pw="hint"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 00-4 12.7V17h8v-2.3A7 7 0 0012 2z"/></svg><span>Pista</span><i class="bd"></i></button><button class="pw" data-pw="mag"><svg viewBox="0 0 24 24"><path d="M6 3v8a6 6 0 0012 0V3h-4v8a2 2 0 01-4 0V3z"/><path d="M6 7h4M14 7h4"/></svg><span>Imán</span><i class="bd"></i></button><button class="pw" data-pw="tube"><svg viewBox="0 0 24 24"><path d="M8 3h8M9 3v15a3 3 0 006 0V3"/><path d="M12 8v6M9 11h6"/></svg><span>Frasco</span><i class="bd"></i></button><button class="pw" data-pw="time"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span>Tiempo</span><i class="bd"></i></button></div>
 <footer><span class="logo">RBM</span>Una creación de <b>RBM Solutions</b></footer>
+</div>
 </section>
 
 <div class="win" id="lost"><div class="box"><div class="ribbon" id="loT"></div><p id="loP" style="margin-top:4px"></p><div class="col2"><div class="col2" id="loOpts" style="margin-top:0"></div><button class="btn" id="loView"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Ver cómo quedó el tablero</button><div class="row"><button class="btn" id="loExit">Salir</button><button class="btn" id="loRetry">Reintentar desde cero</button></div><p class="note">Reintentar o salir hace perder la racha.</p></div></div></div>
@@ -851,7 +859,7 @@ function setScene(g){if(g===sceneKey)return;sceneKey=g;const p=place(g),sc=build
 function intro(g){const el=$('intro'),c=ctry(g);$('inN').innerHTML=`<span class="bigflag">${flagSVG(Math.floor(g/PER))}</span>${c[0]} · Nivel ${g%PER+1}/${PER}`;$('inT').textContent=place(g)[0];$('inH').innerHTML=isHard(g)?'<span class="chip">Súper mega ultra difícil · monedas x3</span>':'';el.classList.remove('go');void el.offsetWidth;el.classList.add('go');tone(330,.25,'sine',.08,0,2.2)}
 /* ---- pantallas ---- */
 let curScreen='home';
-function go(id){curScreen=id;document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));if(id==='map')renderMap();if(id==='shopS')renderShop();if(id==='home'){renderHome();homeScene()}showCoins();sfx.ui()}
+function go(id){curScreen=id;document.body.classList.toggle('ingame',id==='game');document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));if(id==='map')renderMap();if(id==='shopS')renderShop();if(id==='home'){renderHome();homeScene()}showCoins();sfx.ui()}
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
 function renderHome(){const r=S.run;const g=r?r.g:Math.min(S.u-1,N-1);$('playSub').textContent=(r?'Continuar: ':'')+`${ctry(g)[0]} · ${place(g)[0]}`}
 $('play').onclick=()=>{load(S.run?S.run.g:Math.min(S.u-1,N-1));go('game')};
@@ -902,11 +910,12 @@ function tick(ts){requestAnimationFrame(tick);if(!tRun){tLast=ts;return}const dt
   saveAcc+=dt;if(saveAcc>3){saveAcc=0;saveRun()}
   if(tLeft<=0){tLeft=0;tRun=false;showTime();lose('time')}}
 requestAnimationFrame(tick);
+new ResizeObserver(()=>document.body.style.setProperty('--panelH',$('gpanel').offsetHeight+'px')).observe($('gpanel'));
 function saveRun(){if(!T.length||solved(T))return;S.run={g:cur,T,Hd,moves,tLeft,last,extraT,col,nc0};persist()}
 function load(g,fresh){const r=S.run;const resume=!fresh&&r&&r.g===g;if(g!==cur||!T.length||curScreen!=='game')intro(g);setScene(g);cur=g;CAP=LV.C[g];
   if(resume){T=r.T.map(t=>t.slice());Hd=r.Hd.map(h=>h.slice());moves=r.moves;tLeft=r.tLeft;last=r.last;extraT=r.extraT||0;col=r.col||0;nc0=r.nc0}
   else{T=LV.L[g].split(',').map(s=>[...s].map(Number));T.push([],[]);Hd=T.map(t=>t.map((_,k)=>isHard(g)&&k<t.length-1));moves=0;tLeft=timeLimit(g);last=null;extraT=0;col=0;nc0=new Set(T.flat()).size}
-  tLim=timeLimit(g);sel=-1;busy=false;magnet=false;tRun=false;clearTimeout(tStartTO);tStartTO=setTimeout(()=>{tRun=true;showTime()},resume?600:1900);showTime();applySkin();layout();render(true);saveRun();
+  tLim=timeLimit(g);visited=new Set([skey(T)]);sel=-1;busy=false;magnet=false;tRun=false;clearTimeout(tStartTO);tStartTO=setTimeout(()=>{tRun=true;showTime()},resume?600:1900);showTime();applySkin();layout();render(true);saveRun();
   if(resume)toast('Siguió donde se había quedado')}
 const isFull=t=>t.length===CAP&&t.every(x=>x===t[0]);
 function layout(){const bd=$('board'),n=T.length,W=bd.clientWidth||Math.min(innerWidth-28,620),H=bd.clientHeight||innerHeight*.55;const rows=n>6?2:1,per=Math.ceil(n/rows),gx=n>8?8:12;
@@ -944,7 +953,10 @@ function pour(a,b){busy=true;const from=T[a],to=T[b],c=from[from.length-1];let n
     const full=isFull(T[b]);if(full)capNew=b;render();busy=false;
     if(full){sfx.full();const r=tubeEl(b).getBoundingClientRect();burst(r.left+r.width/2,r.top,26,[COL(T[b][0])[0],'#ffcf4d','#fff'])}
     afterMove()})}
-function afterMove(){if(solved(T)){busy=true;S.run=null;persist();setTimeout(win,650);return}saveRun();if(!anyMove()){busy=true;setTimeout(()=>lose('moves'),700);return}busy=true;setTimeout(()=>{const w=winnable(T);busy=false;if(w===0){busy=true;lose('dead')}},60)}
+const skey=X=>X.map(t=>t.join('')).sort().join('|');let visited=new Set();
+function nextStates(){const out=[];for(let i=0;i<T.length;i++){const a=T[i];if(!a.length||isFull(a))continue;const uni=a.every(x=>x===a[0]);for(let j=0;j<T.length;j++){if(!canMove(T,i,j)||(uni&&!T[j].length))continue;const N=T.map(t=>t.slice());const c=N[i][N[i].length-1];while(canMove(N,i,j)&&N[i][N[i].length-1]===c)N[j].push(N[i].pop());out.push(skey(N))}}return out}
+function afterMove(){if(solved(T)){busy=true;S.run=null;persist();setTimeout(win,650);return}visited.add(skey(T));saveRun();if(!anyMove()){busy=true;setTimeout(()=>lose('moves'),700);return}
+  busy=true;setTimeout(()=>{busy=false;const fresh=nextStates().some(k=>!visited.has(k));if(fresh)return;if(winnable(T)===0){busy=true;lose('dead')}},60)}
 function anyMove(){for(let i=0;i<T.length;i++)for(let j=0;j<T.length;j++)if(canMove(T,i,j)&&!(T[i].every(x=>x===T[i][0])&&!T[j].length))return true;return false}
 let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
 /* toques y rayos X (mantener presionado) */
@@ -977,7 +989,7 @@ function useMagnet(c){magnet=false;busy=true;const size=B();const cx=innerWidth/
 function lose(why){if(solved(T))return;if(busy&&why==='time'&&!$('lost').classList.contains('on')&&document.querySelector('.flyball')){setTimeout(()=>lose(why),600);return}
   busy=true;lostWhy=why;tRun=false;if(sel>=0){lift(sel,false);sel=-1}magnet=false;
   $('loT').textContent=why==='time'?'¡Se acabó el tiempo!':why==='dead'?'¡Ya no hay cómo ganar!':'¡Sin movimientos!';
-  const lm=legalMoves();$('loP').textContent=(why==='dead'?`Le ${lm.length===1?'queda 1 jugada':'quedan '+lm.length+' jugadas'}, pero por las bolitas que hay abajo (incluidas las ocultas) ninguna lleva a ganar. `:'')+`${place(cur)[0]} · ${moves} jugadas`+(S.streak>0?` · racha de ${S.streak} en juego`:'');
+  const lm=legalMoves();$('loP').textContent=(why==='dead'?`Las jugadas que le quedan solo lo devuelven a posiciones por las que ya pasó, y por las bolitas de abajo (incluidas las ocultas) ya no hay forma de ganar. `:'')+`${place(cur)[0]} · ${moves} jugadas`+(S.streak>0?` · racha de ${S.streak} en juego`:'');
   const opts=[];if(why==='time')opts.push(`<button class="btn gold" data-lo="time">${S.inv.time>0?`Usar +60 segundos (tiene ${S.inv.time})`:`+60 segundos · <span class="coin">₡</span>${PW.time[1]}`}</button>`);
   else{if(extraT<MAXTUBES)opts.push(`<button class="btn gold" data-lo="tube">${S.inv.tube>0?`Agregar frasco (tiene ${S.inv.tube})`:`Frascos x3 · <span class="coin">₡</span>${PW.tube[1]}`}</button>`);if(last)opts.push(`<button class="btn gold" data-lo="undo">${S.inv.undo>0?`Deshacer (tiene ${S.inv.undo})`:`Deshacer · <span class="coin">₡</span>${PW.undo[1]}`}</button>`)}
   opts.push(`<button class="btn go" data-lo="cont" ${S.c<CONT?'disabled':''}>Seguir donde estaba · <span class="coin">₡</span>${CONT}</button>`);
@@ -989,7 +1001,7 @@ $('loOpts').addEventListener('click',e=>{const b=e.target.closest('button');if(!
   if(k==='cont'){if(S.c<CONT)return;S.c-=CONT;persist();showCoins(true);close();if(lostWhy==='time')addTime(90);else{T.push([]);Hd.push([]);layout();render();toast('Le dimos un frasco temporal. ¡Siga!')}}});
 function legalMoves(){const r=[];for(let i=0;i<T.length;i++)for(let j=0;j<T.length;j++)if(canMove(T,i,j)&&!(T[i].every(x=>x===T[i][0])&&!T[j].length))r.push([i,j]);return r}
 $('loView').onclick=()=>{const lm=legalMoves();$('lost').classList.add('peekmode');$('viewBar').classList.add('on');
-  $('vbTxt').textContent=lostWhy==='dead'?`Los frascos marcados todavía se pueden mover (${lm.length} jugada${lm.length===1?'':'s'}), pero ninguna lleva a ganar.`:lostWhy==='time'?'Así quedó cuando se acabó el tiempo.':'Ya no hay ningún movimiento posible.';
+  $('vbTxt').textContent=lostWhy==='dead'?`Los frascos marcados se pueden mover, pero solo lo devuelven a posiciones por las que ya pasó.`:lostWhy==='time'?'Así quedó cuando se acabó el tiempo.':'Ya no hay ningún movimiento posible.';
   const src=new Set(lm.map(m=>m[0]));src.forEach(i=>tubeEl(i)&&tubeEl(i).classList.add('canmv'));sfx.ui()};
 $('vbBack').onclick=()=>{$('lost').classList.remove('peekmode');$('viewBar').classList.remove('on');document.querySelectorAll('.canmv').forEach(e=>e.classList.remove('canmv'));sfx.ui()};
 function breakStreak(){if(S.streak>0||S.xray>0)toast('Perdió la racha'+(S.xray?' y los Rayos X':''));S.streak=0;S.xray=0;S.run=null;persist()}
