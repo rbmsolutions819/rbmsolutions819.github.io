@@ -232,6 +232,12 @@ body.cb .ib.cbon{background:rgba(47,158,68,.75)}
 .prev.bgp{height:70px;align-items:flex-end;justify-content:flex-start;padding:8px}
 .prev.pwp{flex-direction:column;align-items:center;gap:4px;color:#fff;font:900 12px Nunito}
 .prev.pwp svg{width:30px;height:30px;fill:none;stroke:#ffcf4d;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+/* ---------- ver tablero tras perder ---------- */
+.win.peekmode{opacity:0!important;pointer-events:none!important}
+.viewbar{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 14px);transform:translate(-50%,140%);z-index:45;display:flex;flex-direction:column;gap:8px;align-items:center;width:min(380px,92vw);background:#fff;color:var(--wine);border-radius:18px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.4);font-weight:800;font-size:14px;text-align:center;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.viewbar.on{transform:translate(-50%,0)}
+.viewbar .btn{width:100%;min-height:46px}
+.tube.canmv{box-shadow:0 0 0 4px #ffcf4d,0 0 22px #ffcf4d;animation:tpulse 1.1s ease-in-out infinite}
 /* ---------- estilos de frasco ---------- */
 .tb-botella .tube{border-color:#b8f5c8;background:linear-gradient(90deg,rgba(120,220,150,.42),rgba(60,160,90,.18) 40%,rgba(60,160,90,.12) 65%,rgba(150,240,180,.35));border-radius:22px 22px 30px 30px}
 .tb-botella .tube::before{left:24%;right:24%;top:-12px;height:16px;border-radius:4px}
@@ -382,10 +388,11 @@ canvas#fx{position:fixed;inset:0;z-index:50;pointer-events:none;width:100%;heigh
 <footer><span class="logo">RBM</span>Una creación de <b>RBM Solutions</b></footer>
 </section>
 
-<div class="win" id="lost"><div class="box"><div class="ribbon" id="loT"></div><p id="loP" style="margin-top:4px"></p><div class="col2"><div class="col2" id="loOpts" style="margin-top:0"></div><div class="row"><button class="btn" id="loExit">Salir</button><button class="btn" id="loRetry">Reintentar desde cero</button></div><p class="note">Reintentar o salir hace perder la racha.</p></div></div></div>
+<div class="win" id="lost"><div class="box"><div class="ribbon" id="loT"></div><p id="loP" style="margin-top:4px"></p><div class="col2"><div class="col2" id="loOpts" style="margin-top:0"></div><button class="btn" id="loView"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Ver cómo quedó el tablero</button><div class="row"><button class="btn" id="loExit">Salir</button><button class="btn" id="loRetry">Reintentar desde cero</button></div><p class="note">Reintentar o salir hace perder la racha.</p></div></div></div>
 <div class="win" id="gmenu"><div class="box"><div class="ribbon">Menú</div><p id="gmPlace" style="margin-top:4px"></p><div class="col2"><button class="btn go" id="gmResume">Continuar</button><button class="btn" id="gmRestart">Reiniciar nivel</button><button class="btn" id="gmMap">Ver el país</button><button class="btn" id="gmHome">Pantalla de inicio</button><p class="note">Si sale, la partida queda guardada donde la dejó. Reiniciar hace perder la racha.</p></div></div></div>
 <div class="win" id="buyQ"><div class="box"><div class="ribbon" id="bqT"></div><p id="bqP" style="margin-top:8px;font-weight:700"></p><div class="row" style="margin-top:16px"><button class="btn" id="bqNo">No</button><button class="btn gold" id="bqYes">Comprar y usar</button></div></div></div>
 <div class="win" id="win"><div class="box"><div class="ribbon" id="wt">¡Pura vida!</div><div class="stars" id="stars"></div><p id="wp"></p><div class="meta" id="wm"></div><div class="gift" id="gift" style="display:none"></div><div class="earn" id="earn"><span class="coin">₡</span><span id="earnN">0</span><small id="earnX"></small></div><div class="row"><button class="btn" id="again">Repetir</button><button class="btn go" id="next">Siguiente</button></div></div></div>
+<div class="viewbar" id="viewBar"><span id="vbTxt"></span><button class="btn go" id="vbBack">Volver al aviso</button></div>
 <div class="toast" id="toast"></div>
 <canvas id="fx"></canvas>
 <script>
@@ -967,16 +974,21 @@ function useMagnet(c){magnet=false;busy=true;const size=B();const cx=innerWidth/
 function lose(why){if(solved(T))return;if(busy&&why==='time'&&!$('lost').classList.contains('on')&&document.querySelector('.flyball')){setTimeout(()=>lose(why),600);return}
   busy=true;lostWhy=why;tRun=false;if(sel>=0){lift(sel,false);sel=-1}magnet=false;
   $('loT').textContent=why==='time'?'¡Se acabó el tiempo!':why==='dead'?'¡Ya no hay cómo ganar!':'¡Sin movimientos!';
-  $('loP').textContent=(why==='dead'?'Todavía se pueden mover bolitas, pero ninguna jugada lleva a ganar. ':'')+`${place(cur)[0]} · ${moves} jugadas`+(S.streak>0?` · racha de ${S.streak} en juego`:'');
+  const lm=legalMoves();$('loP').textContent=(why==='dead'?`Le ${lm.length===1?'queda 1 jugada':'quedan '+lm.length+' jugadas'}, pero por las bolitas que hay abajo (incluidas las ocultas) ninguna lleva a ganar. `:'')+`${place(cur)[0]} · ${moves} jugadas`+(S.streak>0?` · racha de ${S.streak} en juego`:'');
   const opts=[];if(why==='time')opts.push(`<button class="btn gold" data-lo="time">${S.inv.time>0?`Usar +60 segundos (tiene ${S.inv.time})`:`+60 segundos · <span class="coin">₡</span>${PW.time[1]}`}</button>`);
   else{if(extraT<MAXTUBES)opts.push(`<button class="btn gold" data-lo="tube">${S.inv.tube>0?`Agregar frasco (tiene ${S.inv.tube})`:`Frascos x3 · <span class="coin">₡</span>${PW.tube[1]}`}</button>`);if(last)opts.push(`<button class="btn gold" data-lo="undo">${S.inv.undo>0?`Deshacer (tiene ${S.inv.undo})`:`Deshacer · <span class="coin">₡</span>${PW.undo[1]}`}</button>`)}
   opts.push(`<button class="btn go" data-lo="cont" ${S.c<CONT?'disabled':''}>Seguir donde estaba · <span class="coin">₡</span>${CONT}</button>`);
   $('loOpts').innerHTML=opts.join('');$('lost').classList.add('on');[440,370,300].forEach((f,i)=>tone(f,.25,'sawtooth',.08,i*.18));buzz([60,40,60])}
-$('loOpts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.lo;const close=()=>{$('lost').classList.remove('on');busy=false;if(!tRun&&tLeft>0)tRun=true;showTime()};
+$('loOpts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('vbBack').onclick();const k=b.dataset.lo;const close=()=>{$('lost').classList.remove('on');busy=false;if(!tRun&&tLeft>0)tRun=true;showTime()};
   if(k==='time')usePw('time',()=>{close();addTime(60)});
   if(k==='tube')usePw('tube',()=>{close();addTube()});
   if(k==='undo')usePw('undo',()=>{close();doUndo()});
   if(k==='cont'){if(S.c<CONT)return;S.c-=CONT;persist();showCoins(true);close();if(lostWhy==='time')addTime(90);else{T.push([]);Hd.push([]);layout();render();toast('Le dimos un frasco temporal. ¡Siga!')}}});
+function legalMoves(){const r=[];for(let i=0;i<T.length;i++)for(let j=0;j<T.length;j++)if(canMove(T,i,j)&&!(T[i].every(x=>x===T[i][0])&&!T[j].length))r.push([i,j]);return r}
+$('loView').onclick=()=>{const lm=legalMoves();$('lost').classList.add('peekmode');$('viewBar').classList.add('on');
+  $('vbTxt').textContent=lostWhy==='dead'?`Los frascos marcados todavía se pueden mover (${lm.length} jugada${lm.length===1?'':'s'}), pero ninguna lleva a ganar.`:lostWhy==='time'?'Así quedó cuando se acabó el tiempo.':'Ya no hay ningún movimiento posible.';
+  const src=new Set(lm.map(m=>m[0]));src.forEach(i=>tubeEl(i)&&tubeEl(i).classList.add('canmv'));sfx.ui()};
+$('vbBack').onclick=()=>{$('lost').classList.remove('peekmode');$('viewBar').classList.remove('on');document.querySelectorAll('.canmv').forEach(e=>e.classList.remove('canmv'));sfx.ui()};
 function breakStreak(){if(S.streak>0||S.xray>0)toast('Perdió la racha'+(S.xray?' y los Rayos X':''));S.streak=0;S.xray=0;S.run=null;persist()}
 $('loRetry').onclick=()=>{$('lost').classList.remove('on');breakStreak();load(cur,true);sfx.ui()};
 $('loExit').onclick=()=>{$('lost').classList.remove('on');breakStreak();busy=false;T=[];openCountry(Math.floor(cur/PER))};
