@@ -1,0 +1,32 @@
+name: Voz para videos
+on:
+  push:
+    branches: [voz]
+    paths: ["voz/guion.txt", ".github/workflows/voz.yml"]
+permissions:
+  contents: write
+jobs:
+  voz:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Sintetizar
+        run: |
+          pip install -q piper-tts
+          mkdir -p modelos voz/out
+          for v in es/es_MX/claude/high/es_MX-claude-high es/es_MX/ald/medium/es_MX-ald-medium es/es_AR/daniela/high/es_AR-daniela-high es/es_ES/sharvard/medium/es_ES-sharvard-medium es/es_ES/davefx/medium/es_ES-davefx-medium; do
+            n=$(basename $v); d=$(dirname $v)
+            curl -sfL -o modelos/$n.onnx "https://huggingface.co/rhasspy/piper-voices/resolve/main/$v.onnx" || continue
+            curl -sfL -o modelos/$n.onnx.json "https://huggingface.co/rhasspy/piper-voices/resolve/main/$v.onnx.json"
+            curl -sfL -o voz/out/$n-MODEL_CARD.txt "https://huggingface.co/rhasspy/piper-voices/resolve/main/$d/MODEL_CARD" || true
+            mkdir -p voz/out/$n
+            while IFS='|' read -r id txt; do [ -z "$id" ] && continue; echo "$txt" | piper -m modelos/$n.onnx -f voz/out/$n/$id.wav --length_scale 1.0 || echo "falló $n $id"; done < voz/guion.txt
+          done
+          ls -R voz/out | head -60
+      - name: Guardar
+        run: |
+          git config user.name "RBM Voz"; git config user.email "bot@rbmsolutionscr.com"
+          git add voz/out; git commit -qm "Voz generada" || exit 0
+          git push -q origin HEAD:voz
