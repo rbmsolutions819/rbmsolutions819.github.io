@@ -858,7 +858,7 @@ function pour(a,b){busy=true;const from=T[a],to=T[b],c=from[from.length-1];let n
     const kf=[{transform:'translate(0,0)'},...(k?[{transform:`translate(0,${aboveA-r.top}px)`,offset:.22}]:[]),{transform:`translate(${dx*.5}px,${arc}px) rotate(180deg)`,offset:.5},{transform:`translate(${dx}px,${aboveB-r.top}px) rotate(360deg)`,offset:.74},{transform:`translate(${dx}px,${ty-r.top}px) rotate(360deg)`}];
     const an=f.animate(kf,{duration:RM?1:540,delay:RM?0:k*85,easing:'cubic-bezier(.45,.05,.35,1)',fill:'forwards'});anims.push(an.finished.then(()=>{sfx.drop(k);f.remove()}))}
   tubeEl(a).classList.remove('sel');
-  Promise.all(anims).then(()=>{last=snap();for(let k=0;k<n;k++){T[b].push(T[a].pop());Hd[a].pop();Hd[b].push(false)}moves++;sel=-1;buzz(12);
+  Promise.all(anims).then(()=>{last=snap();for(let k=0;k<n;k++){T[b].push(T[a].pop());Hd[a].pop();Hd[b].push(false)}if(Hd[a].length)Hd[a][Hd[a].length-1]=false;moves++;sel=-1;buzz(12);
     for(let k=0;k<n;k++)landing.push(b+':'+(T[b].length-1-k));
     const full=isFull(T[b]);if(full)capNew=b;render();busy=false;
     if(full){sfx.full();const r=tubeEl(b).getBoundingClientRect();burst(r.left+r.width/2,r.top,26,[COL(T[b][0])[0],'#ffcf4d','#fff'])}
@@ -891,7 +891,7 @@ function addTime(s){tLeft+=s;tLim=Math.max(tLim,tLeft);if(!tRun){tRun=true}showT
 function useMagnet(c){magnet=false;busy=true;const size=B();const cx=innerWidth/2,cy=$('board').getBoundingClientRect().top+40;const anims=[];
   T.forEach((t,i)=>{const bs=[...tubeEl(i).querySelectorAll('.ball')];t.forEach((v,k)=>{if(v!==c)return;const el=bs[k],r=el.getBoundingClientRect();const f=el.cloneNode(true);f.className='ball flyball'+(S.sk!=='carreta'?' sk-'+S.sk:'');f.style.cssText+=`;left:${r.left}px;top:${r.top}px;width:${size}px;height:${size}px;transform:none`;document.body.appendChild(f);el.style.visibility='hidden';
     anims.push(f.animate([{transform:'translate(0,0) scale(1)'},{transform:`translate(${cx-r.left-size/2}px,${cy-r.top}px) scale(1.2)`,offset:.75},{transform:`translate(${cx-r.left-size/2}px,${cy-r.top}px) scale(0)`}],{duration:RM?1:800,delay:anims.length*40,easing:'cubic-bezier(.5,0,.3,1)',fill:'forwards'}).finished.then(()=>f.remove()))})});
-  Promise.all(anims).then(()=>{last=null;T.forEach((t,i)=>{const keep=t.map((v,k)=>v!==c);Hd[i]=Hd[i].filter((h,k)=>keep[k]);T[i]=t.filter(v=>v!==c)});col++;busy=false;burst(cx,cy,40,[COL(c)[0],'#ffcf4d','#fff']);sfx.full();render();toast('¡Color recogido!');afterMove()})}
+  Promise.all(anims).then(()=>{last=null;T.forEach((t,i)=>{const keep=t.map((v,k)=>v!==c);Hd[i]=Hd[i].filter((h,k)=>keep[k]);T[i]=t.filter(v=>v!==c);if(Hd[i].length)Hd[i][Hd[i].length-1]=false});col++;busy=false;burst(cx,cy,40,[COL(c)[0],'#ffcf4d','#fff']);sfx.full();render();toast('¡Color recogido!');afterMove()})}
 /* ---- perder ---- */
 function lose(why){if(solved(T))return;if(busy&&why==='time'&&!$('lost').classList.contains('on')&&document.querySelector('.flyball')){setTimeout(()=>lose(why),600);return}
   busy=true;lostWhy=why;tRun=false;if(sel>=0){lift(sel,false);sel=-1}magnet=false;
@@ -932,10 +932,10 @@ function giveGift(){const gifts=[];const first=arguments[0];
 
 /* ---- victoria y monedas ---- */
 function win(){tRun=false;showTime();S.run=null;const tBonus=Math.floor(tLeft/10);const par=LV.P[cur],st=isHard(cur)?(moves<=par+8?3:moves<=par+25?2:1):(moves<=par+4?3:moves<=par+12?2:1),first=stars(cur)===0;setStars(cur,Math.max(stars(cur),st));if(cur+1<N)S.u=Math.max(S.u,cur+2);
-  let earn=(10+st*5)*(isHard(cur)?3:1);if(!first)earn=Math.ceil(earn/3);earn+=tBonus;const startC=S.c;S.c+=earn;const gifts=giveGift(first);persist();$('gift').innerHTML=gifts.map(([a,b])=>`<div class="gf"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1s6 1 6 1c2-4 6-4 6-1s-6 1-6 1"/></svg><span><b>${a}</b>${b}</span></div>`).join('');$('gift').style.display=gifts.length?'':'none';
+  let earn=isHard(cur)?30:10;if(!first)earn=3;const startC=S.c;S.c+=earn;const gifts=giveGift(first);persist();$('gift').innerHTML=gifts.map(([a,b])=>`<div class="gf"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1s6 1 6 1c2-4 6-4 6-1s-6 1-6 1"/></svg><span><b>${a}</b>${b}</span></div>`).join('');$('gift').style.display=gifts.length?'':'none';
   const c=ctry(cur),lastOfC=cur%PER===PER-1;$('wt').textContent=WINS[cur%WINS.length];$('stars').innerHTML=[0,1,2].map(k=>STAR(k<st)).join('');
   $('wp').textContent=cur===N-1?'¡Recorrió toda América! Usted es una leyenda.':lastOfC?`¡Completó ${c[0]}!`:`Completó ${place(cur)[0]}`;
-  $('wm').innerHTML=`${flagChip(Math.floor(cur/PER))}${moves} jugadas · le sobraron ${fmtT(tLeft)} · `;$('wm').append(c[0]);$('earnN').textContent='0';$('earnX').textContent=(isHard(cur)?'x3 difícil':first?'':'repetido')+(tBonus?` +${tBonus} por tiempo`:'');
+  $('wm').innerHTML=`${flagChip(Math.floor(cur/PER))}${moves} jugadas · le sobraron ${fmtT(tLeft)} · `;$('wm').append(c[0]);$('earnN').textContent='0';$('earnX').textContent=(isHard(cur)?'x3 difícil':first?'':'repetido');
   $('next').textContent=cur===N-1?'Ver mapa':lastOfC?`Ir a ${ctry(cur+1)[0]}`:'Siguiente';$('win').classList.add('on');sfx.win();buzz([30,60,30]);
   [...$('stars').children].forEach((s,k)=>setTimeout(()=>{s.classList.add('pop');if(k<st){tone(880+k*220,.15,'triangle',.1);const r=s.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,18,['#ffcf4d','#fff'])}},450+k*260));
   setTimeout(confetti,250);
