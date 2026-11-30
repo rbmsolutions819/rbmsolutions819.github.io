@@ -222,7 +222,7 @@ html,body{min-height:100%}
 <input type="file" id="impArchivo" accept="application/json,.json" hidden>
 <div id="instalar" hidden><img src="icon-192.png" alt=""><div><b>Instalá RBM CRM</b><span id="instTxt">Tenelo como app en tu celular o tu compu, a un toque.</span></div><button class="btn s" id="instOk" type="button">Instalar</button><button class="x" id="instNo" type="button" aria-label="Cerrar">×</button></div>
 
-<script src="personajes.js?v=5"></script>
+<script src="personajes.js?v=6"></script>
 <script>
 {
 const ETAPAS=[
@@ -293,9 +293,9 @@ function itemSvg(t,[x,y]){
   if(t==="felicitar")return `<path d="M${x} ${y-34} l3 7 l8 1 l-6 5 l2 8 l-7 -4 l-7 4 l2 -8 l-6 -5 l8 -1z" fill="#ffd36b" stroke="#d9a520" stroke-width="2"/>`;
   return "";
 }
-let ofTimer=0;
+let ofTimer=0,ofReloj=0,ofGen=0;
 function renderOficina(){
-  cancelAnimationFrame(ofRaf);clearInterval(ofTimer);
+  cancelAnimationFrame(ofRaf);clearInterval(ofTimer);clearInterval(ofReloj);const gen=++ofGen;
   const ang=$("#ofi").clientWidth||1000,L=ang>=640,W=L?1400:700;ofW=W;
   const F=ANIME.ahoraCR(),h=F.h,dia=F.dia,noche=h>=21||h<6,PA=ANIME.paleta(noche);
   const piso=300;
@@ -336,8 +336,8 @@ function renderOficina(){
   bg+=`<g class="rob" data-r="estratega"><text x="${scr[0]+24}" y="${scr[1]+36}" font-size="15" font-weight="600" fill="#7cc4ff" letter-spacing="1">PLAN DE LA SEMANA</text>
    <foreignObject x="${scr[0]+22}" y="${scr[1]+46}" width="${scr[2]-44}" height="${scr[3]-80}"><div xmlns="http://www.w3.org/1999/xhtml" style="font:600 ${L?28:24}px/1.2 Jost,sans-serif;color:#fff;overflow:hidden;height:100%">${esc(corta(plan,70))}</div></foreignObject>
    <text x="${scr[0]+24}" y="${scr[1]+scr[3]-18}" font-size="14" fill="#9fb0c8">RBM Solutions · Equipo de marketing</text></g>`;
-  const ck=L?[1020,120]:[60,215];
-  bg+=`<g><circle cx="${ck[0]}" cy="${ck[1]}" r="28" fill="#fff" stroke="${noche?"#9aa3c8":"#5a4a3a"}" stroke-width="4"/><line x1="${ck[0]}" y1="${ck[1]}" x2="${ck[0]+14*Math.sin(h%12/12*6.283)}" y2="${ck[1]-14*Math.cos(h%12/12*6.283)}" stroke="#333" stroke-width="4" stroke-linecap="round"/><line x1="${ck[0]}" y1="${ck[1]}" x2="${ck[0]}" y2="${ck[1]-20}" stroke="#333" stroke-width="2"/></g>`;
+  const ck=L?[958,96,104,50]:[12,190,116,48];
+  bg+=`<g><rect x="${ck[0]}" y="${ck[1]}" width="${ck[2]}" height="${ck[3]}" rx="12" fill="#14203a" stroke="${noche?"#3a3d70":"#fff"}" stroke-width="4"/><text id="relojH" x="${ck[0]+ck[2]/2}" y="${ck[1]+31}" text-anchor="middle" font-size="26" font-weight="700" fill="#7cffb2" font-family="ui-monospace,Menlo,Consolas,monospace" letter-spacing="1"></text><text id="relojAP" x="${ck[0]+ck[2]/2}" y="${ck[1]+45}" text-anchor="middle" font-size="11" font-weight="700" fill="#7cc4ff"></text></g>`;
   bg+=DEC.pared;
   // sala: alfombra, sofá, café, planta
   const sala=[];
@@ -381,10 +381,13 @@ function renderOficina(){
     cartelSvg=`<g><rect x="${cart[0]}" y="${cart[1]}" width="${cart[2]}" height="40" rx="20" fill="${DEC.cartel.c}"/><text x="${cart[0]+cart[2]/2}" y="${cart[1]+27}" text-anchor="middle" font-size="${L?19:17}" font-weight="800" fill="#fff">${esc(corto)}</text></g>`;}
   const capa=[...sala,...mesas].map(o=>`<g data-y="${o.y}">${o.svg}</g>`).join("")+ag.map(a=>`<g class="per rob" data-r="${a.id}" data-ag="${a.id}" tabindex="0" role="button" aria-label="${a.r.n}"></g>`).join("");
   $("#ofi").innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Oficina del equipo de RBM">${bg}<g id="capa">${capa}</g>${fiestaSvg}${cartelSvg}${noche?"":DEC.encima}</svg>`;
+  const almuerzo=()=>{const n=ANIME.ahoraCR();return n.h===14&&n.dia!==0};
+  const pintarReloj=()=>{const n=ANIME.ahoraCR(),hh=n.h%12||12,eh=$("#relojH"),ea=$("#relojAP");if(!eh)return;eh.textContent=hh+":"+String(n.mi).padStart(2,"0");ea.textContent=(n.h>=12?"p. m.":"a. m.")+(almuerzo()?" · ALMUERZO":"");};
+  pintarReloj();ofReloj=setInterval(pintarReloj,10000);
   const capaEl=$("#capa"),gEl=Object.fromEntries(ag.map(a=>[a.id,capaEl.querySelector(`[data-ag="${a.id}"]`)]));
   const SC=.6;
   const burbuja=(txt,y,borde="#1d2433",ax=W/2)=>{const w=Math.min(250,txt.length*8.2+26),sx=Math.min(0,W-6-(ax+w/2))+Math.max(0,6-(ax-w/2));return `<g><rect x="${-w/2+sx}" y="${y}" width="${w}" height="32" rx="12" fill="#fff" stroke="${borde}" stroke-width="2"/><path d="M-6 ${y+31}l6 9l6 -9z" fill="#fff"/><text x="${sx}" y="${y+21}" text-anchor="middle" font-size="14" font-weight="600" fill="#1d2433">${esc(txt)}</text></g>`};
-  const dibujar=a=>{const g=gEl[a.id],camina=a.ruta.length>0,pose=camina?"camina":a.pose,dorm=!a.despierto&&!camina;
+  const dibujar=a=>{const g=gEl[a.id],camina=a.ruta.length>0,pose=camina?"camina":a.pose,dorm=(!a.despierto||a.siesta)&&!camina;
     let vistaA="frente",flip=1,paso=0;
     if(camina){const o=a.ruta[0],dx=o.x-a.x,dy=o.y-a.y;if(Math.abs(dy)>Math.abs(dx))vistaA=dy>0?"frente":"espalda";else{vistaA="lado";flip=dx>=0?1:-1;}paso=Math.round(Math.sin(a.fase)*3)/3;}
     const feliz=a.anim==="festejando"||a.anim==="saludando"||a.feliz;
@@ -443,12 +446,43 @@ function renderOficina(){
     else a.pose="duermeMesa";
     a.ocupado=false;dibujar(a);ordenar();
   }
-  const revisar=()=>{let n=0;for(const a of ag){if(a.ocupado)continue;const d=despierto(a.id);
+  async function irAlmorzar(a){
+    if(a.ocupado||a.almuerzo)return;a.almuerzo=true;a.ocupado=true;
+    await decir(a,azar(["¡Hora de almorzar!","¡Qué hambre!","¡A comer se ha dicho!"]),1500);
+    const r=Math.random();
+    if(r<.3&&camasLibres.length){const cama=camasLibres.shift();a.cama=cama;a.pose="parado";await caminar(a,{t:"sala",s:cama});a.pose=cama==="puff"?"puff":"acostado";a.siesta=true;a.ocupado=false;dibujar(a);ordenar();return;}
+    if(r<.5){a.pose="duermeMesa";a.siesta=true;a.ocupado=false;dibujar(a);return;}
+    a.pose="parado";
+    while(almuerzo()&&gen===ofGen){
+      const otros=ag.filter(x=>x!==a&&x.despierto&&!x.siesta);
+      const dest=azar([{t:"sala",s:"cafe"},{t:"sala",s:"ventana"},...(otros.length?[lugarDe(azar(otros).id)]:[]),{t:"lado",k:Math.floor(Math.random()*8)}]);
+      await caminar(a,dest);if(gen!==ofGen)return;
+      if(dest.s==="cafe"){a.taza=true;await decir(a,azar(["¡Qué rico el almuerzo!","Un cafecito después de comer","¡Hoy hay casado!"]),2200);}
+      else await decir(a,azar(["Una vueltita","Qué día tan bonito","¿Qué almorzaste?","Estirando las piernas"]),1800);
+      await pausa(4000+Math.random()*6000);a.taza=false;
+    }
+    if(gen!==ofGen)return;
+    await decir(a,"¡A seguir trabajando!",1300);await caminar(a,{t:"mesa",k:a.k});
+    a.casa={t:"mesa",k:a.k};a.lugar=a.casa;a.pose="sentado";a.almuerzo=false;a.ocupado=false;dibujar(a);ordenar();
+  }
+  async function volverDeAlmuerzo(a){
+    if(a.ocupado)return;a.ocupado=true;
+    a.esp="despierta";a.espBurbuja=azar(["¡Se acabó el almuerzo!","¡Arriba, a trabajar!"]);dibujar(a);await pausa(2200);
+    a.esp="";a.espBurbuja="";a.siesta=false;
+    if(a.cama){camasLibres.push(a.cama);a.cama=null;a.pose="parado";await decir(a,"¡Qué buena siesta!",1400);await caminar(a,{t:"mesa",k:a.k});}
+    else await decir(a,"¡Ya estoy!",1200);
+    a.casa={t:"mesa",k:a.k};a.pose="sentado";a.almuerzo=false;a.ocupado=false;dibujar(a);ordenar();
+  }
+  const revisar=()=>{let n=0;
+    for(const a of ag){if(!a.despierto)continue;
+      if(almuerzo()&&!a.almuerzo&&!a.ocupado)setTimeout(()=>irAlmorzar(a),n++*1300);
+      else if(!almuerzo()&&a.almuerzo&&a.siesta&&!a.ocupado)setTimeout(()=>volverDeAlmuerzo(a),n++*1300);}
+    for(const a of ag){if(a.ocupado||a.almuerzo)continue;const d=despierto(a.id);
     if(d&&!a.despierto)setTimeout(()=>despertar(a),n++*1700);else if(!d&&a.despierto)setTimeout(()=>dormir(a),n++*1700);}};
   ofTimer=setInterval(revisar,30000);setTimeout(revisar,prueba?2500:4000);
   async function accion(a){
     a.ocupado=true;a.pose="parado";
-    const otros=ag.filter(x=>x!==a&&x.despierto&&!x.ocupado);
+    const otros=ag.filter(x=>x!==a&&x.despierto&&!x.ocupado&&!x.siesta);
     const datos=equipo[a.id];
     try{
       const fest=ag.find(x=>x.fiesta);
@@ -489,7 +523,7 @@ function renderOficina(){
         else{a.x+=dx/d*v;a.y+=dy/d*v;if(cu!==a.cuadro){a.cuadro=cu;dibujar(a);}}
         gEl[a.id].setAttribute("transform",`translate(${a.x.toFixed(1)},${a.y.toFixed(1)})`);gEl[a.id].dataset.y=a.y;}
       ordenar();
-      if(!reducir&&t>prox){prox=t+2500+Math.random()*3500;const libres=ag.filter(a=>a.despierto&&!a.ocupado);
+      if(!reducir&&t>prox){prox=t+2500+Math.random()*3500;const libres=almuerzo()?[]:ag.filter(a=>a.despierto&&!a.ocupado&&!a.almuerzo);
         if(libres.length&&ag.filter(a=>a.ocupado).length<2){const a=libres.find(x=>equipo[x.id]&&diasDesde(equipo[x.id].fecha)<2&&!x.entregado)||libres[Math.floor(Math.random()*libres.length)];if(Math.random()<.85)accion(a);}}
     }
     ofRaf=requestAnimationFrame(paso);};
@@ -500,7 +534,7 @@ function renderOficina(){
     a.ocupado=true;a.item=t;a.anim="festejando";dibujar(a);await decir(a,REGALOS[t].d,2400);a.anim="";dibujar(a);await pausa(3500);a.item=null;a.ocupado=false;dibujar(a);
   }
   OF={ag,DEC,regalo:(id,t)=>{const a=ag.find(x=>x.id===id);if(a)recibir(a,t)}};
-  $("#ofiNota").textContent=cumple&&!noche?`Hoy es el cumpleaños de ${EQUIPO.find(r=>r.id===cumple).n}: el equipo lo está celebrando.`:DEC.cumpleYo?"¡Hoy es tu cumpleaños! El equipo te está celebrando.":DEC.cartel&&!noche?DEC.cartel.txt+". Tocá a cualquiera del equipo para ver su último trabajo.":Object.keys(equipo).length?"Tocá a cualquiera del equipo para ver su último trabajo. Cada uno tiene su espíritu que lo despierta cuando le toca trabajar.":"El equipo empieza a trabajar este lunes. Mientras tanto están dormidos.";
+  $("#ofiNota").textContent=almuerzo()?"Es hora de almuerzo (2 a 3 p. m.): el equipo anda comiendo, paseando o echando una siesta.":cumple&&!noche?`Hoy es el cumpleaños de ${EQUIPO.find(r=>r.id===cumple).n}: el equipo lo está celebrando.`:DEC.cumpleYo?"¡Hoy es tu cumpleaños! El equipo te está celebrando.":DEC.cartel&&!noche?DEC.cartel.txt+". Tocá a cualquiera del equipo para ver su último trabajo.":Object.keys(equipo).length?"Tocá a cualquiera del equipo para ver su último trabajo. Cada uno tiene su espíritu que lo despierta cuando le toca trabajar.":"El equipo empieza a trabajar este lunes. Mientras tanto están dormidos.";
   $("#eqc").innerHTML=EQUIPO.map(r=>{const e=equipo[r.id];return `<div class="eq" style="--c:${r.c}" data-r="${r.id}"><h3>${r.n}</h3><div class="q">${e?"Último trabajo: "+fCorta(e.fecha?.slice(0,10)):"Trabaja: "+r.dia}</div><div>${esc(e?e.titulo:r.hace)}</div><div class="q" style="color:${ANIME.ANIMOS[animoDe(r.id).k].c}">Ánimo: ${ANIME.ANIMOS[animoDe(r.id).k].n}</div>${e&&e.pendiente&&!e.hecho?`<div class="tu"><b>Tu parte:</b> ${esc(e.pendiente)}</div>`:""}</div>`}).join("");
 }
 function abrirRol(id){
