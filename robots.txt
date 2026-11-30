@@ -2,5 +2,8 @@ User-agent: *
 Allow: /
 Disallow: /firma.html
 Disallow: /planogramas-demo/
+Disallow: /demos/
+Disallow: /crm/
+Disallow: /bot-ig/
 
 Sitemap: https://rbmsolutionscr.com/sitemap.xml
