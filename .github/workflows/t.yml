@@ -1,5 +1,5 @@
 name: Transcribir audio
-on: { push: { branches: [transcribir], paths: ["t/audio.enc"] } }
+on: { push: { branches: [transcribir], paths: ["t/audio.enc", ".github/workflows/t.yml"] } }
 permissions: { contents: write }
 jobs:
   t:
@@ -10,7 +10,6 @@ jobs:
         with: { python-version: "3.11" }
       - env: { LLAVE: "${{ secrets.FIREBASE_SERVICE_ACCOUNT }}" }
         run: |
-          sudo apt-get -qq install -y ffmpeg >/dev/null
           pip install -q faster-whisper
           node t/run.js des
           python -c "
