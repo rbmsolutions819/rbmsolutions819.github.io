@@ -981,6 +981,21 @@ div.det-foto.v7-ph{aspect-ratio:16/9;border-radius:16px}div.det-foto.v7-ph svg{m
 .va-banner{display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:0;overflow:hidden;background:#2a1c16}
 .va-banner img{width:100%;height:100%;object-fit:cover;border-radius:0}
 .va-avatar{background:#ecdcd0;object-fit:cover}
+
+/* ===== Tarjeta de sellos Hair Labs: cereza sobre vino ===== */
+.tsel{background:radial-gradient(circle at 12% 0,rgba(229,138,165,.28),transparent 45%),radial-gradient(circle,rgba(229,138,165,.10) 1.2px,transparent 1.5px) 0 0/16px 16px,linear-gradient(160deg,#3a1322,#22090f)!important;color:#fbe3ec!important;border-radius:26px!important;box-shadow:0 0 0 1.5px rgba(229,138,165,.55),0 28px 60px -28px rgba(42,15,24,.95)!important;position:relative;overflow:hidden}
+.tsel::after{content:"HAIR LABS CLUB";position:absolute;right:-34px;top:20px;transform:rotate(35deg);background:#e58aa5;color:#2a0f18;font:600 9.5px/1 var(--sans,system-ui);letter-spacing:.22em;padding:6px 40px}
+.tsel-top img{box-shadow:0 0 0 2px #e58aa5}
+.tsel-top small{color:#e58aa5!important}
+.tsel-top b{color:#fff!important}
+.ts{border:1.5px dashed rgba(229,138,165,.6)!important;background:rgba(255,255,255,.04)!important;color:#e58aa5!important}
+.ts em{color:#e8b4c4!important}
+.ts.on{border:0!important;background:radial-gradient(circle at 35% 30%,#fff,#fbe3ec)!important;color:#c8325a!important;box-shadow:0 0 0 3px rgba(229,138,165,.3),0 8px 16px -8px #000!important}
+.ts.on svg{width:72%!important;height:72%!important}
+.ts.premio{border:0!important;background:linear-gradient(145deg,#e58aa5,#b0365c)!important}.ts.premio em{color:#fff!important}
+.tsel-pie{color:#e8b4c4!important}
+.tsel-deco{transform:rotate(2.5deg)!important}
+.sel-ic{background:#fbe3ec!important;color:#c8325a!important}
 </style>
 </head>
 <body>
@@ -1061,7 +1076,7 @@ div.det-foto.v7-ph{aspect-ratio:16/9;border-radius:16px}div.det-foto.v7-ph svg{m
       </button>
       <button class="v7-card" data-abrir="p-sellos">
         <span class="v7-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><circle cx="8" cy="12" r="1.8"/><circle cx="13" cy="12" r="1.8"/><circle cx="18" cy="12" r="1.8"/></svg></span>
-        <span class="v7-ct"><b>Mi tarjeta de cliente frecuente</b><small>Premio a los 5 y a los 10 sellos</small></span><i>›</i>
+        <span class="v7-ct"><b>Mi tarjeta de cliente frecuente</b><small>Opcional · premio a los 5 y a los 10 sellos</small></span><i>›</i>
       </button>
       <button class="v7-card" data-ir="#academy">
         <span class="v7-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 9l10-5 10 5-10 5L2 9Z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/></svg></span>
@@ -1099,7 +1114,7 @@ div.det-foto.v7-ph{aspect-ratio:16/9;border-radius:16px}div.det-foto.v7-ph svg{m
     </section>
 
     <section id="fidelidad" class="v7-fid">
-      <h2 class="v7-h">Cliente frecuente</h2>
+      <h2 class="v7-h">Cliente frecuente<span style="display:inline-block;margin-left:8px;padding:2px 9px;border-radius:999px;font:500 10.5px/1.5 var(--sans,system-ui);letter-spacing:.12em;text-transform:uppercase;vertical-align:middle;background:rgba(229,138,165,.18);color:inherit;border:1px solid currentColor;opacity:.85">Opcional</span></h2>
       <div class="v7-fid-in">
         <p>Por cada cita atendida recibe un sello.</p>
         <div class="v7-niv"><span>5</span><div><b>A los 5 sellos</b><small>₡2.000 de descuento</small></div></div>
@@ -1231,7 +1246,7 @@ div.det-foto.v7-ph{aspect-ratio:16/9;border-radius:16px}div.det-foto.v7-ph svg{m
 
 <!-- Tarjeta de sellos -->
 <section class="panel" id="p-sellos" aria-label="Cliente frecuente">
-  <div class="cab"><button data-atras aria-label="Volver">‹</button><h3>Cliente frecuente</h3></div>
+  <div class="cab"><button data-atras aria-label="Volver">‹</button><h3>Cliente frecuente (opcional)</h3></div>
   <div class="cuerpo"><div class="in" id="sellos"></div></div>
 </section>
 
@@ -2629,7 +2644,7 @@ const Sellos = (() => {
 })();
 const telFmt = t => String(t).replace(/(\d{4})(\d{4})/, "$1 $2");
 const fechaHist = ms => { const f = new Date(ms - 6 * 3600e3); return `${f.getUTCDate()} ${MES_C[f.getUTCMonth()]} ${f.getUTCFullYear()}`; };
-const MARIPOSA = '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 9v16"/><path d="M16 14c-2-6-8-9-11-7s-1 9 5 9c-4 1-6 5-3 7s6-2 9-7"/><path d="M16 14c2-6 8-9 11-7s1 9-5 9c4 1 6 5 3 7s-6-2-9-7"/><path d="M15 8.5 13 5M17 8.5 19 5"/></svg>';
+const MARIPOSA = '<svg viewBox="0 0 32 32" fill="none" stroke-linecap="round"><path d="M10.5 18c1-5 4-9.5 9.5-12.5" stroke="#6a9e58" stroke-width="1.7"/><path d="M21 18.5c-.3-5-.6-9 -1-13" stroke="#6a9e58" stroke-width="1.7"/><path d="M20 5.5c2.6-2 6.4-1.6 7.6.6-2.8 1.2-5.6 1.2-7.6-.6z" fill="#6a9e58"/><circle cx="10.5" cy="22.5" r="5.2" fill="currentColor"/><circle cx="21.2" cy="23" r="5.2" fill="currentColor"/><circle cx="8.8" cy="20.6" r="1.3" fill="#fff" opacity=".7"/><circle cx="19.5" cy="21.1" r="1.3" fill="#fff" opacity=".7"/></svg>';
 function tarjetaHTML(c){
   const n = c.sellos, p5 = premio5Listo(c), p10 = premio10Listo(c);
   const casilla = i => { const k = i + 1, pr = k === MEDIO_SELLOS || k === META_SELLOS;
