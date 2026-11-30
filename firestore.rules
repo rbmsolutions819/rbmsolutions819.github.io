@@ -660,5 +660,18 @@ service cloud.firestore {
     }
 
     match /{path=**} { allow read, write: if false; }
+  
+    // ===== RBM CRM (rbmsolutionscr.com/crm): solo el administrador =====
+    match /crm_prospectos/{id} { allow read, write: if esAdmin(); }
+    match /crm_equipo/{id} { allow read, write: if esAdmin(); }
+    match /crm_config/{id} { allow read, write: if esAdmin(); }
+    // Buzón: las tareas del equipo dejan reportes o prospectos nuevos; solo el administrador los lee y los borra.
+    match /crm_buzon/{id} {
+      allow read, delete: if esAdmin();
+      allow create: if request.resource.data.keys().hasOnly(['tipo','datos','creado'])
+        && request.resource.data.tipo in ['reporte', 'prospecto']
+        && request.resource.data.datos is map && request.resource.data.datos.size() <= 12
+        && request.resource.data.creado == request.time;
+    }
   }
 }
