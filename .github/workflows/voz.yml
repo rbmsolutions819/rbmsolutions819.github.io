@@ -22,7 +22,7 @@ jobs:
             curl -sfL -o modelos/$n.onnx.json "https://huggingface.co/rhasspy/piper-voices/resolve/main/$v.onnx.json"
             curl -sfL -o voz/out/$n-MODEL_CARD.txt "https://huggingface.co/rhasspy/piper-voices/resolve/main/$d/MODEL_CARD" || true
             mkdir -p voz/out/$n
-            while IFS='|' read -r id txt; do [ -z "$id" ] && continue; echo "$txt" | piper -m modelos/$n.onnx -f voz/out/$n/$id.wav --length_scale 1.0 || echo "falló $n $id"; done < voz/guion.txt
+            while IFS='|' read -r id txt; do [ -z "$id" ] && continue; echo "$txt" | piper -m modelos/$n.onnx -f voz/out/$n/$id.wav --length_scale 0.93 || echo "falló $n $id"; done < voz/guion.txt
           done
           ls -R voz/out | head -60
       - name: Guardar
