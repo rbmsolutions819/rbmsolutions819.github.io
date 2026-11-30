@@ -551,7 +551,10 @@ async function aplicarBuzon(x){const v=x.datos||{},ahora=new Date().toISOString(
     if(ex){await db.collection("prospectos").doc(ex.id).set({...sinId(ex),historial:[...(ex.historial||[]),{f:hoy,t:"Escribió: "+msg}],estado:["nuevo","demo"].includes(ex.estado)?"conversa":ex.estado,proximo:hoy,accion:String(v.accion||"Responder").slice(0,120),actualizado:ahora});return}
     let id=slug(ig);if(lista.some(p=>p.id===id))id+="-"+Date.now().toString(36);
     await db.collection("prospectos").doc(id).set({negocio:String(v.negocio||((v.contacto||ig)+" (negocio por confirmar)")).slice(0,80),contacto:String(v.contacto||"").slice(0,60),rubro:String(v.rubro||"").slice(0,60),ig,tel:"",estado:"conversa",demos:[],plan:"",monto:"",proximo:hoy,accion:String(v.accion||"Responder precio y ofrecer muestra gratis").slice(0,120),notas:msg,origen:v.origen==="Anuncio"?"Anuncio":"Instagram",creado:hoy,actualizado:ahora,historial:[{f:hoy,t:"Escribió: "+msg}]})}}
-window.CRM={prospectos:()=>JSON.parse(JSON.stringify(lista)),equipo:()=>JSON.parse(JSON.stringify(equipo))};
+// Para las tareas del equipo (desde el navegador de la app de Claude): leer el CRM (con sesión iniciada) y dejar cosas en el buzón (sin sesión).
+let fbListo;const fbPromesa=new Promise(r=>fbListo=r);
+window.CRM={sesion:()=>!!db,prospectos:()=>JSON.parse(JSON.stringify(lista)),equipo:()=>JSON.parse(JSON.stringify(equipo)),
+  buzon:async(tipo,datos)=>{await fbPromesa;const {F,fs}=FBX;const r=await F.addDoc(F.collection(fs,"crm_buzon"),{tipo,datos,creado:F.serverTimestamp()});return r?.id||"ok"}};
 function iniciar(){const {F,fs}=FBX;db=crearDb();quitar.forEach(f=>f());quitar=[];
   const timer=setTimeout(()=>{$("#estado").textContent="No se pudieron cargar los datos todavía. Revisá tu conexión."},10000);
   quitar.push(db.collection("prospectos").onSnapshot(s=>{clearTimeout(timer);lista=s.docs.map(d=>({id:d.id,...d.data()}));$("#estado").textContent="Tu lista de negocios, demos y seguimientos";render();if(vista==="oficina"&&document.body.classList.contains("tv"))pintarTvBar();
@@ -576,8 +579,8 @@ $("#lgForm").addEventListener("submit",async e=>{e.preventDefault();const c=$("#
 $("#lgOlvido").addEventListener("click",async()=>{try{await FBX.A.sendPasswordResetEmail(FBX.auth,ADMIN);$("#lgErr").textContent="Te mandamos un correo para cambiar la contraseña."}catch{$("#lgErr").textContent="No se pudo enviar el correo."}});
 (async()=>{const base="https://www.gstatic.com/firebasejs/10.12.2/";
   try{const [{initializeApp},F,A]=await Promise.all([import(base+"firebase-app.js"),import(base+"firebase-firestore.js"),import(base+"firebase-auth.js")]);
-    const app=initializeApp(FB);FBX={F,A,fs:F.getFirestore(app),auth:A.getAuth(app)};
-    A.onAuthStateChanged(FBX.auth,u=>{if(u&&u.email===ADMIN){$("#login").hidden=true;iniciar()}else{quitar.forEach(f=>f());quitar=[];listaLista=false;lista=[];render();$("#login").hidden=false;setTimeout(()=>$("#lgClave").focus(),100)}});
+    const app=initializeApp(FB);FBX={F,A,fs:F.getFirestore(app),auth:A.getAuth(app)};fbListo();
+    A.onAuthStateChanged(FBX.auth,u=>{if(u&&u.email===ADMIN){$("#login").hidden=true;iniciar()}else{db=null;quitar.forEach(f=>f());quitar=[];listaLista=false;lista=[];render();$("#login").hidden=false;setTimeout(()=>$("#lgClave").focus(),100)}});
   }catch(ex){console.warn(ex);$("#estado").textContent="No se pudo conectar. Revisá tu internet."}})();
 if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }
