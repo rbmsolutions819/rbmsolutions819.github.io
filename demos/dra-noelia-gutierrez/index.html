@@ -890,7 +890,7 @@ html{overflow-x:hidden}
 
   <section class="claro" id="nosotros">
     <div class="wrap bienv">
-      <div class="foto revela"><img src="img/foto.jpg" alt="Foto del estudio"></div>
+      <div class="foto revela"><img src="img/foto.jpg" alt="Dra. Noelia Gutiérrez" style="object-position:center 30%"></div>
       <div class="texto revela">
         <div class="flor"><svg><use href="#loto"/></svg></div>
         <div class="titulo" style="margin-bottom:18px"><h2>Tu sonrisa en buenas manos</h2></div>
@@ -1120,7 +1120,7 @@ const SERVICIOS = [
 const LUGARES = {
   estudio: { nombre:"Dra. Noelia Gutiérrez", corto:"Consultorio", dir:"Santa Cruz, Guanacaste, detrás de la iglesia católica." }
 };
-const waze = l => "#";
+const waze = l => "https://waze.com/ul/hd1g4k7wvq";
 const DURACIONES = [30, 60, 90];
 // Horario: 0 = domingo ... 6 = sábado. Horas en formato 24 h. turnos:[] = cerrado.
 const HORARIO = [
@@ -2508,7 +2508,7 @@ function miniVideo(x){
 let itemsGal = [];
 function pintarGaleria(){
   const l = Reservas.galeria();
-  itemsGal = l && l.length ? l : FOTOS.map(f => ({ tipo:"foto", data:f }));
+  itemsGal = l && l.length ? l : ["img/foto.jpg", "img/consultorio.jpg", ...FOTOS].map(f => ({ tipo:"foto", data:f }));
   $("#gal").innerHTML = itemsGal.map((x, i) => x.tipo === "foto"
     ? `<button data-i="${i}" class="${i === 0 ? "ancha" : ""}" aria-label="Ver foto ${i + 1}"><img src="${x.data}" alt="" loading="lazy"></button>`
     : `<button data-i="${i}" class="vid${i === 0 ? " ancha" : ""}" aria-label="Ver video ${esc(x.titulo || "")}">${miniVideo(x)}</button>`).join("");

@@ -890,7 +890,7 @@ html{overflow-x:hidden}
 
   <section class="claro" id="nosotros">
     <div class="wrap bienv">
-      <div class="foto revela"><img src="img/foto.jpg" alt="Foto del estudio"></div>
+      <div class="foto revela"><img src="img/foto.jpg" alt="Entrenamiento en Active Fitness Studio"></div>
       <div class="texto revela">
         <div class="flor"><svg><use href="#loto"/></svg></div>
         <div class="titulo" style="margin-bottom:18px"><h2>Más que máquinas</h2></div>
@@ -2507,7 +2507,7 @@ function miniVideo(x){
 let itemsGal = [];
 function pintarGaleria(){
   const l = Reservas.galeria();
-  itemsGal = l && l.length ? l : FOTOS.map(f => ({ tipo:"foto", data:f }));
+  itemsGal = l && l.length ? l : ["img/servicio-4.jpg","img/servicio-2.jpg","img/servicio-1.jpg","img/servicio-3.jpg","img/servicio-5.jpg"].map(f => ({ tipo:"foto", data:f }));
   $("#gal").innerHTML = itemsGal.map((x, i) => x.tipo === "foto"
     ? `<button data-i="${i}" class="${i === 0 ? "ancha" : ""}" aria-label="Ver foto ${i + 1}"><img src="${x.data}" alt="" loading="lazy"></button>`
     : `<button data-i="${i}" class="vid${i === 0 ? " ancha" : ""}" aria-label="Ver video ${esc(x.titulo || "")}">${miniVideo(x)}</button>`).join("");
