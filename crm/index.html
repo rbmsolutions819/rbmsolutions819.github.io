@@ -77,8 +77,15 @@ label{font-size:14px;color:var(--soft);display:grid;gap:4px}
 .msg{background:var(--panel);border-radius:14px;padding:12px;font-size:15px;white-space:pre-wrap}
 .pie{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;position:sticky;bottom:0;background:var(--bg);padding:12px 20px;border-top:1px solid var(--line)}
 .aviso{font-size:14px;color:var(--soft)}
+.pagSub{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.pagSub button{font:inherit;font-weight:600;border:1px solid var(--line);background:transparent;color:var(--soft);border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer}.pagSub button[aria-pressed=true]{background:var(--azul);border-color:var(--azul);color:#fff}
+.pags{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.pag{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--bg);border-top:5px solid var(--c);display:grid;gap:10px;align-content:start}
+.pag h3{margin:0;font-size:20px;font-weight:600;line-height:1.2}.pag .para{font-size:15px}.pag .para b{font-weight:600}.pag .q{font-size:14px;color:var(--soft)}
+.pag .vers{display:flex;flex-wrap:wrap;gap:6px}.pag .vers a{font-size:14px;font-weight:600;color:var(--cel);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.pag .acc{display:flex;flex-wrap:wrap;gap:6px;border-top:1px solid var(--line);padding-top:10px}.pag .ok{background:var(--verde);color:#fff}
 .tabs{display:flex;gap:6px;margin-top:16px;border-bottom:1px solid var(--line)}
-.tab{font:inherit;font-weight:600;font-size:17px;background:none;border:0;color:var(--soft);padding:10px 14px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
+@media (max-width:560px){.tabs{flex-wrap:wrap;row-gap:0}.tab{font-size:16px;padding:10px 10px}.tabs .salir{margin-bottom:8px}}
+.tab{white-space:nowrap;font:inherit;font-weight:600;font-size:17px;background:none;border:0;color:var(--soft);padding:10px 14px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
 .tab[aria-selected=true]{color:var(--ink);border-color:var(--azul)}
 .ofi{border-radius:22px;overflow:hidden;background:#e9dfd1;box-shadow:0 1px 0 rgb(255 255 255 / .04) inset;--wall:light-dark(#dfe8f7,#111a2c);--piso:light-dark(#c4d0e6,#0b1220);--mad:light-dark(#b98a5e,#7a5a3e);--mad2:light-dark(#a0744c,#5e4430)}
 .ofi svg{display:block;width:100%;height:auto}
@@ -146,7 +153,7 @@ label{font-size:14px;color:var(--soft);display:grid;gap:4px}
 @keyframes llama{to{transform:scaleY(1.25)}}
 @media(prefers-reduced-motion:reduce){.esp-orb,.esp-flota,.sacude,.luz,.late,.sube,.ondea,.vuela,.balancea,.llama,.ojo,.mira .cabeza,.festejando,.saludando .brazo,.vapor path,.confeti rect,.globo,.caminando,.caminando .p1,.caminando .p2,.tecleando .brazo,.zzz text,.pulso{animation:none}}
 body.tv{overflow:hidden;background:#000}
-body.tv .band:not(#vOficina),body.tv .tabs,body.tv #vProspectos,body.tv #eqc,body.tv #ofiNota,body.tv #tvBtn{display:none!important}
+body.tv .band:not(#vOficina),body.tv .tabs,body.tv #vProspectos,body.tv #vPaginas,body.tv #eqc,body.tv #ofiNota,body.tv #tvBtn{display:none!important}
 body.tv #vOficina{position:fixed;inset:0;padding:0;max-width:none;display:grid;grid-template-rows:minmax(0,1fr) auto;background:#000}
 body.tv .ofi{border-radius:0;height:100%;display:flex;align-items:center;justify-content:center;background:#000}
 body.tv .ofi svg{width:100%;height:100%;max-height:100%}
@@ -191,7 +198,7 @@ html,body{min-height:100%}
     <div><h1>RBM CRM</h1><div class="aviso" id="estado">Cargando…</div></div>
     <div class="cifras" id="cifras"></div>
   </div>
-  <div class="tabs" role="tablist"><button class="tab" role="tab" data-v="oficina">La oficina</button><button class="tab" role="tab" data-v="prospectos">Prospectos</button><button class="salir" id="avisosBtn" type="button" title="Recibir avisos en este dispositivo">🔔 Activar avisos</button><button class="salir" id="salirBtn" type="button" style="margin-left:8px">Salir</button></div>
+  <div class="tabs" role="tablist"><button class="tab" role="tab" data-v="oficina">La oficina</button><button class="tab" role="tab" data-v="prospectos">Prospectos</button><button class="tab" role="tab" data-v="paginas" id="tabPag">Páginas</button><button class="salir" id="avisosBtn" type="button" title="Recibir avisos en este dispositivo">🔔 Activar avisos</button><button class="salir" id="salirBtn" type="button" style="margin-left:8px">Salir</button></div>
 </div>
 <div class="band" id="vOficina">
   <div style="display:flex;justify-content:flex-end;margin-bottom:10px"><button class="btn l s" id="tvBtn" type="button">Modo TV</button></div>
@@ -214,6 +221,11 @@ html,body{min-height:100%}
   <aside class="hoy"><h2>Para hoy</h2><ul id="hoy"></ul></aside>
   <section><h2 id="titLista">Todos</h2><div class="cards" id="cards"></div></section>
 </div>
+</div>
+<div class="band" id="vPaginas" hidden style="padding-top:8px">
+  <div class="pagSub" id="pagSub"></div>
+  <p class="aviso" id="pagNota" style="margin:-4px 0 12px"></p>
+  <div class="pags" id="pags"></div>
 </div>
 <dialog id="dlgE"><form method="dialog" id="formE"></form></dialog>
 
@@ -553,7 +565,7 @@ $("#formE").addEventListener("click",async ev=>{const b=ev.target.closest("butto
   if(b.dataset.regalo){const id=b.dataset.rol,t=b.dataset.regalo;$("#dlgE").close();OF?.regalo?.(id,t);
     try{const l=[{t,f:new Date().toISOString()},...(animo[id]||[])].slice(0,12);animo={...animo,[id]:l};await db.doc("config/animo").set(animo);}catch{}return;}
   if(b.dataset.listo){const id=b.dataset.listo;try{hechos={...hechos,[id]:equipo[id]?.fecha||""};await db.doc("config/hechos").set(hechos);mezclarEquipo();b.textContent="Hecho";b.disabled=true}catch{b.textContent="No se pudo guardar"}}});
-function verVista(v){vista=v;try{localStorage.setItem("rbm_vista",v)}catch{}document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.v===v));$("#vOficina").hidden=v!=="oficina";$("#vProspectos").hidden=v!=="prospectos";if(v==="oficina")renderOficina()}
+function verVista(v){vista=v;try{localStorage.setItem("rbm_vista",v)}catch{}document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.v===v));$("#vOficina").hidden=v!=="oficina";$("#vProspectos").hidden=v!=="prospectos";$("#vPaginas").hidden=v!=="paginas";if(v==="oficina")renderOficina();if(v==="paginas")renderPaginas()}
 let tvIdx=0,tvTimer=0;
 function pintarTvBar(){const hoy=hoyISO();const conRep=EQUIPO.filter(r=>equipo[r.id]).sort((a,b)=>String(equipo[b.id].fecha).localeCompare(String(equipo[a.id].fecha)));
   const nota=conRep.length?(()=>{const r=conRep[tvIdx++%conRep.length];return r.n+": "+(equipo[r.id].titulo||"")})():"El equipo empieza a trabajar el lunes";
@@ -591,8 +603,52 @@ function render(){
   $("#titLista").textContent=qq?"Resultados":filtro==="activos"?"En proceso":filtro==="todos"?"Todos":ET[filtro].n;
   $("#cards").innerHTML=ver.length?ver.map(p=>{const e=ET[p.estado]||ETAPAS[0];return `<div class="card" style="--c:${e.c}" data-id="${esc(p.id)}"><h3>${esc(p.negocio)}</h3><div class="q">${esc([p.contacto,p.rubro].filter(Boolean).join(" · "))}</div><div><span class="tag">${e.n}</span> ${p.monto?`<span class="tag">${col(p.monto)}/mes</span>`:""}</div>${p.proximo&&activos(p)?`<div class="p ${p.proximo<hoy?"tarde":""}">${fCorta(p.proximo)}: ${esc(p.accion||"Dar seguimiento")}</div>`:""}</div>`}).join(""):`<div class="vacio">${lista.length?"No hay nada aquí.":"Todavía no hay prospectos. Tocá “Nuevo prospecto” o <button class=\"btn s\" id=\"impBtn\" type=\"button\">Importar respaldo</button>"}</div>`;
   $("#filtros")?.remove();
+  renderPaginas();
 }
 function rellenar(t,p){const d=(p.demos||[]).filter(urlOk);return t.replaceAll("{contacto}",p.contacto||"").replaceAll("{negocio}",p.negocio||"").replaceAll("{demos}",d.join("\n")).replaceAll("{demo}",d[0]||"").replace(/Hola !/,"Hola!").replace(/Hola ,/,"Hola,")}
+// ===== Páginas: las propuestas armadas, para quién son, y cuáles ya se enviaron =====
+let pagVer="por";
+function paginasDe(p){const out=[];const add=u=>{if(urlOk(u)&&!out.includes(u))out.push(u)};(p.demos||[]).forEach(add);
+  const txt=String(p.notas||"")+" "+(p.historial||[]).map(h=>h.t).join(" ");
+  for(const u of out.slice()){const m=u.match(/^(https:\/\/[^\s]+\/demos\/)([\w-]+?)\/?$/);if(!m)continue;const base=m[2].replace(/-\d$/,"");
+    for(let n=2;n<=6;n++)if(txt.includes("/"+base+"-"+n+"/"))add(m[1]+base+"-"+n+"/")}
+  return out}
+const pagEnviada=p=>!!p.pagEnviada||p.estado!=="nuevo";
+const tienePag=p=>paginasDe(p).length>0;
+function saludo(){const h=new Date().getHours();return h<12?"Buenos días":h<18?"Buenas tardes":"Buenas noches"}
+function mensajePag(p){const v=paginasDe(p),N=["1⃣","2⃣","3⃣","4⃣","5⃣","6⃣"];
+  const lin=v.length>1?v.map((u,i)=>N[i]+" "+u).join("\n"):v[0]||"";
+  return `¡Hola${p.contacto?" "+p.contacto.split(/[ (]/)[0]:""}! ${saludo()} 😊\nLe saluda Ricardo, de RBM Solutions.\nLe preparé una propuesta de página para ${p.negocio}, con sus servicios para que sus clientas agenden solas su cita en línea:\n${lin}\nEs sin compromiso. ${v.length>1?"¿Cuál le gusta más?":"¿Qué le parece?"}`}
+function lugarDe(p){const t=String(p.notas||"").split(" · ")[0];return t.length<50&&/,/.test(t)?t:""}
+function renderPaginas(){
+  const con=lista.filter(tienePag),por=con.filter(p=>!pagEnviada(p)),env=con.filter(pagEnviada);
+  $("#tabPag").textContent=por.length?`Páginas (${por.length})`:"Páginas";
+  if(!$("#vPaginas")||$("#vPaginas").hidden)return;
+  $("#pagSub").innerHTML=`<button type="button" data-pv="por" aria-pressed="${pagVer==="por"}">Por enviar · ${por.length}</button><button type="button" data-pv="env" aria-pressed="${pagVer==="env"}">Páginas enviadas · ${env.length}</button>`;
+  $("#pagNota").textContent=pagVer==="por"?"Propuestas armadas que todavía no le mandaste a nadie. Cuando la mandés, tocá “Pasar a enviadas”.":"Las que ya mandaste. Siguen en Prospectos para darles seguimiento.";
+  const ver=(pagVer==="por"?por:env).sort((a,b)=>pagVer==="por"?String(b.creado||"").localeCompare(String(a.creado||"")):String(b.pagEnviada||b.actualizado||"").localeCompare(String(a.pagEnviada||a.actualizado||"")));
+  $("#pags").innerHTML=ver.length?ver.map(p=>{const e=ET[p.estado]||ETAPAS[0],v=paginasDe(p),n=waNum(p.tel),lug=lugarDe(p);
+    return `<article class="pag" style="--c:${e.c}" data-pid="${esc(p.id)}">
+      <h3>${esc(p.negocio)}</h3>
+      <div class="para">Para: <b>${esc(p.contacto||"(sin nombre todavía)")}</b>${p.rubro?` · ${esc(p.rubro)}`:""}</div>
+      <div class="q">${[lug&&esc(lug),p.tel&&("WhatsApp "+esc(p.tel)),p.ig&&("@"+esc(p.ig))].filter(Boolean).join(" · ")||"Sin contacto todavía"}</div>
+      <div class="vers">${v.map((u,i)=>`<a href="${esc(u)}" target="_blank" rel="noopener">${v.length>1?"Versión "+(i+1):"Ver página"}</a>`).join("")}</div>
+      <div class="q">${pagEnviada(p)?`${p.pagEnviada?"Enviada el "+fCorta(p.pagEnviada):"Ya enviada"} · ${e.n}`:`Armada ${p.creado?"el "+fCorta(p.creado):""}`}</div>
+      <div class="acc">${pagVer==="por"?`${n?`<a class="btn s" target="_blank" rel="noopener" href="https://wa.me/${n}?text=${encodeURIComponent(mensajePag(p))}">Mandar por WhatsApp</a>`:p.ig?`<a class="btn s" target="_blank" rel="noopener" href="https://ig.me/m/${encodeURIComponent(p.ig)}">Abrir chat de Instagram</a>`:""}<button type="button" class="btn l s" data-pc="${esc(p.id)}">Copiar mensaje</button><button type="button" class="btn s ok" data-penv="${esc(p.id)}">✓ Pasar a enviadas</button>`
+        :`<button type="button" class="btn l s" data-pdev="${esc(p.id)}">Devolver a por enviar</button>`}<button type="button" class="btn l s" data-pficha="${esc(p.id)}">Ver ficha</button></div>
+    </article>`}).join(""):`<div class="vacio">${pagVer==="por"?"No hay páginas por enviar. Cuando el buscador arme propuestas nuevas, aparecen aquí.":"Todavía no has pasado ninguna página a enviadas."}</div>`;
+}
+async function marcarPag(id,enviar){const p=lista.find(x=>x.id===id);if(!p)return;const hoy=hoyISO();const {id:_,...r}=p;
+  const nuevo=enviar?{...r,pagEnviada:hoy,estado:p.estado==="nuevo"?"demo":p.estado,proximo:p.estado==="nuevo"?masDias(3):p.proximo,accion:p.estado==="nuevo"?"Preguntar si vio la muestra":p.accion,historial:[...(p.historial||[]),{f:hoy,t:"Páginas enviadas"}]}
+    :{...r,pagEnviada:"",estado:p.estado==="demo"?"nuevo":p.estado,proximo:hoy,accion:"Mandarle las páginas",historial:[...(p.historial||[]),{f:hoy,t:"Páginas devueltas a por enviar"}]};
+  nuevo.actualizado=new Date().toISOString();
+  try{await db.collection("prospectos").doc(id).set(nuevo)}catch{alertar("No se pudo guardar. Revisá tu internet e intentá de nuevo.")}}
+$("#vPaginas").addEventListener("click",async ev=>{const b=ev.target.closest("button");if(!b)return;
+  if(b.dataset.pv){pagVer=b.dataset.pv;renderPaginas()}
+  else if(b.dataset.penv){b.disabled=true;b.textContent="Guardando…";await marcarPag(b.dataset.penv,true)}
+  else if(b.dataset.pdev){b.disabled=true;await marcarPag(b.dataset.pdev,false)}
+  else if(b.dataset.pficha){const p=lista.find(x=>x.id===b.dataset.pficha);if(p)abrir(p)}
+  else if(b.dataset.pc){const p=lista.find(x=>x.id===b.dataset.pc);try{await navigator.clipboard.writeText(mensajePag(p));b.textContent="Copiado ✓"}catch{b.textContent="No se pudo copiar"}}});
 function abrir(p){
   abierto=p?structuredClone(p):{negocio:"",contacto:"",rubro:"",ig:"",tel:"",estado:"nuevo",demos:[],plan:"",monto:"",proximo:masDias(0),accion:"Enviar primer mensaje",notas:"",historial:[],origen:"Instagram"};
   const a=abierto,nuevo=!a.id;
@@ -678,7 +734,7 @@ async function aplicarBuzon(x){const v=x.datos||{},ahora=new Date().toISOString(
     if(ex){if(nuevo)return;await db.collection("prospectos").doc(ex.id).set({...sinId(ex),historial:[...(ex.historial||[]),{f:hoy,t:"Escribió: "+msg}],estado:["nuevo","demo"].includes(ex.estado)?"conversa":ex.estado,proximo:hoy,accion:String(v.accion||"Responder").slice(0,120),actualizado:ahora});return}
     let id=slug(ig||neg);if(lista.some(p=>p.id===id))id+="-"+Date.now().toString(36);
     const nota=String(v.nota||"").slice(0,600);
-    await db.collection("prospectos").doc(id).set({negocio:String(neg||((v.contacto||ig)+" (negocio por confirmar)")).slice(0,80),contacto:String(v.contacto||"").slice(0,60),rubro:String(v.rubro||"").slice(0,60),ig,tel:String(v.tel||"").slice(0,20),estado:nuevo?"nuevo":"conversa",demos:urlOk(v.demo)?[String(v.demo)]:[],plan:"",monto:"",proximo:hoy,accion:String(v.accion||(nuevo?"Mandarle su muestra con la plantilla Primer mensaje":"Responder precio y ofrecer muestra gratis")).slice(0,120),notas:nuevo?nota:msg,origen:nuevo?"Otro":v.origen==="Anuncio"?"Anuncio":"Instagram",creado:hoy,actualizado:ahora,historial:[{f:hoy,t:nuevo?"Encontrado por el buscador de clientes: "+nota.slice(0,200):"Escribió: "+msg}]})}}
+    await db.collection("prospectos").doc(id).set({negocio:String(neg||((v.contacto||ig)+" (negocio por confirmar)")).slice(0,80),contacto:String(v.contacto||"").slice(0,60),rubro:String(v.rubro||"").slice(0,60),ig,tel:String(v.tel||"").slice(0,20),estado:nuevo?"nuevo":"conversa",demos:urlOk(v.demo)?paginasDe({demos:[String(v.demo)],notas:nota}):[],plan:"",monto:"",proximo:hoy,accion:String(v.accion||(nuevo?"Mandarle su muestra con la plantilla Primer mensaje":"Responder precio y ofrecer muestra gratis")).slice(0,120),notas:nuevo?nota:msg,origen:nuevo?"Otro":v.origen==="Anuncio"?"Anuncio":"Instagram",creado:hoy,actualizado:ahora,historial:[{f:hoy,t:nuevo?"Encontrado por el buscador de clientes: "+nota.slice(0,200):"Escribió: "+msg}]})}}
 // Para las tareas del equipo (desde el navegador de la app de Claude): leer el CRM (con sesión iniciada) y dejar cosas en el buzón (sin sesión).
 let fbListo;const fbPromesa=new Promise(r=>fbListo=r);
 window.CRM={sesion:()=>!!db,prospectos:()=>JSON.parse(JSON.stringify(lista)),equipo:()=>JSON.parse(JSON.stringify(equipo)),
