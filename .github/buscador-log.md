@@ -2,3 +2,8 @@
 
 2026-11-30 tarde · Guanacaste · clínica dental · demos/dra-noelia-gutierrez · ig:dranoeliagutierrez · orden:- · fotos: sí
 2026-11-30 tarde · San José · entrenador personal · demos/active-fitness-studio · ig:active_fitness_studio · orden:- · fotos: sí
+2026-12-01 · Alajuela · spa · demos/adara-estetica-spa · ig:- · orden:1 · fotos: sin IG
+2026-12-01 · Cartago · salón de belleza · demos/amy-salon-estetica · ig:- · orden:2 · fotos: sin IG
+2026-12-01 · Heredia · uñas · demos/noah-salon · ig:- · orden:3 · fotos: sin IG
+2026-12-01 · Guanacaste · veterinaria · demos/animal-care-liberia · ig:- · orden:4 · fotos: sin IG
+2026-12-01 · Puntarenas · pestañas y cejas · demos/sher-nunez-lash-brow · ig:- · orden:5 · fotos: sin IG
