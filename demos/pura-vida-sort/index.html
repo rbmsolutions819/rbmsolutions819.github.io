@@ -834,6 +834,7 @@ const STAR=f=>`<svg viewBox="0 0 24 24"><polygon points="12,2 15.1,8.3 22,9.3 17
 const LOCK='<svg class="lk" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>';
 const SON='<svg viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 010 7M19 5a10 10 0 010 14"/></svg>',SOFF='<svg viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>';
 const $=id=>document.getElementById(id),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hardNum=g=>Math.floor(g/PER)*3+[2,5,8].indexOf(g%PER)+1,hidCount=g=>{if(!isHard(g))return 0;const n=hardNum(g),cap=LV.C[g];return n<=50?Math.max(0,cap-3):n<80?4:5};
 const TNAME=['','Difícil','Muy difícil','Súper difícil','Súper mega ultra difícil'],tierOf=g=>LV.T[g]||0,isHard=g=>[2,5,8].includes(g%PER),place=g=>COUNTRIES[Math.floor(g/PER)][2][g%PER],ctry=g=>COUNTRIES[Math.floor(g/PER)];
 let S={u:1,s:'0'.repeat(N),c:50,own:['i-fortin'],sk:'i-fortin',m:1,cb:0,inv:{hint:0,mag:0,undo:0,tube:0,time:0},tb:'clasico',ownT:['clasico'],bg:'auto',bgs:['auto'],streak:0,xray:0,run:null};
 try{const v2=localStorage.getItem('pva2');if(v2)Object.assign(S,JSON.parse(v2));else{const o=JSON.parse(localStorage.getItem('pva1')||'null');if(o){const s=Array(N).fill('0');for(let g=0;g<(o.s||'').length&&g<175;g++)s[Math.floor(g/5)*PER+g%5]=o.s[g];const g0=Math.max(0,(o.u||1)-1);Object.assign(S,o,{s:s.join(''),u:Math.floor(g0/5)*PER+g0%5+1})}}if(S.s.length<N)S.s=S.s.padEnd(N,'0');S.inv=Object.assign({hint:0,mag:0,undo:0,tube:0,time:0},S.inv||{})}catch(e){}
@@ -856,7 +857,7 @@ function setSnd(){$('snd').innerHTML=S.m?SON:SOFF}
 /* ---- escenas ---- */
 let bgFront='bgA',sceneKey=-1;
 function setScene(g){if(g===sceneKey)return;sceneKey=g;const p=place(g),sc=buildScene(p[1],p[2],Math.floor(g/PER),g+1);const back=bgFront==='bgA'?'bgB':'bgA',el=$(back);el.style.background=sc.sky;el.innerHTML=sc.html;void el.offsetWidth;el.classList.add('on');$(bgFront).classList.remove('on');bgFront=back;document.querySelector('meta[name=theme-color]').content=sc.theme}
-function intro(g){const el=$('intro'),c=ctry(g);$('inN').innerHTML=`<span class="bigflag">${flagSVG(Math.floor(g/PER))}</span>${c[0]} · Nivel ${g%PER+1}/${PER}`;$('inT').textContent=place(g)[0];$('inH').innerHTML=isHard(g)?`<span class="chip">${TNAME[tierOf(g)]}${LV.V[g]?' · bolitas ocultas':''} · monedas x3</span>`:'';el.classList.remove('go');void el.offsetWidth;el.classList.add('go');tone(330,.25,'sine',.08,0,2.2)}
+function intro(g){const el=$('intro'),c=ctry(g);$('inN').innerHTML=`<span class="bigflag">${flagSVG(Math.floor(g/PER))}</span>${c[0]} · Nivel ${g%PER+1}/${PER}`;$('inT').textContent=place(g)[0];$('inH').innerHTML=isHard(g)?`<span class="chip">${TNAME[tierOf(g)]}${hidCount(g)?' · bolitas ocultas':''} · monedas x3</span>`:'';el.classList.remove('go');void el.offsetWidth;el.classList.add('go');tone(330,.25,'sine',.08,0,2.2)}
 /* ---- pantallas ---- */
 let curScreen='home';
 function go(id){curScreen=id;document.body.classList.toggle('ingame',id==='game');document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));if(id==='map')renderMap();if(id==='shopS')renderShop();if(id==='home'){renderHome();homeScene()}showCoins();sfx.ui()}
@@ -914,7 +915,7 @@ new ResizeObserver(()=>document.body.style.setProperty('--panelH',$('gpanel').of
 function saveRun(){if(!T.length||solved(T))return;S.run={g:cur,T,Hd,moves,tLeft,last,extraT,col,nc0};persist()}
 function load(g,fresh){const r=S.run;const resume=!fresh&&r&&r.g===g;if(g!==cur||!T.length||curScreen!=='game')intro(g);setScene(g);cur=g;CAP=LV.C[g];
   if(resume){T=r.T.map(t=>t.slice());Hd=r.Hd.map(h=>h.slice());moves=r.moves;tLeft=r.tLeft;last=r.last;extraT=r.extraT||0;col=r.col||0;nc0=r.nc0}
-  else{T=LV.L[g].split(',').map(s=>[...s].map(Number));T.push([],[]);Hd=T.map(t=>t.map((_,k)=>LV.V[g]>0&&k<t.length-LV.V[g]));moves=0;tLeft=timeLimit(g);last=null;extraT=0;col=0;nc0=new Set(T.flat()).size}
+  else{T=LV.L[g].split(',').map(s=>[...s].map(Number));T.push([],[]);{const H=hidCount(g);Hd=T.map(t=>t.map((_,k)=>k<Math.min(H,t.length-1)))}moves=0;tLeft=timeLimit(g);last=null;extraT=0;col=0;nc0=new Set(T.flat()).size}
   tLim=timeLimit(g);visited=new Set([skey(T)]);sel=-1;busy=false;magnet=false;tRun=false;clearTimeout(tStartTO);tStartTO=setTimeout(()=>{tRun=true;showTime()},resume?600:1900);showTime();applySkin();layout();render(true);saveRun();
   if(resume)toast('Siguió donde se había quedado')}
 const isFull=t=>t.length===CAP&&t.every(x=>x===t[0]);
