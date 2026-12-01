@@ -1002,7 +1002,7 @@ html{overflow-x:hidden}
         <a class="btn btn-linea" href="#servicios">Ver servicios</a>
       </div>
       <div class="mh-datos">
-        <div><b>7</b><span>servicios</span></div>
+        <div><b>19</b><span>servicios</span></div>
         <div><b>XV</b><span>bodas y eventos</span></div>
         <div><b>100%</b><span>personalizado</span></div>
       </div>
@@ -1265,33 +1265,69 @@ html{overflow-x:hidden}
 const WHATSAPP = "50684019766";
 // precio: ej. "₡20.000" ("" muestra "Consultar"). foto: número de la foto de la galería (0 a 5).
 const SERVICIOS = [
-  { id:"clasicas", cat:"Pestañas", nombre:"Pestañas clásicas", precio:"₡15.000", dur:120, foto:0, corto:"Look natural y elegante", duracion:"2 horas aprox.", fotos:["img/fotos/v-lash2.jpg"],
-    texto:"Una extensión sobre cada pestaña natural. Alarga y define tu mirada con un acabado natural, ideal para el día a día.",
-    incluye:["Diseño según la forma de tus ojos","Extensiones de seda de alta calidad","Recomendaciones de cuidado para que duren más"] },
-  { id:"rimel", cat:"Pestañas", nombre:"Pestañas efecto rímel", precio:"₡18.000", dur:120, foto:1, corto:"Como recién maquillada", duracion:"2 horas aprox.", fotos:["img/fotos/v-lash3.jpg"],
-    texto:"Mezcla de técnica clásica y abanicos ligeros que da el efecto de pestañas con rímel, sin tener que maquillarte.",
-    incluye:["Más densidad que el set clásico","Efecto rímel de larga duración","Diseño personalizado"] },
-  { id:"volumen", cat:"Pestañas", nombre:"Volumen ruso", precio:"₡22.000", dur:150, foto:2, corto:"Máximo volumen", destacado:true, duracion:"2 h 30 min aprox.", fotos:["img/fotos/v-lash3.jpg"],
-    texto:"Abanicos de varias extensiones ultrafinas sobre cada pestaña para una mirada intensa, con volumen y muy definida.",
-    incluye:["Abanicos hechos a mano","Volumen y densidad sin peso","El set más llamativo"] },
-  { id:"retoque", cat:"Pestañas", nombre:"Retoque de pestañas", precio:"₡10.000", dur:90, foto:3, corto:"Mantén tu set perfecto", duracion:"1 h 30 min aprox.", fotos:["img/fotos/v-lash1.jpg"],
-    texto:"Rellenamos los espacios de las pestañas que se han caído para que tu set se vea como el primer día. Recomendado cada 2 o 3 semanas.",
-    incluye:["Limpieza del set","Relleno de espacios","Válido hasta 3 semanas después del set"] },
-  { id:"lifting", cat:"Pestañas", nombre:"Lifting de pestañas", precio:"₡13.000", dur:60, foto:4, corto:"Curvatura natural", duracion:"1 hora aprox.", fotos:["img/fotos/v-lash1.jpg"],
+  { id:"volumen", cat:"Pestañas", nombre:"Volumen medio", precio:"₡20.000", dur:150, foto:2, corto:"Volumen con acabado ligero", destacado:true, duracion:"2 h 30 min aprox.", fotos:["img/fotos/v-lash3.jpg"],
+    texto:"Abanicos de extensiones ultrafinas sobre cada pestaña natural para una mirada con volumen y definida, sin verse pesada.",
+    incluye:["Diseño según la forma de tus ojos", "Volumen medio, cómodo para el día a día", "Retoque: ₡18.000"] },
+  { id:"fibras", cat:"Pestañas", nombre:"Fibras tecnológicas", precio:"₡20.000", dur:120, foto:0, corto:"Efecto natural con más cuerpo", duracion:"2 horas aprox.", fotos:["img/fotos/v-lash2.jpg"],
+    texto:"Extensiones con fibras tecnológicas que dan densidad y un acabado natural y uniforme.",
+    incluye:["Diseño personalizado", "Fibras ligeras y de larga duración", "Retoque: ₡18.000"] },
+  { id:"rimel", cat:"Pestañas", nombre:"Efecto rímel", precio:"₡18.000", dur:120, foto:1, corto:"Como recién maquillada", duracion:"2 horas aprox.", fotos:["img/fotos/v-lash3.jpg"],
+    texto:"Pestañas con efecto de rímel: más largas, negras y definidas, sin tener que maquillarte.",
+    incluye:["Look definido y natural", "Diseño personalizado", "Retoque: ₡16.000"] },
+  { id:"fibra34", cat:"Pestañas", nombre:"Fibra tecnológica 3D y 4D", precio:"₡21.000", dur:150, foto:3, corto:"Más volumen y textura", duracion:"2 h 30 min aprox.", fotos:["img/fotos/v-lash1.jpg"],
+    texto:"Set de fibra tecnológica en 3D o 4D para una mirada más llena, con textura y volumen.",
+    incluye:["Abanicos 3D o 4D", "Volumen y textura", "Retoque: ₡19.000"] },
+  { id:"fibra56", cat:"Pestañas", nombre:"Fibra tecnológica 5D y 6D", precio:"₡23.000", dur:180, foto:2, corto:"Máximo volumen", destacado:true, duracion:"3 horas aprox.", fotos:["img/fotos/v-lash3.jpg"],
+    texto:"Set de fibra tecnológica en 5D o 6D: el más intenso, con mucho volumen y una mirada impactante.",
+    incluye:["Abanicos 5D o 6D", "El set más llamativo", "Retoque: ₡21.000"] },
+  { id:"retiro", cat:"Pestañas", nombre:"Retiro de pestañas", precio:"₡3.000", dur:30, foto:4, corto:"Retiro seguro del set", duracion:"30 min aprox.", fotos:["img/fotos/v-lash1.jpg"],
+    texto:"Retiro profesional de extensiones sin dañar tus pestañas naturales.",
+    incluye:["Producto removedor especial", "Limpieza del área", "Sin jalar ni dañar"] },
+  { id:"r-volumen", cat:"Retoques", nombre:"Retoque volumen medio", precio:"₡18.000", dur:120, foto:2, corto:"Mantén tu set como nuevo", duracion:"2 horas aprox.", fotos:["img/fotos/v-lash3.jpg"],
+    texto:"Rellenamos los espacios de tu set de volumen medio para que se vea como el primer día.",
+    incluye:["Limpieza del set", "Relleno de espacios", "Recomendado cada 2 o 3 semanas"] },
+  { id:"r-fibras", cat:"Retoques", nombre:"Retoque fibras tecnológicas", precio:"₡18.000", dur:90, foto:0, corto:"Mantén tu set como nuevo", duracion:"1 h 30 min aprox.", fotos:["img/fotos/v-lash2.jpg"],
+    texto:"Rellenamos los espacios de tu set de fibras tecnológicas.",
+    incluye:["Limpieza del set", "Relleno de espacios", "Recomendado cada 2 o 3 semanas"] },
+  { id:"r-rimel", cat:"Retoques", nombre:"Retoque efecto rímel", precio:"₡16.000", dur:90, foto:1, corto:"Mantén tu set como nuevo", duracion:"1 h 30 min aprox.", fotos:["img/fotos/v-lash3.jpg"],
+    texto:"Rellenamos los espacios de tu set efecto rímel.",
+    incluye:["Limpieza del set", "Relleno de espacios", "Recomendado cada 2 o 3 semanas"] },
+  { id:"r-fibra34", cat:"Retoques", nombre:"Retoque fibra 3D y 4D", precio:"₡19.000", dur:120, foto:3, corto:"Mantén tu set como nuevo", duracion:"2 horas aprox.", fotos:["img/fotos/v-lash1.jpg"],
+    texto:"Rellenamos los espacios de tu set de fibra tecnológica 3D o 4D.",
+    incluye:["Limpieza del set", "Relleno de espacios", "Recomendado cada 2 o 3 semanas"] },
+  { id:"r-fibra56", cat:"Retoques", nombre:"Retoque fibra 5D y 6D", precio:"₡21.000", dur:120, foto:2, corto:"Mantén tu set como nuevo", duracion:"2 horas aprox.", fotos:["img/fotos/v-lash3.jpg"],
+    texto:"Rellenamos los espacios de tu set de fibra tecnológica 5D o 6D.",
+    incluye:["Limpieza del set", "Relleno de espacios", "Recomendado cada 2 o 3 semanas"] },
+  { id:"lifting", cat:"Lifting", nombre:"Lifting de pestañas", precio:"₡12.500", dur:60, foto:4, corto:"Curvatura natural", duracion:"1 hora aprox.", fotos:["img/fotos/v-lash1.jpg"],
     texto:"Eleva y curva tus pestañas naturales desde la raíz. Mirada abierta por semanas, sin extensiones.",
-    incluye:["Curvatura de tus pestañas naturales","Tinte opcional","Dura de 6 a 8 semanas"] },
-  { id:"cejas", cat:"Cejas", nombre:"Cejas y laminado", precio:"₡12.000", dur:60, foto:5, corto:"Cejas definidas y peinadas", duracion:"1 hora aprox.", fotos:["img/fotos/v-cejas1.jpg"],
-    texto:"Diseño, depilación y laminado de cejas para que se vean más pobladas, ordenadas y con la forma ideal para tu rostro.",
-    incluye:["Diseño según tu rostro","Laminado y fijación","Tinte opcional"] },
-  { id:"maquillaje", cat:"Maquillaje", nombre:"Maquillaje social", precio:"₡20.000", dur:90, foto:6, corto:"Para tus eventos", duracion:"1 h 30 min aprox.", fotos:["img/fotos/v-maq1.jpg"],
-    texto:"Maquillaje profesional para bodas, quinceaños, graduaciones o cualquier evento especial, adaptado a tu estilo y a tu piel.",
-    incluye:["Preparación de la piel","Maquillaje de larga duración","Pestañas postizas incluidas"] }
+    incluye:["Curvatura de tus pestañas naturales", "Dura de 6 a 8 semanas"] },
+  { id:"lifting-tinte", cat:"Lifting", nombre:"Lifting + tinte", precio:"₡15.000", dur:75, foto:4, corto:"Curvatura y color", duracion:"1 h 15 min aprox.", fotos:["img/fotos/v-lash1.jpg"],
+    texto:"Lifting de pestañas con tinte para que se vean más oscuras y definidas.",
+    incluye:["Lifting de pestañas", "Tinte", "Dura de 6 a 8 semanas"] },
+  { id:"lifting-full", cat:"Lifting", nombre:"Lifting + tinte + botox + nutritivo", precio:"₡20.000", dur:90, foto:4, corto:"El tratamiento completo", destacado:true, duracion:"1 h 30 min aprox.", fotos:["img/fotos/v-lash1.jpg"],
+    texto:"Lifting con tinte, botox y nutritivo: curva, oscurece y además nutre y fortalece tus pestañas.",
+    incluye:["Lifting y tinte", "Botox para pestañas", "Tratamiento nutritivo"] },
+  { id:"cejas-diseno", cat:"Cejas", nombre:"Diseño de cejas", precio:"₡8.000", dur:30, foto:5, corto:"La forma ideal para tu rostro", duracion:"30 min aprox.", fotos:["img/fotos/v-cejas1.jpg"],
+    texto:"Diseño y depilación de cejas según la forma de tu rostro.",
+    incluye:["Medición y diseño", "Depilación", "Acabado limpio"] },
+  { id:"cejas-laminado", cat:"Cejas", nombre:"Diseño de cejas + laminado", precio:"₡10.000", dur:60, foto:5, corto:"Cejas peinadas y definidas", duracion:"1 hora aprox.", fotos:["img/fotos/v-cejas1.jpg"],
+    texto:"Diseño de cejas con laminado para que se vean más pobladas, ordenadas y peinadas.",
+    incluye:["Diseño y depilación", "Laminado y fijación"] },
+  { id:"cejas-henna", cat:"Cejas", nombre:"Laminado de cejas + henna", precio:"₡15.000", dur:60, foto:5, corto:"Color y forma", duracion:"1 hora aprox.", fotos:["img/fotos/v-cejas2.jpg"],
+    texto:"Laminado de cejas con henna para dar color, rellenar espacios y definir la forma.",
+    incluye:["Laminado", "Henna", "Diseño incluido"] },
+  { id:"cejas-full", cat:"Cejas", nombre:"Laminado + henna + botox + nutritivo", precio:"₡20.000", dur:75, foto:5, corto:"El tratamiento completo", destacado:true, duracion:"1 h 15 min aprox.", fotos:["img/fotos/v-cejas2.jpg"],
+    texto:"Laminado con henna, botox y nutritivo: cejas definidas, con color y además nutridas y fuertes.",
+    incluye:["Laminado y henna", "Botox para cejas", "Tratamiento nutritivo"] },
+  { id:"maquillaje", cat:"Maquillaje", nombre:"Maquillaje para eventos", precio:"", dur:90, foto:6, corto:"Bodas, XV años y graduaciones", duracion:"1 h 30 min aprox.", fotos:["img/fotos/v-maq1.jpg"],
+    texto:"Maquillaje profesional para bodas, quinceaños, graduaciones o cualquier evento especial, adaptado a tu estilo y a tu piel. Escríbenos para cotizar.",
+    incluye:["Preparación de la piel", "Maquillaje de larga duración", "Pestañas postizas incluidas"] }
 ];
 const LUGARES = {
   estudio: { nombre:"Victoria Beauty", corto:"Estudio", dir:"La ubicación exacta se envía por WhatsApp al confirmar la cita." }
 };
 const waze = l => "#";
-const DURACIONES = [30, 60, 90, 120, 150];
+const DURACIONES = [30, 60, 75, 90, 120, 150, 180];
 // Horario: 0 = domingo ... 6 = sábado. Horas en formato 24 h. turnos:[] = cerrado.
 const HORARIO = [
   { dias:[1,2,3,4,5], nombre:"Lun a Vie", turnos:[["09:00","18:00"]] },
@@ -1302,7 +1338,7 @@ const SEMANAS_ADELANTE = 6;   // cuántas semanas se pueden reservar
 const ANTICIPACION_MIN = 120; // minutos mínimos de anticipación
 const DEPOSITO = "₡5.000", SINPE = "8401 9766";
 // Servicios editados desde el panel (demostración: se guardan en este navegador)
-const SERV_KEY = "vb4_servicios_v1";
+const SERV_KEY = "vb4_servicios_v2";
 try { const g = JSON.parse(localStorage.getItem(SERV_KEY) || "null"); if (Array.isArray(g) && g.length) { g.forEach(x => { if (x.id === "2d" && x.nombre === "2D") x.nombre = "Pestañas 2D"; const d0 = SERVICIOS.find(s => s.id === x.id); if (d0 && d0.fotos.length && !(x.fotos || []).length) x.fotos = d0.fotos.slice(); }); SERVICIOS.splice(0, SERVICIOS.length, ...g); } } catch {}
 const servVis = () => SERVICIOS.filter(s => !s.oculto);
 const CLAVE_NICOLE = "demo1234";  // clave de la versión de demostración (sin Firebase)
@@ -1361,7 +1397,7 @@ const ReservasPrueba = (() => {
   // Algunas citas de ejemplo para que se vean espacios "Reservado"
   // Datos de ejemplo: 2 meses atendidos (alrededor de ₡500.000 por mes, 1 o 2 clientas por día) y algunas citas próximas
   const CLIENTAS_EJ = [["María Fernández",12,"8811 1111"],["Daniela Rojas",10,"8822 2222"],["Sofía Vargas",9,"8833 3333"],["Andrea Mora",8,"8844 4444"],["Valeria Castro",7],["Fernanda Solís",6],["Camila Jiménez",5],["Natalia Quesada",5],["Gabriela Chaves",4],["Paola Arias",4],["Melissa Ramírez",3],["Karla Navarro",3],["Tatiana Alfaro",3],["Jimena Vega",2],["Raquel Brenes",2],["Laura Méndez",2],["Ana Lucía Soto",2],["Mariana Herrera",2],["Priscilla Mora",1],["Hellen Cordero",1]];
-  const SERV_EJ = [["acrilicas", 4], ["gel", 4], ["pedicura", 4], ["clasicas", 4], ["volumen", 4], ["lifting", 4], ["laminado", 4], ["fusion", 4]];
+  const SERV_EJ = [["volumen", 5], ["fibras", 4], ["rimel", 4], ["fibra56", 3], ["r-volumen", 5], ["r-rimel", 4], ["lifting-tinte", 4], ["cejas-laminado", 4], ["cejas-full", 3]];
   const telEj = n => "88" + String(10 + (n.charCodeAt(0) * 7 + n.length * 13) % 89).padStart(2, "0") + " " + String(1000 + (n.charCodeAt(1) * 53 + n.length * 7) % 8999);
   const azar = x => { const v = Math.sin(x * 9301 + 49297) * 233280; return v - Math.floor(v); };
   const pesar = (lista, r) => { const t = lista.reduce((s, x) => s + x[1], 0); let u = r * t; for (const x of lista) { if ((u -= x[1]) < 0) return x; } return lista[lista.length - 1]; };
