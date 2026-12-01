@@ -7,3 +7,5 @@
 2026-12-01 · Heredia · uñas · demos/noah-salon · ig:- · orden:3 · fotos: sin IG
 2026-12-01 · Guanacaste · veterinaria · demos/animal-care-liberia · ig:- · orden:4 · fotos: sin IG
 2026-12-01 · Puntarenas · pestañas y cejas · demos/sher-nunez-lash-brow · ig:- · orden:5 · fotos: sin IG
+2026-12-01 tarde · San José · salón de belleza · demos/silhouette-studio (+2, +3) · ig:silhouette_studio_cr · wa:sí · orden:- · fotos: sí
+2026-12-01 tarde · Guanacaste · pestañas y cejas · demos/lash-garden-studio (+2, +3) · ig:garden.studio1 · wa:sí · orden:- · fotos: sí
