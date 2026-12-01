@@ -1455,73 +1455,76 @@ div.det-foto.v7-ph{aspect-ratio:16/9;border-radius:16px}div.det-foto.v7-ph svg{m
 const WHATSAPP = "50684019766";
 // precio: ej. "₡20.000" ("" muestra "Consultar"). foto: número de la foto de la galería (0 a 5).
 const SERVICIOS = [
-  { id:"volumen", cat:"Pestañas · set completo", nombre:"Volumen medio", precio:"₡20.000", dur:150, foto:0, corto:"Volumen con acabado ligero", destacado:true, fotos:["img/trabajos/volumen-1.jpg", "img/trabajos/6d-1.jpg"],
+  { id:"volumen", cat:"Pestañas · set completo", nombre:"Volumen medio", precio:"₡20.000", dur:180, foto:0, corto:"Volumen con acabado ligero", destacado:true, fotos:["img/trabajos/volumen-1.jpg", "img/trabajos/6d-1.jpg"],
     texto:"Abanicos de extensiones ultrafinas sobre cada pestaña natural para una mirada con volumen y definida, sin verse pesada.",
     incluye:["Set completo", "Diseño según la forma de tus ojos", "Retoque: ₡18.000"] },
-  { id:"fibras", cat:"Pestañas · set completo", nombre:"Fibras tecnológicas", precio:"₡20.000", dur:120, foto:0, corto:"Efecto natural con más cuerpo", fotos:["img/trabajos/fibras-1.jpg", "img/trabajos/3d-1.jpg"],
+  { id:"fibras", cat:"Pestañas · set completo", nombre:"Fibras tecnológicas", precio:"₡20.000", dur:180, foto:0, corto:"Efecto natural con más cuerpo", fotos:["img/trabajos/fibras-1.jpg", "img/trabajos/3d-1.jpg"],
     texto:"Extensiones con fibras tecnológicas que dan densidad y un acabado natural y uniforme.",
     incluye:["Set completo", "Fibras ligeras y de larga duración", "Retoque: ₡18.000"] },
-  { id:"rimel", cat:"Pestañas · set completo", nombre:"Efecto rímel", precio:"₡18.000", dur:120, foto:0, corto:"Como recién maquillada", fotos:["img/trabajos/rimel-1.jpg"],
+  { id:"rimel", cat:"Pestañas · set completo", nombre:"Efecto rímel", precio:"₡18.000", dur:180, foto:0, corto:"Como recién maquillada", fotos:["img/trabajos/rimel-1.jpg"],
     texto:"Pestañas con efecto de rímel: más largas, negras y definidas, sin tener que maquillarte.",
     incluye:["Set completo", "Look definido y natural", "Retoque: ₡16.000"] },
-  { id:"fibra34", cat:"Pestañas · set completo", nombre:"Fibra tecnológica 3D y 4D", precio:"₡21.000", dur:150, foto:0, corto:"Más volumen y textura", fotos:["img/trabajos/4d-1.jpg", "img/trabajos/4d-2.jpg", "img/trabajos/3d-1.jpg", "img/trabajos/4d-3.jpg", "img/trabajos/4d-4.jpg"],
+  { id:"fibra34", cat:"Pestañas · set completo", nombre:"Fibra tecnológica 3D y 4D", precio:"₡21.000", dur:180, foto:0, corto:"Más volumen y textura", fotos:["img/trabajos/4d-1.jpg", "img/trabajos/4d-2.jpg", "img/trabajos/3d-1.jpg", "img/trabajos/4d-3.jpg", "img/trabajos/4d-4.jpg"],
     texto:"Set de fibra tecnológica en 3D o 4D para una mirada más llena, con textura y volumen.",
     incluye:["Set completo", "Fibras 3D o 4D", "Retoque: ₡19.000"] },
   { id:"fibra56", cat:"Pestañas · set completo", nombre:"Fibra tecnológica 5D y 6D", precio:"₡23.000", dur:180, foto:0, corto:"Máximo volumen", destacado:true, fotos:["img/trabajos/6d-1.jpg", "img/trabajos/6d-2.jpg", "img/trabajos/5d-1.jpg", "img/trabajos/volumen-1.jpg"],
     texto:"Set de fibra tecnológica en 5D o 6D: el más intenso, con mucho volumen y una mirada impactante.",
     incluye:["Set completo", "Fibras 5D o 6D", "Retoque: ₡21.000"] },
-  { id:"retiro", cat:"Pestañas · set completo", nombre:"Retiro de pestañas", precio:"₡3.000", dur:30, foto:0, corto:"Retiro seguro del set", fotos:[],
+  { id:"retiro", cat:"Pestañas · set completo", nombre:"Retiro de pestañas", precio:"₡3.000", dur:15, foto:0, corto:"Retiro seguro del set", fotos:[],
     texto:"Retiro profesional de extensiones sin dañar tus pestañas naturales.",
     incluye:["Producto removedor especial", "Limpieza del área", "Sin jalar ni dañar"] },
-  { id:"r-volumen", cat:"Retoques", nombre:"Retoque volumen medio", precio:"₡18.000", dur:120, foto:0, corto:"Tu set como nuevo", fotos:["img/trabajos/volumen-1.jpg"],
+  { id:"r-volumen", cat:"Retoques", nombre:"Retoque volumen medio", precio:"₡18.000", dur:180, foto:0, corto:"Tu set como nuevo", fotos:["img/trabajos/volumen-1.jpg"],
     texto:"Rellenamos los espacios de tu set de volumen medio para que se vea como el primer día.",
     incluye:["Limpieza del set", "Relleno de espacios", "Recomendado cada 2 o 3 semanas"] },
-  { id:"r-fibras", cat:"Retoques", nombre:"Retoque fibras tecnológicas", precio:"₡18.000", dur:90, foto:0, corto:"Tu set como nuevo", fotos:["img/trabajos/fibras-1.jpg"],
+  { id:"r-fibras", cat:"Retoques", nombre:"Retoque fibras tecnológicas", precio:"₡18.000", dur:180, foto:0, corto:"Tu set como nuevo", fotos:["img/trabajos/fibras-1.jpg"],
     texto:"Rellenamos los espacios de tu set de fibras tecnológicas.",
     incluye:["Limpieza del set", "Relleno de espacios", "Recomendado cada 2 o 3 semanas"] },
-  { id:"r-rimel", cat:"Retoques", nombre:"Retoque efecto rímel", precio:"₡16.000", dur:90, foto:0, corto:"Tu set como nuevo", fotos:["img/trabajos/rimel-1.jpg"],
+  { id:"r-rimel", cat:"Retoques", nombre:"Retoque efecto rímel", precio:"₡16.000", dur:180, foto:0, corto:"Tu set como nuevo", fotos:["img/trabajos/rimel-1.jpg"],
     texto:"Rellenamos los espacios de tu set efecto rímel.",
     incluye:["Limpieza del set", "Relleno de espacios", "Recomendado cada 2 o 3 semanas"] },
-  { id:"r-fibra34", cat:"Retoques", nombre:"Retoque fibra 3D y 4D", precio:"₡19.000", dur:120, foto:0, corto:"Tu set como nuevo", fotos:["img/trabajos/4d-1.jpg"],
+  { id:"r-fibra34", cat:"Retoques", nombre:"Retoque fibra 3D y 4D", precio:"₡19.000", dur:180, foto:0, corto:"Tu set como nuevo", fotos:["img/trabajos/4d-1.jpg"],
     texto:"Rellenamos los espacios de tu set de fibra tecnológica 3D o 4D.",
     incluye:["Limpieza del set", "Relleno de espacios", "Recomendado cada 2 o 3 semanas"] },
-  { id:"r-fibra56", cat:"Retoques", nombre:"Retoque fibra 5D y 6D", precio:"₡21.000", dur:120, foto:0, corto:"Tu set como nuevo", fotos:["img/trabajos/6d-1.jpg"],
+  { id:"r-fibra56", cat:"Retoques", nombre:"Retoque fibra 5D y 6D", precio:"₡21.000", dur:180, foto:0, corto:"Tu set como nuevo", fotos:["img/trabajos/6d-1.jpg"],
     texto:"Rellenamos los espacios de tu set de fibra tecnológica 5D o 6D.",
     incluye:["Limpieza del set", "Relleno de espacios", "Recomendado cada 2 o 3 semanas"] },
-  { id:"lifting", cat:"Lifting de pestañas", nombre:"Lifting de pestañas", precio:"₡12.500", dur:60, foto:1, corto:"Curvatura natural", fotos:["img/trabajos/lifting-1.jpg", "img/trabajos/lifting-2.jpg", "img/trabajos/lifting-3.jpg"],
+  { id:"lifting", cat:"Lifting de pestañas", nombre:"Lifting de pestañas", precio:"₡12.500", dur:180, foto:1, corto:"Curvatura natural", fotos:["img/trabajos/lifting-1.jpg", "img/trabajos/lifting-2.jpg", "img/trabajos/lifting-3.jpg"],
     texto:"Eleva y curva tus pestañas naturales desde la raíz. Mirada abierta por semanas, sin extensiones.",
     incluye:["Curvatura de tus pestañas naturales", "Dura de 6 a 8 semanas"] },
-  { id:"lifting-tinte", cat:"Lifting de pestañas", nombre:"Lifting + tinte", precio:"₡15.000", dur:75, foto:1, corto:"Curvatura y color", fotos:["img/trabajos/lifting-5.jpg", "img/trabajos/lifting-4.jpg", "img/trabajos/lifting-6.jpg"],
+  { id:"lifting-tinte", cat:"Lifting de pestañas", nombre:"Lifting + tinte", precio:"₡15.000", dur:180, foto:1, corto:"Curvatura y color", fotos:["img/trabajos/lifting-5.jpg", "img/trabajos/lifting-4.jpg", "img/trabajos/lifting-6.jpg"],
     texto:"Lifting de pestañas con tinte para que se vean más oscuras y definidas.",
     incluye:["Lifting de pestañas", "Tinte", "Dura de 6 a 8 semanas"] },
-  { id:"lifting-full", cat:"Lifting de pestañas", nombre:"Lifting + tinte + botox + nutritivo", precio:"₡20.000", dur:90, foto:1, corto:"El tratamiento completo", destacado:true, fotos:["img/trabajos/lifting-7.jpg", "img/trabajos/lifting-8.jpg", "img/trabajos/lifting-9.jpg"],
+  { id:"lifting-full", cat:"Lifting de pestañas", nombre:"Lifting + tinte + botox + nutritivo", precio:"₡20.000", dur:180, foto:1, corto:"El tratamiento completo", destacado:true, fotos:["img/trabajos/lifting-7.jpg", "img/trabajos/lifting-8.jpg", "img/trabajos/lifting-9.jpg"],
     texto:"Lifting con tinte, botox y nutritivo: curva, oscurece y además nutre y fortalece tus pestañas.",
     incluye:["Lifting y tinte", "Botox para pestañas", "Tratamiento nutritivo"] },
-  { id:"cejas-diseno", cat:"Cejas", nombre:"Diseño de cejas", precio:"₡8.000", dur:30, foto:2, corto:"La forma ideal para tu rostro", fotos:["img/trabajos/cejas-1.jpg", "img/trabajos/cejas-2.jpg"],
+  { id:"cejas-diseno", cat:"Cejas", nombre:"Diseño de cejas", precio:"₡8.000", dur:180, foto:2, corto:"La forma ideal para tu rostro", fotos:["img/trabajos/cejas-1.jpg", "img/trabajos/cejas-2.jpg"],
     texto:"Diseño y depilación de cejas según la forma de tu rostro.",
     incluye:["Medición y diseño", "Depilación", "Acabado limpio"] },
-  { id:"cejas-laminado", cat:"Cejas", nombre:"Diseño de cejas + laminado", precio:"₡10.000", dur:60, foto:2, corto:"Cejas peinadas y definidas", fotos:["img/trabajos/cejas-3.jpg", "img/trabajos/cejas-4.jpg"],
+  { id:"cejas-laminado", cat:"Cejas", nombre:"Diseño de cejas + laminado", precio:"₡10.000", dur:180, foto:2, corto:"Cejas peinadas y definidas", fotos:["img/trabajos/cejas-3.jpg", "img/trabajos/cejas-4.jpg"],
     texto:"Diseño de cejas con laminado para que se vean más pobladas, ordenadas y peinadas.",
     incluye:["Diseño y depilación", "Laminado y fijación"] },
-  { id:"cejas-henna", cat:"Cejas", nombre:"Laminado de cejas + henna", precio:"₡15.000", dur:60, foto:2, corto:"Color y forma", fotos:["img/trabajos/cejas-5.jpg", "img/trabajos/cejas-6.jpg"],
+  { id:"cejas-henna", cat:"Cejas", nombre:"Laminado de cejas + henna", precio:"₡15.000", dur:180, foto:2, corto:"Color y forma", fotos:["img/trabajos/cejas-5.jpg", "img/trabajos/cejas-6.jpg"],
     texto:"Laminado de cejas con henna para dar color, rellenar espacios y definir la forma.",
     incluye:["Laminado", "Henna", "Diseño incluido"] },
-  { id:"cejas-full", cat:"Cejas", nombre:"Laminado + henna + botox + nutritivo", precio:"₡20.000", dur:75, foto:2, corto:"El tratamiento completo", destacado:true, fotos:["img/trabajos/cejas-7.jpg", "img/trabajos/cejas-3.jpg"],
+  { id:"cejas-full", cat:"Cejas", nombre:"Laminado + henna + botox + nutritivo", precio:"₡20.000", dur:180, foto:2, corto:"El tratamiento completo", destacado:true, fotos:["img/trabajos/cejas-7.jpg", "img/trabajos/cejas-3.jpg"],
     texto:"Laminado con henna, botox y nutritivo: cejas definidas, con color y además nutridas y fuertes.",
     incluye:["Laminado y henna", "Botox para cejas", "Tratamiento nutritivo"] },
-  { id:"maquillaje", cat:"Maquillaje", nombre:"Maquillaje social", precio:"", dur:90, foto:3, corto:"Bodas, XV años y graduaciones", fotos:["img/trabajos/maq-1.jpg", "img/trabajos/maq-2.jpg", "img/trabajos/maq-3.jpg"],
+  { id:"maquillaje", cat:"Maquillaje", nombre:"Maquillaje social", precio:"", dur:180, foto:3, corto:"Bodas, XV años y graduaciones", fotos:["img/trabajos/maq-1.jpg", "img/trabajos/maq-2.jpg", "img/trabajos/maq-3.jpg"],
     texto:"Maquillaje profesional para bodas, quinceaños, graduaciones o cualquier evento especial, adaptado a tu estilo y a tu piel. Escríbenos para cotizar.",
     incluye:["Preparación de la piel", "Maquillaje de larga duración", "Pestañas postizas incluidas"] },
-  { id:"ondas", cat:"Peinados", nombre:"Ondas", precio:"₡8.000", dur:60, foto:4, corto:"Ondas suaves y con movimiento", fotos:["img/trabajos/peinado-1.jpg"],
+  { id:"fantasia", cat:"Maquillaje", nombre:"Maquillaje de fantasía", precio:"", dur:180, foto:3, corto:"Personajes, Halloween y temáticas", fotos:[],
+    texto:"Maquillaje artístico de fantasía para fiestas temáticas, Halloween, disfraces, sesiones de fotos o eventos especiales. Escríbenos para cotizar tu idea.",
+    incluye:["Diseño según tu idea","Maquillaje artístico","Productos aptos para la piel"] },
+  { id:"ondas", cat:"Peinados", nombre:"Ondas", precio:"₡8.000", dur:180, foto:4, corto:"Ondas suaves y con movimiento", fotos:["img/trabajos/ondas-1.jpg", "img/trabajos/ondas-2.jpg", "img/trabajos/peinado-1.jpg", "img/trabajos/ondas-3.jpg"],
     texto:"Ondas con plancha o tenaza para un look suelto, con volumen y movimiento.",
     incluye:["Preparación del cabello", "Ondas definidas", "Fijación"] },
-  { id:"trenzas", cat:"Peinados", nombre:"Trenzas", precio:"₡3.000", dur:30, foto:4, corto:"Detalle trenzado", fotos:["img/trabajos/peinado-1.jpg"],
+  { id:"trenzas", cat:"Peinados", nombre:"Trenzas", precio:"₡3.000", dur:180, foto:4, corto:"Detalle trenzado", fotos:["img/trabajos/peinado-1.jpg"],
     texto:"Trenzas para complementar tu peinado o tu look del día.",
     incluye:["Trenzado", "Fijación"] },
-  { id:"planchado", cat:"Peinados", nombre:"Planchado", precio:"₡5.000", dur:45, foto:4, corto:"Liso y con brillo", fotos:[],
+  { id:"planchado", cat:"Peinados", nombre:"Planchado", precio:"₡5.000", dur:180, foto:4, corto:"Liso y con brillo", fotos:[],
     texto:"Planchado para un cabello liso, ordenado y con brillo.",
     incluye:["Protector térmico", "Planchado"] },
-  { id:"recogidos", cat:"Peinados", nombre:"Recogidos", precio:"₡10.000", dur:60, foto:4, corto:"Para eventos", fotos:["img/trabajos/peinado-2.jpg", "img/trabajos/peinado-3.jpg"],
+  { id:"recogidos", cat:"Peinados", nombre:"Recogidos", precio:"₡10.000", dur:180, foto:4, corto:"Para eventos", fotos:["img/trabajos/peinado-2.jpg", "img/trabajos/peinado-3.jpg", "img/trabajos/recogido-4.jpg"],
     texto:"Recogidos para eventos, graduaciones, bodas o cualquier ocasión especial.",
     incluye:["Peinado recogido", "Accesorios si los traes", "Fijación de larga duración"] }
 ];
@@ -1530,7 +1533,7 @@ const LUGARES = {
 };
 const gmaps = l => `https://www.google.com/maps/search/?api=1&query=${l.lat},${l.lng}`;
 const waze = l => `https://waze.com/ul?ll=${l.lat},${l.lng}&navigate=yes`;
-const DURACIONES = [30, 45, 60, 75, 90, 120, 150, 180];
+const DURACIONES = [15, 30, 45, 60, 75, 90, 120, 150, 180];
 // Horario: 0 = domingo ... 6 = sábado. Horas en formato 24 h. turnos:[] = cerrado.
 const HORARIO = [
   { dias:[1,2,3,4,5], nombre:"Lun a Vie", turnos:[["09:00","18:00"]] },
@@ -1563,7 +1566,7 @@ const NTFY_TEMA = "";  // ya no se usa ntfy
 const AVISOS_URL = "";  // servicio de avisos (Cloudflare Worker, carpeta avisos/): manda la notificación al celular de la administradora aunque la app esté cerrada
 // Videos que la administradora sube a la carpeta "Videos" del Drive; la tarea diaria los comprime y los agrega aquí.
 const VIDEOS = [];
-const TRABAJOS = ["img/trabajos/6d-1.jpg", "img/trabajos/cejas-1.jpg", "img/trabajos/lifting-5.jpg", "img/trabajos/maq-1.jpg", "img/trabajos/4d-1.jpg", "img/trabajos/peinado-1.jpg", "img/trabajos/volumen-1.jpg", "img/trabajos/cejas-3.jpg", "img/trabajos/lifting-1.jpg", "img/trabajos/3d-1.jpg", "img/trabajos/maq-2.jpg", "img/trabajos/6d-2.jpg", "img/trabajos/cejas-7.jpg", "img/trabajos/lifting-7.jpg", "img/trabajos/peinado-2.jpg", "img/trabajos/rimel-1.jpg", "img/trabajos/4d-2.jpg", "img/trabajos/cejas-5.jpg", "img/trabajos/maq-3.jpg", "img/trabajos/fibras-1.jpg", "img/trabajos/lifting-3.jpg", "img/trabajos/5d-1.jpg"];
+const TRABAJOS = ["img/trabajos/6d-1.jpg", "img/trabajos/cejas-1.jpg", "img/trabajos/lifting-5.jpg", "img/trabajos/maq-1.jpg", "img/trabajos/4d-1.jpg", "img/trabajos/peinado-1.jpg", "img/trabajos/ondas-1.jpg", "img/trabajos/volumen-1.jpg", "img/trabajos/cejas-3.jpg", "img/trabajos/lifting-1.jpg", "img/trabajos/3d-1.jpg", "img/trabajos/maq-2.jpg", "img/trabajos/6d-2.jpg", "img/trabajos/cejas-7.jpg", "img/trabajos/lifting-7.jpg", "img/trabajos/peinado-2.jpg", "img/trabajos/ondas-2.jpg", "img/trabajos/rimel-1.jpg", "img/trabajos/4d-2.jpg", "img/trabajos/cejas-5.jpg", "img/trabajos/maq-3.jpg", "img/trabajos/fibras-1.jpg", "img/trabajos/lifting-3.jpg", "img/trabajos/5d-1.jpg"];
 const FOTOS = ["img/trabajos/6d-1.jpg", "img/trabajos/lifting-5.jpg", "img/trabajos/cejas-1.jpg", "img/trabajos/maq-1.jpg", "img/trabajos/peinado-1.jpg", "img/trabajos/4d-1.jpg", "img/trabajos/cejas-3.jpg", "img/trabajos/lifting-1.jpg"];
 
 // ================== UTILIDADES ==================
