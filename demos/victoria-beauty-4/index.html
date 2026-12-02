@@ -1536,7 +1536,7 @@ const waze = l => `https://waze.com/ul?ll=${l.lat},${l.lng}&navigate=yes`;
 const DURACIONES = [15, 30, 45, 60, 75, 90, 120, 150, 180];
 // Horario: 0 = domingo ... 6 = sábado. Horas en formato 24 h. turnos:[] = cerrado.
 const HORARIO = [
-  { dias:[1,2,3,4,5], nombre:"Lun a Vie", turnos:[["06:00","20:00"]] },
+  { dias:[1,2,3,4,5], nombre:"Lun a Vie", turnos:[["18:00","23:00"]], horas:["18:00","18:30","19:00","19:30","20:00"], ver:"6:00 p. m. a 8:00 p. m." },   // citas empiezan entre 6 y 8 pm
   { dias:[6], nombre:"Sábado", turnos:[["13:30","19:30"]], horas:["13:30","16:30"] },   // horas = citas solo a esas horas
   { dias:[0], nombre:"Domingo", turnos:[], sol:true, nota:"Cerrado (solo excepciones)" }
 ];
@@ -1643,7 +1643,7 @@ const ReservasPrueba = (() => {
       }
     }
     for (let i = 0; i < 21; i++) {
-      const f = iso(masDias(hoy, i)); const tt = turnosDe(f); if (!tt.length) continue;
+      const f = iso(masDias(hoy, i)); const tt = turnosDe(f); if (!tt.length) continue; if (horasDia(f).length && i % 3) continue;   // días con pocas horas: solo algunas citas de ejemplo
       const [a, b] = tt[0]; const s2 = (i * 7 + 3) % 5;
       const ini = a + 30 * (s2 % Math.max(1, (b - a) / 30 - 3));
       const sv = servEj(SERV_EJ[(i * 3) % SERV_EJ.length][0]), cl = CLIENTAS_EJ[(i * 5) % CLIENTAS_EJ.length];
@@ -2600,7 +2600,7 @@ addEventListener("beforeinstallprompt", e => { eventoInstalar = e; });
 function pintarConfig(){
   const cache = (() => { try { return calLeer(); } catch { return {}; } })();
   const enCal = Object.keys(cache).length;
-  const turnos = HORARIO.map(h => `<li><b>${h.nombre}</b><span>${h.horas ? "Citas a las " + h.horas.map(h12).join(" y ") : h.turnos.length ? h.turnos.map(t => `${h12(t[0])} – ${h12(t[1])}`).join(", ") : (h.nota || "Cerrado")}</span></li>`).join("");
+  const turnos = HORARIO.map(h => `<li><b>${h.nombre}</b><span>${h.ver ? h.ver : h.horas ? "Citas a las " + h.horas.map(h12).join(" y ") : h.turnos.length ? h.turnos.map(t => `${h12(t[0])} – ${h12(t[1])}`).join(", ") : (h.nota || "Cerrado")}</span></li>`).join("");
   return `<div class="conf">
     <section class="conf-s"><h4>Avisos de cada cita (siempre)</h4>
       ${!soportaPush() ? `<p class="conf-p">Este navegador no puede recibir avisos con la app cerrada. ${esIOS ? "En iPhone instala la app (Safari → Compartir → Agregar a inicio) y ábrela desde el ícono." : "Abre la página en Google Chrome."}</p>${avisoIphone()}`
@@ -3498,7 +3498,7 @@ $("#tabla-horario").innerHTML = HORARIO.map(h => `
   <div class="dia${h.dias.includes(hoyD) ? " hoy" : ""}">
     <svg><use href="#${h.sol ? "sol" : "loto"}"/></svg>
     <b>${h.nombre}</b>
-    <span>${h.horas ? "Citas a las " + h.horas.map(h12).join(" y ") : h.turnos.length ? h.turnos.map(t => `${h12(t[0])} a ${h12(t[1])}`).join("<br>") : (h.nota || "Cerrado")}</span>
+    <span>${h.ver ? h.ver : h.horas ? "Citas a las " + h.horas.map(h12).join(" y ") : h.turnos.length ? h.turnos.map(t => `${h12(t[0])} a ${h12(t[1])}`).join("<br>") : (h.nota || "Cerrado")}</span>
   </div>`).join("");
 }
 CIERRES = Reservas.cierres ? Reservas.cierres() : [];
