@@ -1,11 +1,11 @@
 {
-  "fecha": "2026-11-30T13:12:28-06:00",
-  "titulo": "Reel de 24 s + 3 historias",
-  "resumen": "Reel vertical (ángulo: diciembre sin plantones) que muestra la agenda en línea: espacios libres, depósito SINPE, aviso al celular y tarjeta de sellos, con nombres y logos genéricos. Más 3 historias de apoyo.",
+  "fecha": "2026-12-02T13:04:00-06:00",
+  "titulo": "Carrusel de 7 + 3 historias",
+  "resumen": "Carrusel 1080x1350 «3 reglas para que diciembre no te deje plantada» (depósito SINPE, espacios libres, políticas antes de reservar, avisos y panel), con capturas de la demo genérica. Más 3 historias de apoyo.",
   "puntos": [
-    "reel_agenda_sola.mp4 (1080x1920, 24 s, 30 fps)",
-    "historia_1_encuesta.jpg: sticker de ENCUESTA en el espacio central (Sí / No / Me da pena)",
-    "historia_2_funciones.jpg: sin sticker (opcional: sticker de mención @rbmsolutionscr)",
+    "carrusel_01.jpg a carrusel_07.jpg (portada, problema, 3 reglas, panel, CTA)",
+    "historia_1_encuesta.jpg: sticker de ENCUESTA en el recuadro (Sí, más de una vez / Por dicha no)",
+    "historia_2_nuevo_post.jpg: compartir el carrusel encima o sticker de mención @rbmsolutionscr",
     "historia_3_demo.jpg: sticker de ENLACE a wa.me/50661572339 con el texto Pedir demo"
   ],
   "links": [],
