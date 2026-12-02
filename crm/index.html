@@ -84,6 +84,7 @@ label{font-size:14px;color:var(--soft);display:grid;gap:4px}
 .pag .vers{display:flex;flex-wrap:wrap;gap:6px}.pag .vers a{font-size:14px;font-weight:600;color:var(--cel);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px}
 .pag .contactar{width:100%;justify-content:center;font-size:17px;min-height:50px;background:#25a35a}.pag .contactar:hover{filter:brightness(1.08)}
 .pmsg summary{cursor:pointer;font-size:14px;color:var(--cel);font-weight:600}.pmsg .msg{margin-top:8px;font-size:14px}
+.pag .contactar.ig{background:#c13584}.pag .contactar.fb{background:#1877f2}.pag .contactar.mail,.pag .contactar.tel{background:var(--azul)}.pag .otros{width:100%;text-align:center;font-size:14px;color:var(--soft)}.pag .otros a{color:var(--cel);font-weight:600}
 .pag .acc{display:flex;flex-wrap:wrap;gap:6px;border-top:1px solid var(--line);padding-top:10px}.pag .ok{background:var(--verde);color:#fff}
 .tabs{display:flex;gap:6px;margin-top:16px;border-bottom:1px solid var(--line)}
 @media (max-width:560px){.tabs{flex-wrap:wrap;row-gap:0}.tab{font-size:16px;padding:10px 10px}.tabs .salir{margin-bottom:8px}}
@@ -622,23 +623,32 @@ function mensajePag(p){const v=paginasDe(p),N=["1️⃣","2️⃣","3️⃣","4�
   const lin=v.length>1?v.map((u,i)=>N[i]+" "+u).join("\n"):v[0]||"";
   const nom=p.contacto?" "+p.contacto.split(/[ (]/)[0]:"";
   return `¡Hola${nom}! Muy ${saludo().toLowerCase()} 🌸\nLe saluda Ricardo, de RBM Solutions. Me encantó el trabajo de ${p.negocio}, y con mucho gusto le preparé ${v.length>1?(v.length===3?"tres opciones":v.length+" opciones")+" de página":"una página de muestra"} con sus servicios y una agenda en línea 📅, para que sus clientas puedan reservar a cualquier hora sin que usted tenga que estar pendiente del teléfono:\n${v.length>1?lin:"👉 "+lin}\nSi gusta, le ajusto colores, fotos o lo que necesite, sin ningún compromiso. ${v.length>1?"¿Cuál le gusta más?":"¿Qué le parece?"} Estoy para servirle 😊`}
+function canalesDe(p){const out=[],m=mensajePag(p),txt=[p.notas,(p.historial||[]).map(h=>h.t).join(" ")].join(" ");
+  const n=waNum(p.tel);if(n.length>=11)out.push({k:"wa",n:"WhatsApp",href:`https://wa.me/${n}?text=${encodeURIComponent(m)}`});
+  if(p.ig)out.push({k:"ig",n:"Instagram",copia:1,href:`https://ig.me/m/${encodeURIComponent(String(p.ig).replace(/^@/,""))}`});
+  let fb=String(p.fb||"").trim()||(txt.match(/https?:\/\/(?:www\.|m\.)?facebook\.com\/[^\s·,)]+/i)||[""])[0];
+  if(fb){const u=fb.replace(/^https?:\/\/(?:www\.|m\.)?facebook\.com\//i,"").replace(/\/$/,"");out.push({k:"fb",n:"Facebook",copia:1,href:/^[\w.-]+$/.test(u)&&!/^profile\.php/.test(u)?`https://m.me/${u}`:(/^https?:/.test(fb)?fb:`https://www.facebook.com/${encodeURIComponent(fb)}`)})}
+  const em=String(p.email||"").trim()||(txt.match(/[\w.+-]+@[\w-]+\.[\w.]+/)||[""])[0];
+  if(em)out.push({k:"mail",n:"correo",href:`mailto:${em}?subject=${encodeURIComponent("Propuesta de página para "+p.negocio)}&body=${encodeURIComponent(m)}`});
+  if(p.tel&&!out.length)out.push({k:"tel",n:"llamada",href:`tel:${String(p.tel).replace(/\D/g,"")}`});
+  return out}
 function lugarDe(p){const t=String(p.notas||"").split(" · ")[0];return t.length<50&&/,/.test(t)?t:""}
 function renderPaginas(){
   const con=lista.filter(tienePag),por=con.filter(p=>!pagEnviada(p)),env=con.filter(pagEnviada);
   $("#tabPag").textContent=por.length?`Páginas (${por.length})`:"Páginas";
   if(!$("#vPaginas")||$("#vPaginas").hidden)return;
   $("#pagSub").innerHTML=`<button type="button" data-pv="por" aria-pressed="${pagVer==="por"}">Por enviar · ${por.length}</button><button type="button" data-pv="env" aria-pressed="${pagVer==="env"}">Páginas enviadas · ${env.length}</button>`;
-  $("#pagNota").textContent=pagVer==="por"?"Tocá “Contactar”: se abre WhatsApp con el mensaje ya escrito, solo le das enviar. Después tocá “Ya lo mandé”.":"Las que ya mandaste. Siguen en Prospectos para darles seguimiento.";
+  $("#pagNota").textContent=pagVer==="por"?"Tocá “Contactar”: se abre WhatsApp con el mensaje ya escrito (o Instagram, Facebook o correo si no tiene WhatsApp). Después tocá “Ya lo mandé”.":"Las que ya mandaste. Siguen en Prospectos para darles seguimiento.";
   const ver=(pagVer==="por"?por:env).sort((a,b)=>pagVer==="por"?String(b.creado||"").localeCompare(String(a.creado||"")):String(b.pagEnviada||b.actualizado||"").localeCompare(String(a.pagEnviada||a.actualizado||"")));
-  $("#pags").innerHTML=ver.length?ver.map(p=>{const e=ET[p.estado]||ETAPAS[0],v=paginasDe(p),n=waNum(p.tel),lug=lugarDe(p);
+  $("#pags").innerHTML=ver.length?ver.map(p=>{const e=ET[p.estado]||ETAPAS[0],v=paginasDe(p),n=waNum(p.tel),lug=lugarDe(p),cs=canalesDe(p),c0=cs[0];
     return `<article class="pag" style="--c:${e.c}" data-pid="${esc(p.id)}">
       <h3>${esc(p.negocio)}</h3>
       <div class="para">Para: <b>${esc(p.contacto||"(sin nombre todavía)")}</b>${p.rubro?` · ${esc(p.rubro)}`:""}</div>
-      <div class="q">${[lug&&esc(lug),p.tel&&("WhatsApp "+esc(p.tel)),p.ig&&("@"+esc(p.ig))].filter(Boolean).join(" · ")||"Sin contacto todavía"}</div>
+      <div class="q">${[lug&&esc(lug),p.tel&&("WhatsApp "+esc(p.tel)),p.ig&&("@"+esc(p.ig)),cs.some(c=>c.k==="fb")&&"Facebook",cs.find(c=>c.k==="mail")&&esc(cs.find(c=>c.k==="mail").href.slice(7).split("?")[0])].filter(Boolean).join(" · ")||"Sin contacto todavía"}</div>
       <div class="vers">${v.map((u,i)=>`<a href="${esc(u)}" target="_blank" rel="noopener">${v.length>1?"Versión "+(i+1):"Ver página"}</a>`).join("")}</div>
       <div class="q">${pagEnviada(p)?`${p.pagEnviada?"Enviada el "+fCorta(p.pagEnviada):"Ya enviada"} · ${e.n}`:`Armada ${p.creado?"el "+fCorta(p.creado):""}`}</div>
-      ${pagVer==="por"?`<details class="pmsg"><summary>Ver el mensaje que se le va a mandar</summary><div class="msg">${esc(mensajePag(p))}</div></details>${!n&&p.ig?`<p class="aviso" style="margin:0">No tiene WhatsApp: al tocar Contactar se copia el mensaje y se abre su Instagram para que lo pegue.</p>`:!n?`<p class="aviso tarde" style="margin:0">Falta su WhatsApp o Instagram: agréguelo en “Ver ficha”.</p>`:""}`:""}
-      <div class="acc">${pagVer==="por"?`${n?`<a class="btn contactar" data-cont="${esc(p.id)}" target="_blank" rel="noopener" href="https://wa.me/${n}?text=${encodeURIComponent(mensajePag(p))}">💬 Contactar</a>`:p.ig?`<a class="btn contactar" data-cont="${esc(p.id)}" data-copia="1" target="_blank" rel="noopener" href="https://ig.me/m/${encodeURIComponent(p.ig)}">💬 Contactar por Instagram</a>`:""}<button type="button" class="btn l s" data-pc="${esc(p.id)}">Copiar mensaje</button><button type="button" class="btn s ok" data-penv="${esc(p.id)}">✓ Pasar a enviadas</button>`
+      ${pagVer==="por"?`<details class="pmsg"><summary>Ver el mensaje que se le va a mandar</summary><div class="msg">${esc(mensajePag(p))}</div></details>${!c0?`<p class="aviso tarde" style="margin:0">No tiene ningún contacto todavía: agregue su WhatsApp, Instagram, Facebook o correo en “Ver ficha”.</p>`:c0.k!=="wa"?`<p class="aviso" style="margin:0">No tiene WhatsApp, se le escribe por ${c0.n}${c0.copia?": al tocar Contactar se copia el mensaje para que solo lo pegue":c0.k==="tel"?": no hay dónde escribirle, solo llamarle":""}.</p>`:""}`:""}
+      <div class="acc">${pagVer==="por"?`${c0?`<a class="btn contactar ${c0.k}" data-cont="${esc(p.id)}"${c0.copia?' data-copia="1"':""} target="_blank" rel="noopener" href="${esc(c0.href)}">${c0.k==="tel"?"📞 Llamar":"💬 Contactar"}${c0.k==="wa"?"":c0.k==="tel"?"":" por "+c0.n}</a>${cs.length>1?`<div class="otros">o por ${cs.slice(1).map(c=>`<a data-cont="${esc(p.id)}"${c.copia?' data-copia="1"':""} target="_blank" rel="noopener" href="${esc(c.href)}">${c.n}</a>`).join(" · ")}</div>`:""}`:""}<button type="button" class="btn l s" data-pc="${esc(p.id)}">Copiar mensaje</button><button type="button" class="btn s ok" data-penv="${esc(p.id)}">✓ Pasar a enviadas</button>`
         :`<button type="button" class="btn l s" data-pdev="${esc(p.id)}">Devolver a por enviar</button>`}<button type="button" class="btn l s" data-pficha="${esc(p.id)}">Ver ficha</button></div>
     </article>`}).join(""):`<div class="vacio">${pagVer==="por"?"No hay páginas por enviar. Cuando el buscador arme propuestas nuevas, aparecen aquí.":"Todavía no has pasado ninguna página a enviadas."}</div>`;
 }
@@ -664,6 +674,7 @@ function abrir(p){
    <div class="estados">${ETAPAS.map(e=>`<button type="button" style="--c:${e.c}" data-e="${e.id}" aria-pressed="${a.estado===e.id}">${e.n}</button>`).join("")}</div>
    <div class="fila"><label>Negocio<input id="f-negocio" value="${esc(a.negocio)}" required></label><label>Persona<input id="f-contacto" value="${esc(a.contacto)}"></label></div>
    <div class="fila"><label>Rubro<input id="f-rubro" value="${esc(a.rubro)}" placeholder="Pestañas, uñas, cabello…"></label><label>Instagram<input id="f-ig" value="${esc(a.ig)}" placeholder="usuario"></label><label>WhatsApp<input id="f-tel" inputmode="tel" value="${esc(a.tel)}" placeholder="8888 8888"></label></div>
+   <div class="fila"><label>Facebook<input id="f-fb" value="${esc(a.fb||"")}" placeholder="enlace o nombre de la página"></label><label>Correo<input id="f-email" type="email" value="${esc(a.email||"")}" placeholder="correo@ejemplo.com"></label></div>
    <label>Páginas de muestra (una por línea)<textarea id="f-demos" style="min-height:64px">${esc((a.demos||[]).join("\n"))}</textarea></label>
    <div class="fila"><label>Próximo seguimiento<input type="date" id="f-proximo" value="${esc(a.proximo)}"></label><label>Qué hacer<input id="f-accion" value="${esc(a.accion)}"></label></div>
    <div class="links"><button type="button" class="btn l s" data-dias="1">Mañana</button><button type="button" class="btn l s" data-dias="3">En 3 días</button><button type="button" class="btn l s" data-dias="7">En una semana</button><button type="button" class="btn l s" data-dias="0">Sin fecha</button></div>
@@ -681,7 +692,7 @@ function abrir(p){
   <div class="pie">${nuevo?"<span></span>":`<button type="button" class="btn l s" id="borrar" style="color:var(--rojo)">Borrar</button>`}<span style="display:flex;gap:8px"><button type="button" class="btn l" id="cerrar">Cerrar</button><button type="button" class="btn" id="guardar"${soloLectura?" disabled":""}>Guardar</button></span></div>`;
   $("#dlg").showModal();
 }
-function leerForm(){const a=abierto;["negocio","contacto","rubro","ig","tel","proximo","accion","plan","notas","origen"].forEach(k=>a[k]=$("#f-"+k).value.trim());a.ig=a.ig.replace(/^@/,"").replace(/^https?:\/\/(www\.)?instagram\.com\//,"").replace(/\/.*$/,"");a.monto=+String($("#f-monto").value).replace(/\D/g,"")||"";a.demos=$("#f-demos").value.split(/\s+/).filter(urlOk);return a}
+function leerForm(){const a=abierto;["negocio","contacto","rubro","ig","tel","fb","email","proximo","accion","plan","notas","origen"].forEach(k=>a[k]=$("#f-"+k).value.trim());a.ig=a.ig.replace(/^@/,"").replace(/^https?:\/\/(www\.)?instagram\.com\//,"").replace(/\/.*$/,"");a.monto=+String($("#f-monto").value).replace(/\D/g,"")||"";a.demos=$("#f-demos").value.split(/\s+/).filter(urlOk);return a}
 function slug(s){return(s||"x").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,60)||"x"}
 async function guardar(cerrar=true){
   const a=leerForm(),err=$("#err");
@@ -741,7 +752,7 @@ async function aplicarBuzon(x){const v=x.datos||{},ahora=new Date().toISOString(
     if(ex){if(nuevo)return;await db.collection("prospectos").doc(ex.id).set({...sinId(ex),historial:[...(ex.historial||[]),{f:hoy,t:"Escribió: "+msg}],estado:["nuevo","demo"].includes(ex.estado)?"conversa":ex.estado,proximo:hoy,accion:String(v.accion||"Responder").slice(0,120),actualizado:ahora});return}
     let id=slug(ig||neg);if(lista.some(p=>p.id===id))id+="-"+Date.now().toString(36);
     const nota=String(v.nota||"").slice(0,600);
-    await db.collection("prospectos").doc(id).set({negocio:String(neg||((v.contacto||ig)+" (negocio por confirmar)")).slice(0,80),contacto:String(v.contacto||"").slice(0,60),rubro:String(v.rubro||"").slice(0,60),ig,tel:String(v.tel||"").slice(0,20),estado:nuevo?"nuevo":"conversa",demos:urlOk(v.demo)?paginasDe({demos:[String(v.demo)],notas:nota}):[],plan:"",monto:"",proximo:hoy,accion:String(v.accion||(nuevo?"Mandarle su muestra con la plantilla Primer mensaje":"Responder precio y ofrecer muestra gratis")).slice(0,120),notas:nuevo?nota:msg,origen:nuevo?"Otro":v.origen==="Anuncio"?"Anuncio":"Instagram",creado:hoy,actualizado:ahora,historial:[{f:hoy,t:nuevo?"Encontrado por el buscador de clientes: "+nota.slice(0,200):"Escribió: "+msg}]})}}
+    await db.collection("prospectos").doc(id).set({negocio:String(neg||((v.contacto||ig)+" (negocio por confirmar)")).slice(0,80),contacto:String(v.contacto||"").slice(0,60),rubro:String(v.rubro||"").slice(0,60),ig,tel:String(v.tel||"").slice(0,20),fb:String(v.fb||"").slice(0,120),email:String(v.email||"").slice(0,80),estado:nuevo?"nuevo":"conversa",demos:urlOk(v.demo)?paginasDe({demos:[String(v.demo)],notas:nota}):[],plan:"",monto:"",proximo:hoy,accion:String(v.accion||(nuevo?"Mandarle su muestra con la plantilla Primer mensaje":"Responder precio y ofrecer muestra gratis")).slice(0,120),notas:nuevo?nota:msg,origen:nuevo?"Otro":v.origen==="Anuncio"?"Anuncio":"Instagram",creado:hoy,actualizado:ahora,historial:[{f:hoy,t:nuevo?"Encontrado por el buscador de clientes: "+nota.slice(0,200):"Escribió: "+msg}]})}}
 // Para las tareas del equipo (desde el navegador de la app de Claude): leer el CRM (con sesión iniciada) y dejar cosas en el buzón (sin sesión).
 let fbListo;const fbPromesa=new Promise(r=>fbListo=r);
 window.CRM={sesion:()=>!!db,prospectos:()=>JSON.parse(JSON.stringify(lista)),equipo:()=>JSON.parse(JSON.stringify(equipo)),
