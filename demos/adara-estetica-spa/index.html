@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ADARA Estética & Spa · Estética y spa en Alajuela</title>
-<meta name="description" content="ADARA Estética & Spa en Alajuela: masajes, limpiezas faciales, drenaje linfático y depilación. Agenda tu cita en línea.">
+<meta name="description" content="ADARA Estética & Spa en Trinidad de Alajuela: limpieza facial, pestañas, cejas, masajes y productos Germaine de Capuccini. Agenda tu cita en línea.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#181412">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -839,6 +839,26 @@ html{overflow-x:hidden}
 .hist-m i{grid-area:i;height:7px;background:#f6ecf3;border-radius:9px;overflow:hidden}.hist-m i b{display:block;height:100%;background:linear-gradient(90deg,var(--oro3),var(--oro2));border-radius:9px}
 .hist-m small{grid-area:s;font-size:12px;color:#867b76}.hist-m.si{background:#fcf1f8;border-radius:12px}
 .dep-adm .btn-linea{color:var(--tinta);border-color:#ded7d4}
+.prods{padding-top:70px;padding-bottom:70px}
+.pr-chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 14px;margin:0 -20px 6px;padding-left:20px;padding-right:20px;scrollbar-width:none}
+.pr-chips::-webkit-scrollbar{display:none}
+.pr-chips button{flex:none;font:inherit;font-size:14px;border:1px solid #e3d3dc;background:#fff;color:var(--tinta);border-radius:999px;padding:9px 16px;cursor:pointer;min-height:42px}
+.pr-chips button[aria-pressed=true]{background:var(--oro3);border-color:var(--oro3);color:#fff}
+.pr-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (min-width:760px){.pr-grid{grid-template-columns:repeat(4,1fr);gap:16px}}
+.pr{background:#fff;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 12px 30px -22px rgba(36,30,27,.45);border:1px solid #efe4ea}
+.pr img{width:100%;aspect-ratio:1;object-fit:contain;background:#f6f3f4}
+.pr .pr-in{padding:12px 12px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pr b{font-family:var(--serif);font-size:18px;line-height:1.15;font-weight:600;color:var(--tinta);overflow-wrap:anywhere}
+.pr p{font-size:13px;line-height:1.45;color:#766d68}
+.pr .pr-p{font-family:var(--serif);font-size:20px;color:var(--oro3);font-weight:600;margin-top:auto}
+.pr a{display:flex;align-items:center;justify-content:center;gap:6px;font-size:13.5px;font-weight:500;text-decoration:none;color:#fff;background:var(--oro3);border-radius:999px;padding:9px 10px;min-height:40px;text-align:center}
+.pr a svg{width:16px;height:16px;flex:none}
+.pr p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+@media (max-width:759px){.pr a{font-size:12.5px;white-space:nowrap;padding:9px 6px;gap:5px}.pr b{font-size:17px}}
+.pr-mas{font:inherit;font-size:14px;margin:18px auto 0;display:block}
+.pr-pie{text-align:center;margin-top:22px}
+.pr-cat{color:var(--tinta)!important;border-color:var(--oro)!important}
 </style>
 </head>
 <body>
@@ -865,6 +885,7 @@ html{overflow-x:hidden}
     <button class="ag" data-reservar>Agendar cita</button>
     <button data-abrir="p-galeria">Galería</button>
     <a href="#servicios">Servicios</a>
+    <a href="#productos">Productos</a>
     <a href="#horario">Horario</a>
     <a href="#politicas">Políticas</a>
   </div>
@@ -877,7 +898,7 @@ html{overflow-x:hidden}
       <img class="hero-logo" src="img/logo.png" alt="Logo de ADARA Estética & Spa">
       <div class="kicker">ADARA Estética & Spa</div>
       <h1><span class="oro-txt">Estética y spa</span><em class="oro-txt">Tu momento de calma</em></h1>
-      <p class="lema">Masajes, faciales y tratamientos corporales en Alajuela. Reserva tu espacio en línea en menos de un minuto.</p>
+      <p class="lema">Faciales, pestañas, cejas y masajes en Trinidad de Alajuela, con productos profesionales para tu piel. Reserva tu espacio en línea en menos de un minuto.</p>
       <div class="acciones">
         <button class="btn btn-oro" data-reservar><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Agendar cita</button>
         <a class="btn btn-linea" href="#servicios">Ver servicios</a>
@@ -918,6 +939,19 @@ html{overflow-x:hidden}
     </div>
   </section>
 
+
+  <section class="claro prods" id="productos">
+    <div class="wrap">
+      <div class="titulo revela">
+        <div class="flor"><svg><use href="#loto"/></svg></div>
+        <h2>Productos para tu piel</h2>
+        <p>Cuidado profesional Germaine de Capuccini para seguir tu tratamiento en casa. Pídelo por WhatsApp y lo tienes listo en tu próxima cita.</p>
+      </div>
+      <div class="pr-chips" id="pr-chips" role="tablist"></div>
+      <div class="pr-grid" id="pr-grid"></div>
+      <p class="pr-pie"><a class="btn btn-linea pr-cat" href="https://catalogo.treinta.co/adaraestetica" target="_blank" rel="noopener">Ver el catálogo en línea</a></p>
+    </div>
+  </section>
 
   <section id="fidelidad" class="fid">
     <div class="wrap fid-in revela">
@@ -971,7 +1005,7 @@ html{overflow-x:hidden}
       <div class="titulo revela">
         <div class="flor"><svg><use href="#loto"/></svg></div>
         <h2>Contacto</h2>
-        <p>Estamos en Alajuela centro. La ubicación exacta se envía por WhatsApp al confirmar tu cita.</p>
+        <p>Estamos en Trinidad de Alajuela. La ubicación exacta se envía por WhatsApp al confirmar tu cita.</p>
       </div>
       <div class="contactos revela" style="max-width:560px;margin:0 auto">
         <a class="contacto" data-wa="Hola, tengo una consulta." href="#"><span class="ic"><svg><use href="#wa"/></svg></span><span><small>WhatsApp</small><b>8976 9546</b></span></a>
@@ -1014,6 +1048,7 @@ html{overflow-x:hidden}
   <button class="it" data-abrir="p-sellos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><circle cx="8" cy="12" r="1.8"/><circle cx="13" cy="12" r="1.8"/><circle cx="18" cy="12" r="1.8"/></svg>Mi tarjeta de sellos</button>
   <button class="it" data-abrir="p-sug"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/></svg>Sugerencias</button>
   <button class="it" data-abrir="p-galeria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>Galería</button>
+  <button class="it" data-ir="#productos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v4H9zM8 7h8l1 14H7z"/><path d="M10 12h4"/></svg>Productos</button>
   <button class="it" data-ir="#horario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Horario</button>
   <button class="it" data-ir="#politicas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>Políticas y pago</button>
   <button class="it" data-ir="#contacto"><svg><use href="#tel"/></svg>Contacto</button>
@@ -1109,7 +1144,13 @@ html{overflow-x:hidden}
 const WHATSAPP = "50689769546";
 // precio: ej. "₡20.000" ("" muestra "Consultar"). foto: número de la foto de la galería (0 a 5).
 const SERVICIOS = [
-  {"id": "facial", "nombre": "Limpieza facial profunda", "precio": "", "ref": 22000, "dur": 90, "foto": 0, "corto": "Piel limpia y luminosa", "duracion": "1 h 30 min aprox.", "texto": "Limpieza con extracción, exfoliación y mascarilla según tu tipo de piel, para una piel fresca, limpia y renovada.", "incluye": ["Diagnóstico de tu piel", "Extracción y exfoliación", "Mascarilla e hidratación"], "destacado": true},
+  {"id": "facial", "nombre": "Limpieza facial profunda", "precio": "₡30.000", "ref": 30000, "dur": 90, "foto": 0, "corto": "Piel limpia y luminosa", "duracion": "1 h 30 min aprox.", "texto": "Limpieza con extracción, exfoliación y mascarilla según tu tipo de piel, para una piel fresca, limpia y renovada.", "incluye": ["Diagnóstico de tu piel", "Extracción y exfoliación", "Mascarilla e hidratación"], "destacado": true},
+  {"id": "pestanas-clasicas", "nombre": "Extensión de pestañas clásicas", "precio": "₡30.000", "ref": 30000, "dur": 120, "foto": 8, "corto": "Mirada natural", "duracion": "2 horas aprox.", "texto": "Una extensión sobre cada pestaña natural para alargar y definir tu mirada con un acabado natural.", "incluye": ["Diseño según tus ojos", "Extensiones de calidad", "Recomendaciones de cuidado"], "destacado": true},
+  {"id": "pestanas-volumen", "nombre": "Pestañas volumen natural", "precio": "₡30.000", "ref": 30000, "dur": 120, "foto": 8, "corto": "Más densidad, sin peso", "duracion": "2 horas aprox.", "texto": "Extensiones con un toque de volumen que dan más densidad a tu mirada sin perder la naturalidad.", "incluye": ["Volumen ligero y natural", "Diseño personalizado", "Recomendaciones de cuidado"]},
+  {"id": "retoque-clasicas", "nombre": "Retoque de pestañas clásicas", "precio": "₡12.000", "ref": 12000, "dur": 60, "foto": 8, "corto": "Tu set como nuevo", "duracion": "1 hora aprox.", "texto": "Rellenamos los espacios de tu set de pestañas clásicas para que se vea como el primer día.", "incluye": ["Limpieza del set", "Relleno de espacios"]},
+  {"id": "retoque-volumen", "nombre": "Retoque de volumen natural", "precio": "₡15.000", "ref": 15000, "dur": 90, "foto": 8, "corto": "Mantén tu volumen", "duracion": "1 h 30 min aprox.", "texto": "Rellenamos los espacios de tu set de volumen natural para mantenerlo lleno y parejo.", "incluye": ["Limpieza del set", "Relleno de espacios"]},
+  {"id": "cejas-hilo", "nombre": "Depilación de cejas con hilo", "precio": "₡7.000", "ref": 7000, "dur": 30, "foto": 9, "corto": "Precisión con hilo", "duracion": "30 min aprox.", "texto": "Depilación con hilo, una técnica precisa y suave con la piel, para unas cejas limpias y definidas.", "incluye": ["Diseño según tu rostro", "Técnica con hilo"]},
+  {"id": "perfilado", "nombre": "Perfilado de cejas", "precio": "₡7.000", "ref": 7000, "dur": 30, "foto": 10, "corto": "Cejas en armonía", "duracion": "30 min aprox.", "texto": "Damos forma a tus cejas para que enmarquen tu rostro de manera natural y armoniosa.", "incluye": ["Diseño según tu rostro", "Limpieza y definición"]},
   {"id": "relajante", "nombre": "Masaje relajante", "precio": "", "ref": 20000, "dur": 60, "foto": 1, "corto": "Suelta el estrés", "duracion": "1 hora aprox.", "texto": "Masaje de cuerpo completo con movimientos suaves y aceites aromáticos para relajar el cuerpo y la mente.", "incluye": ["Aceites aromáticos", "Música y ambiente de spa", "Cuerpo completo"]},
   {"id": "descontracturante", "nombre": "Masaje descontracturante", "precio": "", "ref": 24000, "dur": 60, "foto": 2, "corto": "Adiós a las tensiones", "duracion": "1 hora aprox.", "texto": "Trabajo profundo en espalda, cuello y hombros para liberar contracturas y aliviar la tensión muscular.", "incluye": ["Enfoque en zonas de tensión", "Presión profunda", "Recomendaciones de cuidado"]},
   {"id": "drenaje", "nombre": "Drenaje linfático", "precio": "", "ref": 22000, "dur": 60, "foto": 3, "corto": "Desinflama y depura", "duracion": "1 hora aprox.", "texto": "Técnica manual suave que ayuda a reducir la retención de líquidos y a desinflamar el cuerpo.", "incluye": ["Técnica manual", "Ideal después de cirugías o viajes", "Sesiones por paquete"]},
@@ -1117,7 +1158,7 @@ const SERVICIOS = [
   {"id": "paquete", "nombre": "Día de spa", "precio": "", "ref": 45000, "dur": 150, "foto": 5, "corto": "Para consentirte", "duracion": "2 h 30 min aprox.", "texto": "Combinación de masaje relajante y limpieza facial para regalarte o regalar una tarde completa de descanso.", "incluye": ["Masaje relajante", "Limpieza facial", "Ideal para regalo"]}
 ];
 const LUGARES = {
-  estudio: {"nombre": "ADARA Estética & Spa", "corto": "ADARA", "dir": "Alajuela centro. La ubicación exacta se envía por WhatsApp al confirmar la cita."}
+  estudio: {"nombre": "ADARA Estética & Spa", "corto": "ADARA", "dir": "Trinidad de Alajuela. La ubicación exacta se envía por WhatsApp al confirmar la cita."}
 };
 const waze = l => "#";
 const DURACIONES = [30, 60, 90, 120, 150];
@@ -1141,7 +1182,53 @@ const CLAVE_NICOLE = "demo1234";  // clave de la versión de demostración (sin 
 const FIREBASE = null;  // demostración: las reservas se guardan en el navegador
 const NICOLE_EMAIL = "admin@adara-estetica-spa.app";        // usuario de Nicole en Firebase → Authentication
 const NTFY_TEMA = "";  // avisos por la app ntfy desactivados: solo notificaciones del navegador      // canal privado de avisos en la app ntfy ("" = sin avisos)
-const FOTOS = ["img/servicio-1.jpg","img/servicio-2.jpg","img/servicio-3.jpg","img/servicio-4.jpg","img/servicio-5.jpg","img/servicio-6.jpg","img/servicio-7.jpg","img/marca.jpg"];
+const CATALOGO_URL = "https://catalogo.treinta.co/adaraestetica";
+const PRODUCTOS = [
+  {"n": "365 Espuma Exfoliante", "c": "mascarillas", "p": "₡26.600", "d": "Nuestro icónico 365 de Excel Therapy O2, ahora en The Cleansing Expert: espuma exfoliante diaria 2-en-1 que limpia y renueva con microesferas extra…", "f": "img/productos/365-espuma-exfoliante.jpg"},
+  {"n": "Agua micelar", "c": "limpieza", "p": "₡29.900", "d": "La evolución de nuestra agua micelar, ahora con fórmula mejorada 4-en-1: limpia, desmaquilla, hidrata y tonifica en segundos y sin aclarado.", "f": "img/productos/agua-micelar.jpg"},
+  {"n": "Bálsamo limpiador nutritivo", "c": "limpieza", "p": "₡36.800", "d": "La evolución de nuestro desmaquillante en aceite, ahora en bálsamo “balm-to-oil” con nueva fórmula.", "f": "img/productos/balsamo-limpiador-nutritivo.jpg"},
+  {"n": "Crema Antioxidante Iluminadora", "c": "cremas", "p": "₡51.000", "d": "La Crema Antioxidante Iluminadora devuelve al rostro luz, uniformidad y confort desde el primer uso.", "f": "img/productos/crema-antioxidante-iluminadora.jpg"},
+  {"n": "Crema Día Pro-Colágeno SPF30", "c": "cremas", "p": "₡49.700", "d": "Crema antiarrugas, elige tu textura según el tipo de piel.", "f": "img/productos/crema-dia-pro-colageno-spf30.jpg"},
+  {"n": "Crema Global Firmeza", "c": "cremas", "p": "₡48.700", "d": "La Crema Global Firmeza es un tratamiento antiedad específico para combatir los signos del envejecimiento, mejorando la firmeza y elasticidad de la…", "f": "img/productos/crema-global-firmeza.jpg"},
+  {"n": "Crema Global Firmeza Cuello-Escote-Busto", "c": "cremas", "p": "₡64.000", "d": "Redescubre la belleza de tu cuello, escote y busto con TIMEXPERT LIFT_IN, el tratamiento reafirmante que desafía la gravedad y redefine el cuidado de…", "f": "img/productos/crema-global-firmeza-cuello-escote-busto.jpg"},
+  {"n": "Crema Hidratación", "c": "cremas", "p": "₡39.000", "d": "Devuelve a la piel hidratación profunda, densidad visible y un acabado suave y elástico.", "f": "img/productos/crema-hidratacion.jpg"},
+  {"n": "Crema Hidratante No-Estrés", "c": "cremas", "p": "₡27.600", "d": "Hidratación y equilibrio para pieles grasas con tendencia a imperfecciones.", "f": "img/productos/crema-hidratante-no-estres.jpg"},
+  {"n": "Crema Hidro-Regeneradora Inteligente", "c": "cremas", "p": "₡51.400", "d": "TEC-EXOSOME PDRN+HA Crema Hidro-Regeneradora Inteligente es un tratamiento regenerador ultra concentrado en exosomas biomiméticos vegetales.", "f": "img/productos/crema-hidro-regeneradora-inteligente.jpg"},
+  {"n": "Crema Pro-Colágeno", "c": "cremas", "p": "₡49.700", "d": "La crema Pro-Colágeno de Timexpert Wrink·Less es el tratamiento antiedad diario que reeduca la piel para que se comporte como una piel joven.", "f": "img/productos/crema-pro-colageno.jpg"},
+  {"n": "Crema Recuperadora Intensiva", "c": "cremas", "p": "₡51.700", "d": "Crema Facial para Piel Seca y Madura Crema Recuperadora Intensiva es el tratamiento diario que devuelve a la piel madura nutrición, firmeza y confort duradero.", "f": "img/productos/crema-recuperadora-intensiva.jpg"},
+  {"n": "Dermo-Limpiador Anti-Imperfecciones sin Jabón", "c": "limpieza", "p": "₡23.200", "d": "Limpia sin agredir la película hidrolipídica protectora, ni alterar el pH de las pieles grasas con espinillas.", "f": "img/productos/dermo-limpiador-anti-imperfecciones-sin-jabon.jpg"},
+  {"n": "Desmaquillante Bifásico", "c": "limpieza", "p": "₡25.000", "d": "", "f": "img/productos/desmaquillante-bifasico.jpg"},
+  {"n": "Dual Cleanse", "c": "limpieza", "p": "₡24.500", "d": "Limpiador 2 en 1 que integra los dos pasos de la doble limpieza.", "f": "img/productos/dual-cleanse.jpg"},
+  {"n": "Emulsión Antioxidante Iluminadora", "c": "cremas", "p": "₡47.900", "d": "La Emulsión Antioxidante Iluminadora devuelve luz y uniformidad con una textura ligera y de rápida absorción, perfecta para pieles mixtas o con tendencia grasa.", "f": "img/productos/emulsion-antioxidante-iluminadora.jpg"},
+  {"n": "Espuma Purificante Matificante", "c": "limpieza", "p": "₡23.200", "d": "Espuma Matificante Libera la piel de impurezas y exceso de grasa favoreciendo su protección natural.", "f": "img/productos/espuma-purificante-matificante.jpg"},
+  {"n": "Gel Crema Hidro-Matificante Oil-Free", "c": "cremas", "p": "₡27.600", "d": "Hidratación ligera y control del exceso de grasa en un solo gesto.", "f": "img/productos/gel-crema-hidro-matificante-oil-free.jpg"},
+  {"n": "Gel en espuma de limpieza", "c": "limpieza", "p": "₡19.900", "d": "El relevo de nuestro gel equilibrante, ahora con nueva fórmula y nueva textura.", "f": "img/productos/gel-en-espuma-de-limpieza.jpg"},
+  {"n": "Gel Limpiador Extra-Confort", "c": "limpieza", "p": "₡23.200", "d": "Limpia profundamente la piel sin resecarla, otorgándole un confort duradero.", "f": "img/productos/gel-limpiador-extra-confort.jpg"},
+  {"n": "Hyaluronic 3D Force", "c": "serums", "p": "₡31.200", "d": "Sérum gel con Ácido Hialurónico multimolecular y HLG patentado que hidrata 24 h y aporta un efecto relleno visible.", "f": "img/productos/hyaluronic-3d-force.jpg"},
+  {"n": "Leche desmaquillante Confort", "c": "limpieza", "p": "₡25.000", "d": "Nuestra icónica leche desmaquillante, ahora con nueva fórmula mejorada: elimina maquillaje e impurezas mientras refuerza la barrera y el microbioma.", "f": "img/productos/leche-desmaquillante-confort.jpg"},
+  {"n": "Máscara Dermo-Purificante Exfoliante", "c": "mascarillas", "p": "₡27.600", "d": "Mascarilla Purificante Exfoliante Mascarilla exfoliante y purificante que absorbe el exceso de grasa, minimiza los poros y afina la textura de la…", "f": "img/productos/mascara-dermo-purificante-exfoliante.jpg"},
+  {"n": "Máscara Hidra-Nutritiva", "c": "mascarillas", "p": "₡31.200", "d": "Mascarilla con Ácido Hialurónico Mascarilla bálsamo que se transforma en aceite.", "f": "img/productos/mascara-hidra-nutritiva.jpg"},
+  {"n": "NIGHT Crema Confort Alta Recuperación", "c": "cremas", "p": "₡51.000", "d": "NIGHT Crema Confort Alta Recuperación trabaja mientras descansas para devolver a la piel nutrición, elasticidad y una sensación de bienestar duradero.", "f": "img/productos/night-crema-confort-alta-recuperacion.jpg"},
+  {"n": "Night Success", "c": "mascarillas", "p": "₡37.400", "d": "Sleeping Mask renovadora que actúa durante toda la noche aportando una increíble sedosidad al rostro, cuello y escote mientras disfrutas de un sueño reparador.", "f": "img/productos/night-success.jpg"},
+  {"n": "Peeling Renovador Nocturno", "c": "mascarillas", "p": "₡33.900", "d": "Nuestro peeling nocturno de nueva generación.", "f": "img/productos/peeling-renovador-nocturno.jpg"},
+  {"n": "PRO 60+", "c": "cremas", "p": "₡57.500", "d": "Crema Nutritiva para Pieles Maduras!", "f": "img/productos/pro-60.jpg"},
+  {"n": "Pro-Colágeno Contorno", "c": "cremas", "p": "₡38.400", "d": "Tratamiento intensivo de contorno de ojos y labios antiedad que actúa directamente sobre las arrugas y líneas de expresión del contorno de ojos y labios.", "f": "img/productos/pro-colageno-contorno.jpg"},
+  {"n": "Pure C10", "c": "serums", "p": "₡25.100", "d": "Sérum con Vitamina C Pure C10 es un sérum de alta potencia que devuelve luz, uniformidad y energía al rostro desde las primeras aplicaciones.", "f": "img/productos/pure-c10.jpg"},
+  {"n": "Refiner Essence Piel Grasa", "c": "tonicos", "p": "₡25.400", "d": "Esencia exfoliante para piel grasa que elimina impurezas, regula el exceso de sebo y ayuda a minimizar la aparición de imperfecciones sin resecar.", "f": "img/productos/refiner-essence-piel-grasa.jpg"},
+  {"n": "Refiner Essence Piel Normal y Mixta", "c": "tonicos", "p": "₡25.400", "d": "Esencia exfoliante para piel normal y mixta que elimina suavemente las células muertas, afina la textura de la piel y aporta luminosidad sin resecar.", "f": "img/productos/refiner-essence-piel-normal-y-mixta.jpg"},
+  {"n": "Repair Night Progress", "c": "serums", "p": "₡86.700", "d": "Sérum de noche para piel madura!", "f": "img/productos/repair-night-progress.jpg"},
+  {"n": "Retinight", "c": "serums", "p": "₡51.000", "d": "Retinight es un sérum de noche de alta eficacia que actúa mientras duermes para rejuvenecer la piel.", "f": "img/productos/retinight.jpg"},
+  {"n": "Scrub Exfoliante", "c": "mascarillas", "p": "₡25.000", "d": "El icónico scrub de OPTIONS, ahora en The Cleansing Expert: exfoliación profunda al instante que desincrusta poros y alisa la textura sin irritar.", "f": "img/productos/scrub-exfoliante.jpg"},
+  {"n": "Semillas exfoliantes", "c": "mascarillas", "p": "₡11.000", "d": "Exfoliación 100% natural y personalizable: mezcla estas semillas de amapola con tu limpiador para modular la intensidad, alisar la textura y revelar…", "f": "img/productos/semillas-exfoliantes.jpg"},
+  {"n": "Sérum Energía Celular", "c": "serums", "p": "", "d": "Sérum Energía Celular ayuda a reactivar la energía de la piel y mejorar visiblemente su aspecto.", "f": "img/productos/serum-energia-celular.jpg"},
+  {"n": "Sérum Firmeza y Vitalidad", "c": "serums", "p": "₡75.000", "d": "Sérum Reafirmante Facial Poderoso concentrado que eleva, rellena y tensa la piel, ayudando a reposicionar los volúmenes faciales y a definir los contornos.", "f": "img/productos/serum-firmeza-y-vitalidad.jpg"},
+  {"n": "Sérum Perfeccionador Equilibrante Oil-Free", "c": "serums", "p": "₡38.900", "d": "Sérum facial para pieles grasas que combate el exceso de sebo y reduce el tamaño de los poros, previniendo su obstrucción y la aparición de nuevas imperfecciones.", "f": "img/productos/serum-perfeccionador-equilibrante-oil-free.jpg"},
+  {"n": "Serum Pro-Colágeno", "c": "serums", "p": "₡56.000", "d": "Sérum antiarrugas​! El Sérum Pro-Colágeno Timexpert Wrink·Less es la solución rejuvenecedora no invasiva para quienes buscan resultados visibles…", "f": "img/productos/serum-pro-colageno.jpg"},
+  {"n": "Set 1-2-3 Piel Mixta", "c": "limpieza", "p": "₡26.600", "d": "Tres pasos imprescindibles y adecuados a tu tipo de piel.", "f": "img/productos/set-1-2-3-piel-mixta.jpg"},
+  {"n": "Tónico Equilibrante (AHA - BHA)", "c": "tonicos", "p": "₡25.000", "d": "Tónico exfoliante de nueva generación con AHA + ácido salicílico (BHA) que purifica, afina poros y mejora imperfecciones desde el primer uso,…", "f": "img/productos/tonico-equilibrante-aha-bha.jpg"},
+  {"n": "Tónico Hidratante Confort", "c": "tonicos", "p": "₡25.000", "d": "El relevo de nuestro tónico de siempre: nueva fórmula que hidrata, calma y reequilibra al instante.", "f": "img/productos/tonico-hidratante-confort.jpg"}
+];
+const FOTOS = ["img/servicio-1.jpg","img/servicio-2.jpg","img/servicio-3.jpg","img/servicio-4.jpg","img/servicio-5.jpg","img/servicio-6.jpg","img/servicio-7.jpg","img/marca.jpg","img/servicio-8.jpg","img/servicio-9.jpg","img/servicio-10.jpg"];
 
 // ================== UTILIDADES ==================
 const $ = s => document.querySelector(s);
@@ -1189,7 +1276,7 @@ const ReservasPrueba = (() => {
   // Algunas citas de ejemplo para que se vean espacios "Reservado"
   // Datos de ejemplo: 2 meses atendidos (alrededor de ₡500.000 por mes, 1 o 2 clientas por día) y algunas citas próximas
   const CLIENTAS_EJ = [["María Fernández",12,"8811 1111"],["Daniela Rojas",10,"8822 2222"],["Sofía Vargas",9,"8833 3333"],["Andrea Mora",8,"8844 4444"],["Valeria Castro",7],["Fernanda Solís",6],["Camila Jiménez",5],["Natalia Quesada",5],["Gabriela Chaves",4],["Paola Arias",4],["Melissa Ramírez",3],["Karla Navarro",3],["Tatiana Alfaro",3],["Jimena Vega",2],["Raquel Brenes",2],["Laura Méndez",2],["Ana Lucía Soto",2],["Mariela Herrera",2],["Priscilla Mora",1],["Hellen Cordero",1]];
-  const SERV_EJ = [["facial", 6], ["relajante", 7], ["descontracturante", 6], ["drenaje", 4], ["depilacion", 5], ["paquete", 2]];
+  const SERV_EJ = [["facial", 6], ["pestanas-clasicas", 5], ["pestanas-volumen", 4], ["retoque-clasicas", 5], ["cejas-hilo", 6], ["perfilado", 4], ["relajante", 4], ["drenaje", 2]];
   const telEj = n => "88" + String(10 + (n.charCodeAt(0) * 7 + n.length * 13) % 89).padStart(2, "0") + " " + String(1000 + (n.charCodeAt(1) * 53 + n.length * 7) % 8999);
   const azar = x => { const v = Math.sin(x * 9301 + 49297) * 233280; return v - Math.floor(v); };
   const pesar = (lista, r) => { const t = lista.reduce((s, x) => s + x[1], 0); let u = r * t; for (const x of lista) { if ((u -= x[1]) < 0) return x; } return lista[lista.length - 1]; };
@@ -2553,6 +2640,26 @@ async function subirFotos(e){
   pintarGaleria(); pintarNicole();
 }
 document.addEventListener("keydown", e => { if (e.key === "Escape") { if ($("#lb").classList.contains("on")) $("#lb").classList.remove("on"); else atras(); } });
+
+
+// ================== PRODUCTOS (de su catálogo en línea) ==================
+(() => {
+  const CATS = [["todos","Todos"],["limpieza","Limpieza"],["tonicos","Tónicos y esencias"],["serums","Sérums"],["cremas","Cremas"],["mascarillas","Mascarillas y exfoliantes"]];
+  let cat = "todos", todos = false;
+  const WA = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>';
+  const pinta = () => {
+    const chips = $("#pr-chips"), grid = $("#pr-grid"); if (!chips || !grid) return;
+    chips.innerHTML = CATS.filter(([k]) => k === "todos" || PRODUCTOS.some(p => p.c === k)).map(([k, n]) => `<button type="button" data-prc="${k}" aria-pressed="${cat === k}">${n}</button>`).join("");
+    const lista = PRODUCTOS.filter(p => cat === "todos" || p.c === cat), lim = cat === "todos" && !todos ? 8 : 999;
+    grid.innerHTML = lista.slice(0, lim).map(p => `<article class="pr"><img src="${p.f}" alt="${esc(p.n)}" loading="lazy"><div class="pr-in"><b>${esc(p.n)}</b>${p.d ? `<p>${esc(p.d)}</p>` : ""}<span class="pr-p">${p.precio || p.p || "Consultar"}</span><a href="${waLink(`Hola, me interesa el producto *${p.n}*${p.p ? ` (${p.p})` : ""} que vi en la página. ¿Lo tienen disponible?`)}" target="_blank" rel="noopener">${WA}Pedir por WhatsApp</a></div></article>`).join("")
+      + (lista.length > lim ? `<div style="grid-column:1/-1"><button type="button" class="btn btn-linea pr-mas" data-prmas style="color:var(--tinta);border-color:var(--oro)">Ver los ${lista.length} productos</button></div>` : "");
+  };
+  document.addEventListener("click", e => {
+    const c = e.target.closest("[data-prc]"); if (c) { cat = c.dataset.prc; todos = false; pinta(); return; }
+    if (e.target.closest("[data-prmas]")) { todos = true; pinta(); }
+  });
+  pinta();
+})();
 
 // ================== COPIAR NÚMERO DE SINPE ==================
 async function copiarNum(n){ try { await navigator.clipboard.writeText(n); toast("Número copiado: " + n.replace(/(\d{4})(\d{4})/, "$1 $2")); } catch { prompt("Copia el número:", n); } }
