@@ -14,3 +14,5 @@
 2026-12-02 · Heredia · salón de belleza · demos/jeks-salon (+2, +3) · ig:jekssalon · wa:sí · orden:3 · fotos: sí
 2026-12-02 · San José · barbería · demos/charlies-barber-shop (+2, +3) · ig:- · wa:sí · orden:4 · fotos: sin IG
 2026-12-02 · Alajuela · salón de belleza · demos/dilana-salon (+2, +3) · ig:- · wa:sí · orden:5 · fotos: sin IG
+2026-12-02 tarde · Alajuela · spa · demos/amatista-estetica-spa (+2, +3) · ig:amatista_estetica_y_spa · wa:sí · orden:- · fotos: sí
+2026-12-02 tarde · Puntarenas · veterinaria · demos/hello-mocca (+2, +3) · ig:hellomocca.cr · wa:sí · orden:- · fotos: sí
