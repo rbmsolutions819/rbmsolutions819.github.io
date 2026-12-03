@@ -180,13 +180,15 @@ input{font:inherit}
 <script type="module">
 import * as THREE from "three";
 import { OrbitControls } from "./js/OrbitControls.js";
+import { mergeGeometries } from "./js/BufferGeometryUtils.js";
 
 /* ---------- Zonas (misma estructura que un estadio de fútbol de Costa Rica) ---------- */
 const ZONAS = {
   palco:  { nombre:"Palcos VIP",        lado:"Sombra · centro",   precio:45000, color:"#ffc94a", info:["Asiento acolchado","Techo","Parqueo incluido","Vista central"] },
   platea: { nombre:"Platea Sombra",     lado:"Sombra · abajo",    precio:18000, color:"#c9a6ff", info:["Techo","Cerca de la cancha","Numerado"] },
   sombra: { nombre:"Sombra Alta",       lado:"Sombra · arriba",   precio:12000, color:"#8e4fd6", info:["Techo","Vista panorámica","Numerado"] },
-  sol:    { nombre:"Sol",               lado:"Lateral este",      precio:8000,  color:"#ff8a3d", info:["Lateral completo","Numerado"] },
+  sol:    { nombre:"Sol Baja",          lado:"Lateral este · abajo", precio:8000,  color:"#ff8a3d", info:["Cerca de la cancha","Numerado"] },
+  solalta:{ nombre:"Sol Alta",          lado:"Lateral este · arriba", precio:7000, color:"#4fc3ff", info:["Vista panorámica","Numerado"] },
   norte:  { nombre:"Gradería Norte",    lado:"Detrás del marco",  precio:6000,  color:"#2bd47a", info:["Zona familiar","Detrás del marco"] },
   sur:    { nombre:"Gradería Sur",      lado:"Barra · detrás del marco", precio:5000, color:"#ff5c7a", info:["Barra organizada","De pie","Ambiente"] },
 };
@@ -256,10 +258,15 @@ marco(-L / 2); marco(L / 2);
 
 /* ---------- Graderías ---------- */
 // Cada tribuna es un bloque de filas escalonadas. Se dibujan los asientos con InstancedMesh.
-const SEAT = new THREE.BoxGeometry(0.46, 0.42, 0.45);
+const SEAT = (() => {
+  const base = new THREE.BoxGeometry(0.46, 0.1, 0.44); base.translate(0, -0.02, 0);
+  const resp = new THREE.BoxGeometry(0.08, 0.42, 0.44); resp.translate(0.2, 0.2, 0);
+  const pata = new THREE.BoxGeometry(0.06, 0.2, 0.3); pata.translate(0, -0.15, 0);
+  return mergeGeometries([base, resp, pata]);
+})();
 const zonasMesh = []; // mallas invisibles para tocar
 const centros = {};   // punto de vista por zona
-const colorBase = { palco:"#f0e6ff", platea:"#7b3fc4", sombra:"#5b2a91", sol:"#7b3fc4", norte:"#efe9f7", sur:"#5b2a91" };
+const colorBase = { palco:"#f0e6ff", platea:"#7b3fc4", sombra:"#5b2a91", sol:"#7b3fc4", solalta:"#5b2a91", norte:"#efe9f7", sur:"#5b2a91" };
 const matGrada = new THREE.MeshStandardMaterial({ color:"#2a2236", roughness:0.9 });
 const matConcreto = new THREE.MeshStandardMaterial({ color:"#3a3046", roughness:0.85 });
 
@@ -282,7 +289,7 @@ function tribuna({ lado, dist, largo, filas, paso = 0.8, alto = 0.42, y0 = 0.6, 
   const mtx = new THREE.Matrix4(), col = new THREE.Color();
   let k = 0;
   for (let f = 0; f < filas; f++) for (let s = 0; s < porFila; s++){
-    mtx.makeTranslation(f * paso + paso * 0.5, y0 + f * alto + 0.22, -largo / 2 + 0.3 + s * 0.55);
+    mtx.makeTranslation(f * paso + paso * 0.45, y0 + f * alto + 0.42, -largo / 2 + 0.3 + s * 0.55);
     inst.setMatrixAt(k, mtx);
     col.set(patron ? patron(f, s, filas, porFila) : colorBase[zona]); inst.setColorAt(k, col); k++;
   }
@@ -340,7 +347,15 @@ tribuna({ lado:"s", dist:W0 + 14 * 0.8 + 6, largo:L + 4, filas:20, y0:0.6 + 14 *
   }
 }
 // SOL (este): una sola grada larga
-tribuna({ lado:"n", dist:W0, largo:L + 4, filas:26, zona:"sol", patron:(f, s, F, S) => (Math.abs(s - S / 2) < 16 && f > 6 && f < 20 ? "#efe9f7" : morado(f, s)) });
+tribuna({ lado:"n", dist:W0, largo:L + 4, filas:14, zona:"sol", patron:morado });
+// pasillo y baranda entre el nivel bajo y el alto
+{
+  const g = new THREE.Group(); const y = 0.6 + 14 * 0.42;
+  const muro = new THREE.Mesh(new THREE.BoxGeometry(4.5, 3.8, L + 4), matConcreto); muro.position.set(2.25, y + 1.9, 0); muro.castShadow = true; g.add(muro);
+  const franja = new THREE.Mesh(new THREE.BoxGeometry(0.2, 1.1, L + 4), new THREE.MeshStandardMaterial({ color:"#b98bff", emissive:"#6d2fb0", emissiveIntensity:1.4 })); franja.position.set(0, y + 2.2, 0); g.add(franja);
+  g.rotation.y = Math.PI / 2; g.position.set(0, 0, -(W0 + 14 * 0.8)); scene.add(g);
+}
+tribuna({ lado:"n", dist:W0 + 14 * 0.8 + 4.5, largo:L + 4, filas:20, y0:0.6 + 14 * 0.42 + 3.8, zona:"solalta", patron:(f, s, F, S) => (Math.abs(s - S / 2) < 18 && f > 4 && f < 15 ? "#efe9f7" : morado(f, s)) });
 // GRADERÍAS DETRÁS DE LOS MARCOS
 const G0 = L / 2 + 8;
 tribuna({ lado:"o", dist:G0, largo:A + 6, filas:22, zona:"norte", patron:(f, s) => ((f + Math.floor(s / 8)) % 2 ? "#efe9f7" : "#d9cdea") });
@@ -380,20 +395,9 @@ function haloTex(){
   const g = x.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, "rgba(255,255,255,1)"); g.addColorStop(0.25, "rgba(255,240,200,.5)"); g.addColorStop(1, "rgba(255,240,200,0)");
   x.fillStyle = g; x.fillRect(0, 0, 128, 128); const t = new THREE.CanvasTexture(c); return t;
 }
-// jugadores de muestra (siluetas simples)
-{
-  const m1 = new THREE.MeshStandardMaterial({ color:"#6d2fb0" }), m2 = new THREE.MeshStandardMaterial({ color:"#e8e8e8" });
-  const pos = [[-30,0],[-18,-14],[-18,14],[-8,-22],[-8,0],[-8,22],[4,-8],[4,8],[-44,0],[-24,-24],[-24,24]];
-  pos.forEach(([x, z], i) => {
-    for (const [lado, m] of [[1, m1], [-1, m2]]){
-      const p = new THREE.Mesh(new THREE.CapsuleGeometry(0.4, 1.1, 4, 8), m); p.position.set(x * lado * 0.9 + (lado < 0 ? -2 : 0), 0.95, z * lado); p.castShadow = true; scene.add(p);
-    }
-  });
-  const bola = new THREE.Mesh(new THREE.SphereGeometry(0.3, 16, 12), new THREE.MeshStandardMaterial({ color:"#fff" })); bola.position.set(0, 0.3, 0); scene.add(bola);
-}
 
 /* ---------- Cámara: vista general y vuelo a la zona ---------- */
-const VISTA = { pos:new THREE.Vector3(-150, 120, 175), tgt:new THREE.Vector3(0, 0, 0) };
+const VISTA = { pos:new THREE.Vector3(-118, 112, 128), tgt:new THREE.Vector3(0, 0, 0) };
 camera.position.copy(VISTA.pos); controls.target.copy(VISTA.tgt);
 let vuelo = null, autoGiro = true;
 function volar(pos, tgt, dur = 1.8, alTerminar){
@@ -473,7 +477,7 @@ document.getElementById("b-giro").onclick = () => { if (zonaActiva) { mostrarPas
 
 /* ---------- Interfaz de compra ---------- */
 const $ = s => document.querySelector(s);
-const disponibles = { palco:"Últimos 8", platea:"Disponible", sombra:"Disponible", sol:"Disponible", norte:"Disponible", sur:"Pocos" };
+const disponibles = { palco:"Últimos 8", platea:"Disponible", sombra:"Disponible", sol:"Disponible", solalta:"Disponible", norte:"Disponible", sur:"Pocos" };
 function pintarZonas(){
   $("#lista-zonas").innerHTML = Object.entries(ZONAS).map(([k, z]) =>
     `<button class="zona${k === zonaActiva ? " si" : ""}" style="--c:${z.color}" data-z="${k}"><b>${z.nombre}</b><span>${z.lado}</span><em>${fmt(z.precio)}</em><span class="disp${/Últimos|Pocos/.test(disponibles[k]) ? " poca" : ""}">${disponibles[k]}</span></button>`).join("");
