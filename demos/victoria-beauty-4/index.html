@@ -2690,7 +2690,7 @@ async function crearImagenesEsp(){
     const rg = x.createRadialGradient(W / 2, 360, 40, W / 2, 360, 620); rg.addColorStop(0, "rgba(201,162,74,.28)"); rg.addColorStop(1, "rgba(201,162,74,0)"); x.fillStyle = rg; x.fillRect(0, 0, W, H);
     x.strokeStyle = "rgba(201,162,74,.55)"; x.lineWidth = 2; x.strokeRect(40, 40, W - 80, H - 80);
     if (logo) { x.save(); x.beginPath(); x.arc(W / 2, 330, 105, 0, 7); x.clip(); x.drawImage(logo, W / 2 - 105, 225, 210, 210); x.restore(); x.beginPath(); x.arc(W / 2, 330, 108, 0, 7); x.strokeStyle = ORO; x.lineWidth = 3; x.stroke(); }
-    x.textAlign = "center"; x.fillStyle = ORO2; x.font = '500 26px Jost'; x.letterSpacing = "8px"; x.fillText("CALIXTO STUDIO", W / 2, 488); x.letterSpacing = "0px";
+    x.textAlign = "center"; x.fillStyle = ORO2; x.font = '500 26px Jost'; x.letterSpacing = "8px"; x.fillText("VICTORIA BEAUTY", W / 2, 488); x.letterSpacing = "0px";
     x.fillStyle = MARFIL; x.font = '600 84px "Cormorant Garamond"'; x.fillText("Espacios disponibles", W / 2, 572);
     x.fillStyle = ORO2; x.font = '300 32px Jost';
     const pr = pag[0], ul = pag.at(-1), dA = deIso(pr.f), dB = deIso(ul.f);
