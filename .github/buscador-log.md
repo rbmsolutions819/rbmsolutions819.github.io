@@ -16,7 +16,7 @@
 2026-12-02 · Alajuela · salón de belleza · demos/dilana-salon (+2, +3) · ig:- · wa:sí · orden:5 · fotos: sin IG
 2026-12-02 tarde · Alajuela · spa · demos/amatista-estetica-spa (+2, +3) · ig:amatista_estetica_y_spa · wa:sí · orden:- · fotos: sí
 2026-12-02 tarde · Puntarenas · veterinaria · demos/hello-mocca (+2, +3) · ig:hellomocca.cr · wa:sí · orden:- · fotos: sí
-2026-12-03 · Puntarenas · tatuajes · demos/tattoo-house-jaco (+2, +3) · ig:dafnetattoo · wa:sí · orden:1 · fotos: pendiente
-2026-12-03 · San José · clínica y spa · demos/sirius-clinica-spa (+2, +3) · ig:sirius.clinicayspa · wa:sí · orden:2 · fotos: pendiente
+2026-12-03 · Puntarenas · tatuajes · demos/tattoo-house-jaco (+2, +3) · ig:dafnetattoo · wa:sí · orden:1 · fotos: sí
+2026-12-03 · San José · clínica y spa · demos/sirius-clinica-spa (+2, +3) · ig:sirius.clinicayspa · wa:sí · orden:2 · fotos: sí
 2026-12-03 · Cartago · clínica dental · demos/paraiso-dental (+2, +3) · ig:- · wa:sí · orden:3 · fotos: sin IG
 2026-12-03 · Heredia · clínica dental · demos/dra-amanda-zamora (+2, +3) · ig:- · wa:sí · orden:4 · fotos: sin IG
