@@ -1,12 +1,12 @@
 {
-  "fecha": "2026-12-02T13:04:00-06:00",
-  "titulo": "Carrusel de 7 + 3 historias",
-  "resumen": "Carrusel 1080x1350 «3 reglas para que diciembre no te deje plantada» (depósito SINPE, espacios libres, políticas antes de reservar, avisos y panel), con capturas de la demo genérica. Más 3 historias de apoyo.",
+  "fecha": "2026-12-04T13:04:31-06:00",
+  "titulo": "Reel de 22 s + 3 historias",
+  "resumen": "Reel vertical 1080x1920 de pantalla dividida «WhatsApp vs. tu propia página»: a la izquierda un chat de ida y vuelta que termina en plantón (espacio perdido); a la derecha la demo genérica reservando sola, con depósito SINPE y comprobante; luego los avisos al celular (cita nueva y 20 min antes) y cierre con DEMO al 6157-2339. Más 3 historias de apoyo.",
   "puntos": [
-    "carrusel_01.jpg a carrusel_07.jpg (portada, problema, 3 reglas, panel, CTA)",
-    "historia_1_encuesta.jpg: sticker de ENCUESTA en el recuadro (Sí, más de una vez / Por dicha no)",
-    "historia_2_nuevo_post.jpg: compartir el carrusel encima o sticker de mención @rbmsolutionscr",
-    "historia_3_demo.jpg: sticker de ENLACE a wa.me/50661572339 con el texto Pedir demo"
+    "reel_whatsapp_vs_tu_pagina.mp4 (22 s, 30 fps, H.264, audio silencioso: agregarle una canción en Instagram)",
+    "historia_1_encuesta.jpg: sticker de ENCUESTA en el recuadro (Solo por WhatsApp / Ya tengo página)",
+    "historia_2_comparacion.jpg: compartir el reel encima o sticker de mención @rbmsolutionscr",
+    "historia_3_preguntas.jpg: sticker de PREGUNTAS en el recuadro (Preguntame sobre tu página)"
   ],
   "links": [],
   "pendiente": "Publicar hoy entre 6 y 8 p. m.",
