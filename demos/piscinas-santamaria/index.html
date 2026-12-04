@@ -87,9 +87,12 @@ section{padding:88px 0}
 
 /* ===== portada ===== */
 .hero{position:relative;color:#fff;padding:0;overflow:hidden;background:var(--navy2);isolation:isolate}
-.hero-bg{position:absolute;inset:-4%;background:url(img/agua.jpg) center/cover;z-index:-2;animation:deriva 30s ease-in-out infinite alternate}
-@keyframes deriva{to{transform:scale(1.08) translate(-1.5%,1%)}}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(90% 80% at 85% 20%,rgba(31,192,236,.28),transparent 60%),linear-gradient(115deg,rgba(6,26,53,.96) 0%,rgba(11,46,89,.86) 46%,rgba(11,46,89,.38) 100%)}
+.hero-bg{position:absolute;inset:0;background:#0b3a66 url(img/agua.jpg) center/cover;z-index:-2;overflow:hidden}
+.hero-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;opacity:0;transition:opacity 1.2s}
+.hero-vid.ok{opacity:1}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(6,26,53,.88) 0%,rgba(6,26,53,.62) 42%,rgba(6,26,53,.08) 75%),linear-gradient(0deg,rgba(6,26,53,.55),transparent 35%)}
+.vid-btn{position:absolute;right:20px;bottom:96px;z-index:2;display:flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.35);background:rgba(6,26,53,.45);backdrop-filter:blur(8px);color:#fff;border-radius:999px;padding:8px 14px;font-size:12.5px;font-weight:600}
+.vid-btn svg{width:14px;height:14px}
 .causticas{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen;opacity:.3;pointer-events:none;z-index:-1}
 .burbujas{position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
 .burbujas i{position:absolute;bottom:-20px;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.7),rgba(127,224,247,.15));animation:sube linear infinite}
@@ -120,8 +123,8 @@ section{padding:88px 0}
 .ola{position:absolute;left:0;right:0;bottom:-1px;height:80px;color:#fff}
 .ola path{animation:ola 9s ease-in-out infinite alternate}
 @keyframes ola{to{transform:translateX(-30px)}}
-@media (min-width:980px){.hero .wrap{grid-template-columns:1.1fr .9fr}.hero-fotos{display:block}}
-@media (max-width:979px){.hero-bg{background-image:url(img/casa.jpg)}.hero::before{background:linear-gradient(180deg,rgba(6,26,53,.78),rgba(6,26,53,.94) 70%)}}
+@media (min-width:980px){.hero .wrap{grid-template-columns:1fr}.hero .wrap>div:first-child{max-width:640px}}
+@media (max-width:979px){.hero::before{background:linear-gradient(180deg,rgba(6,26,53,.55) 0%,rgba(6,26,53,.72) 45%,rgba(6,26,53,.9) 100%)}.vid-btn{bottom:90px;right:14px}}
 .cifras{display:grid;grid-template-columns:repeat(3,auto);gap:24px;margin-top:34px;justify-content:start}
 .cifras div{border-left:2px solid var(--aqua);padding-left:12px}
 .cifras b{display:block;font:700 26px var(--tit);color:#fff}
@@ -531,9 +534,8 @@ footer .adm{background:none;border:1px solid rgba(255,255,255,.2);color:#9fb8cf;
 
 <main>
 <section class="hero" id="inicio">
-  <div class="hero-bg"></div>
-  <svg class="causticas" aria-hidden="true" preserveAspectRatio="none"><filter id="cau"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="2" seed="4"><animate attributeName="baseFrequency" dur="18s" values="0.012 0.02;0.016 0.026;0.012 0.02" repeatCount="indefinite"/></feTurbulence><feColorMatrix type="matrix" values="0 0 0 0 .55  0 0 0 0 .9  0 0 0 0 1  0 0 0 -2.4 1.6"/></filter><rect width="100%" height="100%" filter="url(#cau)"/></svg>
-  <div class="burbujas" id="burbujas" aria-hidden="true"></div>
+  <div class="hero-bg"><video class="hero-vid" id="hero-vid" muted loop playsinline preload="none" poster="img/agua.jpg" aria-hidden="true"></video></div>
+  <button class="vid-btn" type="button" id="vid-btn" hidden><svg id="vid-ico" viewBox="0 0 24 24"><path fill="currentColor" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><span id="vid-t">Pausar video</span></button>
   <div class="wrap">
     <div>
       <div class="chip"><i></i>Asesoría y venta de equipos para piscinas y spas</div>
@@ -549,12 +551,6 @@ footer .adm{background:none;border:1px solid rgba(255,255,255,.2);color:#9fb8cf;
         <div><b id="n-prod">40+</b><span>productos en catálogo</span></div>
         <div><b>100%</b><span>químicos debidamente certificados</span></div>
       </div>
-    </div>
-    <div class="hero-fotos">
-      <figure class="hf a" data-zoom="img/casa.jpg" data-cap="Proyecto residencial" data-grupo="hero"><img src="img/casa.jpg" alt="Piscina residencial"><small>Proyecto residencial</small></figure>
-      <figure class="hf b" data-zoom="img/cascada-led.jpg" data-cap="Cascada con iluminación LED" data-grupo="hero"><img src="img/cascada-led.jpg" alt="Cascada LED"><small>Cascada LED</small></figure>
-      <figure class="hf c" data-zoom="img/led-rojo.jpg" data-cap="Iluminación LED de colores" data-grupo="hero"><img src="img/led-rojo.jpg" alt="Iluminación LED" style="object-position:center 70%"><small>Iluminación LED</small></figure>
-      <div class="hf-card"><svg><use href="#escudo"/></svg><div><b>Químicos certificados</b><span>Calidad garantizada</span></div></div>
     </div>
   </div>
   <svg class="ola" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M-40 46c140-30 280-38 460-16s320 40 500 22 380-46 560-18v46H-40z"/></svg>
@@ -1221,7 +1217,15 @@ document.addEventListener("input", e => {
 document.addEventListener("change", e => { if (e.target.dataset.catn !== undefined) { D.categorias[+e.target.dataset.catn].nombre = e.target.value.trim() || D.categorias[+e.target.dataset.catn].nombre; guardarD(); todo(); toast("Categoría actualizada"); } });
 
 // ====================== arranque ======================
-$("#burbujas").innerHTML = Array.from({ length:14 }, (_, i) => { const s = 4 + Math.random() * 10; return `<i style="left:${Math.random() * 100}%;width:${s}px;height:${s}px;animation-duration:${9 + Math.random() * 12}s;animation-delay:${-Math.random() * 20}s"></i>`; }).join("");
+// Video de portada (piscina real). No se carga si el usuario pidió menos movimiento o ahorro de datos.
+(() => { const v = $("#hero-vid"), b = $("#vid-btn"), poco = matchMedia("(prefers-reduced-motion: reduce)").matches, ahorro = navigator.connection && navigator.connection.saveData;
+  if (poco || ahorro) return;
+  v.src = "https://assets.mixkit.co/videos/4434/4434-720.mp4"; v.preload = "auto";
+  v.addEventListener("playing", () => { v.classList.add("ok"); b.hidden = false; }, { once:true });
+  v.play().catch(() => {});
+  b.addEventListener("click", () => { if (v.paused) { v.play(); $("#vid-t").textContent = "Pausar video"; $("#vid-ico").innerHTML = '<path fill="currentColor" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/>'; } else { v.pause(); $("#vid-t").textContent = "Reproducir video"; $("#vid-ico").innerHTML = '<path fill="currentColor" d="M8 5.5v13l11-6.5z"/>'; } });
+  new IntersectionObserver(es => es.forEach(x => { if (!x.isIntersecting) v.pause(); else if ($("#vid-t").textContent === "Pausar video") v.play().catch(() => {}); })).observe($("#inicio"));
+})();
 todo(); refrescar();
 addEventListener("scroll", () => $("#nav").classList.toggle("sombra", scrollY > 10), { passive:true });
 const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add("ok"); io.unobserve(x.target); } }), { threshold:.1 });
