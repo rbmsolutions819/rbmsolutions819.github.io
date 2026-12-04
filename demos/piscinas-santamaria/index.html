@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Piscinas Santamaría · Equipos, químicos e instalación para piscinas</title>
+<meta name="description" content="Grupo Piscinas Santamaría: asesoría, venta e instalación de equipos para piscinas y spas en Santa Ana, San José. Químicos certificados, bombas, filtros, iluminación, vitrocerámica y servicio técnico.">
+<meta name="theme-color" content="#0b2e59">
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b2e59;--navy2:#071d3a;--azul:#2563d9;--aqua:#22c3ee;--aqua2:#7fe0f7;--hielo:#eef8fc;--texto:#1d2b3a;--gris:#5b6b7c;--borde:#d9e8f0;--blanco:#fff;--sans:"Inter",system-ui,sans-serif;--tit:"Quicksand",var(--sans);--r:16px;--sombra:0 18px 40px -22px rgba(11,46,89,.35)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);color:var(--texto);background:#fff;line-height:1.6;font-size:16px;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+h1,h2,h3{font-family:var(--tit);line-height:1.12;color:var(--navy)}
+.sobre{display:inline-flex;align-items:center;gap:8px;font:600 12px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--azul)}
+.sobre::before{content:"";width:22px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--aqua),var(--azul))}
+.tit{max-width:680px;margin-bottom:34px}
+.tit h2{font-size:clamp(30px,6vw,46px);margin:10px 0 12px}
+.tit p{color:var(--gris);font-size:17px}
+.cen{text-align:center;margin-left:auto;margin-right:auto}.cen .sobre{justify-content:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:999px;padding:14px 24px;font:600 15px var(--sans);text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s;white-space:nowrap}
+.btn svg{width:19px;height:19px;flex:none}
+.btn-p{background:linear-gradient(135deg,var(--aqua),var(--azul));color:#fff;box-shadow:0 12px 26px -12px rgba(37,99,217,.7)}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 16px 30px -12px rgba(37,99,217,.8)}
+.btn-wa{background:#1fae5b;color:#fff;box-shadow:0 12px 26px -12px rgba(31,174,91,.7)}
+.btn-l{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(6px)}
+.btn-o{background:#fff;color:var(--navy);border:1.5px solid var(--borde)}
+.btn-o:hover{border-color:var(--aqua)}
+section{padding:84px 0}
+.revela{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.revela.ok{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.revela{opacity:1;transform:none}}
+
+/* barra superior y navegación */
+.top{background:var(--navy2);color:#bcd3e8;font-size:13px}
+.top .wrap{display:flex;gap:18px;align-items:center;justify-content:space-between;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
+.top a{text-decoration:none;color:#e6f4fb}
+.top span{display:inline-flex;align-items:center;gap:6px}
+.top svg{width:14px;height:14px;color:var(--aqua)}
+.top .der{display:flex;gap:16px;flex-wrap:wrap}
+@media (max-width:700px){.top .izq{display:none}.top .wrap{justify-content:center}}
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
+.nav.sombra{border-color:var(--borde);box-shadow:0 8px 24px -18px rgba(11,46,89,.4)}
+.nav .wrap{display:flex;align-items:center;gap:20px;height:70px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.marca img{height:46px;width:auto}
+.marca b{font:700 19px/1.05 var(--tit);color:var(--navy)}.marca b span{display:block;color:var(--aqua);font-size:19px}
+.menu{display:flex;gap:4px}
+.menu a{text-decoration:none;font-weight:500;font-size:15px;color:var(--texto);padding:8px 12px;border-radius:10px}
+.menu a:hover{background:var(--hielo);color:var(--azul)}
+.cot-btn{position:relative;display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--borde);background:#fff;border-radius:999px;padding:9px 14px;font-weight:600;font-size:14px;color:var(--navy)}
+.cot-btn svg{width:18px;height:18px;color:var(--azul)}
+.cot-btn i{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;border-radius:10px;background:var(--azul);color:#fff;font:700 11px/20px var(--sans);font-style:normal;text-align:center;padding:0 5px;transform:scale(0);transition:transform .25s}
+.cot-btn i.on{transform:scale(1)}
+.hamb{display:none;background:none;border:0;width:42px;height:42px;border-radius:10px;color:var(--navy)}
+.hamb svg{width:26px;height:26px}
+@media (max-width:960px){.menu{display:none}.hamb{display:grid;place-items:center}.cot-btn span{display:none}}
+.cajon{position:fixed;inset:0;z-index:80;pointer-events:none}
+.cajon::before{content:"";position:absolute;inset:0;background:rgba(7,29,58,.5);opacity:0;transition:opacity .3s}
+.cajon nav{position:absolute;right:0;top:0;bottom:0;width:min(84vw,330px);background:#fff;padding:24px 20px;transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;gap:4px}
+.cajon.on{pointer-events:auto}.cajon.on::before{opacity:1}.cajon.on nav{transform:none}
+.cajon nav a{text-decoration:none;padding:13px 12px;border-radius:12px;font-weight:600;color:var(--navy)}
+.cajon nav a:hover{background:var(--hielo)}
+.cajon nav img{width:120px;margin:0 0 16px 8px}
+
+/* portada */
+.hero{position:relative;color:#fff;padding:0;overflow:hidden;background:var(--navy2)}
+.hero-bg{position:absolute;inset:0;background:url(img/agua.jpg) center/cover}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(7,29,58,.94) 0%,rgba(11,46,89,.82) 45%,rgba(11,46,89,.35) 100%)}
+.causticas{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen;opacity:.33;pointer-events:none}
+.hero .wrap{position:relative;display:grid;gap:40px;align-items:center;padding-top:64px;padding-bottom:84px;min-height:min(88svh,820px)}
+.hero h1{color:#fff;font-size:clamp(38px,8.4vw,68px);letter-spacing:-.01em}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--aqua2),var(--aqua));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:clamp(17px,2.2vw,19px);color:#cfe3f3;max-width:540px;margin:18px 0 28px}
+.hero .chip{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);padding:7px 14px;border-radius:999px;font-size:13px;color:#e6f4fb;margin-bottom:22px}
+.hero .chip i{width:8px;height:8px;border-radius:50%;background:#37e08a;box-shadow:0 0 0 4px rgba(55,224,138,.2)}
+.acc{display:flex;flex-wrap:wrap;gap:12px}
+.confia{display:grid;grid-template-columns:repeat(3,auto);gap:22px;margin-top:38px;justify-content:start}
+.confia div{border-left:2px solid var(--aqua);padding-left:12px}
+.confia b{display:block;font:700 24px var(--tit);color:#fff}
+.confia span{font-size:12.5px;color:#a9c6de;line-height:1.35;display:block;max-width:130px}
+.hero-fotos{position:relative;height:520px;display:none}
+.hf{position:absolute;border-radius:22px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);border:4px solid rgba(255,255,255,.9)}
+.hf img{width:100%;height:100%;object-fit:cover}
+.hf.a{right:90px;top:0;width:290px;height:440px;animation:flota 7s ease-in-out infinite}
+.hf.b{right:0;bottom:0;width:180px;height:250px;animation:flota 7s 1.2s ease-in-out infinite}
+.hf.c{left:0;bottom:30px;width:170px;height:200px;animation:flota 7s 2.4s ease-in-out infinite}
+.hf small{position:absolute;left:10px;bottom:10px;background:rgba(7,29,58,.75);color:#fff;font-size:11.5px;padding:4px 10px;border-radius:999px;backdrop-filter:blur(4px)}
+@keyframes flota{50%{transform:translateY(-10px)}}
+.ola{position:absolute;left:0;right:0;bottom:-1px;height:70px;color:#fff}
+@media (min-width:960px){.hero .wrap{grid-template-columns:1.1fr .9fr}.hero-fotos{display:block}}
+@media (max-width:959px){.hero-bg{background-image:url(img/casa.jpg)}.hero-bg::after{background:linear-gradient(180deg,rgba(7,29,58,.72),rgba(7,29,58,.92) 70%)}.confia{grid-template-columns:repeat(3,1fr);gap:12px}.confia b{font-size:20px}}
+
+/* marcas/categorías cinta */
+.cinta{background:#fff;border-bottom:1px solid var(--borde);padding:18px 0;overflow:hidden}
+.cinta-in{display:flex;gap:40px;width:max-content;animation:corre 40s linear infinite}
+.cinta span{display:inline-flex;align-items:center;gap:10px;color:var(--navy);font:600 15px var(--tit);white-space:nowrap}
+.cinta span svg{width:22px;height:22px;color:var(--aqua)}
+@keyframes corre{to{transform:translateX(-50%)}}
+
+/* servicios */
+.serv{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.sv{background:#fff;border:1px solid var(--borde);border-radius:var(--r);padding:26px 22px;transition:transform .3s,box-shadow .3s,border-color .3s;position:relative;overflow:hidden}
+.sv:hover{transform:translateY(-4px);box-shadow:var(--sombra);border-color:#bfe6f4}
+.sv .ic{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#e3f7fd,#dbe8fb);color:var(--azul);margin-bottom:16px}
+.sv .ic svg{width:28px;height:28px}
+.sv h3{font-size:21px;margin-bottom:6px}
+.sv p{color:var(--gris);font-size:15px}
+.sv a{display:inline-flex;margin-top:12px;font-weight:600;font-size:14px;color:var(--azul);text-decoration:none}
+
+/* catálogo */
+.cat-sec{background:var(--hielo)}
+.cat-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:18px}
+.buscar{flex:1 1 260px;display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--borde);border-radius:999px;padding:0 16px;height:48px}
+.buscar svg{width:20px;height:20px;color:var(--gris)}
+.buscar input{border:0;outline:0;flex:1;font:16px var(--sans);background:none;color:var(--texto);min-width:0}
+.filtros{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none;margin-bottom:10px}
+.filtros::-webkit-scrollbar{display:none}
+.filtros button{flex:none;border:1.5px solid var(--borde);background:#fff;border-radius:999px;padding:9px 16px;font-weight:600;font-size:14px;color:var(--navy);transition:.2s}
+.filtros button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.prods{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.pr{background:#fff;border-radius:var(--r);overflow:hidden;border:1px solid var(--borde);display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+.pr:hover{transform:translateY(-3px);box-shadow:var(--sombra)}
+.pr-img{aspect-ratio:4/3;background:linear-gradient(135deg,#e8f6fc,#dfeafb);display:grid;place-items:center;overflow:hidden;position:relative}
+.pr-img img{width:100%;height:100%;object-fit:cover}
+.pr-img.cont img{object-fit:contain;padding:10px;background:#fff}
+.pr-img svg{width:54px;height:54px;color:var(--azul);opacity:.75}
+.pr-img .tag{position:absolute;left:10px;top:10px;background:rgba(255,255,255,.92);color:var(--navy);font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px}
+.pr-b{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pr-b h3{font-size:17px}
+.pr-b p{font-size:13.5px;color:var(--gris);flex:1}
+.pr-b button{margin-top:8px;border:1.5px solid var(--borde);background:#fff;border-radius:12px;padding:10px;font-weight:600;font-size:14px;color:var(--azul);display:flex;align-items:center;justify-content:center;gap:8px;transition:.2s}
+.pr-b button:hover{border-color:var(--aqua)}
+.pr-b button.en{background:var(--navy);border-color:var(--navy);color:#fff}
+.pr-b button svg{width:16px;height:16px}
+.vacio{grid-column:1/-1;text-align:center;color:var(--gris);padding:40px}
+.cat-nota{margin-top:20px;font-size:14px;color:var(--gris);text-align:center}
+
+/* calculadora */
+.calc-in{display:grid;gap:28px;align-items:start}
+.calc-card{background:#fff;border:1px solid var(--borde);border-radius:22px;padding:24px 20px;box-shadow:var(--sombra)}
+.formas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}
+.formas button{border:1.5px solid var(--borde);background:#fff;border-radius:14px;padding:12px 6px;display:grid;place-items:center;gap:6px;font-weight:600;font-size:13.5px;color:var(--navy)}
+.formas button svg{width:38px;height:26px;color:var(--aqua)}
+.formas button[aria-pressed="true"]{border-color:var(--azul);background:#eef4fe}
+.campos{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.campo label{display:block;font-size:13px;font-weight:600;color:var(--navy);margin-bottom:6px}
+.campo .in{display:flex;align-items:center;border:1.5px solid var(--borde);border-radius:12px;overflow:hidden;background:#fff}
+.campo input,.campo select,.campo textarea{border:0;outline:0;font:16px var(--sans);padding:12px;width:100%;min-width:0;background:none;color:var(--texto)}
+.campo .in span{padding:0 12px;color:var(--gris);font-size:14px}
+.campo select,.campo textarea,.campo>input{border:1.5px solid var(--borde);border-radius:12px;background:#fff}
+.campo.full{grid-column:1/-1}
+.res{background:linear-gradient(150deg,var(--navy),#123f78);color:#fff;border-radius:22px;padding:26px 22px;position:relative;overflow:hidden}
+.res::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(closest-side,rgba(34,195,238,.35),transparent)}
+.res-vol{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.res-vol b{font:700 54px/1 var(--tit)}
+.res-vol span{color:#a9c6de}
+.res-lit{color:var(--aqua2);margin:6px 0 18px;font-weight:600}
+.res-g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.res-g div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px}
+.res-g small{display:block;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#a9c6de}
+.res-g b{font:700 19px var(--tit)}
+.res-g em{display:block;font-style:normal;font-size:12px;color:#a9c6de}
+.res .nota{font-size:12.5px;color:#a9c6de;margin-top:14px}
+.res .btn{margin-top:16px;width:100%}
+@media (min-width:900px){.calc-in{grid-template-columns:1.05fr .95fr}}
+
+/* asistente agua */
+.agua-sec{background:linear-gradient(180deg,#fff,var(--hielo))}
+.sint{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:22px}
+.sint button{border:1.5px solid var(--borde);background:#fff;border-radius:18px;padding:18px 12px;display:grid;justify-items:center;gap:10px;font-weight:600;color:var(--navy);transition:.2s}
+.sint button i{width:56px;height:56px;border-radius:50%;display:block;box-shadow:inset 0 -8px 16px rgba(0,0,0,.12)}
+.sint button[aria-pressed="true"]{border-color:var(--azul);box-shadow:var(--sombra);transform:translateY(-2px)}
+.diag{background:#fff;border:1px solid var(--borde);border-radius:22px;padding:24px 22px;display:grid;gap:20px;box-shadow:var(--sombra)}
+.diag h3{font-size:24px}
+.diag ol{padding-left:20px;display:grid;gap:8px;color:var(--texto)}
+.diag ol li::marker{color:var(--azul);font-weight:700}
+.diag .prs{display:flex;flex-wrap:wrap;gap:8px}
+.diag .prs button{border:1.5px solid var(--borde);background:#fff;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;color:var(--azul)}
+.diag .prs button.en{background:var(--navy);color:#fff;border-color:var(--navy)}
+.diag .aviso{font-size:13px;color:var(--gris)}
+@media (min-width:900px){.diag{grid-template-columns:1.2fr .8fr}}
+
+/* proyectos */
+.proy{display:grid;gap:14px;grid-template-columns:repeat(2,1fr);grid-auto-rows:200px}
+.pj{position:relative;border-radius:18px;overflow:hidden;background:var(--navy)}
+.pj img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.pj:hover img{transform:scale(1.05)}
+.pj figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;background:linear-gradient(transparent,rgba(7,29,58,.85));color:#fff}
+.pj figcaption b{display:block;font:700 17px var(--tit)}
+.pj figcaption span{font-size:13px;color:#cfe3f3}
+.pj.alto{grid-row:span 2}
+@media (min-width:900px){.proy{grid-template-columns:repeat(4,1fr);grid-auto-rows:230px}.pj.ancho{grid-column:span 2}}
+
+/* por qué */
+.porque{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.porque::before{content:"";position:absolute;inset:0;background:url(img/agua2.jpg) center/cover;opacity:.18}
+.porque .wrap{position:relative}
+.porque h2{color:#fff}.porque .tit p{color:#bcd3e8}.porque .sobre{color:var(--aqua2)}
+.pq{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.pq div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:22px;backdrop-filter:blur(4px)}
+.pq svg{width:30px;height:30px;color:var(--aqua);margin-bottom:12px}
+.pq h3{color:#fff;font-size:19px;margin-bottom:6px}
+.pq p{color:#bcd3e8;font-size:15px}
+
+/* visita técnica */
+.visita-in{display:grid;gap:30px;align-items:center}
+.visita-in .foto{border-radius:24px;overflow:hidden;aspect-ratio:4/5;max-height:560px;box-shadow:var(--sombra)}
+.visita-in .foto img{width:100%;height:100%;object-fit:cover}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:#fff;border:1px solid var(--borde);border-radius:22px;padding:24px 20px;box-shadow:var(--sombra)}
+.form .btn{grid-column:1/-1}
+@media (min-width:900px){.visita-in{grid-template-columns:.8fr 1.2fr}}
+@media (max-width:899px){.visita-in .foto{display:none}}
+
+/* FAQ */
+.faq{max-width:820px;margin:0 auto;display:grid;gap:10px}
+.faq details{background:#fff;border:1px solid var(--borde);border-radius:16px;padding:0 20px}
+.faq summary{list-style:none;cursor:pointer;padding:18px 0;font:700 17px var(--tit);color:var(--navy);display:flex;justify-content:space-between;gap:14px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:400 26px var(--sans);color:var(--azul);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 0 18px;color:var(--gris)}
+
+/* contacto */
+.contacto{background:var(--hielo)}
+.ct-in{display:grid;gap:22px}
+.ct-l{display:grid;gap:12px}
+.ct{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--borde);border-radius:16px;padding:16px;text-decoration:none}
+.ct .ic{flex:none;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--aqua),var(--azul));color:#fff}
+.ct .ic svg{width:22px;height:22px}
+.ct small{display:block;font-size:12.5px;color:var(--gris)}
+.ct b{color:var(--navy)}
+.mapa{border-radius:22px;overflow:hidden;min-height:340px;border:1px solid var(--borde);background:#dfeafb}
+.mapa iframe{width:100%;height:100%;min-height:340px;border:0;display:block}
+@media (min-width:900px){.ct-in{grid-template-columns:.9fr 1.1fr}}
+
+footer{background:var(--navy2);color:#9fb8cf;padding:46px 0 90px;font-size:14px}
+footer .wrap{display:grid;gap:20px;justify-items:center;text-align:center}
+footer img{width:150px}
+footer .rbm{font-size:12px;opacity:.7}
+
+/* cotización (carrito) */
+.flot{position:fixed;right:16px;bottom:16px;z-index:60;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.flot .wa{width:58px;height:58px;border-radius:50%;background:#1fae5b;color:#fff;display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(31,174,91,.8)}
+.flot .wa svg{width:30px;height:30px}
+.flot .lista{display:none;align-items:center;gap:8px;background:var(--navy);color:#fff;border:0;border-radius:999px;padding:12px 18px;font-weight:600;box-shadow:0 14px 30px -10px rgba(11,46,89,.8)}
+.flot .lista.on{display:inline-flex;animation:pop .35s}
+@keyframes pop{0%{transform:scale(.8)}60%{transform:scale(1.06)}}
+.panel{position:fixed;inset:0;z-index:90;pointer-events:none}
+.panel::before{content:"";position:absolute;inset:0;background:rgba(7,29,58,.5);opacity:0;transition:opacity .3s}
+.panel .pn{position:absolute;right:0;top:0;bottom:0;width:min(100vw,420px);background:#fff;transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.panel.on{pointer-events:auto}.panel.on::before{opacity:1}.panel.on .pn{transform:none}
+.pn-cab{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--borde)}
+.pn-cab h3{font-size:22px}
+.pn-cab button{border:0;background:var(--hielo);width:38px;height:38px;border-radius:50%;font-size:22px;color:var(--navy)}
+.pn-c{flex:1;overflow-y:auto;padding:16px 20px;display:grid;gap:10px;align-content:start}
+.it{display:flex;gap:12px;align-items:center;border:1px solid var(--borde);border-radius:14px;padding:10px}
+.it img,.it .ph{width:56px;height:56px;border-radius:10px;object-fit:cover;flex:none;background:var(--hielo)}
+.it div{flex:1;min-width:0}
+.it b{display:block;font-size:14.5px;color:var(--navy)}
+.it small{color:var(--gris);font-size:12.5px}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--borde);background:#fff;color:var(--azul);font-size:16px;line-height:1}
+.qty output{min-width:22px;text-align:center;font-weight:600}
+.pn-pie{padding:16px 20px;border-top:1px solid var(--borde);display:grid;gap:10px}
+.pn-pie textarea{border:1.5px solid var(--borde);border-radius:12px;padding:10px 12px;font:15px var(--sans);resize:vertical}
+.pn-vacio{text-align:center;color:var(--gris);padding:30px 10px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,120px);background:var(--navy);color:#fff;padding:12px 20px;border-radius:999px;font-weight:600;font-size:14px;z-index:99;transition:transform .35s;box-shadow:var(--sombra)}
+.toast.on{transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></symbol>
+  <symbol id="tel" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="lista" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9 5h11M9 12h11M9 19h11M4 5h.01M4 12h.01M4 19h.01"/></symbol>
+  <symbol id="mas" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="ok" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7"/></symbol>
+  <symbol id="gota" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M12 3s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11z"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M9 14.5a3 3 0 0 0 3 3"/></symbol>
+  <symbol id="filtro" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8a5 5 0 0 1 10 0v9a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3z"/><path d="M12 3v2M10 12h4M10 15h4"/></g></symbol>
+  <symbol id="bomba" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="12" r="5"/><path d="M15 9.5v5M12.5 12h5M10 12H3M3 9v6M7 19h12"/></g></symbol>
+  <symbol id="foco" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></g></symbol>
+  <symbol id="red" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 10 4 20M14 10a5 5 0 1 0 5-5"/><path d="M16 5.5 18.5 8M14.5 7.5l2 2"/></g></symbol>
+  <symbol id="term" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M10 14.5V5a2 2 0 0 1 4 0v9.5a4 4 0 1 1-4 0z"/><path d="M12 9v7"/></g></symbol>
+  <symbol id="azulejo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></g></symbol>
+  <symbol id="engr" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></g></symbol>
+  <symbol id="matraz" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7 15h10"/></g></symbol>
+  <symbol id="escudo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.5 3.2 8.2 7.5 9.5 4.3-1.3 7.5-5 7.5-9.5V6z"/><path d="m9 12 2 2 4-4"/></g></symbol>
+  <symbol id="camion" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></g></symbol>
+  <symbol id="charla" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/></g></symbol>
+  <symbol id="llave" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></g></symbol>
+</svg>
+
+<div class="top"><div class="wrap">
+  <span class="izq"><svg><use href="#pin"/></svg>Santa Ana, San José · Grupo Piscinas Santamaría S.A.</span>
+  <div class="der">
+    <a href="tel:+50622823510"><span><svg><use href="#tel"/></svg>2282-3510</span></a>
+    <a href="#" data-wa="Hola Piscinas Santamaría, quisiera hacer una consulta."><span><svg><use href="#wa"/></svg>8804-1005</span></a>
+    <a href="tel:+50687266666"><span><svg><use href="#tel"/></svg>8726-6666</span></a>
+  </div>
+</div></div>
+
+<header class="nav" id="nav"><div class="wrap">
+  <a class="marca" href="#inicio"><img src="img/icono.png" alt="" width="282" height="262"><b>Piscinas<span>Santamaría</span></b></a>
+  <nav class="menu" aria-label="Principal">
+    <a href="#servicios">Servicios</a><a href="#catalogo">Catálogo</a><a href="#calculadora">Calculadora</a><a href="#agua">Mi agua</a><a href="#proyectos">Proyectos</a><a href="#contacto">Contacto</a>
+  </nav>
+  <button class="cot-btn" data-abrir-cot type="button"><svg><use href="#lista"/></svg><span>Mi cotización</span><i id="cnt">0</i></button>
+  <button class="hamb" id="hamb" aria-label="Abrir menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></header>
+<div class="cajon" id="cajon"><nav aria-label="Menú">
+  <img src="img/logo.png" alt="Piscinas Santamaría">
+  <a href="#servicios">Servicios</a><a href="#catalogo">Catálogo</a><a href="#calculadora">Calculadora de piscina</a><a href="#agua">¿Cómo está mi agua?</a><a href="#proyectos">Proyectos</a><a href="#visita">Visita técnica</a><a href="#preguntas">Preguntas frecuentes</a><a href="#contacto">Contacto</a>
+</nav></div>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="hero-bg"></div>
+  <svg class="causticas" aria-hidden="true" preserveAspectRatio="none"><filter id="cau"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="2" seed="4"><animate attributeName="baseFrequency" dur="18s" values="0.012 0.02;0.016 0.026;0.012 0.02" repeatCount="indefinite"/></feTurbulence><feColorMatrix type="matrix" values="0 0 0 0 .55  0 0 0 0 .9  0 0 0 0 1  0 0 0 -2.4 1.6"/></filter><rect width="100%" height="100%" filter="url(#cau)"/></svg>
+  <div class="wrap">
+    <div>
+      <div class="chip"><i></i>Asesoría, venta e instalación</div>
+      <h1>Todo para su piscina, <em>en un solo lugar</em></h1>
+      <p class="lead">Equipos, químicos certificados, iluminación y acabados para piscinas y spas. Le asesoramos, se lo instalamos y le damos el mejor servicio técnico.</p>
+      <div class="acc">
+        <a class="btn btn-wa" href="#" data-wa="Hola Piscinas Santamaría, quisiera cotizar."><svg><use href="#wa"/></svg>Cotizar por WhatsApp</a>
+        <a class="btn btn-l" href="#catalogo">Ver catálogo</a>
+      </div>
+      <div class="confia">
+        <div><b>+4 años</b><span>asesorando piscinas en Costa Rica</span></div>
+        <div><b>100%</b><span>químicos debidamente certificados</span></div>
+        <div><b>Todo el país</b><span>proyectos de San José a Puntarenas</span></div>
+      </div>
+    </div>
+    <div class="hero-fotos" aria-hidden="true">
+      <figure class="hf a"><img src="img/casa.jpg" alt=""><small>Proyecto residencial</small></figure>
+      <figure class="hf b"><img src="img/cascada-led.jpg" alt=""><small>Cascada LED</small></figure>
+      <figure class="hf c"><img src="img/led-rojo.jpg" alt="" style="object-position:center 70%"><small>Iluminación LED</small></figure>
+    </div>
+  </div>
+  <svg class="ola" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 40c120-26 260-34 420-14s300 38 480 22 360-44 540-18v40H0z"/></svg>
+</section>
+
+<div class="cinta" aria-hidden="true"><div class="cinta-in" id="cinta"></div></div>
+
+<section id="servicios">
+  <div class="wrap">
+    <div class="tit revela"><span class="sobre">Servicios</span><h2>Lo que hacemos por su piscina</h2><p>Desde el químico de cada semana hasta el equipo completo instalado. Somos una empresa especializada en asesoría, venta e instalación de equipo para piscinas y spas.</p></div>
+    <div class="serv">
+      <article class="sv revela"><div class="ic"><svg><use href="#filtro"/></svg></div><h3>Equipos de filtración</h3><p>Bombas y filtros de arena o cartucho del tamaño correcto para su piscina. Selección, instalación y puesta en marcha.</p><a href="#catalogo" data-cat="filtracion">Ver equipos →</a></article>
+      <article class="sv revela"><div class="ic"><svg><use href="#red"/></svg></div><h3>Equipos de limpieza</h3><p>Robots limpiafondos, aspiradoras, cepillos, platos y todo lo necesario para mantenerla impecable.</p><a href="#catalogo" data-cat="limpieza">Ver limpieza →</a></article>
+      <article class="sv revela"><div class="ic"><svg><use href="#foco"/></svg></div><h3>Iluminación</h3><p>Focos LED de parche, nichos, bombillos de colores, transformadores y cascadas con luz.</p><a href="#catalogo" data-cat="iluminacion">Ver iluminación →</a></article>
+      <article class="sv revela"><div class="ic"><svg><use href="#engr"/></svg></div><h3>Sistemas de automatización</h3><p>Temporizadores y control del filtrado para que su equipo trabaje solo, a la hora correcta y gastando menos.</p><a href="#visita">Agendar visita →</a></article>
+      <article class="sv revela"><div class="ic"><svg><use href="#azulejo"/></svg></div><h3>Vitrocerámica y dibujos personalizados</h3><p>Vitrocerámica española y porcelanato en varios tonos para renovar el acabado de su piscina o spa.</p><a href="#catalogo" data-cat="acabados">Ver acabados →</a></article>
+      <article class="sv revela"><div class="ic"><svg><use href="#matraz"/></svg></div><h3>Químicos para el mantenimiento</h3><p>Cloro granulado, tabletas, estabilizador, sal y reactivos, todos debidamente certificados.</p><a href="#catalogo" data-cat="quimicos">Ver químicos →</a></article>
+    </div>
+  </div>
+</section>
+
+<section class="cat-sec" id="catalogo">
+  <div class="wrap">
+    <div class="tit revela"><span class="sobre">Catálogo</span><h2>Arme su cotización</h2><p>Busque lo que necesita y agréguelo a su lista. Al final nos la envía por WhatsApp y le respondemos con precios y disponibilidad.</p></div>
+    <div class="cat-bar"><label class="buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Buscar: cloro, bomba, foco LED…" aria-label="Buscar en el catálogo"></label></div>
+    <div class="filtros" id="filtros" role="toolbar" aria-label="Categorías"></div>
+    <div class="prods" id="prods"></div>
+    <p class="cat-nota">¿No encuentra lo que busca? Escríbanos: también conseguimos repuestos y equipos por pedido.</p>
+  </div>
+</section>
+
+<section id="calculadora">
+  <div class="wrap calc-in">
+    <div>
+      <div class="tit revela"><span class="sobre">Calculadora</span><h2>¿Cuánta agua tiene su piscina?</h2><p>Ponga las medidas y le decimos los litros, el tamaño de bomba orientativo y cuánto químico necesita como referencia.</p></div>
+      <div class="calc-card revela">
+        <div class="formas" id="formas">
+          <button type="button" data-f="rect" aria-pressed="true"><svg viewBox="0 0 38 26"><rect x="2" y="3" width="34" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>Rectangular</button>
+          <button type="button" data-f="ovalo"><svg viewBox="0 0 38 26"><ellipse cx="19" cy="13" rx="17" ry="10" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>Ovalada</button>
+          <button type="button" data-f="redonda"><svg viewBox="0 0 38 26"><circle cx="19" cy="13" r="10.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>Redonda</button>
+        </div>
+        <div class="campos">
+          <div class="campo" id="c-largo"><label for="largo">Largo</label><div class="in"><input id="largo" type="number" inputmode="decimal" min="0" step="0.1" value="8"><span>m</span></div></div>
+          <div class="campo" id="c-ancho"><label for="ancho">Ancho</label><div class="in"><input id="ancho" type="number" inputmode="decimal" min="0" step="0.1" value="4"><span>m</span></div></div>
+          <div class="campo"><label for="pmin">Prof. menor</label><div class="in"><input id="pmin" type="number" inputmode="decimal" min="0" step="0.1" value="1.0"><span>m</span></div></div>
+          <div class="campo"><label for="pmax">Prof. mayor</label><div class="in"><input id="pmax" type="number" inputmode="decimal" min="0" step="0.1" value="1.8"><span>m</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="res revela" aria-live="polite">
+      <small style="letter-spacing:.14em;text-transform:uppercase;color:#a9c6de;font-size:12px">Volumen aproximado</small>
+      <div class="res-vol"><b id="r-m3">0</b><span>m³</span></div>
+      <div class="res-lit" id="r-l">0 litros</div>
+      <div class="res-g">
+        <div><small>Caudal de filtrado</small><b id="r-caudal">—</b><em>para recircular en 8 h</em></div>
+        <div><small>Bomba orientativa</small><b id="r-hp">—</b><em>según volumen</em></div>
+        <div><small>Cloro diario</small><b id="r-cloro">—</b><em>granulado, mantenimiento</em></div>
+        <div><small>Tratamiento de choque</small><b id="r-choque">—</b><em>agua verde o turbia</em></div>
+        <div><small>Estabilizador inicial</small><b id="r-estab">—</b><em>para llegar a 40 ppm</em></div>
+        <div><small>Sal (clorador salino)</small><b id="r-sal">—</b><em>a 3.000 ppm aprox.</em></div>
+      </div>
+      <p class="nota">Valores de referencia para cloro granulado al 65–70 %. La dosis real depende del sol, la cantidad de bañistas y el análisis del agua: mídala con un kit de prueba (pH ideal 7,2–7,6 y cloro libre 1–3 ppm).</p>
+      <a class="btn btn-p" href="#" id="r-wa"><svg><use href="#wa"/></svg>Enviar medidas y pedir recomendación</a>
+    </div>
+  </div>
+</section>
+
+<section class="agua-sec" id="agua">
+  <div class="wrap">
+    <div class="tit cen revela"><span class="sobre">Asistente</span><h2>¿Cómo está su agua hoy?</h2><p>Toque lo que ve en su piscina y le decimos qué hacer y qué productos le ayudan.</p></div>
+    <div class="sint revela" id="sint"></div>
+    <div class="diag revela" id="diag"></div>
+  </div>
+</section>
+
+<section id="proyectos">
+  <div class="wrap">
+    <div class="tit revela"><span class="sobre">Proyectos</span><h2>Piscinas que ya brillan</h2><p>Algunos trabajos y equipos instalados por Piscinas Santamaría, de San José a Tárcoles, Puntarenas.</p></div>
+    <div class="proy revela">
+      <figure class="pj alto"><img src="img/casa.jpg" alt="Piscina residencial con equipos de Piscinas Santamaría" loading="lazy"><figcaption><b>Proyecto residencial</b><span>Equipos suministrados por nosotros</span></figcaption></figure>
+      <figure class="pj ancho"><img src="img/agua2.jpg" alt="Agua cristalina con vitrocerámica" loading="lazy"><figcaption><b>Agua cristalina</b><span>Filtración y químicos correctos</span></figcaption></figure>
+      <figure class="pj alto"><img src="img/cascada-led.jpg" alt="Cascada con iluminación LED" loading="lazy"><figcaption><b>Cascada LED</b><span>Iluminación y acabados</span></figcaption></figure>
+      <figure class="pj"><img src="img/led-rojo.jpg" alt="Piscina con iluminación LED de color" loading="lazy" style="object-position:center 70%"><figcaption><b>Luces de colores</b><span>Focos LED</span></figcaption></figure>
+      <figure class="pj"><img src="img/p/vitro.jpg" alt="Vitrocerámica española" loading="lazy"><figcaption><b>Vitrocerámica</b><span>Calidad española</span></figcaption></figure>
+      <figure class="pj ancho"><img src="img/olas.jpg" alt="Proyecto en Tárcoles, Puntarenas" loading="lazy" style="object-position:center 40%"><figcaption><b>Tárcoles, Puntarenas</b><span>Todos los productos instalados, de Piscinas Santamaría</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="porque">
+  <div class="wrap">
+    <div class="tit revela"><span class="sobre">Por qué elegirnos</span><h2>Su piscina en buenas manos</h2><p>Más que una tienda: le asesoramos para que compre solo lo que su piscina necesita.</p></div>
+    <div class="pq">
+      <div class="revela"><svg><use href="#charla"/></svg><h3>Asesoría honesta</h3><p>Le recomendamos el equipo del tamaño correcto, sin venderle de más.</p></div>
+      <div class="revela"><svg><use href="#escudo"/></svg><h3>Químicos certificados</h3><p>Todos nuestros productos químicos están debidamente certificados.</p></div>
+      <div class="revela"><svg><use href="#llave"/></svg><h3>Instalación y servicio técnico</h3><p>Instalamos lo que vendemos y le damos seguimiento después.</p></div>
+      <div class="revela"><svg><use href="#camion"/></svg><h3>Pedidos bien cuidados</h3><p>Alistamos cada pedido para que llegue en óptimas condiciones.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="visita">
+  <div class="wrap visita-in">
+    <div class="foto revela"><img src="img/agua3.jpg" alt="" loading="lazy"></div>
+    <div>
+      <div class="tit revela"><span class="sobre">Visita técnica</span><h2>Agende una visita</h2><p>Cuéntenos qué necesita y le confirmamos el día por WhatsApp.</p></div>
+      <form class="form revela" id="visita-f" novalidate>
+        <div class="campo full"><label for="v-tipo">¿Qué necesita?</label><select id="v-tipo"><option>Instalación de equipo</option><option>Revisión o reparación de equipo</option><option>Asesoría para piscina nueva</option><option>Cambio de vitrocerámica o acabados</option><option>Iluminación</option><option>Recuperar agua verde o turbia</option></select></div>
+        <div class="campo"><label for="v-nom">Nombre</label><input id="v-nom" autocomplete="name" placeholder="Su nombre"></div>
+        <div class="campo"><label for="v-lugar">Ubicación</label><input id="v-lugar" placeholder="Ej.: Santa Ana, Escazú"></div>
+        <div class="campo"><label for="v-fecha">Fecha preferida</label><input id="v-fecha" type="date"></div>
+        <div class="campo"><label for="v-hora">Horario</label><select id="v-hora"><option>Mañana</option><option>Tarde</option><option>Cualquiera</option></select></div>
+        <div class="campo full"><label for="v-det">Detalles (opcional)</label><textarea id="v-det" rows="3" placeholder="Medidas de la piscina, equipo actual, qué está fallando…"></textarea></div>
+        <button class="btn btn-wa" type="submit"><svg><use href="#wa"/></svg>Enviar solicitud por WhatsApp</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="preguntas" style="background:var(--hielo)">
+  <div class="wrap">
+    <div class="tit cen revela"><span class="sobre">Preguntas frecuentes</span><h2>Resolvemos sus dudas</h2></div>
+    <div class="faq revela">
+      <details><summary>¿Cada cuánto hay que poner cloro?</summary><p>Lo ideal es mantener el cloro libre entre 1 y 3 ppm todos los días. Con sol fuerte y muchos bañistas se consume más rápido. Un kit de prueba le dice exactamente cuánto falta.</p></details>
+      <details><summary>¿Cuántas horas debe trabajar la bomba?</summary><p>En general, lo suficiente para que toda el agua pase por el filtro al menos una vez al día: entre 6 y 8 horas. Un temporizador lo hace automático.</p></details>
+      <details><summary>¿Qué es mejor: filtro de arena o de cartucho?</summary><p>Los dos funcionan muy bien. El de arena es muy resistente y se limpia con retrolavado; el de cartucho filtra más fino y ahorra agua. Le asesoramos según su piscina.</p></details>
+      <details><summary>¿Hacen instalaciones fuera de San José?</summary><p>Sí. Hemos realizado proyectos fuera del Valle Central, como en Tárcoles, Puntarenas. Escríbanos con la ubicación y lo coordinamos.</p></details>
+      <details><summary>¿Los químicos son seguros?</summary><p>Todos nuestros productos químicos están debidamente certificados. Le explicamos cómo usarlos y almacenarlos de forma segura.</p></details>
+      <details><summary>¿Cómo pido una cotización?</summary><p>Agregue los productos a "Mi cotización" en el catálogo y envíela por WhatsApp, o escríbanos directamente. Le respondemos con precios y disponibilidad.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="contacto" id="contacto">
+  <div class="wrap">
+    <div class="tit revela"><span class="sobre">Contacto</span><h2>Visítenos en Santa Ana</h2><p>De la Cruz Roja 400 m este y 250 m sur, Santa Ana, San José.</p></div>
+    <div class="ct-in">
+      <div class="ct-l revela">
+        <a class="ct" href="#" data-wa="Hola Piscinas Santamaría, quisiera hacer una consulta."><span class="ic"><svg><use href="#wa"/></svg></span><span><small>WhatsApp</small><b>8804-1005</b></span></a>
+        <a class="ct" href="tel:+50687266666"><span class="ic"><svg><use href="#tel"/></svg></span><span><small>Celular</small><b>8726-6666</b></span></a>
+        <a class="ct" href="tel:+50622823510"><span class="ic"><svg><use href="#tel"/></svg></span><span><small>Teléfono</small><b>2282-3510</b></span></a>
+        <a class="ct" href="https://instagram.com/piscinassantamaria" target="_blank" rel="noopener"><span class="ic"><svg><use href="#ig"/></svg></span><span><small>Instagram</small><b>@piscinassantamaria</b></span></a>
+        <a class="ct" href="https://www.google.com/maps/search/?api=1&query=Piscinas%20Santamar%C3%ADa%20Santa%20Ana%20Costa%20Rica" target="_blank" rel="noopener"><span class="ic"><svg><use href="#pin"/></svg></span><span><small>Cómo llegar</small><b>Abrir en Google Maps</b></span></a>
+      </div>
+      <div class="mapa revela"><iframe title="Mapa de Santa Ana" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Cruz%20Roja%20Santa%20Ana%2C%20San%20Jos%C3%A9%2C%20Costa%20Rica&z=15&output=embed"></iframe></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <img src="img/logo-blanco.png" alt="Piscinas Santamaría">
+  <div>Grupo Piscinas Santamaría S.A. · Santa Ana, San José, Costa Rica</div>
+  <div>2282-3510 · 8804-1005 · 8726-6666</div>
+  <div class="rbm">Desarrollado por RBM Solutions</div>
+</div></footer>
+
+<div class="flot">
+  <button class="lista" id="f-lista" data-abrir-cot type="button"><svg width="18" height="18"><use href="#lista"/></svg><span id="f-cnt">Mi cotización</span></button>
+  <a class="wa" href="#" data-wa="Hola Piscinas Santamaría, quisiera hacer una consulta." aria-label="Escribir por WhatsApp"><svg><use href="#wa"/></svg></a>
+</div>
+
+<div class="panel" id="panel" aria-hidden="true"><div class="pn" role="dialog" aria-label="Mi cotización">
+  <div class="pn-cab"><h3>Mi cotización</h3><button type="button" id="pn-x" aria-label="Cerrar">×</button></div>
+  <div class="pn-c" id="pn-c"></div>
+  <div class="pn-pie">
+    <textarea id="pn-nota" rows="2" placeholder="Nombre y comentarios (opcional): medidas, marca de su equipo…"></textarea>
+    <button class="btn btn-wa" id="pn-env" type="button"><svg><use href="#wa"/></svg>Enviar cotización por WhatsApp</button>
+  </div>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const WA = "50688041005";
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = t => String(t ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const waLink = m => `https://wa.me/${WA}?text=${encodeURIComponent(m)}`;
+const toast = t => { const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), 2200); };
+const num = (n, d = 0) => n.toLocaleString("es-CR", { maximumFractionDigits:d, minimumFractionDigits:d });
+document.addEventListener("click", e => { const a = e.target.closest("[data-wa]"); if (a) { e.preventDefault(); open(waLink(a.dataset.wa), "_blank", "noopener"); } });
+
+// ===== Catálogo =====
+const CATS = [["todo","Todo"],["quimicos","Químicos"],["filtracion","Bombas y filtros"],["limpieza","Limpieza"],["iluminacion","Iluminación"],["confort","Calor y confort"],["acabados","Acabados y cascadas"],["accesorios","Accesorios"]];
+const ICO = { quimicos:"matraz", filtracion:"filtro", limpieza:"red", iluminacion:"foco", confort:"term", acabados:"azulejo", accesorios:"engr" };
+const P = [
+  ["cloro-gran","quimicos","Cloro granulado","Hipoclorito de calcio en presentaciones de 5, 10 y 50 kg.","p/cloro.jpg"],
+  ["cloro-tab","quimicos","Tabletas de cloro multifunción","Cloran, estabilizan y clarifican poco a poco. También en tambores.",""],
+  ["estab","quimicos","Estabilizador (ácido cianúrico)","Protege el cloro del sol para que dure más.",""],
+  ["sal","quimicos","Sal para piscinas","Sal marina de alta pureza para cloradores salinos.",""],
+  ["quim-amer","quimicos","Químicos americanos","Alguicidas, clarificadores y reguladores de pH.","p/quimicos.jpg"],
+  ["test","quimicos","Kit de prueba y reactivos","Mida cloro y pH en casa en un par de minutos.",""],
+  ["bomba-vs","filtracion","Bomba de velocidad variable","Ahorra energía ajustando la velocidad según la necesidad.","p/bomba-vs.jpg"],
+  ["bomba","filtracion","Bombas monofásicas","De 0,75 a 2 HP, 110 V o 220 V.","p/bomba.jpg"],
+  ["filtro-arena","filtracion","Filtro de arena","Resistente y de bajo mantenimiento, con retrolavado.","p/filtro-arena.jpg",1],
+  ["filtro-cart","filtracion","Filtro de cartucho","Filtrado fino con menos consumo de agua.","p/filtro-cartucho.jpg",1],
+  ["cartuchos","filtracion","Cartuchos de repuesto","Elementos para filtros de cartucho de distintas medidas.",""],
+  ["combo","filtracion","Combos bomba + filtro","El equipo completo, listo para instalar.",""],
+  ["arena","filtracion","Arena para filtro","Arena sílica especial para filtros de piscina.",""],
+  ["robot","limpieza","Robot limpiafondos","Limpia el fondo y las paredes de forma automática.",""],
+  ["pascon","limpieza","Aspiradora y pascón recolector","Aspiradoras de 8 y 12 ruedas y redes recolectoras.","p/pascon.jpg"],
+  ["plato","limpieza","Plato para aspirar","Se conecta al desnatador para aspirar con la bomba.","p/plato.jpg"],
+  ["cepillo","limpieza","Cepillos y mangueras","Cepillos para paredes y fondo, mangueras flotantes y tubos.",""],
+  ["kit-limp","limpieza","Kit de limpieza de azulejos","Quita manchas oscuras y líneas de grasa en los azulejos.",""],
+  ["foco","iluminacion","Foco LED de parche","Fácil de instalar en piscinas existentes. Blanco o de colores.","p/foco.jpg"],
+  ["nicho","iluminacion","Foco + nicho","Iluminación empotrada para piscinas nuevas.",""],
+  ["bombillo","iluminacion","Bombillos LED de colores","Reemplazo para focos existentes, con control de colores.",""],
+  ["transf","iluminacion","Transformadores y cajas","Transformador, caja de conexión y supresor de picos.","p/iluminacion-kit.jpg"],
+  ["calor","confort","Bomba de calor 20.500 BTU","Agua templada con ahorro de energía y control por Wi-Fi.","p/bomba-calor.jpg"],
+  ["cobertor","confort","Cobertor y enrollador","Conserva el calor del agua y la protege de la suciedad.","p/cobertor.jpg"],
+  ["fuego","confort","Fuego y cascada (fire waterfall)","Fuego y agua en acero inoxidable para su área social.","p/fuego.jpg"],
+  ["vitro","acabados","Vitrocerámica española","Varios tonos de azul y turquesa. Elegante y duradera.","p/vitro.jpg"],
+  ["porcelanato","acabados","Porcelanato para piscinas","Tendencias en acabados para piscinas y spas.",""],
+  ["cascada","acabados","Cascada de acero inoxidable","Diseño moderno, elegancia y durabilidad.","p/cascada.jpg"],
+  ["cuello","acabados","Cascada cuello de ganso","Chorro curvo para un toque de diseño.",""],
+  ["escaleras","accesorios","Escaleras y pasamanos","Varios modelos en acero inoxidable.","p/escaleras.jpg"],
+  ["acc-negros","accesorios","Accesorios negros","Rejillas, boquillas y tapas en color negro.","p/accesorios.jpg",1],
+  ["clorinador","accesorios","Clorinador flotante solar","Dosifica tabletas y se ilumina con energía solar.",""],
+  ["timer","accesorios","Temporizador mecánico","Programa las horas de filtrado de su bomba.",""]
+];
+let cat = "todo", q = "";
+const LK = "ps_cotizacion_v1";
+let cot = {}; try { cot = JSON.parse(localStorage.getItem(LK) || "{}") || {}; } catch {}
+const guardar = () => { try { localStorage.setItem(LK, JSON.stringify(cot)); } catch {} };
+$("#filtros").innerHTML = CATS.map(([k, n]) => `<button type="button" data-c="${k}" aria-pressed="${k === cat}">${n}</button>`).join("");
+const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+function pintarProds(){
+  const qq = norm(q.trim());
+  const l = P.filter(p => (cat === "todo" || p[1] === cat) && (!qq || norm(p[2] + " " + p[3]).includes(qq)));
+  $("#prods").innerHTML = l.length ? l.map(p => {
+    const en = cot[p[0]];
+    const img = p[4] ? `<img src="img/${p[4]}" alt="${esc(p[2])}" loading="lazy">` : `<svg><use href="#${ICO[p[1]]}"/></svg>`;
+    return `<article class="pr"><div class="pr-img${p[5] ? " cont" : ""}">${img}<span class="tag">${esc(CATS.find(c => c[0] === p[1])[1])}</span></div><div class="pr-b"><h3>${esc(p[2])}</h3><p>${esc(p[3])}</p><button type="button" data-add="${p[0]}" class="${en ? "en" : ""}"><svg><use href="#${en ? "ok" : "mas"}"/></svg>${en ? "En su cotización" : "Agregar a cotización"}</button></div></article>`;
+  }).join("") : `<p class="vacio">No encontramos "${esc(q)}". Escríbanos y se lo conseguimos.</p>`;
+}
+function pintarCot(){
+  const ids = Object.keys(cot), n = ids.reduce((s, k) => s + cot[k], 0);
+  $("#cnt").textContent = n; $("#cnt").classList.toggle("on", n > 0);
+  $("#f-lista").classList.toggle("on", n > 0); $("#f-cnt").textContent = `Mi cotización (${n})`;
+  $("#pn-c").innerHTML = ids.length ? ids.map(k => { const p = P.find(x => x[0] === k); if (!p) return "";
+    return `<div class="it">${p[4] ? `<img src="img/${p[4]}" alt="">` : `<span class="ph"></span>`}<div><b>${esc(p[2])}</b><small>${esc(CATS.find(c => c[0] === p[1])[1])}</small></div><div class="qty"><button type="button" data-q="${k}" data-d="-1" aria-label="Menos">−</button><output>${cot[k]}</output><button type="button" data-q="${k}" data-d="1" aria-label="Más">+</button></div></div>`; }).join("")
+    : `<div class="pn-vacio">Todavía no ha agregado productos.<br><br><a class="btn btn-o" href="#catalogo" data-cerrar>Ver catálogo</a></div>`;
+  $("#pn-env").disabled = !ids.length; $("#pn-env").style.opacity = ids.length ? 1 : .5;
+}
+$("#filtros").addEventListener("click", e => { const b = e.target.closest("[data-c]"); if (!b) return; cat = b.dataset.c; $$("#filtros button").forEach(x => x.setAttribute("aria-pressed", x === b)); pintarProds(); });
+$("#q").addEventListener("input", e => { q = e.target.value; if (q && cat !== "todo") { cat = "todo"; $$("#filtros button").forEach(x => x.setAttribute("aria-pressed", x.dataset.c === "todo")); } pintarProds(); });
+document.addEventListener("click", e => {
+  const a = e.target.closest("[data-add]"); if (a) { const k = a.dataset.add; if (cot[k]) delete cot[k]; else { cot[k] = 1; toast("Agregado a su cotización"); } guardar(); pintarProds(); pintarCot(); pintarDiag(); return; }
+  const qb = e.target.closest("[data-q]"); if (qb) { const k = qb.dataset.q; cot[k] = (cot[k] || 0) + +qb.dataset.d; if (cot[k] <= 0) delete cot[k]; guardar(); pintarCot(); pintarProds(); pintarDiag(); return; }
+  const c = e.target.closest("[data-cat]"); if (c) { cat = c.dataset.cat; $$("#filtros button").forEach(x => x.setAttribute("aria-pressed", x.dataset.c === cat)); pintarProds(); }
+  if (e.target.closest("[data-abrir-cot]")) abrirPanel(true);
+  if (e.target.closest("[data-cerrar]") || e.target === $("#panel") || e.target.closest("#pn-x")) abrirPanel(false);
+});
+function abrirPanel(v){ $("#panel").classList.toggle("on", v); $("#panel").setAttribute("aria-hidden", !v); document.body.style.overflow = v ? "hidden" : ""; }
+$("#panel").addEventListener("click", e => { if (e.target.id === "panel") abrirPanel(false); });
+$("#pn-env").addEventListener("click", () => {
+  const ids = Object.keys(cot); if (!ids.length) return;
+  const nota = $("#pn-nota").value.trim();
+  const m = "Hola Piscinas Santamaría, quisiera cotizar:\n\n" + ids.map(k => `• ${cot[k]} × ${P.find(x => x[0] === k)[2]}`).join("\n") + (nota ? `\n\n${nota}` : "") + "\n\n(Cotización hecha desde su página)";
+  open(waLink(m), "_blank", "noopener");
+});
+pintarProds(); pintarCot();
+
+// ===== Calculadora =====
+let forma = "rect";
+$("#formas").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (!b) return; forma = b.dataset.f; $$("#formas button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  $("#c-largo label").textContent = forma === "redonda" ? "Diámetro" : "Largo"; $("#c-ancho").style.display = forma === "redonda" ? "none" : ""; calc(); });
+let vol = 0;
+function calc(){
+  const v = id => Math.max(0, parseFloat(($("#" + id).value || "0").replace(",", ".")) || 0);
+  const L = v("largo"), A = v("ancho"), pm = (v("pmin") + v("pmax")) / 2;
+  vol = forma === "rect" ? L * A * pm : forma === "ovalo" ? Math.PI / 4 * L * A * pm : Math.PI / 4 * L * L * pm;
+  $("#r-m3").textContent = num(vol, 1); $("#r-l").textContent = num(Math.round(vol * 1000)) + " litros";
+  const caudal = vol / 8;
+  $("#r-caudal").textContent = vol ? num(caudal, 1) + " m³/h" : "—";
+  $("#r-hp").textContent = !vol ? "—" : vol <= 30 ? "0,75 HP" : vol <= 55 ? "1 HP" : vol <= 85 ? "1,5 HP" : vol <= 120 ? "2 HP" : "Consultar";
+  const g = (x) => x >= 1000 ? num(x / 1000, 1) + " kg" : num(Math.round(x)) + " g";
+  $("#r-cloro").textContent = vol ? g(vol * 3) : "—";
+  $("#r-choque").textContent = vol ? g(vol * 15) : "—";
+  $("#r-estab").textContent = vol ? g(vol * 40) : "—";
+  $("#r-sal").textContent = vol ? num(Math.round(vol * 3)) + " kg" : "—";
+}
+$$("#calculadora input").forEach(i => i.addEventListener("input", calc)); calc();
+$("#r-wa").addEventListener("click", e => { e.preventDefault();
+  const m = `Hola Piscinas Santamaría, mi piscina es ${forma === "rect" ? "rectangular" : forma === "ovalo" ? "ovalada" : "redonda"} de ${$("#largo").value} m${forma === "redonda" ? " de diámetro" : " × " + $("#ancho").value + " m"}, con profundidad de ${$("#pmin").value} a ${$("#pmax").value} m (aprox. ${num(vol, 1)} m³ / ${num(Math.round(vol * 1000))} litros). ¿Qué equipo y químicos me recomiendan?`;
+  open(waLink(m), "_blank", "noopener"); });
+
+// ===== Asistente del agua =====
+const SIN = [
+  { k:"verde", n:"Agua verde", c:"radial-gradient(circle at 35% 30%,#9fd98a,#4d8f3a)", t:"Tiene algas: hay que recuperarla",
+    p:["Cepille muy bien paredes y fondo para soltar las algas.","Ajuste el pH entre 7,2 y 7,6 antes de clorar.","Haga un tratamiento de choque con cloro granulado (use la calculadora para la cantidad).","Deje la bomba filtrando 24 horas y aplique alguicida.","Cuando el agua aclare, aspire el fondo y haga retrolavado del filtro."], r:["cloro-gran","quim-amer","cepillo","test"] },
+  { k:"turbia", n:"Agua turbia", c:"radial-gradient(circle at 35% 30%,#dfe9ee,#9fb6c2)", t:"Partículas que el filtro no está atrapando",
+    p:["Mida el pH y el cloro con un kit de prueba.","Revise el filtro: haga retrolavado o limpie el cartucho.","Aplique clarificador y deje la bomba trabajando más horas.","Si el problema sigue, puede ser hora de cambiar la arena o el cartucho."], r:["test","quim-amer","arena","cartuchos"] },
+  { k:"manchas", n:"Manchas en azulejos", c:"radial-gradient(circle at 35% 30%,#bfe8f7,#5a7f96)", t:"Sarro, grasa o manchas oscuras",
+    p:["Limpie la línea del agua con un producto especial para azulejos.","Cepille las zonas con manchas oscuras.","Mantenga el pH en rango para evitar que vuelva el sarro."], r:["kit-limp","cepillo","test"] },
+  { k:"olor", n:"Olor fuerte a cloro", c:"radial-gradient(circle at 35% 30%,#fff3b0,#e0b84a)", t:"Cloraminas: el cloro está \"gastado\"",
+    p:["Aunque parezca raro, el olor fuerte suele indicar que falta cloro libre.","Mida el cloro libre y el pH.","Haga un tratamiento de choque por la noche, con la bomba encendida.","Mantenga el cloro libre entre 1 y 3 ppm todos los días."], r:["cloro-gran","test","cloro-tab"] },
+  { k:"cristalina", n:"Cristalina", c:"radial-gradient(circle at 35% 30%,#a6ecff,#22a6e0)", t:"¡Excelente! Así se mantiene",
+    p:["Mida cloro y pH dos o tres veces por semana.","Filtre de 6 a 8 horas al día (un temporizador ayuda).","Use estabilizador para que el sol no se coma el cloro.","Cepille y aspire una vez por semana."], r:["cloro-tab","estab","timer","test"] }
+];
+let sin = "verde";
+$("#sint").innerHTML = SIN.map(s => `<button type="button" data-s="${s.k}" aria-pressed="${s.k === sin}"><i style="background:${s.c}"></i>${s.n}</button>`).join("");
+function pintarDiag(){
+  const s = SIN.find(x => x.k === sin);
+  $("#diag").innerHTML = `<div><h3>${esc(s.t)}</h3><ol style="margin-top:14px">${s.p.map(x => `<li>${esc(x)}</li>`).join("")}</ol></div>
+    <div><b style="display:block;font:700 16px var(--tit);color:var(--navy);margin-bottom:10px">Productos que le ayudan</b><div class="prs">${s.r.map(k => { const p = P.find(x => x[0] === k); return `<button type="button" data-add="${k}" class="${cot[k] ? "en" : ""}">${cot[k] ? "✓ " : "+ "}${esc(p[2])}</button>`; }).join("")}</div>
+    <p class="aviso" style="margin-top:14px">Guía general. Si no mejora, escríbanos con una foto del agua y le ayudamos.</p>
+    <a class="btn btn-wa" style="margin-top:12px" href="#" data-wa="Hola Piscinas Santamaría, mi piscina tiene: ${esc(s.n.toLowerCase())}. ¿Me pueden ayudar?"><svg><use href="#wa"/></svg>Consultar con un asesor</a></div>`;
+}
+$("#sint").addEventListener("click", e => { const b = e.target.closest("[data-s]"); if (!b) return; sin = b.dataset.s; $$("#sint button").forEach(x => x.setAttribute("aria-pressed", x === b)); pintarDiag(); });
+pintarDiag();
+
+// ===== Visita técnica =====
+const vf = $("#v-fecha"), man = new Date(); man.setDate(man.getDate() + 1); vf.min = man.toISOString().slice(0, 10);
+$("#visita-f").addEventListener("submit", e => { e.preventDefault();
+  const f = vf.value ? new Date(vf.value + "T12:00").toLocaleDateString("es-CR", { weekday:"long", day:"numeric", month:"long" }) : "a convenir";
+  const m = `Hola Piscinas Santamaría, quisiera agendar una visita técnica.\n\n*Servicio:* ${$("#v-tipo").value}\n*Nombre:* ${$("#v-nom").value || "-"}\n*Ubicación:* ${$("#v-lugar").value || "-"}\n*Fecha:* ${f} (${$("#v-hora").value.toLowerCase()})` + ($("#v-det").value.trim() ? `\n*Detalles:* ${$("#v-det").value.trim()}` : "");
+  open(waLink(m), "_blank", "noopener"); });
+
+// ===== Cinta, menú, aparición =====
+const CI = [["matraz","Químicos certificados"],["filtro","Bombas y filtros"],["foco","Iluminación LED"],["azulejo","Vitrocerámica española"],["red","Equipos de limpieza"],["term","Bombas de calor"],["engr","Automatización"],["llave","Instalación y servicio técnico"]];
+$("#cinta").innerHTML = (CI.map(([i, t]) => `<span><svg><use href="#${i}"/></svg>${t}</span>`).join("")).repeat(2);
+$("#hamb").addEventListener("click", () => $("#cajon").classList.add("on"));
+$("#cajon").addEventListener("click", e => { if (e.target.id === "cajon" || e.target.closest("a")) $("#cajon").classList.remove("on"); });
+addEventListener("scroll", () => $("#nav").classList.toggle("sombra", scrollY > 10), { passive:true });
+const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add("ok"); io.unobserve(x.target); } }), { threshold:.12 });
+$$(".revela").forEach(el => io.observe(el));
+addEventListener("keydown", e => { if (e.key === "Escape") { abrirPanel(false); $("#cajon").classList.remove("on"); } });
+</script>
+</body>
+</html>
