@@ -375,9 +375,10 @@ function renderOficina(){
       ${pend?`<g><circle cx="${p.dx+78}" cy="${p.dy+20}" r="13" fill="#ff5c6a"/><text x="${p.dx+78}" y="${p.dy+25}" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">!</text></g>`:""}
       <g class="pila" data-pila="${k}"></g>${pastel(k)}</g>`};});
   // estado de cada personaje
-  const reciente=id=>equipo[id]&&diasDesde(equipo[id].fecha)<1;
+  const VISITA_HASTA=Date.parse("2026-12-04T03:32:00Z"), visita=()=>Date.now()<VISITA_HASTA; // visita: despiertos un rato (luego vuelven a dormir solos)
+  const reciente=id=>visita()||(equipo[id]&&diasDesde(equipo[id].fecha)<1);
   const fiestaGeneral=!!cumple||DEC.cumpleYo||DEC.fiesta;
-  const despierto=id=>{const n=ANIME.ahoraCR(),noc=n.h>=21||n.h<6;return !noc&&(fiestaGeneral||DIAS_ROL[id].includes(n.dia)||reciente(id))};
+  const despierto=id=>{const n=ANIME.ahoraCR(),noc=n.h>=21||n.h<6;return visita()||!noc&&(fiestaGeneral||DIAS_ROL[id].includes(n.dia)||reciente(id))};
   const prueba=/[?&]despertar=1/.test(location.search);
   const camasLibres=["sofa1","puff"];
   const ag=EQUIPO.map((r,k)=>{const d=!prueba&&despierto(r.id);let lugar={t:"mesa",k},pose="sentado";
