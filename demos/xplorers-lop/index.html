@@ -108,7 +108,8 @@ nav.pr a:hover{background:rgba(255,255,255,.12);color:#fff}
 .d .tg{position:absolute;top:14px;left:14px;display:flex;gap:6px}
 .d .tg span{background:rgba(255,255,255,.18);backdrop-filter:blur(8px);border-radius:999px;padding:5px 10px;font-size:11.5px;font-weight:700}
 .d .tg span.h{background:var(--rojo)}
-.d .in{position:absolute;left:18px;right:18px;bottom:18px}
+.d .in{position:absolute;left:18px;right:70px;bottom:18px}
+.d .tg span{white-space:nowrap}
 .d small{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#bcd0f7;font-weight:700}
 .d h3{color:#fff;font-size:30px;margin:4px 0 8px}
 .d .pr{display:flex;align-items:baseline;gap:6px;font-size:13px;color:#cfdcf7}
@@ -118,7 +119,7 @@ nav.pr a:hover{background:rgba(255,255,255,.12);color:#fff}
 .d .ver svg{width:20px;height:20px}
 .ref{font-size:12.5px;color:var(--gris);margin-top:16px}
 @media (max-width:1020px){.dest{grid-template-columns:repeat(3,1fr)}}
-@media (max-width:700px){.dest{grid-template-columns:1fr 1fr;gap:10px}.d:nth-child(1){aspect-ratio:16/11}.d h3{font-size:22px}.d .pr b{font-size:19px}.d .ver{width:36px;height:36px;right:12px;bottom:14px}.d .in{left:13px;right:13px;bottom:14px}}
+@media (max-width:700px){.dest{grid-template-columns:1fr 1fr;gap:10px}.d:nth-child(1){aspect-ratio:16/11}.d h3{font-size:22px}.d .pr b{font-size:19px}.d .ver{width:36px;height:36px;right:12px;bottom:14px}.d .in{left:13px;right:54px;bottom:14px}.d .tg span:not(.h){display:none}.d .pr{flex-wrap:wrap}}
 
 /* incluye */
 .inc{background:var(--arena)}
@@ -336,7 +337,7 @@ footer a{display:block;color:#b8c6e6;text-decoration:none;padding:3px 0}footer a
       <h3>Cotizá tu viaje</h3><p>Le respondemos por WhatsApp con opciones y precio.</p>
       <label class="campo"><span>¿A dónde querés ir?</span><select id="p-dest"></select></label>
       <div class="dos"><label class="campo"><span>¿Cuándo?</span><select id="p-mes"></select></label><label class="campo"><span>Noches</span><select id="p-noc"><option>3–4 noches</option><option selected>5–6 noches</option><option>7 o más</option><option>Aún no sé</option></select></label></div>
-      <div class="dos"><div class="campo"><span>Adultos</span><div class="cont"><b>Adultos</b><div><button type="button" data-c="ad" data-d="-1" aria-label="Menos adultos">−</button><output id="c-ad">2</output><button type="button" data-c="ad" data-d="1" aria-label="Más adultos">+</button></div></div></div><div class="campo"><span>Niños</span><div class="cont"><b>Niños</b><div><button type="button" data-c="ni" data-d="-1" aria-label="Menos niños">−</button><output id="c-ni">0</output><button type="button" data-c="ni" data-d="1" aria-label="Más niños">+</button></div></div></div></div>
+      <div class="dos"><div class="campo"><span>Adultos</span><div class="cont"><b>👤</b><div><button type="button" data-c="ad" data-d="-1" aria-label="Menos adultos">−</button><output id="c-ad">2</output><button type="button" data-c="ad" data-d="1" aria-label="Más adultos">+</button></div></div></div><div class="campo"><span>Niños</span><div class="cont"><b>🧒</b><div><button type="button" data-c="ni" data-d="-1" aria-label="Menos niños">−</button><output id="c-ni">0</output><button type="button" data-c="ni" data-d="1" aria-label="Más niños">+</button></div></div></div></div>
       <button class="btn b-wa" type="submit"><svg><use href="#wa"/></svg>Pedir cotización</button>
       <p class="nota">Sin compromiso · Salidas desde Costa Rica</p>
     </form>
