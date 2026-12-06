@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Xplorers Lop · Agencia de Viajes en Costa Rica</title>
+<meta name="description" content="Xplorers Lop, agencia de viajes con certificación IATA y afiliada a Canatur. Paquetes completos con boletos, hotel, tours y transporte casa-aeropuerto-casa. Sucursales en Guadalupe, Tres Ríos y Liberia.">
+<meta name="theme-color" content="#06163a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306163a'/%3E%3Cpath d='M16 14h10l22 36H38z' fill='%23ff3b30'/%3E%3Cpath d='M48 14H38L16 50h10z' fill='%233ba3ff'/%3E%3C/svg%3E">
+<style>
+:root{--noche:#06163a;--noche2:#0b2457;--azul:#1463ff;--cielo:#3ba3ff;--hielo:#e8f2ff;--rojo:#ff3b30;--sol:#ffb020;--arena:#fbf8f3;--texto:#14213d;--gris:#5b6780;--borde:#e3e8f2;--wa:#1fae5b;--t:"Bricolage Grotesque",system-ui,sans-serif;--s:"Inter",system-ui,sans-serif;--sh:0 24px 50px -24px rgba(6,22,58,.35)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:80px}
+body{font-family:var(--s);color:var(--texto);background:#fff;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}a{color:inherit}button,input,select{font:inherit;color:inherit}button{cursor:pointer}[hidden]{display:none!important}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--t);line-height:1.02;letter-spacing:-.025em;color:var(--noche)}
+section{padding:96px 0}
+.eti{display:inline-flex;align-items:center;gap:8px;font:700 12px var(--s);letter-spacing:.18em;text-transform:uppercase;color:var(--azul);margin-bottom:12px}
+.eti::before{content:"";width:22px;height:2px;background:var(--rojo)}
+.cab{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:36px}
+.cab h2{font-size:clamp(32px,5vw,56px);max-width:720px}
+.cab p{color:var(--gris);max-width:460px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:999px;padding:14px 24px;font-weight:700;font-size:15px;text-decoration:none;transition:transform .15s,background .2s,box-shadow .2s;white-space:nowrap}
+.btn svg{width:19px;height:19px;flex:none}.btn:active{transform:scale(.97)}
+.b-rojo{background:var(--rojo);color:#fff;box-shadow:0 12px 26px -12px rgba(255,59,48,.8)}.b-rojo:hover{background:#e8281e}
+.b-wa{background:var(--wa);color:#fff}.b-wa:hover{background:#17964d}
+.b-azul{background:var(--azul);color:#fff}.b-azul:hover{background:#0b4fd6}
+.b-bl{background:#fff;color:var(--noche);border:1.5px solid var(--borde)}.b-bl:hover{border-color:var(--azul)}
+.ap{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}.ap.ok{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.ap{opacity:1;transform:none}*{animation:none!important;transition:none!important}}
+
+/* encabezado */
+header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,box-shadow .3s}
+header.sol{background:rgba(6,22,58,.94);backdrop-filter:blur(12px);box-shadow:0 10px 30px -20px rgba(0,0,0,.6)}
+header .wrap{display:flex;align-items:center;gap:22px;height:76px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}
+.logo svg{width:44px;height:44px;flex:none}
+.logo b{font:800 21px/1 var(--t);letter-spacing:.01em;font-style:italic}.logo small{display:block;font:600 9.5px var(--s);letter-spacing:.28em;margin-top:4px;opacity:.8}
+nav.pr{display:flex;gap:4px;margin-left:auto}
+nav.pr a{color:#dce7ff;text-decoration:none;font-weight:600;font-size:14.5px;padding:9px 13px;border-radius:999px}
+nav.pr a:hover{background:rgba(255,255,255,.12);color:#fff}
+.hd-wa{padding:11px 18px;font-size:14px}
+.ham{display:none;margin-left:auto;width:44px;height:44px;border-radius:12px;border:0;background:rgba(255,255,255,.14);color:#fff}
+.ham svg{width:24px;height:24px}
+@media (max-width:980px){nav.pr{display:none}.ham{display:grid;place-items:center}.hd-wa{display:none}}
+.menu{position:fixed;inset:0;z-index:80;background:var(--noche);color:#fff;padding:90px 24px 30px;display:flex;flex-direction:column;gap:4px;transform:translateY(-100%);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.menu.on{transform:none}
+.menu a{font:700 30px var(--t);color:#fff;text-decoration:none;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.menu .x{position:absolute;top:18px;right:18px;width:44px;height:44px;border-radius:12px;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:26px}
+
+/* portada */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;color:#fff;padding:120px 0 60px;overflow:hidden;background:var(--noche)}
+.hero .bg{position:absolute;inset:0;background:url("https://images.pexels.com/photos/91217/pexels-photo-91217.jpeg?auto=compress&cs=tinysrgb&w=1920") center 60%/cover;transform:scale(1.08);animation:zoom 22s ease-out forwards}
+@keyframes zoom{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(6,22,58,.92) 0%,rgba(6,22,58,.7) 42%,rgba(6,22,58,.15) 75%),linear-gradient(0deg,rgba(6,22,58,.85),transparent 40%)}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:50px;align-items:center;width:100%}
+.sello{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(8px);border-radius:999px;padding:7px 14px 7px 8px;font-size:13px;font-weight:600;margin-bottom:22px}
+.sello i{font-style:normal;background:var(--rojo);border-radius:999px;padding:3px 9px;font-size:11px;letter-spacing:.06em}
+.hero h1{color:#fff;font-size:clamp(44px,7.4vw,92px);font-weight:800}
+.hero h1 .rot{display:inline-block;color:var(--sol);position:relative}
+.hero h1 .rot span{display:inline-block;animation:entra .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes entra{from{opacity:0;transform:translateY(40%)}}
+.hero p.l{font-size:clamp(17px,1.8vw,20px);color:#d3defa;max-width:560px;margin:22px 0 30px}
+.hero .acc{display:flex;gap:12px;flex-wrap:wrap}
+.b-vid{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(8px)}
+.mini{display:flex;gap:26px;margin-top:40px;flex-wrap:wrap}
+.mini div b{display:block;font:800 30px var(--t)}.mini div span{font-size:13px;color:#b8c8ec}
+/* buscador de viaje */
+.plan{background:#fff;color:var(--texto);border-radius:26px;padding:24px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+.plan h3{font-size:26px;margin-bottom:4px}.plan>p{color:var(--gris);font-size:14px;margin-bottom:16px}
+.campo{display:block;margin-bottom:10px}
+.campo span{display:block;font-size:12px;font-weight:700;color:var(--noche);margin-bottom:5px;letter-spacing:.02em}
+.campo select,.campo input{width:100%;height:50px;border:1.5px solid var(--borde);border-radius:14px;padding:0 14px;background:#fff;font-size:16px;outline:0}
+.campo select:focus,.campo input:focus{border-color:var(--azul)}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cont{display:flex;align-items:center;justify-content:space-between;border:1.5px solid var(--borde);border-radius:14px;height:50px;padding:0 6px 0 14px}
+.cont b{font-size:15px}.cont div{display:flex;gap:4px;align-items:center}
+.cont button{width:36px;height:36px;border-radius:10px;border:0;background:var(--hielo);color:var(--azul);font-size:20px;font-weight:700}
+.cont output{min-width:22px;text-align:center;font-weight:800}
+.plan .btn{width:100%;margin-top:8px}
+.plan .nota{font-size:12px;color:var(--gris);text-align:center;margin-top:10px}
+@media (max-width:960px){.hero .wrap{grid-template-columns:1fr;gap:34px}.hero::after{background:linear-gradient(180deg,rgba(6,22,58,.55),rgba(6,22,58,.9) 55%)}}
+
+/* franja de confianza */
+.conf{background:var(--noche);color:#fff;padding:0}
+.conf .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.conf div.c{display:flex;gap:14px;align-items:center;padding:24px 20px;border-right:1px solid rgba(255,255,255,.1)}
+.conf div.c:last-child{border:0}
+.conf svg{width:34px;height:34px;color:var(--cielo);flex:none}
+.conf b{display:block;font:700 16px var(--t)}.conf span{font-size:12.5px;color:#a9badf}
+@media (max-width:900px){.conf .wrap{grid-template-columns:1fr 1fr}.conf div.c:nth-child(2){border-right:0}.conf div.c{border-bottom:1px solid rgba(255,255,255,.1)}}
+@media (max-width:480px){.conf div.c{padding:18px 12px;gap:10px}.conf svg{width:28px;height:28px}}
+
+/* destinos */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.chips button{border:1.5px solid var(--borde);background:#fff;border-radius:999px;padding:9px 16px;font-weight:600;font-size:14px;color:var(--gris);transition:.2s}
+.chips button.on{background:var(--noche);border-color:var(--noche);color:#fff}
+.dest{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.d{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:3/4;background:var(--noche2);color:#fff;cursor:pointer;border:0;text-align:left;isolation:isolate}
+.d:nth-child(1){grid-column:span 2;aspect-ratio:auto}
+.d img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.8,.2,1);z-index:-2}
+.d:hover img{transform:scale(1.07)}
+.d::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,22,58,0) 35%,rgba(6,22,58,.92));z-index:-1}
+.d .tg{position:absolute;top:14px;left:14px;display:flex;gap:6px}
+.d .tg span{background:rgba(255,255,255,.18);backdrop-filter:blur(8px);border-radius:999px;padding:5px 10px;font-size:11.5px;font-weight:700}
+.d .tg span.h{background:var(--rojo)}
+.d .in{position:absolute;left:18px;right:18px;bottom:18px}
+.d small{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#bcd0f7;font-weight:700}
+.d h3{color:#fff;font-size:30px;margin:4px 0 8px}
+.d .pr{display:flex;align-items:baseline;gap:6px;font-size:13px;color:#cfdcf7}
+.d .pr b{font:800 24px var(--t);color:#fff}
+.d .ver{position:absolute;right:16px;bottom:18px;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--noche);display:grid;place-items:center;transition:transform .3s}
+.d:hover .ver{transform:rotate(-45deg)}
+.d .ver svg{width:20px;height:20px}
+.ref{font-size:12.5px;color:var(--gris);margin-top:16px}
+@media (max-width:1020px){.dest{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:700px){.dest{grid-template-columns:1fr 1fr;gap:10px}.d:nth-child(1){aspect-ratio:16/11}.d h3{font-size:22px}.d .pr b{font-size:19px}.d .ver{width:36px;height:36px;right:12px;bottom:14px}.d .in{left:13px;right:13px;bottom:14px}}
+
+/* incluye */
+.inc{background:var(--arena)}
+.inc-g{display:grid;grid-template-columns:repeat(7,1fr);gap:12px}
+.inc-g div{background:#fff;border-radius:20px;padding:20px 14px;text-align:center;border:1px solid #f0e9dd}
+.inc-g svg{width:40px;height:40px;color:var(--azul);margin:0 auto 12px}
+.inc-g b{display:block;font:700 15.5px/1.2 var(--t);color:var(--noche)}
+.inc-g span{font-size:12.5px;color:var(--gris)}
+.inc-g div.v svg{color:var(--wa)}
+@media (max-width:1000px){.inc-g{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:560px){.inc-g{grid-template-columns:repeat(2,1fr)}}
+
+/* test de destino */
+.quiz{background:linear-gradient(135deg,var(--noche) 0%,#0c3a8f 100%);color:#fff;border-radius:32px;padding:46px;display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center;position:relative;overflow:hidden}
+.quiz::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;border:1px dashed rgba(255,255,255,.15);right:-160px;top:-200px}
+.quiz h2{color:#fff;font-size:clamp(32px,4.4vw,50px)}
+.quiz>div>p{color:#c3d3f5;margin-top:14px}
+.qz{position:relative;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:24px;min-height:320px}
+.qz .pr-b{height:4px;background:rgba(255,255,255,.12);border-radius:4px;margin-bottom:18px;overflow:hidden}
+.qz .pr-b i{display:block;height:100%;background:var(--sol);transition:width .4s}
+.qz h4{font:700 22px var(--t);margin-bottom:14px}
+.ops{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ops button{border:1.5px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);border-radius:16px;padding:16px 14px;text-align:left;color:#fff;font-weight:600;transition:.2s}
+.ops button:hover{background:rgba(255,255,255,.14);border-color:var(--sol)}
+.ops button em{display:block;font-style:normal;font-size:26px;margin-bottom:4px}
+.res-q{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center}
+.res-q img{width:150px;height:180px;object-fit:cover;border-radius:18px}
+.res-q h4{font-size:30px;margin:2px 0 6px}
+.res-q p{color:#c3d3f5;font-size:14.5px;margin-bottom:14px}
+.res-q .acc{display:flex;gap:8px;flex-wrap:wrap}
+.res-q .b-bl{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+@media (max-width:900px){.quiz{grid-template-columns:1fr;padding:28px 20px;border-radius:26px}}
+@media (max-width:480px){.ops{grid-template-columns:1fr}.res-q{grid-template-columns:1fr}.res-q img{width:100%;height:180px}}
+
+/* crecimiento */
+.crec{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.big{font:800 clamp(72px,11vw,140px)/.9 var(--t);color:var(--noche);letter-spacing:-.04em}
+.big span{color:var(--rojo)}
+.crec p.t{color:var(--gris);font-size:18px;margin:16px 0 26px;max-width:480px}
+.barras{display:flex;align-items:flex-end;gap:18px;height:320px;padding:0 6px;border-bottom:2px solid var(--borde)}
+.barra{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:8px}
+.barra b{font:800 22px var(--t);color:var(--noche)}
+.barra i{display:block;width:100%;border-radius:16px 16px 4px 4px;background:linear-gradient(180deg,var(--cielo),var(--azul));height:0;transition:height 1.4s cubic-bezier(.2,.8,.2,1)}
+.barra:last-child i{background:linear-gradient(180deg,#ff7a6b,var(--rojo))}
+.anios{display:flex;gap:18px;padding:10px 6px 0}.anios span{flex:1;text-align:center;font-weight:700;color:var(--gris);font-size:14px}
+.chip-c{display:inline-flex;gap:8px;align-items:center;background:#e6f8ee;color:#127a42;border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px}
+.fuente{font-size:12px;color:var(--gris);margin-top:12px}
+@media (max-width:900px){.crec{grid-template-columns:1fr}.barras{height:240px}}
+
+/* promos */
+.promos{background:var(--noche);color:#fff}
+.promos h2{color:#fff}.promos .cab p{color:#a9badf}.promos .eti{color:var(--cielo)}
+.pg{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.pg figure{border-radius:20px;overflow:hidden;cursor:zoom-in;background:#0b2457;position:relative;transition:transform .3s}
+.pg figure:hover{transform:translateY(-6px)}
+.pg img{width:100%;height:auto}
+.pg figcaption{position:absolute;right:10px;top:10px;width:38px;height:38px;border-radius:50%;background:rgba(6,22,58,.75);display:grid;place-items:center}
+.pg figcaption svg{width:18px;height:18px}
+@media (max-width:900px){.pg{grid-template-columns:1fr 1fr;gap:10px}}
+
+/* testimonios */
+.tes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tc{background:#fff;border:1px solid var(--borde);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .3s}
+.tc:hover{box-shadow:var(--sh)}
+.tc img{aspect-ratio:4/3;object-fit:cover;width:100%;cursor:zoom-in}
+.tc div{padding:20px 22px 24px;display:flex;flex-direction:column;gap:12px;flex:1}
+.tc q{font:600 19px/1.35 var(--t);color:var(--noche);quotes:"“" "”"}
+.tc .q{display:flex;gap:3px;color:var(--sol)}.tc .q svg{width:16px;height:16px}
+.tc span{margin-top:auto;font-size:13px;color:var(--gris);font-weight:600;display:flex;align-items:center;gap:8px}
+.tc span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--azul)}
+@media (max-width:900px){.tes{grid-template-columns:1fr}.tc{display:grid;grid-template-columns:42% 1fr}.tc img{aspect-ratio:auto;height:100%}}
+@media (max-width:520px){.tc{display:flex}.tc img{aspect-ratio:16/10}}
+
+/* respaldo */
+.resp{background:var(--hielo)}
+.rg{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:start}
+.cert{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cert div{background:#fff;border-radius:18px;padding:18px;display:flex;gap:14px;align-items:flex-start;border:1px solid #d7e5fb}
+.cert div.iata{grid-column:1/-1;background:var(--noche);color:#fff;border:0;align-items:center}
+.cert div.iata b{color:#fff;font-size:22px}.cert div.iata span{color:#a9badf}
+.cert svg{width:30px;height:30px;color:var(--azul);flex:none}.cert .iata svg{width:56px;height:56px;color:#fff}
+.cert b{display:block;font:700 16px/1.2 var(--t);color:var(--noche)}
+.cert span{font-size:13px;color:var(--gris)}
+.tips{background:#fff;border-radius:24px;padding:26px;border:1px solid #d7e5fb}
+.tips h3{font-size:26px;margin-bottom:6px}.tips>p{color:var(--gris);font-size:14.5px;margin-bottom:14px}
+.tips ul{list-style:none;display:grid;gap:12px}
+.tips li{display:flex;gap:12px;font-size:15px}
+.tips li svg{width:22px;height:22px;color:var(--wa);flex:none;margin-top:1px}
+@media (max-width:900px){.rg{grid-template-columns:1fr}}
+@media (max-width:520px){.cert{grid-template-columns:1fr}}
+
+/* equipo */
+.eq{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.eq .fts{display:grid;gap:14px}
+.eq .fts img{border-radius:24px;width:100%;cursor:zoom-in}
+.eq .fts img.s{aspect-ratio:900/340;object-fit:cover}
+.eq h2{font-size:clamp(32px,4.6vw,52px)}
+.eq p{color:var(--gris);font-size:17px;margin:16px 0 22px}
+.vals{display:grid;gap:12px}
+.vals div{display:flex;gap:14px;align-items:flex-start}
+.vals i{width:42px;height:42px;border-radius:12px;background:var(--hielo);display:grid;place-items:center;color:var(--azul);flex:none;font-style:normal}
+.vals i svg{width:22px;height:22px}
+.vals b{display:block;font:700 17px var(--t);color:var(--noche)}.vals span{font-size:14.5px;color:var(--gris)}
+@media (max-width:900px){.eq{grid-template-columns:1fr}}
+
+/* sucursales */
+.suc{background:var(--arena)}
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.sc{background:#fff;border-radius:24px;padding:24px;border:1px solid #f0e9dd;display:flex;flex-direction:column;gap:10px}
+.sc .n{width:46px;height:46px;border-radius:14px;background:var(--noche);color:#fff;display:grid;place-items:center;font:800 18px var(--t)}
+.sc h3{font-size:26px}.sc p{color:var(--gris);font-size:15px;flex:1}
+.sc .acc{display:flex;gap:8px;flex-wrap:wrap}
+.sc .btn{padding:10px 16px;font-size:14px}
+.cent{margin-top:20px;background:var(--noche);color:#fff;border-radius:24px;padding:22px 26px;display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.cent b{font:800 28px var(--t)}.cent span{color:#a9badf;font-size:14px;display:block}
+@media (max-width:900px){.sg{grid-template-columns:1fr}}
+
+/* preguntas */
+.faq{max-width:860px}
+.faq details{border-bottom:1px solid var(--borde)}
+.faq summary{list-style:none;cursor:pointer;padding:22px 0;font:700 19px var(--t);color:var(--noche);display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:400 28px/1 var(--s);color:var(--rojo);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{padding:0 0 22px;color:var(--gris)}
+
+/* cierre y pie */
+.cta{position:relative;border-radius:32px;overflow:hidden;color:#fff;padding:70px 40px;text-align:center;background:var(--noche)}
+.cta::before{content:"";position:absolute;inset:0;background:url("https://images.pexels.com/photos/7907094/pexels-photo-7907094.jpeg?auto=compress&cs=tinysrgb&w=1600") center/cover;opacity:.45}
+.cta>*{position:relative}
+.cta h2{color:#fff;font-size:clamp(34px,5.6vw,64px);max-width:820px;margin:0 auto 16px}
+.cta p{color:#d3defa;max-width:520px;margin:0 auto 26px}
+footer{background:#040f28;color:#9fb0d6;padding:60px 0 100px;font-size:14px}
+.fg{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:30px}
+footer h5{font:700 12px var(--s);letter-spacing:.16em;text-transform:uppercase;color:#fff;margin-bottom:12px}
+footer a{display:block;color:#b8c6e6;text-decoration:none;padding:3px 0}footer a:hover{color:#fff}
+.fb{border-top:1px solid rgba(255,255,255,.08);margin-top:40px;padding-top:20px;font-size:12.5px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:860px){.fg{grid-template-columns:1fr 1fr}}
+.wa-f{position:fixed;right:18px;bottom:18px;z-index:60;width:60px;height:60px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 16px 30px -10px rgba(31,174,91,.7)}
+.wa-f svg{width:32px;height:32px}
+.wa-f::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--wa);animation:pulso 2.4s infinite}
+@keyframes pulso{to{transform:scale(1.5);opacity:0}}
+
+/* hojas y visor */
+.hoja{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:16px;background:rgba(4,12,30,.7);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .3s}
+.hoja.on{opacity:1;pointer-events:auto}
+.hj{background:#fff;border-radius:28px;width:min(980px,100%);max-height:92svh;overflow:auto;display:grid;grid-template-columns:1fr 1fr;transform:translateY(20px);transition:transform .35s;position:relative}
+.hoja.on .hj{transform:none}
+.hj .im{position:relative;min-height:320px}
+.hj .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hj .co{padding:30px;display:flex;flex-direction:column;gap:14px}
+.hj .co small{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--azul);font-weight:700}
+.hj h3{font-size:40px}
+.hj .co p{color:var(--gris)}
+.hj ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hj li{display:flex;gap:8px;font-size:14px;align-items:center}
+.hj li svg{width:18px;height:18px;color:var(--wa);flex:none}
+.hj .pr{background:var(--hielo);border-radius:16px;padding:14px 16px}
+.hj .pr b{font:800 30px var(--t);color:var(--noche)}.hj .pr span{display:block;font-size:12px;color:var(--gris)}
+.cerrar{position:absolute;top:14px;right:14px;z-index:3;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:24px;color:var(--noche);box-shadow:0 4px 12px rgba(0,0,0,.2)}
+@media (max-width:760px){.hj{grid-template-columns:1fr}.hj .im{min-height:220px}.hj .co{padding:22px}.hj h3{font-size:32px}.hj ul{grid-template-columns:1fr}}
+.visor{position:fixed;inset:0;z-index:120;background:rgba(2,8,22,.96);display:none;flex-direction:column}
+.visor.on{display:flex}
+.visor .vt{display:flex;justify-content:flex-end;padding:12px}
+.visor .vt button,.visor .vn button{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:24px}
+.visor .va{flex:1;display:grid;place-items:center;overflow:auto;padding:0 10px;touch-action:pan-x pan-y pinch-zoom}
+.visor .va img{max-width:100%;max-height:calc(100svh - 140px);object-fit:contain;border-radius:8px}
+.visor .vn{display:flex;justify-content:center;gap:18px;align-items:center;padding:12px 0 20px;color:#a9badf;font-size:13px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></symbol>
+ <symbol id="fl" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+ <symbol id="ok" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7"/></symbol>
+ <symbol id="av" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></symbol>
+ <symbol id="mal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="5" y="7" width="14" height="13" rx="2.5"/><path d="M9 7V4.5h6V7M9 11v5M15 11v5M8 20v1.5M16 20v1.5"/></g></symbol>
+ <symbol id="hot" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M4 21V4h16v17M2 21h20M8 8h2M14 8h2M8 12h2M14 12h2M10 21v-4h4v4"/></g></symbol>
+ <symbol id="taza" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3"/></g></symbol>
+ <symbol id="tour" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></g></symbol>
+ <symbol id="carro" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l2-5.5A2 2 0 0 1 6.9 6h10.2a2 2 0 0 1 1.9 1.5L21 13v5H3z"/><path d="M3 13h18M7 18v2M17 18v2"/><circle cx="7.5" cy="15.5" r=".8" fill="currentColor"/><circle cx="16.5" cy="15.5" r=".8" fill="currentColor"/></g></symbol>
+ <symbol id="esc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.5 3.2 8.2 7.5 9.5 4.3-1.3 7.5-5 7.5-9.5V6z"/><path d="m9 12 2 2 4-4"/></g></symbol>
+ <symbol id="glob" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></g></symbol>
+ <symbol id="gente" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14c2.8 0 5 2 5 5"/></g></symbol>
+ <symbol id="pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></symbol>
+ <symbol id="doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></g></symbol>
+ <symbol id="tel" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+ <symbol id="ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></symbol>
+ <symbol id="lupa" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.5-4.5M10.5 7.5v6M7.5 10.5h6"/></g></symbol>
+ <symbol id="est" viewBox="0 0 24 24"><path fill="currentColor" d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></symbol>
+ <symbol id="lin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></symbol>
+ <symbol id="logo" viewBox="0 0 64 64"><path d="M10 10h13l31 44H41z" fill="#ff3b30"/><path d="M54 10H41L10 54h13z" fill="#3ba3ff"/><path d="M40 6l14 0-3 3z" fill="#fff"/></symbol>
+</svg>
+
+<header id="hd"><div class="wrap">
+  <a class="logo" href="#inicio" aria-label="Xplorers Lop, inicio"><svg><use href="#logo"/></svg><span><b>XPLORERS LOP</b><small>AGENCIA DE VIAJES</small></span></a>
+  <nav class="pr"><a href="#destinos">Destinos</a><a href="#incluye">Qué incluye</a><a href="#promos">Promos</a><a href="#respaldo">Respaldo</a><a href="#sucursales">Sucursales</a></nav>
+  <a class="btn b-rojo hd-wa" href="#" data-wa="Hola Xplorers Lop, quiero cotizar un viaje ✈️"><svg><use href="#wa"/></svg>Cotizar</a>
+  <button class="ham" id="ham" type="button" aria-label="Abrir menú"><svg><use href="#lin"/></svg></button>
+</div></header>
+<div class="menu" id="menu"><button class="x" type="button" data-cmenu aria-label="Cerrar">×</button><a href="#destinos" data-cmenu>Destinos</a><a href="#incluye" data-cmenu>Qué incluye</a><a href="#test" data-cmenu>Encontrá tu destino</a><a href="#promos" data-cmenu>Promos</a><a href="#respaldo" data-cmenu>Respaldo</a><a href="#sucursales" data-cmenu>Sucursales</a><a class="btn b-wa" style="margin-top:20px;font-size:16px;border:0" href="#" data-wa="Hola Xplorers Lop, quiero cotizar un viaje ✈️"><svg><use href="#wa"/></svg>Escribinos al WhatsApp</a></div>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="bg" role="img" aria-label="Ala de avión sobre las nubes al atardecer"></div>
+  <div class="wrap">
+    <div>
+      <div class="sello"><i>IATA</i>Agencia certificada · +24.000 viajeros felices</div>
+      <h1>Tu próximo viaje a <span class="rot" id="rot"><span>Cancún</span></span> empieza aquí.</h1>
+      <p class="l">Haz realidad tu sueño de volar a un súper precio. Paquetes completos con boletos, hotel, tours y transporte casa-aeropuerto-casa, todo coordinado por nosotros.</p>
+      <div class="acc"><a class="btn b-rojo" href="#destinos">Ver destinos<svg><use href="#fl"/></svg></a><a class="btn b-vid" href="#test">¿No sabés a dónde ir?</a></div>
+      <div class="mini"><div><b data-n="24022">0</b><span>personas han viajado</span></div><div><b>3</b><span>sucursales físicas</span></div><div><b>+116%</b><span>crecimiento 2024–2026</span></div></div>
+    </div>
+    <form class="plan" id="plan" autocomplete="off">
+      <h3>Cotizá tu viaje</h3><p>Le respondemos por WhatsApp con opciones y precio.</p>
+      <label class="campo"><span>¿A dónde querés ir?</span><select id="p-dest"></select></label>
+      <div class="dos"><label class="campo"><span>¿Cuándo?</span><select id="p-mes"></select></label><label class="campo"><span>Noches</span><select id="p-noc"><option>3–4 noches</option><option selected>5–6 noches</option><option>7 o más</option><option>Aún no sé</option></select></label></div>
+      <div class="dos"><div class="campo"><span>Adultos</span><div class="cont"><b>Adultos</b><div><button type="button" data-c="ad" data-d="-1" aria-label="Menos adultos">−</button><output id="c-ad">2</output><button type="button" data-c="ad" data-d="1" aria-label="Más adultos">+</button></div></div></div><div class="campo"><span>Niños</span><div class="cont"><b>Niños</b><div><button type="button" data-c="ni" data-d="-1" aria-label="Menos niños">−</button><output id="c-ni">0</output><button type="button" data-c="ni" data-d="1" aria-label="Más niños">+</button></div></div></div></div>
+      <button class="btn b-wa" type="submit"><svg><use href="#wa"/></svg>Pedir cotización</button>
+      <p class="nota">Sin compromiso · Salidas desde Costa Rica</p>
+    </form>
+  </div>
+</section>
+
+<div class="conf"><div class="wrap">
+  <div class="c"><svg><use href="#glob"/></svg><div><b>Certificación IATA</b><span>Código 77500732</span></div></div>
+  <div class="c"><svg><use href="#esc"/></svg><div><b>Afiliados a Canatur</b><span>Código #5604 · ACAV</span></div></div>
+  <div class="c"><svg><use href="#gente"/></svg><div><b>24.022 viajeros</b><span>de 2024 a noviembre 2026</span></div></div>
+  <div class="c"><svg><use href="#pin"/></svg><div><b>3 sucursales</b><span>Guadalupe · Tres Ríos · Liberia</span></div></div>
+</div></div>
+
+<section id="destinos">
+  <div class="wrap">
+    <div class="cab ap"><div><span class="eti">Paquetes completos</span><h2>Destinos que nuestros clientes aman</h2></div><p>Tocá un destino para ver qué incluye y pedir su cotización en un clic.</p></div>
+    <div class="chips ap" id="chips"></div>
+    <div class="dest" id="dest"></div>
+    <p class="ref">*Precios por persona de promociones recientes, como referencia. Varían según fecha, disponibilidad y tipo de cambio; confírmelos con un asesor.</p>
+  </div>
+</section>
+
+<section class="inc" id="incluye">
+  <div class="wrap">
+    <div class="cab ap"><div><span class="eti">Paquete completo</span><h2>Todos nuestros paquetes incluyen</h2></div><p>Usted solo se preocupa por disfrutar. Nosotros coordinamos todo, desde su casa hasta el destino.</p></div>
+    <div class="inc-g">
+      <div class="ap"><svg><use href="#av"/></svg><b>Boletos aéreos</b><span>Ida y regreso</span></div>
+      <div class="ap"><svg><use href="#mal"/></svg><b>Equipaje</b><span>Carry-on + bolso</span></div>
+      <div class="ap"><svg><use href="#hot"/></svg><b>Hospedaje</b><span>En hotel</span></div>
+      <div class="ap"><svg><use href="#taza"/></svg><b>Desayunos</b><span>Diarios</span></div>
+      <div class="ap"><svg><use href="#tour"/></svg><b>Mega tour</b><span>En destino</span></div>
+      <div class="ap v"><svg><use href="#carro"/></svg><b>Transporte</b><span>Casa-aero-casa</span></div>
+      <div class="ap v"><svg><use href="#esc"/></svg><b>Póliza</b><span>De hasta $2.000*</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="test">
+  <div class="wrap">
+    <div class="quiz ap">
+      <div><span class="eti" style="color:var(--sol)">Test de 30 segundos</span><h2>¿No sabés a dónde ir? Te ayudamos a elegir.</h2><p>Respondé tres preguntas y te recomendamos el destino ideal para vos. Luego un asesor te cotiza ese viaje.</p></div>
+      <div class="qz" id="qz"></div>
+    </div>
+  </div>
+</section>
+
+<section id="crecimiento" style="padding-top:20px">
+  <div class="wrap crec">
+    <div class="ap"><span class="eti">Respaldo que se nota</span><div class="big"><span data-n="24022">0</span></div><p class="t">personas han viajado con Xplorers Lop entre 2024 y noviembre de 2026. Cada año confían en nosotros más familias, parejas y grupos de amigos.</p><span class="chip-c">↗ +116% de crecimiento 2024–2026</span></div>
+    <div class="ap" id="graf"><div class="barras"><div class="barra"><b>5.349</b><i data-h="46"></i></div><div class="barra"><b>7.135</b><i data-h="62"></i></div><div class="barra"><b>11.538</b><i data-h="100"></i></div></div><div class="anios"><span>2024</span><span>2025</span><span>2026*</span></div><p class="fuente">*Al corte del 11 de noviembre de 2026. Datos publicados por Xplorers Lop.</p></div>
+  </div>
+</section>
+
+<section class="promos" id="promos">
+  <div class="wrap">
+    <div class="cab ap"><div><span class="eti">Promos de la semana</span><h2>Ofertas que vuelan rápido</h2></div><p>Las promos cambian seguido. Tocá una para verla en grande y escribinos antes de que se acabe.</p></div>
+    <div class="pg ap">
+      <figure data-zoom="img/promo-semana.jpg" data-grupo="pr"><img src="img/promo-semana.jpg" alt="Promociones de paquetes a Quito, Medellín, Antigua, Chile, Cartagena, Cancún, México, Río de Janeiro y Cusco" loading="lazy"><figcaption><svg><use href="#lupa"/></svg></figcaption></figure>
+      <figure data-zoom="img/promo-cartagena.jpg" data-grupo="pr"><img src="img/promo-cartagena.jpg" alt="Paquete completo a Cartagena" loading="lazy"><figcaption><svg><use href="#lupa"/></svg></figcaption></figure>
+      <figure data-zoom="img/promo-medellin.jpg" data-grupo="pr"><img src="img/promo-medellin.jpg" alt="Paquete completo a Medellín" loading="lazy"><figcaption><svg><use href="#lupa"/></svg></figcaption></figure>
+      <figure data-zoom="img/promo-curazao.jpg" data-grupo="pr"><img src="img/promo-curazao.jpg" alt="Paquete Medellín más Curazao" loading="lazy"><figcaption><svg><use href="#lupa"/></svg></figcaption></figure>
+    </div>
+    <div style="text-align:center;margin-top:30px" class="ap"><a class="btn b-rojo" href="#" data-wa="Hola Xplorers Lop, quiero información de las promos de la semana 🔥"><svg><use href="#wa"/></svg>Preguntar por las promos</a></div>
+  </div>
+</section>
+
+<section id="clientes">
+  <div class="wrap">
+    <div class="cab ap"><div><span class="eti">Clientes felices</span><h2>Sueños que ya despegaron</h2></div><p>Fotos y palabras reales que nuestros clientes compartieron con nosotros.</p></div>
+    <div class="tes">
+      <article class="tc ap"><img src="img/cli-machu.jpg" alt="Clientes en Machu Picchu" loading="lazy" data-zoom="img/cli-machu.jpg" data-grupo="cl"><div><div class="q"><svg><use href="#est"/></svg><svg><use href="#est"/></svg><svg><use href="#est"/></svg><svg><use href="#est"/></svg><svg><use href="#est"/></svg></div><q>Pude cumplir el sueño de mi mamá de viajar por primera vez y conocer una maravilla del mundo.</q><span>Machu Picchu, Perú</span></div></article>
+      <article class="tc ap"><img src="img/cli-ecuador.jpg" alt="Clientes en Ecuador" loading="lazy" data-zoom="img/cli-ecuador.jpg" data-grupo="cl"><div><div class="q"><svg><use href="#est"/></svg><svg><use href="#est"/></svg><svg><use href="#est"/></svg><svg><use href="#est"/></svg><svg><use href="#est"/></svg></div><q>Fuimos a Ecuador, todo estuvo muy bonito y gracias a ustedes todo salió perfecto.</q><span>Ecuador</span></div></article>
+      <article class="tc ap"><img src="img/cli-cusco.jpg" alt="Clientes en Cusco" loading="lazy" data-zoom="img/cli-cusco.jpg" data-grupo="cl"><div><div class="q"><svg><use href="#est"/></svg><svg><use href="#est"/></svg><svg><use href="#est"/></svg><svg><use href="#est"/></svg><svg><use href="#est"/></svg></div><q>Con Xplorers Lop y mi amado José a Cusco, en Perú.</q><span>Cusco, Perú</span></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="resp" id="respaldo">
+  <div class="wrap">
+    <div class="cab ap"><div><span class="eti">Viajar con confianza</span><h2>También es importante saber con quién viaja</h2></div><p>Trabajamos con respaldo, compromiso y certificaciones que avalan nuestro trabajo.</p></div>
+    <div class="rg">
+      <div class="cert ap">
+        <div class="iata"><svg><use href="#glob"/></svg><div><b>Certificación IATA 77500732</b><span>Asociación Internacional de Transporte Aéreo</span></div></div>
+        <div><svg><use href="#esc"/></svg><div><b>Canatur #5604</b><span>Afiliados a la Cámara Nacional de Turismo</span></div></div>
+        <div><svg><use href="#gente"/></svg><div><b>Afiliados a ACAV</b><span>Asociación Costarricense de Agencias de Viajes</span></div></div>
+        <div><svg><use href="#doc"/></svg><div><b>Inscritos ante Hacienda</b><span>Viajes XLOP S.A. · cédula jurídica 3-101-902266</span></div></div>
+        <div><svg><use href="#ok"/></svg><div><b>Permisos de funcionamiento</b><span>Ministerio de Salud, en los 3 cantones</span></div></div>
+        <div><svg><use href="#doc"/></svg><div><b>Patentes comerciales</b><span>Al día en cada municipalidad</span></div></div>
+        <div><svg><use href="#est"/></svg><div><b>Registro PYME</b><span>Ante el MEIC</span></div></div>
+      </div>
+      <div class="tips ap">
+        <h3>¿Precios demasiado buenos?</h3><p>Antes de pagar un viaje, revise esto con cualquier agencia:</p>
+        <ul>
+          <li><svg><use href="#ok"/></svg>Que tenga oficinas físicas que usted pueda visitar.</li>
+          <li><svg><use href="#ok"/></svg>Que esté certificada por IATA y afiliada a Canatur.</li>
+          <li><svg><use href="#ok"/></svg>Que facture a nombre de una sociedad inscrita en Hacienda.</li>
+          <li><svg><use href="#ok"/></svg>Que le detalle por escrito qué incluye su paquete.</li>
+        </ul>
+        <a class="btn b-azul" style="margin-top:20px;width:100%" href="#sucursales">Visitar una sucursal</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="nosotros">
+  <div class="wrap eq">
+    <div class="fts ap"><img src="img/equipo.jpg" alt="Equipo de asesores de Xplorers Lop" loading="lazy" data-zoom="img/equipo.jpg" data-grupo="eq"><img class="s" src="img/sucursal.jpg" alt="Fachada de una sucursal de Xplorers Lop" loading="lazy" data-zoom="img/sucursal.jpg" data-grupo="eq"></div>
+    <div class="ap">
+      <span class="eti">Quiénes somos</span>
+      <h2>¿Querés saber en quién estás confiando?</h2>
+      <p>Somos un equipo de asesores costarricenses que planifica cada viaje como si fuera propio. Lo atendemos en persona en nuestras sucursales o por WhatsApp, antes, durante y después de su viaje.</p>
+      <div class="vals">
+        <div><i><svg><use href="#gente"/></svg></i><div><b>Atención personalizada</b><span>Un asesor real le acompaña de principio a fin.</span></div></div>
+        <div><i><svg><use href="#esc"/></svg></i><div><b>Todo en regla</b><span>Certificaciones y permisos al día.</span></div></div>
+        <div><i><svg><use href="#av"/></svg></i><div><b>Súper precios</b><span>Promos semanales a los destinos favoritos.</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="suc" id="sucursales">
+  <div class="wrap">
+    <div class="cab ap"><div><span class="eti">Visítenos</span><h2>3 sucursales físicas en Costa Rica</h2></div><p>Búsquenos en Waze como “Agencia de Viajes Xplorers Lop”.</p></div>
+    <div class="sg">
+      <div class="sc ap"><span class="n">01</span><h3>Guadalupe</h3><p>Goicoechea, El Alto, al frente de Metalex del Futuro.</p><div class="acc"><a class="btn b-azul" target="_blank" rel="noopener" href="https://waze.com/ul?q=Xplorers%20Lop%20Guadalupe">Waze</a><a class="btn b-bl" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Xplorers%20Lop%20Goicoechea">Google Maps</a></div></div>
+      <div class="sc ap"><span class="n">02</span><h3>Tres Ríos</h3><p>Del parque de Tres Ríos 125 m oeste, frente a Soda Licho.</p><div class="acc"><a class="btn b-azul" target="_blank" rel="noopener" href="https://waze.com/ul?q=Xplorers%20Lop%20Tres%20Rios">Waze</a><a class="btn b-bl" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Xplorers%20Lop%20Tres%20Rios">Google Maps</a></div></div>
+      <div class="sc ap"><span class="n">03</span><h3>Liberia</h3><p>Liberia, Guanacaste. Escríbanos y le enviamos la ubicación exacta.</p><div class="acc"><a class="btn b-azul" target="_blank" rel="noopener" href="https://waze.com/ul?q=Xplorers%20Lop%20Liberia">Waze</a><a class="btn b-bl" href="#" data-wa="Hola Xplorers Lop, ¿me envían la ubicación de la sucursal de Liberia?">Pedir ubicación</a></div></div>
+    </div>
+    <div class="cent ap"><div><span>Central telefónica</span><b>4404-4390</b></div><div><span>WhatsApp</span><b>6027-3047</b></div><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn b-bl" href="tel:+50644044390"><svg><use href="#tel"/></svg>Llamar</a><a class="btn b-wa" href="#" data-wa="Hola Xplorers Lop, quiero cotizar un viaje ✈️"><svg><use href="#wa"/></svg>WhatsApp</a></div></div>
+  </div>
+</section>
+
+<section id="preguntas">
+  <div class="wrap">
+    <div class="cab ap"><div><span class="eti">Preguntas frecuentes</span><h2>Antes de volar</h2></div></div>
+    <div class="faq ap">
+      <details><summary>¿Qué incluye un paquete completo?</summary><p>Boletos aéreos, equipaje de mano y bolso, hospedaje en hotel, desayunos diarios, mega tour en destino, transporte casa-aeropuerto-casa y póliza de hasta $2.000*. Algunos paquetes incluyen además alimentación; su asesor le confirma el detalle por escrito.</p></details>
+      <details><summary>¿Los precios publicados son finales?</summary><p>Son precios de referencia por persona de nuestras promociones. Cambian según la fecha de viaje, la disponibilidad y el tipo de cambio, por eso le cotizamos cada viaje de forma personalizada.</p></details>
+      <details><summary>¿Cómo empiezo a planear mi viaje?</summary><p>Use el cotizador de arriba, el test de destino o escríbanos al WhatsApp 6027-3047. También puede visitarnos en cualquiera de nuestras sucursales.</p></details>
+      <details><summary>¿Necesito pasaporte o visa?</summary><p>Para viajar fuera del país necesita pasaporte vigente. Los requisitos de visa dependen del destino; su asesor le indica lo que corresponde antes de reservar.</p></details>
+      <details><summary>¿Viajan en grupo o en privado?</summary><p>Cotizamos viajes en pareja, en familia o en grupo. Indíquenos cuántas personas viajan y armamos la mejor opción.</p></details>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap"><div class="cta ap"><h2>Esta Navidad cambiá los calcetines por sellos nuevos en el pasaporte.</h2><p>Escribinos y hacemos realidad ese viaje que tanto querés.</p><a class="btn b-rojo" href="#" data-wa="Hola Xplorers Lop, ¡es hora de viajar! Quiero cotizar ✈️"><svg><use href="#wa"/></svg>¡Es hora de viajar!</a></div></div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <div class="fg">
+    <div><a class="logo" href="#inicio" style="margin-bottom:14px"><svg><use href="#logo"/></svg><span><b>XPLORERS LOP</b><small>AGENCIA DE VIAJES</small></span></a><p>Haz realidad tu sueño de volar a un súper precio. Viajes XLOP S.A.</p></div>
+    <div><h5>Destinos</h5><a href="#destinos">Playa</a><a href="#destinos">Ciudades</a><a href="#destinos">Historia y cultura</a><a href="#promos">Promos</a></div>
+    <div><h5>Agencia</h5><a href="#nosotros">Quiénes somos</a><a href="#respaldo">Certificaciones</a><a href="#sucursales">Sucursales</a><a href="#preguntas">Preguntas</a></div>
+    <div><h5>Contacto</h5><a href="#" data-wa="Hola Xplorers Lop">WhatsApp 6027-3047</a><a href="tel:+50644044390">Central 4404-4390</a><a href="https://www.instagram.com/xplorerslop/" target="_blank" rel="noopener">Instagram @xplorerslop</a></div>
+  </div>
+  <div class="fb"><span>© Xplorers Lop · Viajes XLOP S.A. · IATA 77500732 · Canatur #5604</span><span>Fotos de destinos: Pexels · Sitio por RBM Solutions</span></div>
+</div></footer>
+
+<a class="wa-f" href="#" data-wa="Hola Xplorers Lop, quiero cotizar un viaje ✈️" aria-label="Escribir por WhatsApp"><svg><use href="#wa"/></svg></a>
+
+<div class="hoja" id="hoja" aria-hidden="true"><div class="hj" role="dialog" aria-label="Detalle del destino"><button class="cerrar" type="button" data-cerrar aria-label="Cerrar">×</button><div class="im"><img id="h-img" alt=""></div><div class="co" id="h-co"></div></div></div>
+<div class="visor" id="visor" aria-hidden="true"><div class="vt"><button type="button" id="v-x" aria-label="Cerrar">×</button></div><div class="va" id="v-a"><img id="v-img" alt=""></div><div class="vn"><button type="button" id="v-ant" aria-label="Anterior">‹</button><span id="v-n"></span><button type="button" id="v-sig" aria-label="Siguiente">›</button></div></div>
+
+<script>
+"use strict";
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const WA = "50660273047";
+const wa = m => open(`https://wa.me/${WA}?text=${encodeURIComponent(m)}`, "_blank", "noopener");
+document.addEventListener("click", e => { const a = e.target.closest("[data-wa]"); if (a) { e.preventDefault(); wa(a.dataset.wa); } });
+const px = (id, w = 900) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
+
+const DEST = [
+  { id:"cancun", n:"Cancún", p:"México", t:["playa"], f:17061344, pr:"₡249.000", d:"Playas de arena blanca, mar turquesa y la Riviera Maya a su alcance. Ideal para descansar en pareja o en familia.", h:"Más vendido" },
+  { id:"cartagena", n:"Cartagena", p:"Colombia", t:["playa","historia"], f:17745834, pr:"$495", d:"La ciudad amurallada, sus calles de colores y las islas del Caribe colombiano en un solo viaje." },
+  { id:"cusco", n:"Cusco y Machu Picchu", p:"Perú", t:["historia","montana"], f:2929906, pr:"₡279.000", d:"Una de las siete maravillas del mundo moderno, la cultura inca y los paisajes de los Andes." },
+  { id:"medellin", n:"Medellín", p:"Colombia", t:["ciudad"], f:16637471, pr:"₡182.000", d:"La ciudad de la eterna primavera: comuna 13, Guatapé y su gente. Este paquete incluye alimentación.", h:"Todo incluido" },
+  { id:"rio", n:"Río de Janeiro", p:"Brasil", t:["playa","ciudad"], f:2868248, pr:"₡319.000", d:"El Cristo Redentor, el Pan de Azúcar, Copacabana e Ipanema. Energía brasileña de principio a fin." },
+  { id:"mexico", n:"México", p:"Chichén Itzá y más", t:["historia","ciudad"], f:17429064, pr:"₡255.000", d:"Pirámides mayas, gastronomía y cultura. Un destino que siempre deja ganas de volver." },
+  { id:"antigua", n:"Antigua", p:"Guatemala", t:["historia"], f:19130488, pr:"₡259.000", d:"Calles empedradas, el Arco de Santa Catalina y volcanes al horizonte, muy cerca de Costa Rica." },
+  { id:"quito", n:"Quito", p:"Ecuador", t:["montana","ciudad"], f:18589241, pr:"₡269.000", d:"La Mitad del Mundo, su centro histórico y volcanes nevados que se pueden visitar." },
+  { id:"chile", n:"Chile nevado", p:"Santiago y los Andes", t:["montana"], f:2592086, pr:"$789", d:"Conozca la nieve en la cordillera de los Andes y recorra Santiago y sus viñedos." },
+  { id:"curazao", n:"Medellín + Curazao", p:"Colombia y Curazao", t:["playa","ciudad"], f:17107271, pr:"₡389.000", d:"Dos destinos en un viaje: la ciudad de la eterna primavera y las casitas de colores del Caribe holandés." },
+  { id:"puntacana", n:"Punta Cana", p:"República Dominicana", t:["playa"], f:7907094, pr:"", d:"Palmeras, agua cristalina y resorts frente al mar. República Dominicana no es solo playas: también es cultura y merengue." }
+];
+const TAGS = [["todos","Todos"],["playa","Playa"],["ciudad","Ciudad"],["historia","Historia y cultura"],["montana","Montaña y nieve"]];
+let tag = "todos";
+function pintarDest(){
+  $("#chips").innerHTML = TAGS.map(([k, n]) => `<button type="button" data-tag="${k}" class="${k === tag ? "on" : ""}">${n}</button>`).join("");
+  const l = DEST.filter(d => tag === "todos" || d.t.includes(tag));
+  $("#dest").innerHTML = l.map(d => `<button type="button" class="d ap ok" data-dest="${d.id}" aria-label="Ver ${d.n}"><img src="${px(d.f, 900)}" alt="${d.n}, ${d.p}" loading="lazy"><span class="tg">${d.h ? `<span class="h">${d.h}</span>` : ""}<span>Paquete completo</span></span><span class="in"><small>${d.p}</small><h3>${d.n}</h3><span class="pr">${d.pr ? `desde <b>${d.pr}</b>*` : "<b>Consultar</b>"}</span></span><span class="ver"><svg><use href="#fl"/></svg></span></button>`).join("");
+}
+$("#chips").addEventListener("click", e => { const b = e.target.closest("[data-tag]"); if (b) { tag = b.dataset.tag; pintarDest(); } });
+const INC = ["Boletos aéreos","Equipaje carry-on + bolso","Hospedaje en hotel","Desayunos diarios","Mega tour en destino","Transporte casa-aero-casa","Póliza de hasta $2.000*"];
+function abrirDest(id){
+  const d = DEST.find(x => x.id === id); if (!d) return;
+  $("#h-img").src = px(d.f, 1200); $("#h-img").alt = d.n;
+  $("#h-co").innerHTML = `<small>${d.p}</small><h3>${d.n}</h3><p>${d.d}</p><ul>${INC.map(i => `<li><svg><use href="#ok"/></svg>${i}</li>`).join("")}</ul><div class="pr">${d.pr ? `<span>Desde, por persona*</span><b>${d.pr}</b>` : `<span>Precio</span><b>Consultar</b>`}<span>*Referencia de promoción reciente. Sujeto a fecha y disponibilidad.</span></div><button class="btn b-wa" type="button" data-wa="Hola Xplorers Lop, quiero cotizar el paquete a ${d.n} ✈️"><svg><use href="#wa"/></svg>Cotizar ${d.n}</button>`;
+  $("#hoja").classList.add("on"); $("#hoja").setAttribute("aria-hidden", "false"); document.body.style.overflow = "hidden";
+}
+const cerrarH = () => { $("#hoja").classList.remove("on"); $("#hoja").setAttribute("aria-hidden", "true"); document.body.style.overflow = ""; };
+document.addEventListener("click", e => { const b = e.target.closest("[data-dest]"); if (b) abrirDest(b.dataset.dest); if (e.target.closest("[data-cerrar]") || e.target.id === "hoja") cerrarH(); });
+addEventListener("keydown", e => { if (e.key === "Escape") { cerrarH(); cerrarV(); } });
+
+// palabra rotativa
+(() => { const w = ["Cancún","Cartagena","Machu Picchu","Medellín","Río","Punta Cana","Chile"]; let i = 0;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  setInterval(() => { i = (i + 1) % w.length; $("#rot").innerHTML = `<span>${w[i]}</span>`; }, 2400); })();
+
+// cotizador
+(() => {
+  $("#p-dest").innerHTML = DEST.map(d => `<option>${d.n}</option>`).join("") + "<option>Otro destino</option><option>Aún no sé, quiero recomendaciones</option>";
+  const m = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"], hoy = new Date();
+  $("#p-mes").innerHTML = Array.from({ length: 12 }, (_, k) => { const f = new Date(hoy.getFullYear(), hoy.getMonth() + k, 1); return `<option>${m[f.getMonth()]} ${f.getFullYear()}</option>`; }).join("") + "<option>Fecha flexible</option>";
+  const c = { ad:2, ni:0 };
+  document.addEventListener("click", e => { const b = e.target.closest("[data-c]"); if (!b) return; const k = b.dataset.c; c[k] = Math.max(k === "ad" ? 1 : 0, Math.min(12, c[k] + +b.dataset.d)); $("#c-" + k).textContent = c[k]; });
+  $("#plan").addEventListener("submit", e => { e.preventDefault();
+    wa(`Hola Xplorers Lop, quiero cotizar un viaje ✈️\n\n*Destino:* ${$("#p-dest").value}\n*Fecha:* ${$("#p-mes").value}\n*Duración:* ${$("#p-noc").value}\n*Viajeros:* ${c.ad} adulto${c.ad > 1 ? "s" : ""}${c.ni ? ` y ${c.ni} niño${c.ni > 1 ? "s" : ""}` : ""}`); });
+})();
+
+// test de destino
+const PREG = [
+  { q:"¿Qué plan te emociona más?", o:[["🏖️","Playa y descanso","playa"],["🏛️","Historia y cultura","historia"],["🏙️","Ciudad y aventura","ciudad"],["🏔️","Montaña o nieve","montana"]] },
+  { q:"¿Con quién viajás?", o:[["💑","En pareja","pareja"],["👨‍👩‍👧","En familia","familia"],["👯","Con amigos","amigos"],["🧳","Solo o sola","solo"]] },
+  { q:"¿Qué tan lejos querés ir?", o:[["📍","Cerquita, pocas horas","cerca"],["🌎","Sudamérica","sur"],["✨","Me da igual, quiero vivirlo","igual"],["❄️","Donde haga frío","frio"]] }
+];
+const REC = (r) => {
+  const [a, , c] = r;
+  if (c === "frio" || a === "montana") return c === "cerca" ? "quito" : "chile";
+  if (a === "playa") return c === "sur" ? "rio" : c === "cerca" ? "cancun" : r[1] === "pareja" ? "puntacana" : "cancun";
+  if (a === "historia") return c === "cerca" ? "antigua" : c === "sur" ? "cusco" : "mexico";
+  return c === "sur" ? "rio" : c === "cerca" ? "cartagena" : "medellin";
+};
+let resp = [];
+function pintarQz(){
+  const n = resp.length;
+  if (n < PREG.length) { const p = PREG[n];
+    $("#qz").innerHTML = `<div class="pr-b"><i style="width:${n / PREG.length * 100}%"></i></div><small style="color:#a9badf">Pregunta ${n + 1} de ${PREG.length}</small><h4>${p.q}</h4><div class="ops">${p.o.map(o => `<button type="button" data-r="${o[2]}"><em>${o[0]}</em>${o[1]}</button>`).join("")}</div>`;
+  } else { const d = DEST.find(x => x.id === REC(resp));
+    $("#qz").innerHTML = `<div class="pr-b"><i style="width:100%"></i></div><small style="color:var(--sol);font-weight:700;letter-spacing:.12em">TU DESTINO IDEAL</small><div class="res-q" style="margin-top:10px"><img src="${px(d.f, 500)}" alt="${d.n}"><div><h4 style="color:#fff">${d.n}</h4><p>${d.d}</p><div class="acc"><button class="btn b-wa" type="button" data-wa="Hola Xplorers Lop, hice el test y me salió ${d.n}. ¡Quiero cotizarlo! ✈️"><svg><use href="#wa"/></svg>Cotizar</button><button class="btn b-bl" type="button" data-rep>Repetir test</button></div></div></div>`;
+  }
+}
+$("#qz").addEventListener("click", e => { const b = e.target.closest("[data-r]"); if (b) { resp.push(b.dataset.r); pintarQz(); } if (e.target.closest("[data-rep]")) { resp = []; pintarQz(); } });
+
+// visor de fotos
+let vl = [], vi = 0;
+const ponV = () => { $("#v-img").src = vl[vi].src; $("#v-img").alt = vl[vi].alt; $("#v-n").textContent = vl.length > 1 ? `${vi + 1} de ${vl.length}` : ""; };
+const cerrarV = () => { $("#visor").classList.remove("on"); $("#visor").setAttribute("aria-hidden", "true"); };
+document.addEventListener("click", e => { const z = e.target.closest("[data-zoom]"); if (!z) return; const g = $$(`[data-zoom][data-grupo="${z.dataset.grupo}"]`);
+  vl = g.map(x => ({ src:x.dataset.zoom, alt:(x.querySelector("img") || x).alt || "" })); vi = g.indexOf(z); ponV(); $("#visor").classList.add("on"); $("#visor").setAttribute("aria-hidden", "false"); });
+$("#v-x").addEventListener("click", cerrarV); $("#v-a").addEventListener("click", e => { if (e.target.id === "v-a") cerrarV(); });
+$("#v-ant").addEventListener("click", () => { vi = (vi - 1 + vl.length) % vl.length; ponV(); }); $("#v-sig").addEventListener("click", () => { vi = (vi + 1) % vl.length; ponV(); });
+
+// menú, encabezado y animaciones
+$("#ham").addEventListener("click", () => $("#menu").classList.add("on"));
+document.addEventListener("click", e => { if (e.target.closest("[data-cmenu]")) $("#menu").classList.remove("on"); });
+const hd = () => $("#hd").classList.toggle("sol", scrollY > 40); addEventListener("scroll", hd, { passive:true }); hd();
+const contar = el => { const fin = +el.dataset.n, t0 = performance.now(); const paso = t => { const k = Math.min(1, (t - t0) / 1600), v = Math.round(fin * (1 - Math.pow(1 - k, 3))); el.textContent = v.toLocaleString("es-CR").replace(/\s/g, "."); if (k < 1) requestAnimationFrame(paso); }; requestAnimationFrame(paso); };
+const io = new IntersectionObserver(es => es.forEach(x => { if (!x.isIntersecting) return; const t = x.target; t.classList.add("ok");
+  t.querySelectorAll("[data-n]").forEach(contar); if (t.dataset.n) contar(t);
+  t.querySelectorAll("[data-h]").forEach(b => b.style.height = b.dataset.h + "%"); io.unobserve(t); }), { threshold:.15 });
+pintarDest(); pintarQz();
+$$(".ap,.mini").forEach(el => io.observe(el));
+</script>
+</body>
+</html>
