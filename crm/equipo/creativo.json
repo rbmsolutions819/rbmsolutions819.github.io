@@ -1,12 +1,12 @@
 {
-  "fecha": "2026-12-04T13:04:31-06:00",
-  "titulo": "Reel de 22 s + 3 historias",
-  "resumen": "Reel vertical 1080x1920 de pantalla dividida «WhatsApp vs. tu propia página»: a la izquierda un chat de ida y vuelta que termina en plantón (espacio perdido); a la derecha la demo genérica reservando sola, con depósito SINPE y comprobante; luego los avisos al celular (cita nueva y 20 min antes) y cierre con DEMO al 6157-2339. Más 3 historias de apoyo.",
+  "fecha": "2026-12-07T13:06:53-06:00",
+  "titulo": "Carrusel de 8 láminas + 3 historias",
+  "resumen": "Carrusel 1080x1350 «5 preguntas que tu página contesta por vos»: portada con el gancho, una lámina por pregunta con la demo genérica en el celular (espacios libres, precio, horario, depósito SINPE, contacto), lámina de avisos al celular y cierre con DEMO al 6157-2339. Más 3 historias 1080x1920.",
   "puntos": [
-    "reel_whatsapp_vs_tu_pagina.mp4 (22 s, 30 fps, H.264, audio silencioso: agregarle una canción en Instagram)",
-    "historia_1_encuesta.jpg: sticker de ENCUESTA en el recuadro (Solo por WhatsApp / Ya tengo página)",
-    "historia_2_comparacion.jpg: compartir el reel encima o sticker de mención @rbmsolutionscr",
-    "historia_3_preguntas.jpg: sticker de PREGUNTAS en el recuadro (Preguntame sobre tu página)"
+    "carrusel_01.jpg a carrusel_08.jpg (subir en orden, en una sola publicación)",
+    "historia_1_encuesta.jpg: sticker de ENCUESTA en el recuadro (Menos de 1 h / 1 a 2 h / Más de 2 h)",
+    "historia_2_preguntas.jpg: compartir el carrusel encima o sticker de mención @rbmsolutionscr",
+    "historia_3_demo.jpg: sticker de ENLACE en el recuadro a rbmsolutionscr.com/wa con el texto «Pedí tu demo»"
   ],
   "links": [],
   "pendiente": "Publicar hoy entre 6 y 8 p. m.",
