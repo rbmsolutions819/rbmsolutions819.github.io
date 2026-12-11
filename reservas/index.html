@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="es-CR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Página web con reservas para tu negocio | RBM Solutions CR</title>
+<meta name="description" content="Página propia con tu marca, calendario de citas en línea, adelantos por SINPE, avisos al celular y tarjeta de sellos. Sin comisiones. Probá las demostraciones gratis. Hecho en Costa Rica.">
+<meta name="theme-color" content="#0b1220">
+<link rel="canonical" href="https://rbmsolutionscr.com/reservas/">
+<meta property="og:title" content="Tus clientes reservan solos. Vos atendés. | RBM Solutions CR">
+<meta property="og:description" content="Página web con reservas, adelantos por SINPE y avisos al celular. Probá las demostraciones gratis.">
+<meta property="og:image" content="https://rbmsolutionscr.com/icon-512.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="/icon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"RBM Solutions CR","url":"https://rbmsolutionscr.com/reservas/","telephone":"+506 6157-2339","areaServed":"Costa Rica","description":"Páginas web con reservas en línea para negocios en Costa Rica."}</script>
+<style>
+:root{--noche:#0b1220;--noche2:#111a2e;--azul:#2f6bff;--azul2:#1f4fd8;--celeste:#7cc4ff;--fondo:#f6f7fb;--blanco:#fff;--texto:#141a26;--gris:#5b6475;--gris2:#8a93a5;--borde:#e4e7ef;--verde:#16a34a;--rojo:#dc2626;--wa:#1fae5b;--s:"Inter",system-ui,-apple-system,sans-serif;--sh:0 1px 2px rgba(11,18,32,.06),0 20px 40px -24px rgba(11,18,32,.25);--grad:linear-gradient(90deg,#2f6bff,#22b8f0)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:76px}
+body{font-family:var(--s);color:var(--texto);background:var(--blanco);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}a{color:inherit}button{font:inherit;cursor:pointer}[hidden]{display:none!important}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+h1,h2,h3{letter-spacing:-.025em;line-height:1.1;color:var(--noche)}
+section{padding:96px 0}
+.eti{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--azul);margin-bottom:14px}
+.cab{max-width:720px;margin-bottom:44px}
+.cab.c{margin-left:auto;margin-right:auto;text-align:center}
+.cab h2{font-size:clamp(30px,4.4vw,46px);font-weight:800}
+.cab p{color:var(--gris);font-size:18px;margin-top:14px}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:12px;padding:14px 22px;font-weight:700;font-size:15.5px;text-decoration:none;border:1.5px solid transparent;transition:background .2s,border-color .2s,transform .15s;white-space:nowrap}
+.btn:active{transform:scale(.98)}
+.btn svg{width:18px;height:18px;flex:none}
+.b-pri{background:var(--azul);color:#fff}.b-pri:hover{background:var(--azul2)}
+.b-wa{background:var(--wa);color:#fff}.b-wa:hover{background:#17964d}
+.b-lin{border-color:var(--borde);color:var(--noche);background:#fff}.b-lin:hover{border-color:var(--azul)}
+.b-osc{border-color:rgba(255,255,255,.25);color:#fff}.b-osc:hover{border-color:#fff}
+.b-peq{padding:10px 16px;font-size:14px;border-radius:10px}
+.ap{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}.ap.ok{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.ap{opacity:1;transform:none}*{transition:none!important;animation:none!important}}
+
+/* encabezado */
+header{position:sticky;top:0;z-index:50;background:rgba(11,18,32,.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.07)}
+header .wrap{display:flex;align-items:center;gap:20px;height:68px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-weight:800;font-size:17px;letter-spacing:-.01em}
+.marca img{width:36px;height:36px;border-radius:50%}
+.marca small{display:block;font-size:11px;font-weight:600;color:var(--gris2);letter-spacing:.04em}
+nav.pr{display:flex;gap:2px;margin-left:auto}
+nav.pr a{color:#c9d3e6;text-decoration:none;font-size:14.5px;font-weight:600;padding:8px 12px;border-radius:8px}
+nav.pr a:hover{color:#fff;background:rgba(255,255,255,.07)}
+.hd-cta{padding:10px 16px;font-size:14px}
+.ham{display:none;margin-left:auto;background:none;border:1px solid rgba(255,255,255,.2);border-radius:10px;width:42px;height:42px;color:#fff}
+.ham svg{width:22px;height:22px}
+@media (max-width:960px){nav.pr{display:none}.ham{display:grid;place-items:center}.hd-cta{display:none}}
+.menu{position:fixed;inset:68px 0 auto 0;z-index:49;background:var(--noche);padding:10px 20px 24px;display:none;flex-direction:column;border-bottom:1px solid rgba(255,255,255,.1)}
+.menu.on{display:flex}
+.menu a{color:#fff;text-decoration:none;font-weight:600;padding:14px 4px;border-bottom:1px solid rgba(255,255,255,.08)}
+.menu .btn{margin-top:16px;border-bottom:0}
+
+/* portada */
+.hero{background:radial-gradient(1100px 600px at 85% 10%,rgba(47,107,255,.28),transparent 60%),radial-gradient(800px 500px at 0% 100%,rgba(34,184,240,.14),transparent 60%),var(--noche);color:#fff;padding:80px 0 90px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
+.hero .eti{color:var(--celeste)}
+.hero h1{color:#fff;font-size:clamp(40px,6vw,68px);font-weight:800;letter-spacing:-.035em}
+.hero p.l{color:#b9c4d8;font-size:19px;max-width:560px;margin:22px 0 30px}
+.hero .acc{display:flex;gap:12px;flex-wrap:wrap}
+.notas{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:28px;color:#9aa6bc;font-size:14px}
+.notas span{display:inline-flex;align-items:center;gap:8px}
+.notas svg{width:16px;height:16px;color:var(--celeste)}
+.prob{display:grid;justify-items:center;gap:16px}
+.cel{width:300px;height:616px;border-radius:46px;background:#05080f;padding:12px;box-shadow:0 0 0 2px #2a3550,0 50px 100px -30px rgba(0,0,0,.8),0 0 120px -20px rgba(47,107,255,.45);position:relative}
+.cel::before{content:"";position:absolute;top:22px;left:50%;transform:translateX(-50%);width:96px;height:26px;border-radius:14px;background:#05080f;z-index:3}
+.pant{width:100%;height:100%;border-radius:36px;overflow:hidden;background:#fff;position:relative}
+.pant iframe{width:390px;height:860px;border:0;transform:scale(.6923);transform-origin:0 0;position:absolute;top:0;left:0}
+.pant .carg{position:absolute;inset:0;display:grid;place-items:center;color:var(--gris2);font-size:14px;background:#f2f4f8}
+.tabs{display:flex;gap:6px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:5px}
+.tabs button{border:0;background:none;color:#b9c4d8;font-weight:600;font-size:13.5px;padding:8px 12px;border-radius:8px}
+.tabs button.on{background:#fff;color:var(--noche)}
+.prob small{color:#8a96ad;font-size:13px;text-align:center;max-width:320px}
+@media (max-width:960px){.hero .wrap{grid-template-columns:1fr}.hero{padding:56px 0 70px}}
+@media (max-width:380px){.cel{width:270px;height:556px}.pant iframe{transform:scale(.6205)}}
+
+/* franja */
+.franja{background:var(--noche2);color:#c9d3e6;padding:22px 0;border-top:1px solid rgba(255,255,255,.06)}
+.franja .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.franja div{display:flex;gap:12px;align-items:center;font-size:14.5px}
+.franja b{color:#fff;display:block;font-size:15.5px}
+.franja svg{width:26px;height:26px;color:var(--celeste);flex:none}
+@media (max-width:900px){.franja .wrap{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.franja .wrap{grid-template-columns:1fr}}
+
+/* tipos de negocio */
+.tipos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tipo{border:1px solid var(--borde);border-radius:18px;padding:24px;background:#fff;display:flex;flex-direction:column;gap:12px;transition:box-shadow .25s,border-color .25s}
+.tipo:hover{box-shadow:var(--sh);border-color:#cfd6e4}
+.tipo .ic{width:48px;height:48px;border-radius:12px;background:#edf2ff;color:var(--azul);display:grid;place-items:center}
+.tipo .ic svg{width:24px;height:24px}
+.tipo h3{font-size:20px}
+.tipo p{color:var(--gris);font-size:15px;flex:1}
+.tipo ul{list-style:none;display:grid;gap:4px;font-size:14px;color:var(--texto)}
+.tipo li{display:flex;gap:8px}.tipo li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--azul);margin-top:9px;flex:none}
+.tipo .acc{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.acceso{background:var(--fondo);border:1px solid var(--borde);border-radius:12px;padding:14px;font-size:14px;display:grid;gap:8px}
+.acceso div{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.acceso span{color:var(--gris)}
+.acceso code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;background:#fff;border:1px solid var(--borde);border-radius:6px;padding:2px 7px;color:var(--noche);white-space:nowrap}
+.acceso a{color:var(--azul);font-weight:600;text-decoration:none}
+.tipo.medida{background:var(--noche);border-color:var(--noche);color:#fff}
+.tipo.medida h3{color:#fff}.tipo.medida p{color:#b9c4d8}.tipo.medida .ic{background:rgba(255,255,255,.08);color:var(--celeste)}
+@media (max-width:980px){.tipos{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.tipos{grid-template-columns:1fr}}
+
+/* pasos para probar */
+.probar{background:var(--fondo)}
+.pasos{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:p}
+.paso{background:#fff;border:1px solid var(--borde);border-radius:18px;padding:26px 22px;position:relative}
+.paso::before{counter-increment:p;content:counter(p);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--noche);color:#fff;font-weight:800;margin-bottom:16px}
+.paso h3{font-size:18px;margin-bottom:6px}
+.paso p{color:var(--gris);font-size:15px}
+.paso code{font-family:ui-monospace,Menlo,monospace;background:var(--fondo);border:1px solid var(--borde);border-radius:6px;padding:1px 6px;font-size:13.5px}
+.aviso{margin-top:22px;display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--borde);border-left:4px solid var(--azul);border-radius:12px;padding:16px 18px;color:var(--gris);font-size:15px}
+.aviso svg{width:22px;height:22px;color:var(--azul);flex:none;margin-top:1px}
+@media (max-width:980px){.pasos{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.pasos{grid-template-columns:1fr}}
+
+/* antes y después */
+.ad{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.col{border-radius:20px;padding:30px}
+.col h3{font-size:22px;margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.col ul{list-style:none;display:grid;gap:14px}
+.col li{display:flex;gap:12px;font-size:16px}
+.col li svg{width:20px;height:20px;flex:none;margin-top:3px}
+.antes{background:var(--fondo);border:1px solid var(--borde)}.antes li{color:var(--gris)}.antes svg{color:var(--rojo)}
+.despues{background:var(--noche);color:#e6ecf7}.despues h3{color:#fff}.despues svg{color:#4ade80}
+@media (max-width:820px){.ad{grid-template-columns:1fr}}
+
+/* así funciona */
+.flujo{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.fl{border:1px solid var(--borde);border-radius:20px;overflow:hidden;background:#fff}
+.fl .vis{height:190px;background:linear-gradient(160deg,#eef3ff,#f7f9fe);display:grid;place-items:center;border-bottom:1px solid var(--borde)}
+.fl .tx{padding:22px}
+.fl small{font-size:12.5px;font-weight:700;letter-spacing:.12em;color:var(--azul);text-transform:uppercase}
+.fl h3{font-size:20px;margin:6px 0}
+.fl p{color:var(--gris);font-size:15px}
+.mock{background:#fff;border:1px solid var(--borde);border-radius:14px;box-shadow:var(--sh);padding:14px;width:250px;font-size:13px}
+.mock .r{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--fondo)}
+.mock .r:last-child{border:0}
+.mock .r b{color:var(--noche)}.mock .r span{color:var(--gris)}
+.mock .bt{margin-top:8px;background:var(--azul);color:#fff;text-align:center;border-radius:8px;padding:8px;font-weight:700}
+.noti{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--borde);border-radius:14px;box-shadow:var(--sh);padding:12px 14px;width:270px;font-size:13px}
+.noti i{width:34px;height:34px;border-radius:9px;background:var(--noche);flex:none;display:grid;place-items:center}
+.noti i img{width:24px;height:24px;border-radius:50%}
+.noti b{display:block;color:var(--noche)}.noti span{color:var(--gris)}
+.cal{display:grid;grid-template-columns:repeat(7,26px);gap:5px}
+.cal span{height:26px;border-radius:7px;background:#eef1f7;display:grid;place-items:center;font-size:11px;color:var(--gris)}
+.cal span.o{background:#dbe5ff;color:var(--azul);font-weight:700}.cal span.x{background:var(--azul);color:#fff;font-weight:700}
+@media (max-width:900px){.flujo{grid-template-columns:1fr}}
+
+/* comparación */
+.comp-s{background:var(--fondo)}
+.tabla{background:#fff;border:1px solid var(--borde);border-radius:20px;overflow:hidden;box-shadow:var(--sh)}
+.tabla .f{display:grid;grid-template-columns:1.3fr 1fr 1fr;border-bottom:1px solid var(--borde)}
+.tabla .f:last-child{border:0}
+.tabla .f>div{padding:16px 20px;font-size:15px;display:flex;align-items:center;gap:10px}
+.tabla .f.h>div{font-weight:800;color:var(--noche);background:#fafbfd}
+.tabla .f.h>div:last-child{background:var(--noche);color:#fff}
+.tabla .f>div:nth-child(2){color:var(--gris)}
+.tabla .f>div:last-child{font-weight:600;color:var(--noche);background:#f3f6ff}
+.tabla svg{width:18px;height:18px;flex:none}
+.tabla .no{color:var(--rojo)}.tabla .si{color:var(--verde)}
+@media (max-width:700px){.tabla .f{grid-template-columns:1fr 1fr}.tabla .f>div:first-child{grid-column:1/-1;background:#fafbfd;font-weight:700;color:var(--noche);padding-bottom:6px}.tabla .f.h>div:first-child{display:none}}
+
+/* funciones */
+.fun{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.fn{border:1px solid var(--borde);border-radius:16px;padding:22px}
+.fn .ic{width:42px;height:42px;border-radius:10px;background:#edf2ff;color:var(--azul);display:grid;place-items:center;margin-bottom:14px}
+.fn .ic svg{width:22px;height:22px}
+.fn h3{font-size:17px;margin-bottom:6px}
+.fn p{color:var(--gris);font-size:14.5px}
+@media (max-width:980px){.fun{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.fun{grid-template-columns:1fr}}
+
+/* precio */
+.precio-s{background:var(--noche);color:#fff}
+.precio-s h2{color:#fff}.precio-s .cab p{color:#b9c4d8}.precio-s .eti{color:var(--celeste)}
+.pr-g{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:stretch}
+.plan{background:#fff;color:var(--texto);border-radius:22px;padding:34px}
+.plan h3{font-size:22px}
+.plan .monto{display:flex;align-items:baseline;gap:8px;margin:14px 0 4px}
+.plan .monto b{font-size:54px;font-weight:800;letter-spacing:-.03em;color:var(--noche)}
+.plan .monto span{color:var(--gris)}
+.plan .sub{color:var(--gris);font-size:15px;margin-bottom:20px}
+.plan ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-bottom:24px}
+.plan li{display:flex;gap:10px;font-size:15px}
+.plan li svg{width:18px;height:18px;color:var(--verde);flex:none;margin-top:3px}
+.extra{display:grid;gap:14px}
+.ex{border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:22px;background:rgba(255,255,255,.03)}
+.ex h4{font-size:17px;margin-bottom:6px}
+.ex p{color:#b9c4d8;font-size:15px}
+.ex b{color:#fff}
+@media (max-width:900px){.pr-g{grid-template-columns:1fr}.plan ul{grid-template-columns:1fr}}
+
+/* confianza */
+.conf{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cf{display:flex;gap:14px;align-items:flex-start;padding:20px;border:1px solid var(--borde);border-radius:16px}
+.cf svg{width:24px;height:24px;color:var(--azul);flex:none;margin-top:2px}
+.cf b{display:block;color:var(--noche);margin-bottom:2px}
+.cf span{color:var(--gris);font-size:14.5px}
+@media (max-width:900px){.conf{grid-template-columns:1fr}}
+
+/* preguntas */
+.faq-s{background:var(--fondo)}
+.faq{max-width:840px;margin:0 auto;background:#fff;border:1px solid var(--borde);border-radius:20px;padding:6px 26px}
+.faq details{border-bottom:1px solid var(--borde)}
+.faq details:last-child{border:0}
+.faq summary{list-style:none;cursor:pointer;padding:20px 0;font-weight:700;font-size:16.5px;color:var(--noche);display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";width:12px;height:12px;border-right:2px solid var(--gris2);border-bottom:2px solid var(--gris2);transform:rotate(45deg);transition:transform .2s;flex:none;margin-top:4px}
+.faq details[open] summary::after{transform:rotate(-135deg);margin-top:9px}
+.faq p{padding:0 0 20px;color:var(--gris);font-size:15.5px}
+
+/* cierre */
+.cierre{background:radial-gradient(900px 400px at 50% 0%,rgba(47,107,255,.35),transparent 70%),var(--noche);color:#fff;text-align:center}
+.cierre h2{color:#fff;font-size:clamp(32px,5vw,54px);font-weight:800;max-width:780px;margin:0 auto 16px}
+.cierre p{color:#b9c4d8;font-size:18px;max-width:560px;margin:0 auto 30px}
+.cierre .acc{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.ctc{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;margin-top:34px;color:#9aa6bc;font-size:15px}
+.ctc a{color:#fff;text-decoration:none;font-weight:600}
+footer{background:#070c16;color:#7f8aa1;font-size:14px;padding:34px 0 90px}
+footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
+footer a{color:#b9c4d8;text-decoration:none}footer a:hover{color:#fff}
+footer nav{display:flex;gap:18px;flex-wrap:wrap}
+.wa-f{position:fixed;right:18px;bottom:18px;z-index:60;width:58px;height:58px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(31,174,91,.7)}
+.wa-f svg{width:30px;height:30px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></symbol>
+ <symbol id="ok" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7"/></symbol>
+ <symbol id="x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
+ <symbol id="fl" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+ <symbol id="ext" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+ <symbol id="cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></g></symbol>
+ <symbol id="tij" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.5 8.5 20 19M8.5 15.5 20 5"/></g></symbol>
+ <symbol id="ojo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 13c2.5-4 6-6 10-6s7.5 2 10 6"/><circle cx="12" cy="13" r="3"/><path d="M12 4v2M6 5.5l1 1.7M18 5.5l-1 1.7"/></g></symbol>
+ <symbol id="tienda" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 9l1.5-5h13L20 9M4 9h16v11H4z"/><path d="M9 20v-6h6v6"/></g></symbol>
+ <symbol id="edif" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 21V4h10v17M14 9h6v12M2 21h20M7 8h4M7 12h4M7 16h4M17 13h1M17 17h1"/></g></symbol>
+ <symbol id="ayuda" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13a8 8 0 0 1 16 0v4a2 2 0 0 1-2 2h-1v-6h3M4 13v4a2 2 0 0 0 2 2h1v-6H4"/></g></symbol>
+ <symbol id="code" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13 6l-2 12"/></g></symbol>
+ <symbol id="glob" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></g></symbol>
+ <symbol id="camp" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></symbol>
+ <symbol id="tarj" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/></g></symbol>
+ <symbol id="sello" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="16" cy="12" r="1.6"/></g></symbol>
+ <symbol id="foto" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-8 8"/></g></symbol>
+ <symbol id="panel" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M9 9v11"/></g></symbol>
+ <symbol id="movil" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M11 18.5h2"/></g></symbol>
+ <symbol id="escudo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.5 3.2 8.2 7.5 9.5 4.3-1.3 7.5-5 7.5-9.5V6z"/><path d="m9 12 2 2 4-4"/></g></symbol>
+ <symbol id="pers" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></g></symbol>
+ <symbol id="pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></symbol>
+ <symbol id="info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></g></symbol>
+ <symbol id="lin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></symbol>
+</svg>
+
+<header><div class="wrap">
+  <a class="marca" href="/"><img src="/icon-192.png" alt="" width="36" height="36"><span>RBM Solutions<small>Páginas con reservas</small></span></a>
+  <nav class="pr" aria-label="Secciones"><a href="#demostraciones">Demostraciones</a><a href="#como-probar">Cómo probar</a><a href="#funciones">Funciones</a><a href="#precio">Precio</a><a href="#preguntas">Preguntas</a></nav>
+  <a class="btn b-pri hd-cta" href="/wa/">Pedir demo gratis</a>
+  <button class="ham" id="ham" type="button" aria-label="Abrir menú" aria-expanded="false"><svg><use href="#lin"/></svg></button>
+</div></header>
+<div class="menu" id="menu"><a href="#demostraciones">Demostraciones</a><a href="#como-probar">Cómo probar</a><a href="#funciones">Funciones</a><a href="#precio">Precio</a><a href="#preguntas">Preguntas</a><a class="btn b-wa" href="/wa/"><svg><use href="#wa"/></svg>Escribir por WhatsApp</a></div>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eti">Páginas web con reservas · Costa Rica</span>
+      <h1>Tus clientes reservan solos. <span class="grad">Vos atendés.</span></h1>
+      <p class="l">Una página propia con tu marca, calendario de citas en línea, adelantos por SINPE y avisos al celular. Sin comisiones por cita y sin depender de mensajes todo el día.</p>
+      <div class="acc"><a class="btn b-pri" href="#demostraciones">Ver demostraciones<svg><use href="#fl"/></svg></a><a class="btn b-osc" href="/wa/"><svg><use href="#wa"/></svg>Pedir mi demo gratis</a></div>
+      <div class="notas"><span><svg><use href="#ok"/></svg>Sin contratos</span><span><svg><use href="#ok"/></svg>Instalación gratis al quedarte 6 meses</span><span><svg><use href="#ok"/></svg>Hecho en Costa Rica</span></div>
+    </div>
+    <div class="prob">
+      <div class="tabs" role="tablist" aria-label="Elegí una demostración">
+        <button type="button" role="tab" class="on" data-demo="/demos/estudio-belleza/">Belleza</button>
+        <button type="button" role="tab" data-demo="/demos/spa/">Spa y barbería</button>
+        <button type="button" role="tab" data-demo="/demos/candelas/">Catálogo</button>
+      </div>
+      <div class="cel"><div class="pant"><div class="carg">Cargando demostración…</div><iframe id="marco" title="Demostración en vivo" loading="lazy"></iframe></div></div>
+      <small>Es una demostración real: podés tocarla, ver servicios y reservar una cita de prueba.</small>
+    </div>
+  </div>
+</section>
+
+<div class="franja"><div class="wrap">
+  <div><svg><use href="#cal"/></svg><span><b>Reservas 24/7</b>Calendario con horas libres</span></div>
+  <div><svg><use href="#tarj"/></svg><span><b>Adelanto por SINPE</b>Menos citas perdidas</span></div>
+  <div><svg><use href="#camp"/></svg><span><b>Avisos al celular</b>Cada vez que alguien reserva</span></div>
+  <div><svg><use href="#escudo"/></svg><span><b>0 % de comisión</b>Los clientes son tuyos</span></div>
+</div></div>
+
+<section id="demostraciones">
+  <div class="wrap">
+    <div class="cab ap"><span class="eti">Demostraciones</span><h2>¿Qué negocio tenés?</h2><p>Elegí el tipo de negocio más parecido al tuyo y abrí la demostración. Cada una incluye la página que ven tus clientes y el panel de administración que usarías vos.</p></div>
+    <div class="tipos">
+      <article class="tipo ap">
+        <span class="ic"><svg><use href="#ojo"/></svg></span>
+        <h3>Pestañas, cejas y uñas</h3>
+        <p>Para estudios que trabajan con cita y adelanto.</p>
+        <ul><li>Calendario del mes con horas libres</li><li>Adelanto por SINPE con número de orden</li><li>Tarjeta de sellos para clientas frecuentes</li></ul>
+        <div class="acceso"><div><span>Página de clientas</span><a href="/demos/estudio-belleza/" target="_blank" rel="noopener">Abrir</a></div><div><span>Administración</span><span>Menú → Acceso administración · <code>demo1234</code></span></div><div><span>Tarjeta de sellos</span><span><code>8811 1111</code> · <code>1234</code></span></div></div>
+        <div class="acc"><a class="btn b-pri b-peq" href="/demos/estudio-belleza/" target="_blank" rel="noopener">Abrir demostración<svg><use href="#ext"/></svg></a></div>
+      </article>
+      <article class="tipo ap">
+        <span class="ic"><svg><use href="#tij"/></svg></span>
+        <h3>Salón, spa o barbería</h3>
+        <p>Para negocios con varios servicios y horarios.</p>
+        <ul><li>Servicios con precio y duración</li><li>Galería de trabajos y horario</li><li>Panel para ver y confirmar citas</li></ul>
+        <div class="acceso"><div><span>Página de clientes</span><a href="/demos/spa/" target="_blank" rel="noopener">Abrir</a></div><div><span>Administración</span><span>Menú → Acceso administrador · <code>demo1234</code></span></div></div>
+        <div class="acc"><a class="btn b-pri b-peq" href="/demos/spa/" target="_blank" rel="noopener">Abrir demostración<svg><use href="#ext"/></svg></a></div>
+      </article>
+      <article class="tipo ap">
+        <span class="ic"><svg><use href="#tienda"/></svg></span>
+        <h3>Tienda y catálogo</h3>
+        <p>Para vender productos con pedido por WhatsApp.</p>
+        <ul><li>Catálogo con fotos y precios</li><li>Pedido armado que llega a tu WhatsApp</li><li>Panel para editar productos</li></ul>
+        <div class="acceso"><div><span>Catálogo</span><a href="/demos/candelas/" target="_blank" rel="noopener">Abrir</a></div><div><span>Administración</span><span>Al final: Administrar catálogo · <code>demo1234</code></span></div></div>
+        <div class="acc"><a class="btn b-pri b-peq" href="/demos/candelas/" target="_blank" rel="noopener">Abrir demostración<svg><use href="#ext"/></svg></a></div>
+      </article>
+      <article class="tipo ap">
+        <span class="ic"><svg><use href="#edif"/></svg></span>
+        <h3>Condominios</h3>
+        <p>Para administraciones de condominios y residenciales.</p>
+        <ul><li>Acceso para residentes y seguridad</li><li>Visitas, avisos y control de entradas</li><li>Panel de administración</li></ul>
+        <div class="acceso"><div><span>Residentes</span><a href="/demos/condominio/residente-3.html" target="_blank" rel="noopener">Abrir</a></div><div><span>Seguridad</span><a href="/demos/condominio/seguridad-3.html" target="_blank" rel="noopener">Abrir</a></div><div><span>Administración</span><a href="/demos/condominio-3/" target="_blank" rel="noopener">Abrir</a></div></div>
+        <div class="acc"><a class="btn b-pri b-peq" href="/demos/condominio-3/" target="_blank" rel="noopener">Abrir demostración<svg><use href="#ext"/></svg></a></div>
+      </article>
+      <article class="tipo ap">
+        <span class="ic"><svg><use href="#ayuda"/></svg></span>
+        <h3>Empresas: mesa de ayuda</h3>
+        <p>Para equipos que reciben solicitudes o reportes.</p>
+        <ul><li>Formulario de solicitudes</li><li>Seguimiento por estado y prioridad</li><li>Panel para el equipo de soporte</li></ul>
+        <div class="acceso"><div><span>Sistema</span><a href="/demos/service-desk-3/" target="_blank" rel="noopener">Abrir</a></div></div>
+        <div class="acc"><a class="btn b-pri b-peq" href="/demos/service-desk-3/" target="_blank" rel="noopener">Abrir demostración<svg><use href="#ext"/></svg></a></div>
+      </article>
+      <article class="tipo medida ap">
+        <span class="ic"><svg><use href="#code"/></svg></span>
+        <h3>¿No ves tu tipo de negocio?</h3>
+        <p>También hacemos restaurantes y cafeterías, agencias de viajes, distribuidores y sistemas a la medida. Te armamos una demostración con tu marca, sin costo.</p>
+        <div class="acc"><a class="btn b-wa b-peq" href="/wa/"><svg><use href="#wa"/></svg>Pedir demo personalizada</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="probar" id="como-probar">
+  <div class="wrap">
+    <div class="cab ap"><span class="eti">Cómo probar</span><h2>Probá una demostración en 2 minutos</h2><p>No necesitás descargar nada ni crear una cuenta. Todo funciona desde el navegador del celular o la computadora.</p></div>
+    <div class="pasos">
+      <div class="paso ap"><h3>Elegí tu tipo de negocio</h3><p>En la sección de demostraciones, tocá <b>Abrir demostración</b> en el negocio más parecido al tuyo.</p></div>
+      <div class="paso ap"><h3>Reservá como cliente</h3><p>Escogé un servicio, un día y una hora libre, y completá la reserva con datos de prueba.</p></div>
+      <div class="paso ap"><h3>Entrá como dueño</h3><p>Abrí el menú, entrá al <b>acceso de administración</b> e ingresá la clave <code>demo1234</code>. Ahí vas a ver la cita que acabás de hacer.</p></div>
+      <div class="paso ap"><h3>Pedí la tuya</h3><p>Escribinos y armamos tu página con tu logo, tus servicios, tus precios y tu horario.</p></div>
+    </div>
+    <div class="aviso ap"><svg><use href="#info"/></svg><span>Las demostraciones usan datos de prueba que se guardan solo en tu dispositivo. No se cobra nada y ninguna reserva llega a un negocio real.</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="cab c ap"><span class="eti">Antes y después</span><h2>Menos mensajes. Más citas confirmadas.</h2></div>
+    <div class="ad">
+      <div class="col antes ap"><h3>Hoy</h3><ul>
+        <li><svg><use href="#x"/></svg>Contestás las mismas preguntas todo el día: precios, horarios y espacios.</li>
+        <li><svg><use href="#x"/></svg>La agenda está en una libreta o en el chat, y se cruzan las citas.</li>
+        <li><svg><use href="#x"/></svg>Clientes que reservan y no llegan, sin ningún adelanto.</li>
+        <li><svg><use href="#x"/></svg>Fuera de horario se pierden las reservas que no alcanzás a contestar.</li></ul></div>
+      <div class="col despues ap"><h3>Con tu página</h3><ul>
+        <li><svg><use href="#ok"/></svg>Tus servicios, precios y horario están publicados en un solo enlace.</li>
+        <li><svg><use href="#ok"/></svg>El calendario solo muestra las horas libres. No hay citas cruzadas.</li>
+        <li><svg><use href="#ok"/></svg>El cliente aparta con adelanto por SINPE y sube su comprobante.</li>
+        <li><svg><use href="#ok"/></svg>Reservan a cualquier hora y te llega el aviso al celular.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="cab ap"><span class="eti">Así funciona</span><h2>Tres pasos, sin que tengas que escribir.</h2></div>
+    <div class="flujo">
+      <div class="fl ap"><div class="vis"><div class="mock"><div class="cal"><span>7</span><span class="o">8</span><span class="o">9</span><span>10</span><span class="x">11</span><span class="o">12</span><span>13</span><span>14</span><span class="o">15</span><span class="o">16</span><span>17</span><span class="o">18</span><span class="o">19</span><span>20</span></div></div></div><div class="tx"><small>Paso 1</small><h3>El cliente reserva</h3><p>Entra a tu enlace, escoge servicio, día y hora, y deja sus datos.</p></div></div>
+      <div class="fl ap"><div class="vis"><div class="noti"><i><img src="/icon-192.png" alt=""></i><div><b>Nueva cita</b><span>Volumen medio · Mar 15, 7:00 p. m.</span></div></div></div><div class="tx"><small>Paso 2</small><h3>Te llega el aviso</h3><p>Recibís una notificación en el celular y la cita aparece en tu panel.</p></div></div>
+      <div class="fl ap"><div class="vis"><div class="mock"><div class="r"><span>Adelanto SINPE</span><b>₡5.000</b></div><div class="r"><span>Comprobante</span><b>Recibido</b></div><div class="bt">Confirmar cita</div></div></div><div class="tx"><small>Paso 3</small><h3>Confirmás el adelanto</h3><p>Revisás el comprobante y confirmás. El cliente recibe la confirmación.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="comp-s">
+  <div class="wrap">
+    <div class="cab ap"><span class="eti">Tu página, no un directorio</span><h2>Tu marca, tus clientes y sin comisiones.</h2><p>En un directorio o app de terceros aparecés junto a la competencia. Con tu propia página, el cliente solo ve tu negocio.</p></div>
+    <div class="tabla ap">
+      <div class="f h"><div></div><div>Directorios y apps de terceros</div><div>Tu página con RBM</div></div>
+      <div class="f"><div>Comisión por cada cita o venta</div><div><svg class="no"><use href="#x"/></svg>Sí, en muchos casos</div><div><svg class="si"><use href="#ok"/></svg>0 %</div></div>
+      <div class="f"><div>Marca y dirección web</div><div><svg class="no"><use href="#x"/></svg>La de la plataforma</div><div><svg class="si"><use href="#ok"/></svg>Tu marca y tu enlace</div></div>
+      <div class="f"><div>Competencia en la misma pantalla</div><div><svg class="no"><use href="#x"/></svg>Sí</div><div><svg class="si"><use href="#ok"/></svg>Solo tu negocio</div></div>
+      <div class="f"><div>Datos de tus clientes</div><div><svg class="no"><use href="#x"/></svg>Los controla la plataforma</div><div><svg class="si"><use href="#ok"/></svg>Son tuyos</div></div>
+      <div class="f"><div>Cobro del adelanto</div><div><svg class="no"><use href="#x"/></svg>Según la plataforma</div><div><svg class="si"><use href="#ok"/></svg>Directo a tu SINPE</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="funciones">
+  <div class="wrap">
+    <div class="cab ap"><span class="eti">Funciones</span><h2>Todo lo que necesita tu negocio</h2><p>Cada página se arma con las funciones que tu negocio usa. Estas son las más comunes.</p></div>
+    <div class="fun">
+      <div class="fn ap"><span class="ic"><svg><use href="#glob"/></svg></span><h3>Página propia</h3><p>Con tu logo, colores, servicios y precios, en tu propio enlace.</p></div>
+      <div class="fn ap"><span class="ic"><svg><use href="#cal"/></svg></span><h3>Reservas en línea</h3><p>Calendario con las horas libres según la duración de cada servicio.</p></div>
+      <div class="fn ap"><span class="ic"><svg><use href="#tarj"/></svg></span><h3>Adelanto por SINPE</h3><p>El cliente sube su comprobante para apartar el espacio.</p></div>
+      <div class="fn ap"><span class="ic"><svg><use href="#camp"/></svg></span><h3>Avisos al celular</h3><p>Notificación cada vez que entra una reserva nueva.</p></div>
+      <div class="fn ap"><span class="ic"><svg><use href="#panel"/></svg></span><h3>Panel de administración</h3><p>Citas del día, ganancias, cierres de agenda y cambios de precios.</p></div>
+      <div class="fn ap"><span class="ic"><svg><use href="#sello"/></svg></span><h3>Tarjeta de sellos</h3><p>Premiá a tus clientes frecuentes para que vuelvan.</p></div>
+      <div class="fn ap"><span class="ic"><svg><use href="#foto"/></svg></span><h3>Galería de trabajos</h3><p>Fotos y videos de tus resultados, que se pueden ampliar.</p></div>
+      <div class="fn ap"><span class="ic"><svg><use href="#movil"/></svg></span><h3>Se instala como app</h3><p>Tus clientes pueden agregarla a la pantalla de inicio del celular.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="precio-s" id="precio">
+  <div class="wrap">
+    <div class="cab ap"><span class="eti">Precio</span><h2>Un precio claro, mes a mes.</h2><p>Sin comisiones por cita y sin contratos. Si un mes no te sirve, lo cancelás.</p></div>
+    <div class="pr-g">
+      <div class="plan ap">
+        <h3>Página con reservas</h3>
+        <div class="monto"><b>₡15.000</b><span>al mes</span></div>
+        <p class="sub">Para salones, estudios de belleza, spas y barberías.</p>
+        <ul>
+          <li><svg><use href="#ok"/></svg>Página con tu marca</li><li><svg><use href="#ok"/></svg>Reservas en línea 24/7</li>
+          <li><svg><use href="#ok"/></svg>Adelanto por SINPE</li><li><svg><use href="#ok"/></svg>Avisos al celular</li>
+          <li><svg><use href="#ok"/></svg>Panel de administración</li><li><svg><use href="#ok"/></svg>Tarjeta de sellos</li>
+          <li><svg><use href="#ok"/></svg>Galería de trabajos</li><li><svg><use href="#ok"/></svg>Soporte por WhatsApp</li>
+        </ul>
+        <a class="btn b-pri" href="/wa/" style="width:100%">Pedir mi demo gratis</a>
+      </div>
+      <div class="extra">
+        <div class="ex ap"><h4>Instalación</h4><p><b>₡25.000</b>, o <b>gratis</b> si te quedás al menos 6 meses.</p></div>
+        <div class="ex ap"><h4>Catálogos, condominios y sistemas a la medida</h4><p>Cotizamos según lo que necesités. Escribinos y te damos el precio exacto.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="cab ap"><span class="eti">Confianza</span><h2>Trabajás con una persona, no con un sistema anónimo.</h2></div>
+    <div class="conf">
+      <div class="cf ap"><svg><use href="#pin"/></svg><div><b>Empresa costarricense</b><span>Atendemos negocios en todo el país desde Heredia.</span></div></div>
+      <div class="cf ap"><svg><use href="#pers"/></svg><div><b>Soporte directo</b><span>Hablás por WhatsApp con quien hace tu página.</span></div></div>
+      <div class="cf ap"><svg><use href="#escudo"/></svg><div><b>Sin contratos</b><span>Pagás mes a mes. Tus clientes y tus datos siguen siendo tuyos.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="faq-s" id="preguntas">
+  <div class="wrap">
+    <div class="cab c ap"><span class="eti">Preguntas frecuentes</span><h2>Lo que más nos preguntan</h2></div>
+    <div class="faq ap">
+      <details><summary>¿Cuánto cuesta?</summary><p>₡15.000 al mes para salones, estudios de belleza, spas y barberías. La instalación es de ₡25.000, pero es gratis si te quedás al menos 6 meses.</p></details>
+      <details><summary>¿Tengo que firmar un contrato?</summary><p>No. Es mes a mes. Si decidís no seguir, lo cancelás.</p></details>
+      <details><summary>¿Cobran comisión por cada cita?</summary><p>No. Pagás solo la mensualidad, sin importar cuántas citas recibás.</p></details>
+      <details><summary>¿Cómo pruebo una demostración?</summary><p>En la sección de demostraciones abrí la del negocio más parecido al tuyo. Reservá una cita de prueba como cliente y después abrí el menú, entrá al acceso de administración y usá la clave demo1234 para ver la cita desde el panel.</p></details>
+      <details><summary>¿Mis clientes tienen que descargar una app?</summary><p>No. Entran desde un enlace en el navegador del celular. Si quieren, la pueden agregar a la pantalla de inicio como una app.</p></details>
+      <details><summary>¿Cómo se cobra el adelanto?</summary><p>El cliente paga por SINPE Móvil directo a tu número y sube el comprobante en la página. Vos lo revisás y confirmás la cita desde el panel.</p></details>
+      <details><summary>¿Puedo cambiar precios, servicios u horarios?</summary><p>Sí. Desde el panel podés hacer cambios. Si necesitás algo más, nos escribís por WhatsApp.</p></details>
+      <details><summary>¿Cuánto tarda en estar lista?</summary><p>Primero te armamos una demostración gratis con tu marca. Cuando la aprobás, la dejamos lista con tus datos reales.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="cierre">
+  <div class="wrap">
+    <h2>Pedí tu demostración gratis, con tu marca.</h2>
+    <p>Te armamos una página de prueba con tu logo y tus servicios para que la veas antes de decidir.</p>
+    <div class="acc"><a class="btn b-wa" href="/wa/"><svg><use href="#wa"/></svg>Escribir por WhatsApp</a><a class="btn b-osc" href="#demostraciones">Ver demostraciones</a></div>
+    <div class="ctc"><span>WhatsApp <a href="/wa/">6157-2339</a></span><span>Heredia, Costa Rica</span></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© <span id="anio"></span> RBM Solutions CR</span><nav><a href="/">Inicio</a><a href="#demostraciones">Demostraciones</a><a href="#precio">Precio</a><a href="/legal/">Legal</a></nav></div></footer>
+<a class="wa-f" href="/wa/" aria-label="Escribir por WhatsApp"><svg><use href="#wa"/></svg></a>
+
+<script>
+"use strict";
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+$("#anio").textContent = new Date().getFullYear();
+$("#ham").addEventListener("click", () => { const on = $("#menu").classList.toggle("on"); $("#ham").setAttribute("aria-expanded", on); });
+$$("#menu a").forEach(a => a.addEventListener("click", () => $("#menu").classList.remove("on")));
+const marco = $("#marco");
+const cargar = u => { $(".pant .carg").hidden = false; marco.src = u; };
+marco.addEventListener("load", () => { if (marco.src) $(".pant .carg").hidden = true; });
+$$(".tabs button").forEach(b => b.addEventListener("click", () => { $$(".tabs button").forEach(x => x.classList.toggle("on", x === b)); cargar(b.dataset.demo); }));
+const io0 = new IntersectionObserver(([e], o) => { if (e.isIntersecting) { cargar($(".tabs .on").dataset.demo); o.disconnect(); } }, { rootMargin: "200px" });
+io0.observe($(".cel"));
+const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add("ok"); io.unobserve(x.target); } }), { threshold: .12 });
+$$(".ap").forEach(el => io.observe(el));
+</script>
+<script src="/visitas.js" defer></script>
+</body>
+</html>
