@@ -1,11 +1,11 @@
 {
-  "fecha": "2026-12-09T13:05:51-06:00",
-  "titulo": "Reel de 24 s + 3 historias",
-  "resumen": "Reel 1080x1920 de 23,6 s «manos ocupadas»: avisos de chat cayendo en el celular, luego la clienta reserva sola en la demo genérica (servicio, espacio libre, hora, datos, depósito SINPE) y solo cae el aviso «Cita nueva»; cierre con DEMO al 6157-2339. Más 3 historias 1080x1920.",
+  "fecha": "2026-12-11T13:03:21-06:00",
+  "titulo": "Carrusel de 8 láminas + 3 historias",
+  "resumen": "Carrusel 1080x1350 «línea de tiempo nocturna»: 11:02 p. m. llegan mensajes sin contestar; de 11:03 a 11:06 la clienta reserva sola en la demo genérica (servicio, espacios libres, datos y políticas, depósito SINPE); 7:00 a. m. la dueña despierta con el aviso «Cita nueva». Cierre con DEMO al 6157-2339. Más 3 historias 1080x1920.",
   "puntos": [
-    "reel_manos_ocupadas.mp4 (subir como reel; portada: el primer cuadro con el gancho)",
-    "historia_1_encuesta.jpg: sticker de ENCUESTA en el recuadro (Yo, entre clienta y clienta / Nadie hasta que termino)",
-    "historia_2_antes_vs_ahora.jpg: compartir el reel encima o sticker de mención @rbmsolutionscr",
+    "carrusel_01.jpg a carrusel_08.jpg (subir en ese orden; portada = 01)",
+    "historia_1_encuesta.jpg: sticker de ENCUESTA en el recuadro (De día, mientras trabajo / De noche, cuando ya cerré)",
+    "historia_2_noche_vs_manana.jpg: compartir el carrusel encima o sticker de mención @rbmsolutionscr",
     "historia_3_demo.jpg: sticker de ENLACE en el recuadro a rbmsolutionscr.com/wa con el texto «Pedí tu demo»"
   ],
   "links": [],
