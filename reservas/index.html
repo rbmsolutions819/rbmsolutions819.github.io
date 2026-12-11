@@ -72,15 +72,15 @@ nav.pr a:hover{color:#fff;background:rgba(255,255,255,.07)}
 .prob{display:grid;justify-items:center;gap:16px}
 .cel{width:300px;height:616px;border-radius:46px;background:#05080f;padding:12px;box-shadow:0 0 0 2px #2a3550,0 50px 100px -30px rgba(0,0,0,.8),0 0 120px -20px rgba(47,107,255,.45);position:relative}
 .cel::before{content:"";position:absolute;top:22px;left:50%;transform:translateX(-50%);width:96px;height:26px;border-radius:14px;background:#05080f;z-index:3}
-.pant{width:100%;height:100%;border-radius:36px;overflow:hidden;background:#fff;position:relative}
-.pant iframe{width:390px;height:860px;border:0;transform:scale(.6923);transform-origin:0 0;position:absolute;top:0;left:0}
+.pant{width:100%;height:100%;border-radius:36px;overflow:hidden;background:#05080f;position:relative;--arr:40px}
+.pant iframe{width:390px;height:820px;border:0;transform:scale(var(--k,.7077));transform-origin:0 0;position:absolute;top:var(--arr);left:0;background:#fff}
 .pant .carg{position:absolute;inset:0;display:grid;place-items:center;color:var(--gris2);font-size:14px;background:#f2f4f8}
 .tabs{display:flex;gap:6px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:5px}
 .tabs button{border:0;background:none;color:#b9c4d8;font-weight:600;font-size:13.5px;padding:8px 11px;border-radius:8px}
 .tabs button.on{background:#fff;color:var(--noche)}
 .prob small{color:#8a96ad;font-size:13px;text-align:center;max-width:320px}
 @media (max-width:960px){.hero .wrap{grid-template-columns:1fr}.hero{padding:56px 0 70px}}
-@media (max-width:380px){.cel{width:270px;height:556px}.pant iframe{transform:scale(.6205)}}
+@media (max-width:380px){.cel{width:270px;height:556px}}
 
 /* franja */
 .franja{background:var(--noche2);color:#c9d3e6;padding:22px 0;border-top:1px solid rgba(255,255,255,.06)}
@@ -102,6 +102,7 @@ nav.pr a:hover{color:#fff;background:rgba(255,255,255,.07)}
 .tipo ul{list-style:none;display:grid;gap:4px;font-size:14px;color:var(--texto)}
 .tipo li{display:flex;gap:8px}.tipo li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--azul);margin-top:9px;flex:none}
 .tipo .acc{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.tipo .acc .btn{flex:1 1 0;min-width:0;padding:10px 8px;font-size:13.5px;gap:6px;white-space:normal;text-align:center;line-height:1.2}.tipo .acc .btn svg{width:16px;height:16px}.tipo .acc .btn[href^="/demos"] svg{display:none}.tipo.medida .acc .btn{flex:0 0 auto;padding:11px 16px}
 .acceso{background:var(--fondo);border:1px solid var(--borde);border-radius:12px;padding:14px;font-size:14px;display:grid;gap:8px}
 .acceso div{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
 .acceso span{color:var(--gris)}
@@ -313,7 +314,7 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}
         <p>Para estudios que trabajan con cita y adelanto.</p>
         <ul><li>Calendario del mes con horas libres</li><li>Antes y después interactivo: se desliza para comparar</li><li>Adelanto por SINPE y tarjeta de sellos</li></ul>
         <div class="acceso"><div><span>Página de clientas</span><a href="/demos/estudio-belleza/" target="_blank" rel="noopener">Abrir</a></div><div><span>Administración</span><span>Menú → Acceso administración · <code>demo1234</code></span></div><div><span>Tarjeta de sellos</span><span><code>8811 1111</code> · <code>1234</code></span></div></div>
-        <div class="acc"><a class="btn b-pri b-peq" href="/demos/estudio-belleza/" target="_blank" rel="noopener">Abrir demostración<svg><use href="#ext"/></svg></a></div>
+        <div class="acc"><a class="btn b-pri b-peq" href="/demos/estudio-belleza/" target="_blank" rel="noopener">Abrir demostración<svg><use href="#ext"/></svg></a><a class="btn b-wa b-peq" href="https://wa.me/50661572339?text=Hola%20Ricardo%2C%20me%20gustar%C3%ADa%20solicitar%20una%20demo%20para%20mi%20negocio%20de%20pesta%C3%B1as%2C%20cejas%20o%20u%C3%B1as." target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Solicitar demo</a></div>
       </article>
       <article class="tipo ap">
         <span class="ic"><svg><use href="#tij"/></svg></span>
@@ -321,7 +322,7 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}
         <p>Para negocios con varios servicios y horarios.</p>
         <ul><li>Servicios con precio y duración</li><li>Galería de trabajos y horario</li><li>Panel para ver y confirmar citas</li></ul>
         <div class="acceso"><div><span>Página de clientes</span><a href="/demos/spa/" target="_blank" rel="noopener">Abrir</a></div><div><span>Administración</span><span>Menú → Acceso administrador · <code>demo1234</code></span></div></div>
-        <div class="acc"><a class="btn b-pri b-peq" href="/demos/spa/" target="_blank" rel="noopener">Abrir demostración<svg><use href="#ext"/></svg></a></div>
+        <div class="acc"><a class="btn b-pri b-peq" href="/demos/spa/" target="_blank" rel="noopener">Abrir demostración<svg><use href="#ext"/></svg></a><a class="btn b-wa b-peq" href="https://wa.me/50661572339?text=Hola%20Ricardo%2C%20me%20gustar%C3%ADa%20solicitar%20una%20demo%20para%20mi%20negocio%20de%20sal%C3%B3n%2C%20spa%20o%20barber%C3%ADa." target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Solicitar demo</a></div>
       </article>
       <article class="tipo ap">
         <span class="ic"><svg><use href="#vaso"/></svg></span>
@@ -329,7 +330,7 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}
         <p>Menú digital con una portada animada con rayos que el cliente puede tocar.</p>
         <ul><li>Cada batido se dibuja con los colores de sus ingredientes</li><li>Recomendador: tres preguntas y te sugiere un batido</li><li>Tarjeta de sellos con QR y promociones del día</li></ul>
         <div class="acceso"><div><span>Menú</span><a href="/demos/batidos/" target="_blank" rel="noopener">Abrir</a></div><div><span>Administración</span><span>Menú → Acceso administrador · <code>demo1234</code></span></div></div>
-        <div class="acc"><a class="btn b-pri b-peq" href="/demos/batidos/" target="_blank" rel="noopener">Abrir demostración<svg><use href="#ext"/></svg></a></div>
+        <div class="acc"><a class="btn b-pri b-peq" href="/demos/batidos/" target="_blank" rel="noopener">Abrir demostración<svg><use href="#ext"/></svg></a><a class="btn b-wa b-peq" href="https://wa.me/50661572339?text=Hola%20Ricardo%2C%20me%20gustar%C3%ADa%20solicitar%20una%20demo%20para%20mi%20negocio%20de%20batidos%20o%20cafeter%C3%ADa." target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Solicitar demo</a></div>
       </article>
       <article class="tipo ap">
         <span class="ic"><svg><use href="#tienda"/></svg></span>
@@ -337,7 +338,7 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}
         <p>Para vender productos con pedido por WhatsApp.</p>
         <ul><li>Catálogo con fotos y precios</li><li>Pedido armado que llega a tu WhatsApp</li><li>Panel para editar productos</li></ul>
         <div class="acceso"><div><span>Catálogo</span><a href="/demos/candelas/" target="_blank" rel="noopener">Abrir</a></div><div><span>Administración</span><span>Al final: Administrar catálogo · <code>demo1234</code></span></div></div>
-        <div class="acc"><a class="btn b-pri b-peq" href="/demos/candelas/" target="_blank" rel="noopener">Abrir demostración<svg><use href="#ext"/></svg></a></div>
+        <div class="acc"><a class="btn b-pri b-peq" href="/demos/candelas/" target="_blank" rel="noopener">Abrir demostración<svg><use href="#ext"/></svg></a><a class="btn b-wa b-peq" href="https://wa.me/50661572339?text=Hola%20Ricardo%2C%20me%20gustar%C3%ADa%20solicitar%20una%20demo%20para%20mi%20negocio%20de%20tienda%20o%20cat%C3%A1logo." target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Solicitar demo</a></div>
       </article>
       <article class="tipo ap">
         <span class="ic"><svg><use href="#edif"/></svg></span>
@@ -345,7 +346,7 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}
         <p>Para administraciones de condominios y residenciales.</p>
         <ul><li>Acceso para residentes y seguridad</li><li>Visitas, avisos y control de entradas</li><li>Panel de administración</li></ul>
         <div class="acceso"><div><span>Residentes</span><a href="/demos/condominio/residente-3.html" target="_blank" rel="noopener">Abrir</a></div><div><span>Seguridad</span><a href="/demos/condominio/seguridad-3.html" target="_blank" rel="noopener">Abrir</a></div><div><span>Administración</span><a href="/demos/condominio-3/" target="_blank" rel="noopener">Abrir</a></div></div>
-        <div class="acc"><a class="btn b-pri b-peq" href="/demos/condominio-3/" target="_blank" rel="noopener">Abrir demostración<svg><use href="#ext"/></svg></a></div>
+        <div class="acc"><a class="btn b-pri b-peq" href="/demos/condominio-3/" target="_blank" rel="noopener">Abrir demostración<svg><use href="#ext"/></svg></a><a class="btn b-wa b-peq" href="https://wa.me/50661572339?text=Hola%20Ricardo%2C%20me%20gustar%C3%ADa%20solicitar%20una%20demo%20para%20mi%20negocio%20de%20condominio." target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Solicitar demo</a></div>
       </article>
       <article class="tipo ap">
         <span class="ic"><svg><use href="#ayuda"/></svg></span>
@@ -353,7 +354,7 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}
         <p>Para equipos que reciben solicitudes o reportes.</p>
         <ul><li>Formulario de solicitudes</li><li>Seguimiento por estado y prioridad</li><li>Panel para el equipo de soporte</li></ul>
         <div class="acceso"><div><span>Sistema</span><a href="/demos/service-desk-3/" target="_blank" rel="noopener">Abrir</a></div></div>
-        <div class="acc"><a class="btn b-pri b-peq" href="/demos/service-desk-3/" target="_blank" rel="noopener">Abrir demostración<svg><use href="#ext"/></svg></a></div>
+        <div class="acc"><a class="btn b-pri b-peq" href="/demos/service-desk-3/" target="_blank" rel="noopener">Abrir demostración<svg><use href="#ext"/></svg></a><a class="btn b-wa b-peq" href="https://wa.me/50661572339?text=Hola%20Ricardo%2C%20me%20gustar%C3%ADa%20solicitar%20una%20demo%20para%20mi%20negocio%20de%20empresa%20%28mesa%20de%20ayuda%29." target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Solicitar demo</a></div>
       </article>
       <article class="tipo medida ap">
         <span class="ic"><svg><use href="#code"/></svg></span>
@@ -509,7 +510,12 @@ $("#ham").addEventListener("click", () => { const on = $("#menu").classList.togg
 $$("#menu a").forEach(a => a.addEventListener("click", () => $("#menu").classList.remove("on")));
 const marco = $("#marco");
 const cargar = u => { $(".pant .carg").hidden = false; marco.src = u; };
-marco.addEventListener("load", () => { if (marco.src) $(".pant .carg").hidden = true; });
+// el sitio de demostración se ajusta exacto a la pantalla del celular, debajo de la cámara
+const pant = $(".pant");
+const ajustar = () => { const k = pant.clientWidth / 390, arr = 40; pant.style.setProperty("--k", k); marco.style.height = Math.ceil((pant.clientHeight - arr) / k) + "px"; };
+ajustar(); addEventListener("resize", ajustar);
+marco.addEventListener("load", () => { if (!marco.src) return; $(".pant .carg").hidden = true;
+  try { const d = marco.contentDocument, st = d.createElement("style"); st.textContent = "html{scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0}"; d.head.appendChild(st); } catch {} });
 $$(".tabs button").forEach(b => b.addEventListener("click", () => { $$(".tabs button").forEach(x => x.classList.toggle("on", x === b)); cargar(b.dataset.demo); }));
 const io0 = new IntersectionObserver(([e], o) => { if (e.isIntersecting) { cargar($(".tabs .on").dataset.demo); o.disconnect(); } }, { rootMargin: "200px" });
 io0.observe($(".cel"));
