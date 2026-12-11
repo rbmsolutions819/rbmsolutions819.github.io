@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Mi tarjeta de sellos · Batidos</title>
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mi tarjeta">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>svg.i{width:1em;height:1em;vertical-align:-.14em;flex:none;display:inline-block}
+/* La tarjeta del cliente: se ve como una tarjeta física de sellos, con el QR arriba y los sellos abajo. Se actualiza sola. */
+:root{
+  --fondo:#05070d; --tarjeta:#0b1222; --oro:#8cc4ff; --oro2:#1f5bb5; --cian:#4fc3d9; --magenta:#ff6b9a; --texto:#e8e5dc; --suave:#9aa9c2; --linea:rgba(140,196,255,.25);
+  --f-logo:"Cinzel","Times New Roman",serif; --f-txt:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --greca:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20' viewBox='0 0 40 20'%3E%3Cpath d='M0 18h8V6h16v8h-8v-4h-4v8h20V2H0' fill='none' stroke='%23ffffff' stroke-width='2'/%3E%3C/svg%3E");
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{margin:0;background:radial-gradient(700px 400px at 80% -10%,rgba(31,91,181,.3),transparent 60%),radial-gradient(600px 400px at 0% 100%,rgba(79,195,217,.14),transparent 60%),var(--fondo);color:var(--texto);font:400 16px/1.5 var(--f-txt);-webkit-font-smoothing:antialiased;
+  padding:calc(20px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+[hidden]{display:none!important}
+.t{max-width:420px;margin:0 auto;background:var(--tarjeta);border:1px solid var(--oro);border-radius:12px;padding:0 20px 20px;box-shadow:0 30px 60px -24px rgba(0,0,0,.8),0 0 40px -10px rgba(79,195,217,.25);display:grid;gap:16px;text-align:center;overflow:hidden}
+.t::before{content:"";height:20px;margin:0 -20px;background:var(--greca) repeat-x center/40px 20px;border-bottom:1px solid var(--linea)}
+.logo{width:110px;height:110px;margin:0 auto;border-radius:50%;box-shadow:0 0 40px rgba(70,90,255,.55)}
+.marca{font:800 32px/1 var(--f-logo);letter-spacing:.18em;color:var(--texto);text-shadow:0 0 18px rgba(79,195,217,.4)}
+.sub{color:var(--oro);font:600 13px var(--f-logo);letter-spacing:.16em;text-transform:uppercase;margin-top:-8px}
+.nombre{font:800 20px var(--f-logo);letter-spacing:.06em}
+.qr{width:220px;height:220px;margin:0 auto;background:#fff;border-radius:8px;padding:10px}
+.qr img,.qr canvas{width:100%!important;height:auto!important}
+.sellos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.sellos i{aspect-ratio:1;border-radius:50%;border:1px solid var(--linea);display:grid;place-items:center;font-style:normal;font-size:20px;background:#070d1a;transition:transform .3s}
+.sellos i.si{background:radial-gradient(circle at 35% 30%,#eaf4ff,var(--oro) 60%,var(--oro2));border-color:var(--oro);color:#05122a}
+.sellos i.gratis{border-style:dashed;border-color:var(--oro);font-size:10px;font-weight:800;color:var(--oro)}
+.sellos i.nuevo{animation:pop .6s ease}
+@keyframes pop{0%{transform:scale(.4)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
+.estado{font-size:17px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.stats div{background:var(--fondo);border:1px solid var(--linea);border-radius:8px;padding:10px;display:grid;gap:2px}
+.stats b{font:800 26px/1.1 var(--f-logo);color:var(--oro)}
+.stats span{font-size:12.5px;color:var(--suave);font-weight:700}
+.stats .dest{border-color:var(--oro);background:rgba(140,196,255,.1)}
+.premio{border:1px solid var(--oro);border-radius:8px;padding:12px;background:linear-gradient(135deg,rgba(37,99,201,.35),rgba(5,7,13,.6));font-size:16px}
+.estado b{color:var(--oro)}
+.vivo{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--suave);font-weight:700;justify-self:center}
+.vivo i{width:8px;height:8px;border-radius:50%;background:var(--cian);box-shadow:0 0 0 4px rgba(79,195,217,.2)}
+.guardar{background:#070d1a;border:1px dashed var(--linea);border-radius:8px;padding:12px 14px;text-align:left;font-size:14px;display:grid;gap:6px}
+.guardar b{font-size:15px}
+.guardar ol{margin:0;padding-left:20px;display:grid;gap:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--oro);background:transparent;color:var(--oro);font:800 15px var(--f-txt);border-radius:6px;padding:11px 16px;cursor:pointer;text-decoration:none}
+.btn.pri{background:linear-gradient(135deg,#2563c9,#123a7a);border-color:#4f8ff0;color:#fff}
+.links{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.nota{font-size:13px;color:var(--suave)}
+.dueña{font-size:12.5px;color:var(--suave)}
+.dueña a{color:var(--suave)}
+.form{display:grid;gap:10px;text-align:left}
+.form label{display:grid;gap:5px;font-size:13px;font-weight:800;color:var(--suave)}
+.form input{border:1px solid var(--linea);border-radius:6px;background:var(--fondo);padding:12px;font:700 17px var(--f-txt);color:var(--texto);width:100%;min-width:0;letter-spacing:.04em}
+.err{color:var(--magenta);font-weight:700;font-size:14px;min-height:1em;margin:0}
+.ejemplo{border:1px dashed var(--linea);border-radius:8px;padding:10px 12px;font-size:13.5px;color:var(--suave);text-align:left}
+.ejemplo b{color:var(--texto)}
+.ejs{display:grid;gap:6px;margin-top:8px}
+.ejs button{display:grid;gap:1px;text-align:left;border:1px solid var(--linea);background:var(--fondo);border-radius:6px;padding:8px 10px;color:var(--texto);font:600 14px var(--f-txt);cursor:pointer}
+.ejs button:hover{border-color:var(--oro)}
+.ejs small{color:var(--suave);font-size:12.5px}
+.salir{border:0;background:none;color:var(--suave);text-decoration:underline;cursor:pointer;font-size:13px;justify-self:center}
+details.clave{border:1px dashed var(--linea);border-radius:8px;padding:10px 12px;text-align:left}
+details.clave summary{cursor:pointer;font-weight:800;font-size:14.5px}
+details.clave .form{margin-top:10px}
+.prueba{position:fixed;top:0;left:0;right:0;z-index:70;background:#f6c90e;color:#1a1400;font:800 13px var(--f-txt);text-align:center;padding:5px 10px;padding-top:calc(5px + env(safe-area-inset-top,0px))}
+.bloque{border:1px solid var(--linea);border-radius:8px;padding:12px;text-align:left;display:grid;gap:8px;background:var(--fondo)}
+.bloque>b{font-size:14.5px}
+.promoC{border-left:4px solid var(--oro);padding:4px 0 4px 10px;display:grid;gap:2px}
+.promoC small{color:var(--suave);font-weight:700;font-size:12.5px}
+.promoC.hoy small{color:var(--oro)}
+.promoC span{font-size:14.5px}
+.lista-av{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.lista-av li{display:grid;gap:1px;border-bottom:1px dashed var(--linea);padding-bottom:6px;font-size:14px}
+.lista-av small{color:var(--suave);font-size:12px}
+.notif{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px}
+.notif .ok{font-weight:800;color:var(--oro)}
+.toast{position:fixed;left:50%;transform:translate(-50%,20px);bottom:calc(24px + env(safe-area-inset-bottom,0px));background:var(--texto);color:var(--fondo);padding:12px 18px;border-radius:8px;font-weight:800;opacity:0;pointer-events:none;transition:.25s;max-width:calc(100% - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="t" id="t">
+  <img class="logo" src="logo.png" alt="Tu logo" width="110" height="110">
+  <div class="sub">Tarjeta de sellos</div>
+  <p class="nota" id="carga">Cargando tu tarjeta…</p>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<div class="prueba" id="bPrueba" hidden>Modo prueba · datos de ejemplo</div>
+
+<script src="../matcha/qrcode.min.js"></script>
+<script src="tarjetas.js"></script>
+<script>
+(() => {
+"use strict";
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+const esIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const instalada = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+let tAviso; const aviso = t => { const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(tAviso); tAviso = setTimeout(() => el.classList.remove("on"), 3000); };
+
+// El código de la tarjeta viene en el link (#t=...). Se recuerda en este celular para abrirla aunque falte el link.
+addEventListener("hashchange", () => { const n = Tarjetas.tokenDeTexto(location.hash); if (n && n !== token) location.reload(); });
+if (Tarjetas.prueba) { $("#bPrueba").hidden = false; document.body.style.paddingTop = "48px"; }
+// Usuario de ejemplo para mostrar la demo (no usa la base de datos).
+const EJEMPLO = {ced: "111111111", pin: "1234", token: "ejemplokoktela0000", tarjeta: {nombre: "Cliente de ejemplo", sellos: 7, gratis: 2, canjes: 1, total: 37}};
+const token = location.hash === "#ingresar" ? null : (Tarjetas.tokenDeTexto(location.hash) || lsGet(Tarjetas.KEY, null));
+const t = $("#t");
+const LOGO = `<img class="logo" src="logo.png" alt="Tu logo" width="110" height="110">`;
+const entrar = tk => { lsSet(Tarjetas.KEY, tk); location.replace(Tarjetas.link(tk)); location.reload(); };
+
+// ---- Ingreso con cédula y clave ----
+function pintarIngreso() {
+  t.innerHTML = `${LOGO}<div class="sub">Ingresá a tu tarjeta</div>
+    <form class="form" id="fIng" novalidate>
+      <label>Cédula<input id="iCed" inputmode="numeric" autocomplete="username" maxlength="15" placeholder="Ej.: 1 1234 5678"></label>
+      <label>Clave (4 dígitos)<input id="iPin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="4" placeholder="••••"></label>
+      <p class="err" id="iErr"></p>
+      <button class="btn pri" type="submit" id="iBtn">Ver mis sellos</button>
+    </form>
+    <div class="ejemplo"><b>Usuarios de prueba</b> · tocá uno para entrar
+      <div class="ejs">${Tarjetas.EJEMPLOS.slice(0, 5).map((e, i) => `<button type="button" data-ej="${i}"><span><b>${esc(e.nombre)}</b> · ${e.sellos} de 10${e.gratis ? ` · ${e.gratis} gratis` : ""}</span><small>cédula ${e.ced} · clave ${e.pin}</small></button>`).join("")}</div></div>
+    <p class="nota">¿No tenés clave? Pedila en caja, o abrí el link que te mandamos por WhatsApp y creala desde ahí.</p>
+    <a class="btn" href="${Tarjetas.url('./')}">Ver el menú</a>`;
+  t.querySelectorAll("[data-ej]").forEach(b => b.addEventListener("click", () => {
+    const e = Tarjetas.EJEMPLOS[+b.dataset.ej]; $("#iCed").value = e.ced; $("#iPin").value = e.pin; $("#fIng").requestSubmit();
+  }));
+  $("#fIng").addEventListener("submit", async e => {
+    e.preventDefault();
+    const ced = Tarjetas.soloDigitos($("#iCed").value), pin = Tarjetas.soloDigitos($("#iPin").value), err = $("#iErr");
+    if (ced.length < 9) { err.textContent = "Escribí tu cédula completa."; $("#iCed").focus(); return; }
+    if (pin.length !== 4) { err.textContent = "La clave tiene 4 dígitos."; $("#iPin").focus(); return; }
+    if (ced === EJEMPLO.ced && pin === EJEMPLO.pin) return entrar(EJEMPLO.token);
+    const ej = Tarjetas.EJEMPLOS.find(x => x.ced === ced && x.pin === pin);
+    // Un usuario de prueba siempre entra al modo prueba (base de datos aparte).
+    if (ej && !Tarjetas.prueba) { try { sessionStorage.setItem("bt-auto", JSON.stringify({ced, pin})); } catch {} location.href = new URL("tarjeta.html?prueba#ingresar", location.href).href; return; }
+    $("#iBtn").disabled = true; $("#iBtn").textContent = "Entrando…"; err.textContent = "";
+    try {
+      if (ej) await Tarjetas.asegurarEjemplos();
+      let tk = await Tarjetas.ingresar(ced, pin);
+      // Si la base de prueba está vacía, se crean los clientes de ejemplo en ese momento.
+      if (!tk && ej) { await Tarjetas.cargarEjemplos(); tk = await Tarjetas.ingresar(ced, pin); }
+      if (!tk) { err.textContent = "La cédula o la clave no coinciden."; $("#iBtn").disabled = false; $("#iBtn").textContent = "Ver mis sellos"; return; }
+      entrar(tk);
+    } catch { err.textContent = "No se pudo ingresar. Revisá tu conexión."; $("#iBtn").disabled = false; $("#iBtn").textContent = "Ver mis sellos"; }
+  });
+}
+if (!token) {
+  pintarIngreso();
+  let auto = null; try { auto = JSON.parse(sessionStorage.getItem("bt-auto")); sessionStorage.removeItem("bt-auto"); } catch {}
+  if (auto && Tarjetas.prueba) { $("#iCed").value = auto.ced; $("#iPin").value = auto.pin; $("#fIng").requestSubmit(); }
+  return;
+}
+const esEjemplo = token === EJEMPLO.token;
+lsSet(Tarjetas.KEY, token);
+if (!location.hash.includes(token)) history.replaceState(null, "", "#t=" + token);
+
+// ---------- Avisos en el celular (sellos, gratis y promociones) ----------
+let swReg = null;
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").then(r => swReg = r).catch(() => {});
+const KEY_AV = Tarjetas.KEY + "-avisos", KEY_VISTAS = Tarjetas.KEY + "-promos-vistas";
+let misAvisos = lsGet(KEY_AV, []), promos = [];
+const puedeNotificar = () => "Notification" in window && Notification.permission === "granted";
+function avisar(titulo, cuerpo = "") {
+  aviso(titulo);
+  misAvisos = [{titulo, cuerpo, f: Date.now()}, ...misAvisos].slice(0, 15); lsSet(KEY_AV, misAvisos); pintarAvisos();
+  if (!puedeNotificar()) return;
+  const op = {body: cuerpo, icon: "logo.png", badge: "logo.png", tag: "av-" + Date.now(), data: {url: location.href}};
+  const sistema = swReg ? swReg.showNotification(titulo, op) : Promise.reject();
+  sistema.catch(() => { try { new Notification(titulo, op); } catch {} });
+}
+const haceRato = f => { const m = Math.round((Date.now() - f) / 60000); return m < 1 ? "recién" : m < 60 ? `hace ${m} min` : m < 1440 ? `hace ${Math.floor(m / 60)} h` : new Date(f).toLocaleDateString("es-CR", {day: "numeric", month: "short"}); };
+function pintarAvisos() {
+  const el = $("#avisosC"); if (!el) return;
+  el.innerHTML = misAvisos.length ? `<details><summary><b>Mis avisos (${misAvisos.length})</b></summary><ul class="lista-av" style="margin-top:8px">${misAvisos.map(a => `<li><b>${esc(a.titulo)}</b>${a.cuerpo ? `<span>${esc(a.cuerpo)}</span>` : ""}<small>${haceRato(a.f)}</small></li>`).join("")}</ul></details>` : "";
+  el.hidden = !misAvisos.length;
+}
+function pintarNotif() {
+  const el = $("#notifC"); if (!el) return;
+  const iOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+  if (!("Notification" in window)) { el.innerHTML = `<span class="nota">${iOS ? "En iPhone, agregá esta página a tu pantalla de inicio para recibir avisos." : "En este navegador los avisos salen dentro de la página."}</span>`; return; }
+  if (Notification.permission === "granted") { el.innerHTML = `<span class="ok">Avisos activados</span><span class="nota">Te avisamos de sellos, gratis y promos.</span>`; return; }
+  if (Notification.permission === "denied") { el.innerHTML = `<span class="nota">Los avisos están bloqueados. Activalos en los permisos del navegador para esta página.</span>`; return; }
+  el.innerHTML = `<span>¿Querés que te avisemos de tus sellos y promos?</span><button class="btn pri" type="button" id="activarAv">Activar avisos</button>`;
+  $("#activarAv").addEventListener("click", async () => {
+    try { await Notification.requestPermission(); } catch {}
+    pintarNotif(); if (puedeNotificar()) avisar("¡Listo! Avisos activados", "Te vamos a avisar cuando sumés sellos, ganés gratis o haya promos.");
+  });
+}
+// Promociones: las de una vez se avisan al salir; las que se repiten, cada día que les toca.
+const DIAS_PL = ["domingos", "lunes", "martes", "miércoles", "jueves", "viernes", "sábados"];
+const ahoraCR = () => new Date(Date.now() - 6 * 3600e3);
+const fechaPromo = p => p.creado && p.creado.toDate ? p.creado.toDate().getTime() : Date.now();
+const promoActiva = p => (p.dias && p.dias.length) || Date.now() - fechaPromo(p) < 14 * 864e5;
+const textoDias = d => d.length === 7 ? "Todos los días" : "Todos los " + d.map(x => DIAS_PL[x]).join(", ").replace(/, ([^,]*)$/, " y $1");
+function pintarPromos() {
+  const el = $("#promosC"); if (!el) return;
+  const hoy = ahoraCR().getUTCDay();
+  el.hidden = !promos.length;
+  el.innerHTML = `<b>Promociones</b>` + promos.map(p => { const rep = p.dias && p.dias.length, esHoy = rep && p.dias.includes(hoy);
+    return `<div class="promoC${esHoy || !rep ? " hoy" : ""}"><b>${esc(p.titulo)}</b>${p.texto ? `<span>${esc(p.texto)}</span>` : ""}${p.producto ? `<span style="font-weight:700">${esc(p.producto)}</span>` : ""}<small>${rep ? textoDias(p.dias) + (esHoy ? " · ¡Hoy!" : "") : "Nueva"}</small></div>`; }).join("");
+}
+function iniciarPromos() {
+  Tarjetas.escucharPromos(lista => {
+    promos = lista.filter(promoActiva); pintarPromos();
+    const vistas = lsGet(KEY_VISTAS, []), hoy = ahoraCR().getUTCDay(), f = ahoraCR().toISOString().slice(0, 10), nuevas = [];
+    for (const p of promos) {
+      const clave = p.dias && p.dias.length ? (p.dias.includes(hoy) ? p.id + "@" + f : null) : (Date.now() - fechaPromo(p) < 3 * 864e5 ? p.id : null);
+      if (clave && !vistas.includes(clave)) { nuevas.push(p); vistas.push(clave); }
+    }
+    lsSet(KEY_VISTAS, vistas.slice(-80));
+    nuevas.slice(0, 3).forEach(p => avisar("" + p.titulo, [p.producto, p.texto].filter(Boolean).join(" · ")));
+  }).catch(() => {});
+}
+let antes = null;
+function pintar(c) {
+  if (!c) {
+    t.innerHTML = `<img class="logo" src="logo.png" alt="Tu logo" width="110" height="110"><div class="sub">Tarjeta de sellos</div><p>Esta tarjeta ya no existe.</p><p class="nota">Pedí una nueva en caja.</p>`;
+    lsSet(Tarjetas.KEY, null); return;
+  }
+  c = Tarjetas.normal(c);
+  const s = c.sellos, g = c.gratis, prev = antes, sube = prev && c.total > prev.total;
+  const ganó = prev && g > prev.gratis, canjeó = prev && c.canjes > prev.canjes;
+  const sellos = Array.from({length: 10}, (_, i) => {
+    const cls = (i < s ? "si" : i === 9 ? "gratis" : "") + (sube && i < s && (ganó || i >= prev.sellos) ? " nuevo" : "");
+    return `<i class="${cls}">${i < s ? "<svg class='i' width='1em' height='1em' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M13 2 3 14h9l-1 8 10-12h-9l1-8z'/></svg>" : i === 9 ? "GRATIS" : ""}</i>`;
+  }).join("");
+  const pasos = esIOS ? `<li>Tocá <b>Compartir</b> (el cuadro con la flecha).</li><li>Tocá <b>Agregar a inicio</b>.</li>` : `<li>Tocá el menú <b>⋮</b> del navegador.</li><li>Tocá <b>Agregar a pantalla principal</b>.</li>`;
+  t.innerHTML = `<img class="logo" src="logo.png" alt="Tu logo" width="110" height="110"><div class="sub">Tarjeta de sellos</div>
+    <div class="nombre">${esc(c.nombre)}</div>
+    ${!c.ced4 && !esEjemplo ? `<div class="premio"><b>Trajimos tus sellos de tu tarjeta anterior.</b><br><span class="nota">Activala abajo con tu cédula y una clave.</span></div>` : ""}
+    <div class="qr" id="qr" aria-label="Tu código QR"></div>
+    <p class="nota">Mostrá este QR en caja para sumar sellos.</p>
+    <div class="sellos" aria-label="${s} de 10 sellos">${sellos}</div>
+    ${g ? `<div class="premio"><b>¡Tenés ${g} batido${g === 1 ? "" : "s"} gratis!</b><br><span class="nota">Mostrá tu QR en caja para canjear${g === 1 ? "lo" : "los"}.</span></div>` : ""}
+    <p class="estado">Llevás <b>${s} de 10</b>. Te falta${10 - s === 1 ? "" : "n"} ${10 - s} para tu próximo batido gratis.</p>
+    <div class="stats">
+      <div class="dest"><b>${g}</b><span>Gratis disponible${g === 1 ? "" : "s"}</span></div>
+      <div><b>${10 - s}</b><span>Sello${10 - s === 1 ? "" : "s"} para el próximo</span></div>
+      <div><b>${c.total}</b><span>Sellos acumulados</span></div>
+      <div><b>${c.canjes}</b><span>Gratis canjeado${c.canjes === 1 ? "" : "s"}</span></div>
+    </div>
+    <div class="bloque" id="promosC" hidden></div>
+    <div class="bloque notif" id="notifC"></div>
+    <span class="vivo"><i></i>Se actualiza sola</span>
+    ${instalada() ? "" : `<div class="guardar"><b>Guardala en tu celular</b><span>Así la abrís como una app, sin buscar el link:</span><ol>${pasos}</ol></div>`}
+    <div class="links"><a class="btn" href="${Tarjetas.url('./')}">Ver el menú</a></div>
+    ${esEjemplo ? `<p class="nota">Esta es una tarjeta de ejemplo para ver cómo funciona.</p>` : `<details class="clave" ${c.ced4 ? "" : "open"}><summary>${c.ced4 ? "Crear mi usuario y clave" : "Activá tu tarjeta"}</summary>
+      <form class="form" id="fClave" novalidate>
+        <span class="nota">${c.ced4 ? "Así podés entrar desde cualquier celular con tu cédula y tu clave." : "¡Bienvenido! Pasamos los sellos de tu tarjeta anterior. Poné tu cédula y elegí una clave: así tu tarjeta queda a tu nombre y entrás desde cualquier celular."}</span>
+        <label>Tu cédula<input id="cCed" inputmode="numeric" autocomplete="username" maxlength="15" placeholder="Ej.: 1 1234 5678"></label>
+        <label>Elegí una clave de 4 dígitos<input id="cPin" type="password" inputmode="numeric" autocomplete="new-password" maxlength="4" placeholder="••••"></label>
+        <p class="err" id="cErr"></p><button class="btn pri" type="submit">${c.ced4 ? "Guardar mi clave" : "Activar mi tarjeta"}</button>
+      </form></details>`}
+    <div class="bloque" id="avisosC" hidden></div>
+    ${esEjemplo ? "" : `<details class="clave" id="dMail"><summary>${c.correo ? "Mi correo: " + esc(c.correo) : "Agregar mi correo"}</summary>
+      <form class="form" id="fMail" novalidate><span class="nota">Para mandarte promos y novedades. No lo compartimos con nadie.</span>
+        <label>Correo electrónico<input id="mCorreo" type="email" autocomplete="email" maxlength="100" placeholder="tu@correo.com" value="${esc(c.correo || "")}"></label>
+        <p class="err" id="mErr"></p><button class="btn pri" type="submit">Guardar correo</button></form></details>`}
+    <button class="salir" type="button" id="salir">Salir de esta tarjeta</button>
+    ${esEjemplo ? "" : `<p class="dueña">¿Sos del personal? <a href="${Tarjetas.url('./#sellos-' + token)}">Sumar sellos</a></p>`}`;
+  pintarPromos(); pintarNotif(); pintarAvisos();
+  const fm = $("#fMail");
+  if (fm) fm.addEventListener("submit", async e => {
+    e.preventDefault(); const v = $("#mCorreo").value.trim(), err = $("#mErr");
+    if (v && !Tarjetas.limpiarCorreo(v)) { err.textContent = "Revisá el correo."; return; }
+    err.textContent = "";
+    try { await Tarjetas.guardarCorreo(token, v); aviso(v ? "Correo guardado" : "Correo borrado"); } catch { err.textContent = "No se pudo guardar. Revisá tu conexión."; }
+  });
+  $("#salir").addEventListener("click", () => { lsSet(Tarjetas.KEY, null); location.replace(Tarjetas.url("tarjeta.html#ingresar")); location.reload(); });
+  const fc = $("#fClave");
+  if (fc) fc.addEventListener("submit", async e => {
+    e.preventDefault();
+    const ced = Tarjetas.soloDigitos($("#cCed").value), pin = Tarjetas.soloDigitos($("#cPin").value), err = $("#cErr");
+    if (ced.length < 9) { err.textContent = "Escribí tu cédula completa."; return; }
+    if (pin.length !== 4) { err.textContent = "La clave debe tener 4 dígitos."; return; }
+    err.textContent = "";
+    try { await Tarjetas.crearAcceso(token, ced, pin); fc.closest("details").outerHTML = `<p class="nota">Listo, tu tarjeta quedó a tu nombre. Ya podés entrar con tu cédula y tu clave.</p>`; aviso("Clave guardada"); }
+    catch (x) { err.textContent = x.message === "otra" ? "Esa cédula ya tiene otra tarjeta. Pedí ayuda en caja para unirlas." : x.message === "cedula" ? "Esa cédula no es la de esta tarjeta." : "No se pudo guardar. Revisá tu conexión."; }
+  });
+  try { new QRCode($("#qr"), {text: Tarjetas.link(token), width: 240, height: 240, colorDark: "#0b0a12", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.M}); }
+  catch { $("#qr").innerHTML = `<p class="nota">No se pudo dibujar el QR.</p>`; }
+  if (ganó) { avisar(`¡Ganaste ${g - prev.gratis === 1 ? "un batido gratis" : (g - prev.gratis) + " batidos gratis"}! Tu tarjeta empieza de cero.`); if (navigator.vibrate) navigator.vibrate([80, 50, 80, 50, 120]); }
+  else if (sube) { const n = c.total - prev.total; avisar(`¡Sumaste ${n} sello${n === 1 ? "" : "s"}!`); if (navigator.vibrate) navigator.vibrate([60, 40, 60]); }
+  else if (canjeó) { const n = c.canjes - prev.canjes; avisar(`¡Disfrutá tu${n === 1 ? "" : "s"} ${n === 1 ? "batido" : n + " batidos"} gratis!`); }
+  antes = c;
+}
+iniciarPromos();
+if (esEjemplo) { pintar(EJEMPLO.tarjeta); return; }
+Tarjetas.escuchar(token, pintar, () => { $("#carga") && ($("#carga").textContent = "No se pudo cargar tu tarjeta. Revisá tu conexión."); })
+  .catch(() => { t.innerHTML = `<img class="logo" src="logo.png" alt="Tu logo" width="110" height="110"><div class="sub">Tarjeta de sellos</div><p>No se pudo cargar tu tarjeta.</p><p class="nota">Revisá tu conexión e intentá de nuevo.</p>`; });
+})();
+</script>
+<script src="/visitas.js" defer></script></body>
+</html>

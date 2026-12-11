@@ -76,7 +76,7 @@ nav.pr a:hover{color:#fff;background:rgba(255,255,255,.07)}
 .pant iframe{width:390px;height:860px;border:0;transform:scale(.6923);transform-origin:0 0;position:absolute;top:0;left:0}
 .pant .carg{position:absolute;inset:0;display:grid;place-items:center;color:var(--gris2);font-size:14px;background:#f2f4f8}
 .tabs{display:flex;gap:6px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:5px}
-.tabs button{border:0;background:none;color:#b9c4d8;font-weight:600;font-size:13.5px;padding:8px 12px;border-radius:8px}
+.tabs button{border:0;background:none;color:#b9c4d8;font-weight:600;font-size:13.5px;padding:8px 11px;border-radius:8px}
 .tabs button.on{background:#fff;color:var(--noche)}
 .prob small{color:#8a96ad;font-size:13px;text-align:center;max-width:320px}
 @media (max-width:960px){.hero .wrap{grid-template-columns:1fr}.hero{padding:56px 0 70px}}
@@ -107,7 +107,7 @@ nav.pr a:hover{color:#fff;background:rgba(255,255,255,.07)}
 .acceso span{color:var(--gris)}
 .acceso code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;background:#fff;border:1px solid var(--borde);border-radius:6px;padding:2px 7px;color:var(--noche);white-space:nowrap}
 .acceso a{color:var(--azul);font-weight:600;text-decoration:none}
-.tipo.medida{background:var(--noche);border-color:var(--noche);color:#fff}
+.tipo.medida{grid-column:1/-1;background:var(--noche);border-color:var(--noche);color:#fff}
 .tipo.medida h3{color:#fff}.tipo.medida p{color:#b9c4d8}.tipo.medida .ic{background:rgba(255,255,255,.08);color:var(--celeste)}
 @media (max-width:980px){.tipos{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.tipos{grid-template-columns:1fr}}
@@ -246,6 +246,7 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}
  <symbol id="cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></g></symbol>
  <symbol id="tij" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.5 8.5 20 19M8.5 15.5 20 5"/></g></symbol>
  <symbol id="ojo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 13c2.5-4 6-6 10-6s7.5 2 10 6"/><circle cx="12" cy="13" r="3"/><path d="M12 4v2M6 5.5l1 1.7M18 5.5l-1 1.7"/></g></symbol>
+ <symbol id="vaso" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1.5 14h-9zM5 7h14M13 7l2-5M7.5 12h9"/></g></symbol>
  <symbol id="tienda" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 9l1.5-5h13L20 9M4 9h16v11H4z"/><path d="M9 20v-6h6v6"/></g></symbol>
  <symbol id="edif" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 21V4h10v17M14 9h6v12M2 21h20M7 8h4M7 12h4M7 16h4M17 13h1M17 17h1"/></g></symbol>
  <symbol id="ayuda" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13a8 8 0 0 1 16 0v4a2 2 0 0 1-2 2h-1v-6h3M4 13v4a2 2 0 0 0 2 2h1v-6H4"/></g></symbol>
@@ -285,7 +286,8 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}
     <div class="prob">
       <div class="tabs" role="tablist" aria-label="Elegí una demostración">
         <button type="button" role="tab" class="on" data-demo="/demos/estudio-belleza/">Belleza</button>
-        <button type="button" role="tab" data-demo="/demos/spa/">Spa y barbería</button>
+        <button type="button" role="tab" data-demo="/demos/spa/">Barbería</button>
+        <button type="button" role="tab" data-demo="/demos/batidos/">Batidos</button>
         <button type="button" role="tab" data-demo="/demos/candelas/">Catálogo</button>
       </div>
       <div class="cel"><div class="pant"><div class="carg">Cargando demostración…</div><iframe id="marco" title="Demostración en vivo" loading="lazy"></iframe></div></div>
@@ -309,7 +311,7 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}
         <span class="ic"><svg><use href="#ojo"/></svg></span>
         <h3>Pestañas, cejas y uñas</h3>
         <p>Para estudios que trabajan con cita y adelanto.</p>
-        <ul><li>Calendario del mes con horas libres</li><li>Adelanto por SINPE con número de orden</li><li>Tarjeta de sellos para clientas frecuentes</li></ul>
+        <ul><li>Calendario del mes con horas libres</li><li>Antes y después interactivo: se desliza para comparar</li><li>Adelanto por SINPE y tarjeta de sellos</li></ul>
         <div class="acceso"><div><span>Página de clientas</span><a href="/demos/estudio-belleza/" target="_blank" rel="noopener">Abrir</a></div><div><span>Administración</span><span>Menú → Acceso administración · <code>demo1234</code></span></div><div><span>Tarjeta de sellos</span><span><code>8811 1111</code> · <code>1234</code></span></div></div>
         <div class="acc"><a class="btn b-pri b-peq" href="/demos/estudio-belleza/" target="_blank" rel="noopener">Abrir demostración<svg><use href="#ext"/></svg></a></div>
       </article>
@@ -320,6 +322,14 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}
         <ul><li>Servicios con precio y duración</li><li>Galería de trabajos y horario</li><li>Panel para ver y confirmar citas</li></ul>
         <div class="acceso"><div><span>Página de clientes</span><a href="/demos/spa/" target="_blank" rel="noopener">Abrir</a></div><div><span>Administración</span><span>Menú → Acceso administrador · <code>demo1234</code></span></div></div>
         <div class="acc"><a class="btn b-pri b-peq" href="/demos/spa/" target="_blank" rel="noopener">Abrir demostración<svg><use href="#ext"/></svg></a></div>
+      </article>
+      <article class="tipo ap">
+        <span class="ic"><svg><use href="#vaso"/></svg></span>
+        <h3>Batidos, jugos y cafeterías</h3>
+        <p>Menú digital con una portada animada con rayos que el cliente puede tocar.</p>
+        <ul><li>Cada batido se dibuja con los colores de sus ingredientes</li><li>Recomendador: tres preguntas y te sugiere un batido</li><li>Tarjeta de sellos con QR y promociones del día</li></ul>
+        <div class="acceso"><div><span>Menú</span><a href="/demos/batidos/" target="_blank" rel="noopener">Abrir</a></div><div><span>Administración</span><span>Menú → Acceso administrador · <code>demo1234</code></span></div></div>
+        <div class="acc"><a class="btn b-pri b-peq" href="/demos/batidos/" target="_blank" rel="noopener">Abrir demostración<svg><use href="#ext"/></svg></a></div>
       </article>
       <article class="tipo ap">
         <span class="ic"><svg><use href="#tienda"/></svg></span>
@@ -348,7 +358,7 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}
       <article class="tipo medida ap">
         <span class="ic"><svg><use href="#code"/></svg></span>
         <h3>¿No ves tu tipo de negocio?</h3>
-        <p>También hacemos restaurantes y cafeterías, agencias de viajes, distribuidores y sistemas a la medida. Te armamos una demostración con tu marca, sin costo.</p>
+        <p>También hacemos restaurantes, agencias de viajes, distribuidores y sistemas a la medida. Te armamos una demostración con tu marca, sin costo.</p>
         <div class="acc"><a class="btn b-wa b-peq" href="/wa/"><svg><use href="#wa"/></svg>Pedir demo personalizada</a></div>
       </article>
     </div>

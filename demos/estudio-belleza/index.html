@@ -839,6 +839,25 @@ html{overflow-x:hidden}
 .hist-m i{grid-area:i;height:7px;background:#f6ecef;border-radius:9px;overflow:hidden}.hist-m i b{display:block;height:100%;background:linear-gradient(90deg,var(--oro3),var(--oro2));border-radius:9px}
 .hist-m small{grid-area:s;font-size:12px;color:#8a7279}.hist-m.si{background:#fdf0f4;border-radius:12px}
 .dep-adm .btn-linea{color:var(--tinta);border-color:#e1d1d7}
+/* ===== Antes y después ===== */
+.ad-sec{background:#0c0a08;color:var(--marfil);padding:80px 0}
+.ad-in{display:grid;gap:32px;align-items:center}
+.ad-txt .sobre{display:block;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--oro);margin-bottom:8px}
+.ad-txt h2{font-family:var(--serif);font-weight:500;font-size:clamp(38px,8vw,58px);line-height:1.02}
+.ad-txt h2 em em,.res-sec h2 em{font-family:var(--script);font-style:normal;font-weight:400;color:var(--oro2);font-size:1.1em}
+.ad-txt p{color:#cfc6b5;margin-top:14px;max-width:440px}
+.ad-txt .ad-nota{font-size:13px;color:#8f8676}
+.ad{position:relative;max-width:480px;width:100%;margin:0 auto;aspect-ratio:773/982;border-radius:6px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.9),0 0 0 1px rgba(236,90,170,.3);touch-action:pan-y;user-select:none}
+.ad img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ad .ad-a{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.ad-linea{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 12px rgba(0,0,0,.5);pointer-events:none}
+.ad-linea i{position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(20,12,16,.75);border:2px solid #fff;display:grid;place-items:center;color:#fff;backdrop-filter:blur(4px)}
+.ad-linea svg{width:22px;height:22px}
+.ad input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ad-et{position:absolute;bottom:14px;padding:6px 12px;border-radius:999px;background:rgba(12,10,8,.7);font:500 10.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#f1e9d8;pointer-events:none}
+.ad-et.izq{left:14px}.ad-et.der{right:14px}
+@media (min-width:900px){.ad-in{grid-template-columns:1fr 1fr}}
+
 </style>
 </head>
 <body>
@@ -865,6 +884,7 @@ html{overflow-x:hidden}
     <button class="ag" data-reservar>Agendar cita</button>
     <button data-abrir="p-galeria">Galería</button>
     <a href="#servicios">Servicios</a>
+    <a href="#antes">Antes y después</a>
     <a href="#horario">Horario</a>
     <a href="#politicas">Políticas</a>
   </div>
@@ -887,6 +907,24 @@ html{overflow-x:hidden}
     <svg class="bajar" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m6 9 6 6 6-6"/></svg>
   </section>
   <div class="cinta2" aria-hidden="true"><div class="cinta2-in" id="cinta2"></div></div>
+
+  <section class="ad-sec" id="antes">
+    <div class="wrap ad-in">
+      <div class="ad-txt revela">
+        <span class="sobre">Antes y después</span>
+        <h2>Mira el cambio,<br><em>deslizando</em></h2>
+        <p>Arrastra la línea. A la izquierda, antes; a la derecha, el resultado con extensiones de pestañas y diseño de cejas.</p>
+        <p class="ad-nota">Ilustración de ejemplo. En tu página van las fotos reales de tus trabajos, y las puedes cambiar desde el panel.</p>
+      </div>
+      <div class="ad revela" id="ad" style="--x:50%;aspect-ratio:800/640;max-width:560px">
+        <img src="img/ad-despues.jpg" alt="Después: pestañas y cejas definidas" width="800" height="640" loading="lazy">
+        <img class="ad-a" src="img/ad-antes.jpg" alt="Antes: pestañas y cejas naturales" width="800" height="640" loading="lazy">
+        <span class="ad-et izq">Antes</span><span class="ad-et der">Después</span>
+        <div class="ad-linea"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6-6 6 6 6M15 6l6 6-6 6"/></svg></i></div>
+        <input type="range" min="0" max="100" value="50" aria-label="Comparar antes y después">
+      </div>
+    </div>
+  </section>
 
   <section class="claro" id="nosotros">
     <div class="wrap bienv">
@@ -2732,6 +2770,16 @@ window.__dbg = { get ag(){ return ag; }, get pila(){ return pila; }, pintarAgend
   if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => on = e.isIntersecting).observe(cv);
   paso();
 })();
+// ===== Antes y después =====
+(() => { const ad = $("#ad"); if (!ad) return; const r = ad.querySelector("input");
+  const pon = v => ad.style.setProperty("--x", v + "%"); r.addEventListener("input", () => pon(r.value));
+  let visto = false; new IntersectionObserver((es, o) => { if (es[0].isIntersecting && !visto) { visto = true; o.disconnect();
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return; let t0 = null;
+    const an = t => { t0 ??= t; const p = Math.min((t - t0) / 1800, 1); const v = 50 + Math.sin(p * Math.PI * 2) * 28 * (1 - p); pon(v); r.value = v; if (p < 1) requestAnimationFrame(an); };
+    requestAnimationFrame(an); } }, { threshold: .5 }).observe(ad);
+})();
+
+
 </script>
 </body>
 </html>
