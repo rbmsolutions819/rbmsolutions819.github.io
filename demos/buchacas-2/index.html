@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es-CR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Buchacas Sports Bar · Reservas y tarjeta de cliente</title><meta name="robots" content="noindex"><meta name="description" content="Buchacas Sports Bar en San Juan de Tibás: pool, dardos, tejo y futbolín. Reserve su mesa en línea y sume sellos con la tarjeta de cliente frecuente.">
+<meta name="theme-color" content="#e8461f"><link rel="icon" href="../buchacas/img/icon-192.png"><link rel="apple-touch-icon" href="../buchacas/img/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
+:root{--neg:#111;--o:#e8461f;--am:#ffc21a;--cr:#f4f1ea;--g:#6b6760;--l:#e2ddd2;
+--bu-bg:#fff;--bu-card:#fff;--bu-fg:#111;--bu-mut:#6b6760;--bu-acc:#e8461f;--bu-acc-fg:#fff;--bu-line:#ddd6c8;--bu-in:#f6f3ec;--bu-font:"Barlow",system-ui;--bu-tit:"Oswald","Barlow";--bu-rad:6px;--bu-libre:#e6f6ea;--bu-libre-fg:#1a7f3c;--bu-oc:#f1eee7;--bu-tj-bg:linear-gradient(135deg,#111 0 55%,#e8461f 55% 100%)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:110px}
+html,body{overflow-x:clip}body{background:var(--cr);color:var(--neg);font-family:Barlow,system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}a{color:inherit}button{font:inherit}
+.w{max-width:1180px;margin:0 auto;padding:0 18px}
+h1,h2,h3{font-family:Oswald,Barlow,sans-serif;text-transform:uppercase;letter-spacing:.01em;line-height:1}
+.rv{opacity:0;transform:translateY(16px);transition:.6s}.rv.ok{opacity:1;transform:none}
+.ticker{background:var(--am);color:#111;font:700 13px Oswald;text-transform:uppercase;letter-spacing:.12em;overflow:hidden;white-space:nowrap}
+.ticker div{display:inline-block;padding:8px 0;animation:tk 28s linear infinite}.ticker span{margin:0 26px}
+@keyframes tk{to{transform:translateX(-50%)}}
+header{position:sticky;top:0;z-index:50;background:#111;color:#fff}
+header .w{display:flex;align-items:center;gap:14px;height:66px}
+header img{height:48px;width:auto}
+header nav{display:flex;margin-left:auto}header nav a{color:#ddd;text-decoration:none;font:600 15px Oswald;text-transform:uppercase;letter-spacing:.06em;padding:8px 12px}header nav a:hover{color:var(--am)}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:6px;padding:14px 20px;font:700 16px Oswald;text-transform:uppercase;letter-spacing:.06em;background:var(--o);color:#fff;cursor:pointer;text-decoration:none}
+.cta.am{background:var(--am);color:#111}.cta.ng{background:#111;color:#fff}
+@media(max-width:880px){header nav{display:none}header .cta{margin-left:auto;padding:11px 14px;font-size:14px}}
+.hero{background:#111;color:#fff;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:1fr 1fr;min-height:640px}
+.h-txt{padding:56px 0;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:1}
+.h-txt small{font:600 13px Oswald;letter-spacing:.2em;text-transform:uppercase;color:var(--am)}
+.h-txt h1{font-size:clamp(54px,9vw,108px);margin:12px 0;line-height:.92}
+.h-txt h1 em{font-style:normal;color:var(--o)}
+.h-txt p{color:#cfcac0;font-size:17.5px;max-width:470px}
+.acc{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.estado{display:inline-flex;align-items:center;gap:8px;margin-top:20px;font:600 13px Oswald;text-transform:uppercase;letter-spacing:.08em;color:#ddd}
+.estado::before{content:"";width:9px;height:9px;border-radius:50%;background:#777}.estado.abierto::before{background:#2ee06d}
+.h-foto{position:relative;margin-right:calc(-1*max(18px,(100vw - 1180px)/2 + 18px))}
+.h-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:polygon(14% 0,100% 0,100% 100%,0 100%)}
+.marcador{position:absolute;left:4%;bottom:34px;background:#fff;color:#111;border-radius:8px;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,.4);min-width:250px}
+.marcador .t{background:var(--o);color:#fff;font:700 12px Oswald;letter-spacing:.14em;text-transform:uppercase;padding:7px 12px}
+.marcador .c{padding:12px;font:600 15px Barlow}
+@media(max-width:880px){.hero .w{grid-template-columns:1fr}.h-foto{height:300px;margin:0 -18px;order:-1}.h-foto img{clip-path:none}.h-txt{padding:30px 0 44px}.marcador{left:18px;bottom:-20px}}
+.franja{display:grid;grid-template-columns:repeat(4,1fr);background:var(--o);color:#fff}
+.franja div{padding:20px 16px;border-right:2px solid rgba(0,0,0,.15)}.franja div:last-child{border:0}
+.franja b{display:block;font:700 36px Oswald;line-height:1}.franja span{font:600 13px Oswald;letter-spacing:.1em;text-transform:uppercase;opacity:.9}
+@media(max-width:700px){.franja{grid-template-columns:1fr 1fr}}
+section{padding:76px 0}
+.cab{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:26px;border-bottom:4px solid #111;padding-bottom:12px}
+.cab h2{font-size:clamp(38px,6vw,60px)}.cab p{color:var(--g);max-width:420px}
+.res-g{display:grid;grid-template-columns:1fr 360px;gap:22px;align-items:start}
+.panel{background:#fff;border:2px solid #111;border-radius:8px;padding:18px;box-shadow:8px 8px 0 #111}
+.panel h3{font-size:24px;margin-bottom:6px}
+@media(max-width:960px){.res-g{grid-template-columns:1fr}}
+.juegos{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.jg{display:grid;grid-template-columns:160px 1fr;background:#fff;border:2px solid #111;border-radius:8px;overflow:hidden}
+.jg img{width:100%;height:100%;object-fit:cover;min-height:180px}
+.jg div{padding:16px}.jg h3{font-size:30px}.jg p{color:var(--g);margin:6px 0 12px;font-size:15px}
+.b-res{background:#111;color:#fff;border:0;border-radius:6px;padding:10px 14px;font:700 14px Oswald;text-transform:uppercase;letter-spacing:.06em;cursor:pointer}
+@media(max-width:760px){.juegos{grid-template-columns:1fr}.jg{grid-template-columns:120px 1fr}}
+.oscura{background:#111;color:#fff}.oscura .cab{border-color:var(--am)}.oscura .cab p{color:#bdb8ae}
+.fid-g{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+.reglas{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:4px}
+.reglas div{background:#1c1c1c;border-top:4px solid var(--am);padding:14px;border-radius:4px}.reglas b{display:block;font:700 28px Oswald;color:var(--am)}.reglas span{font-size:14px;color:#d4cfc4}
+@media(max-width:860px){.fid-g{grid-template-columns:1fr}}
+.oscura .bu-campo{color:#bdb8ae}
+.ev{display:grid;gap:0;border:2px solid #111;border-radius:8px;overflow:hidden;background:#fff}
+.evc{display:grid;grid-template-columns:170px 1fr;gap:4px 18px;padding:18px;border-bottom:2px solid #111;align-items:center}.evc:last-child{border:0}
+.evc small{grid-row:1/3;font:700 18px Oswald;text-transform:uppercase;background:var(--am);color:#111;padding:10px;border-radius:4px;text-align:center}
+.evc h3{font-size:24px}.evc p{color:var(--g)}
+@media(max-width:600px){.evc{grid-template-columns:1fr}.evc small{grid-row:auto;justify-self:start}}
+.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.mc{background:#fff;border:2px solid #111;border-radius:8px;padding:18px}.mc h3{font-size:24px;background:#111;color:#fff;margin:-18px -18px 10px;padding:12px 18px}
+.mc ul{list-style:none}.mc li{padding:9px 0;border-bottom:1px solid var(--l)}.mc li:last-child{border:0}.mc li b{display:block;font-weight:700}.mc li span{color:var(--g);font-size:14.5px}
+@media(max-width:860px){.menu{grid-template-columns:1fr}}
+.nota-m{color:var(--g);font-size:14px;margin-top:14px}
+.info-g{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.info-g>div{background:#fff;border:2px solid #111;border-radius:8px;padding:18px}
+.info-g small{font:700 14px Oswald;letter-spacing:.12em;text-transform:uppercase;color:var(--o)}.info-g p{margin:6px 0}.info-g a{font-weight:700}
+@media(max-width:760px){.info-g{grid-template-columns:1fr}}
+footer{background:#111;color:#bdb8ae;padding:26px 0 90px;font-size:14px}footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+footer button{background:var(--am);border:0;color:#111;padding:9px 14px;border-radius:6px;cursor:pointer;font:700 13px Oswald;text-transform:uppercase;letter-spacing:.06em}
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:40;display:none;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#111;gap:8px}.barra .cta{flex:1}
+@media(max-width:880px){.barra{display:flex}}
+</style></head><body>
+<div class="ticker" aria-hidden="true"><div><span>Martes: torneo de dardos y pool</span><span>Viernes: amigos y diversión</span><span>Reservas en línea las 24 horas</span><span>8 sellos = 1 hora de pool gratis</span><span>Martes: torneo de dardos y pool</span><span>Viernes: amigos y diversión</span><span>Reservas en línea las 24 horas</span><span>8 sellos = 1 hora de pool gratis</span></div></div>
+<header><div class="w"><a href="#"><img src="../buchacas/img/logo.svg" alt="Buchacas Sports Bar" width="64" height="48"></a>
+<nav><a href="#reservar">Reservar</a><a href="#juegos">Juegos</a><a href="#tarjeta">Tarjeta</a><a href="#eventos">Eventos</a><a href="#menu">Menú</a><a href="#info">Contacto</a></nav>
+<button class="cta" data-bu-abrir="reserva">Reservar</button></div></header>
+<main>
+<section class="hero" style="padding:0"><div class="w">
+<div class="h-txt"><small>San Juan de Tibás · Sports bar</small><h1>Su mesa<br>lista <em>antes</em><br>de llegar</h1>
+<p>Pool, dardos, tejo y futbolín. Reserve en línea, llegue y juegue. Cada visita le suma a su tarjeta de cliente frecuente.</p>
+<div class="acc"><a class="cta" href="#reservar">Reservar ahora</a><button class="cta am" data-bu-abrir="tarjeta">Mi tarjeta</button></div>
+<div class="estado" data-bu="estado">Horario: 3:00 p. m. a 12:00 a. m.</div></div>
+<div class="h-foto"><img src="../buchacas/img/bolas.jpg" alt="Mesa de pool de Buchacas"><div class="marcador"><div class="t">Disponibilidad de hoy</div><div class="c" data-bu="hoy-libres">Revisando mesas…</div></div></div>
+</div></section>
+<div class="franja"><div><b>6</b><span>Mesas de pool</span></div><div><b>2</b><span>Dianas de dardos</span></div><div><b>1</b><span>Cancha de tejo</span></div><div><b>1</b><span>Futbolín</span></div></div>
+
+<section id="reservar"><div class="w">
+<div class="cab rv"><h2>Tabla de disponibilidad</h2><p>Escoja el día y la actividad. Verde es libre; tóquelo para reservar.</p></div>
+<div class="res-g"><div class="panel rv"><div data-bu="disp"></div></div><div class="panel rv"><h3>Confirmar reserva</h3><form data-bu="form" novalidate></form></div></div>
+</div></section>
+
+<section id="juegos" style="padding-top:0"><div class="w"><div class="cab rv"><h2>Los juegos</h2><p>Cada uno se reserva por hora.</p></div><div class="juegos"><article class="jg rv"><img src="../buchacas/img/mesa-azul.jpg" alt="Pool en Buchacas" loading="lazy"><div><h3>Pool</h3><p>6 mesas profesionales de paño azul. Ideal para jugar con amigos o practicar.</p><button class="b-res" data-bu-abrir="reserva" data-bu-tipo-ini="pool">Reservar pool</button></div></article><article class="jg rv"><img src="../buchacas/img/pared-logo.jpg" alt="Dardos en Buchacas" loading="lazy"><div><h3>Dardos</h3><p>2 dianas. Los martes hay torneo de dardos y pool.</p><button class="b-res" data-bu-abrir="reserva" data-bu-tipo-ini="dardos">Reservar dardos</button></div></article><article class="jg rv"><img src="../buchacas/img/sala-ancha.jpg" alt="Tejo en Buchacas" loading="lazy"><div><h3>Tejo</h3><p>Una cancha para grupos grandes y mucha diversión.</p><button class="b-res" data-bu-abrir="reserva" data-bu-tipo-ini="tejo">Reservar tejo</button></div></article><article class="jg rv"><img src="../buchacas/img/mural.jpg" alt="Futbolín en Buchacas" loading="lazy"><div><h3>Futbolín</h3><p>Partidos rápidos de 2 contra 2 mientras esperan mesa.</p><button class="b-res" data-bu-abrir="reserva" data-bu-tipo-ini="futbolin">Reservar futbolín</button></div></article></div></div></section>
+
+<section class="oscura" id="tarjeta"><div class="w"><div class="cab rv"><h2>Cliente frecuente</h2><p>La tarjeta vive en su celular. Sin cartón, sin perderla.</p></div>
+<div class="fid-g"><div class="rv"><div class="reglas"><div><b>1</b><span>Cree su tarjeta: primer sello gratis</span></div><div><b>+1</b><span>Un sello por visita o reserva</span></div><div><b>8</b><span>Sellos = 1 hora de pool gratis</span></div></div></div>
+<div class="rv" data-bu="tarjeta"></div></div></div></section>
+
+<section id="eventos"><div class="w"><div class="cab rv"><h2>Calendario</h2><p>Torneos y noches especiales.</p></div><div class="ev rv"><article class="evc"><small>Martes</small><h3>Torneo de dardos y pool</h3><p>Inscripción en el bar desde las 7:00 p. m.</p></article><article class="evc"><small>Viernes</small><h3>Amigos y diversión</h3><p>La noche más llena: reserve su mesa con tiempo.</p></article><article class="evc"><small>Fines de semana</small><h3>Partidos en pantalla</h3><p>Fútbol, NBA y más en las pantallas del bar.</p></article><article class="evc"><small>Temporada</small><h3>Torneo Bola 10</h3><p>Torneos por temporada con premios para los campeones.</p></article></div></div></section>
+<section id="menu" style="padding-top:0"><div class="w"><div class="cab rv"><h2>Menú</h2><p>Para acompañar la partida.</p></div><div class="menu rv"><div class="mc"><h3>Para compartir</h3><ul><li><b>Patacones especiales</b><span>Patacones con carne y salsas de la casa</span></li><li><b>Alitas</b><span>Con papas y la salsa que elija</span></li><li><b>Quesadilla</b><span>Con pico de gallo</span></li></ul></div><div class="mc"><h3>Platos</h3><ul><li><b>Chifrijo</b><span>Arroz, frijoles, chicharrón, pico de gallo y aguacate</span></li><li><b>Patrulla</b><span>Arroz con carne mechada</span></li><li><b>Postre de la casa</b><span>Para endulzar la partida</span></li></ul></div><div class="mc"><h3>Bebidas</h3><ul><li><b>Cerveza bien fría</b><span>Nacionales e importadas</span></li><li><b>Cócteles</b><span>Pregunte por el de la semana</span></li><li><b>Café</b><span>Para las tardes lluviosas</span></li></ul></div></div><p class="nota-m">Platos tomados de sus publicaciones. Los precios se agregan desde el panel.</p></div></section>
+<section id="info" style="padding-top:0"><div class="w"><div class="cab rv"><h2>Contacto</h2></div><div class="info-g">
+  <div><small>Horario</small><p>Lunes a sábado: 3:00 p. m. a 12:00 a. m.<br>Domingo: 3:00 p. m. a 10:00 p. m.</p></div>
+  <div><small>Dirección</small><p>Avenida 63, San Juan de Tibás, San José.</p><a href="https://www.google.com/maps/search/?api=1&query=Buchacas%20Sports%20Bar%20San%20Juan%20Tibas" target="_blank" rel="noopener">Abrir en el mapa</a></div>
+  <div><small>Reservas</small><p><a href="tel:+50683345009">8334-5009</a> · <a href="https://wa.me/50683345009?text=Hola%20Buchacas%2C%20quiero%20hacer%20una%20consulta." target="_blank" rel="noopener">WhatsApp</a></p><a href="https://www.instagram.com/buchacas_sports_bar_cr/" target="_blank" rel="noopener">@buchacas_sports_bar_cr</a></div>
+</div></div></section>
+</main>
+<footer><div class="w"><span>© Buchacas Sports Bar CR · Demostración por RBM Solutions</span><button data-bu-abrir="admin">Panel del bar</button></div></footer>
+<div class="barra"><button class="cta" data-bu-abrir="reserva">Reservar</button><button class="cta am" data-bu-abrir="tarjeta">Mi tarjeta</button></div>
+<script src="../buchacas/core.js" data-v="2"></script>
+<script>const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('ok');io.unobserve(x.target)}}),{threshold:.12});document.querySelectorAll('.rv').forEach(el=>io.observe(el));</script>
+</body></html>

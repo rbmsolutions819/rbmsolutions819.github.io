@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Buchacas Sports Bar · Pool y diversión">
+<defs><path id="arA" d="M94 150a106 106 0 0 1 212 0"/><path id="arB" d="M76 150a124 124 0 0 0 248 0"/></defs>
+<circle cx="200" cy="150" r="140" fill="#fff"/><circle cx="200" cy="150" r="132" fill="#e8461f"/><circle cx="200" cy="150" r="98" fill="#fff"/><circle cx="200" cy="150" r="88" fill="#111"/>
+<text font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="22" fill="#fff" letter-spacing="5"><textPath href="#arA" startOffset="50%" text-anchor="middle">SPORTS BAR</textPath></text>
+<text font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="20" fill="#fff" letter-spacing="2"><textPath href="#arB" startOffset="50%" text-anchor="middle">POOL &amp; DIVERSIÓN</textPath></text>
+<path d="M20 118h360l-14 32 14 32H20l14-32z" fill="#111" stroke="#fff" stroke-width="5"/>
+<text x="200" y="168" text-anchor="middle" font-family="Arial Black,Impact,sans-serif" font-weight="900" font-size="54" fill="#fff" letter-spacing="4">BUCHACAS</text>
+</svg>

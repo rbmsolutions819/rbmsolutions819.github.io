@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es-CR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Buchacas · Reservar mesa</title><meta name="robots" content="noindex"><meta name="description" content="Buchacas Sports Bar en San Juan de Tibás: pool, dardos, tejo y futbolín. Reserve su mesa en línea y sume sellos con la tarjeta de cliente frecuente.">
+<meta name="theme-color" content="#0f6fb5"><link rel="icon" href="../buchacas/img/icon-192.png"><link rel="apple-touch-icon" href="../buchacas/img/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>
+:root{--az:#0f6fb5;--az2:#1a8fd6;--fe:#0b4f86;--o:#ff6b2b;--bg:#eef4f9;--c:#fff;--t:#0f1d2b;--g:#5d6b7a;--l:#dbe5ee;
+--bu-bg:#fff;--bu-card:#fff;--bu-fg:#0f1d2b;--bu-mut:#5d6b7a;--bu-acc:#0f6fb5;--bu-acc-fg:#fff;--bu-line:#d5e0ea;--bu-in:#f3f7fb;--bu-font:"Poppins",system-ui;--bu-rad:14px;--bu-libre:#e3f1fc;--bu-libre-fg:#0f6fb5;--bu-oc:#f0f2f5;--bu-tj-bg:radial-gradient(120% 120% at 0% 0%,#1a8fd6,#0b4f86 60%,#062c4c);--bu-sello:radial-gradient(circle at 35% 30%,#fff 0 12%,#ff6b2b 13% 60%,#c2410c 61%)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:20px}
+html,body{overflow-x:clip}body{background:var(--bg);color:var(--t);font-family:Poppins,system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}a{color:inherit}button{font:inherit}
+.app{max-width:560px;margin:0 auto;padding:0 16px 110px}
+.rv{opacity:0;transform:translateY(14px);transition:.6s}.rv.ok{opacity:1;transform:none}
+.portada{margin:0 -16px;position:relative;height:300px;overflow:hidden;border-radius:0 0 30px 30px}
+.portada img{width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.portada::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,44,76,.15),rgba(6,44,76,.75))}
+.perfil{position:relative;margin-top:-86px;z-index:1;text-align:center;color:var(--t)}
+.perfil .lg{width:150px;height:auto;margin:0 auto;filter:drop-shadow(0 10px 20px rgba(0,0,0,.35))}
+.perfil h1{font-size:26px;font-weight:800;margin-top:6px}
+.perfil p{color:var(--g);font-size:14px}
+.estado{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;font-weight:600;background:#fff;border:1px solid var(--l);padding:6px 12px;border-radius:999px}
+.estado::before{content:"";width:8px;height:8px;border-radius:50%;background:#9aa6b2}.estado.abierto::before{background:#22b35e}
+.acc4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0 6px}
+.acc4 button,.acc4 a{display:flex;flex-direction:column;align-items:center;gap:6px;background:#fff;border:1px solid var(--l);border-radius:18px;padding:14px 4px;font-size:12px;font-weight:600;color:var(--t);cursor:pointer;text-decoration:none;box-shadow:0 6px 16px -12px rgba(15,29,43,.4)}
+.acc4 i{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:var(--bg);color:var(--az)}
+.acc4 svg{width:22px;height:22px}
+.acc4 .pri{background:var(--az);color:#fff;border-color:var(--az)}.acc4 .pri i{background:rgba(255,255,255,.18);color:#fff}
+.tarjeta{background:#fff;border:1px solid var(--l);border-radius:22px;padding:18px;margin-top:16px;box-shadow:0 10px 30px -22px rgba(15,29,43,.5)}
+.tarjeta h2{font-size:19px;font-weight:700;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.tarjeta h2 small{font-size:12.5px;font-weight:500;color:var(--g)}
+.tarjeta>p{color:var(--g);font-size:14px;margin:2px 0 12px}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:6px -16px 0;padding:0 16px 6px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.jg{flex:0 0 180px;background:#fff;border:1px solid var(--l);border-radius:18px;overflow:hidden}
+.jg img{height:120px;width:100%;object-fit:cover}.jg div{padding:12px}.jg h3{font-size:16px}.jg p{font-size:12.5px;color:var(--g);margin:2px 0 10px;min-height:56px}
+.b-res{width:100%;background:var(--az);color:#fff;border:0;border-radius:10px;padding:9px;font-weight:600;font-size:13px;cursor:pointer}
+.ev{display:grid;gap:10px}
+.evc{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:center;padding:12px;border-radius:16px;background:var(--bg)}
+.evc small{grid-row:1/3;background:var(--o);color:#fff;font-weight:700;font-size:12px;padding:8px 10px;border-radius:12px;text-align:center;min-width:86px}
+.evc h3{font-size:15px}.evc p{font-size:13px;color:var(--g)}
+.mc h3{font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:var(--az);margin:14px 0 4px}
+.mc ul{list-style:none}.mc li{display:flex;flex-direction:column;padding:9px 0;border-bottom:1px solid var(--l)}.mc li b{font-weight:600;font-size:15px}.mc li span{color:var(--g);font-size:13px}
+.info-g{display:grid;gap:12px}.info-g>div{background:var(--bg);border-radius:14px;padding:12px 14px}.info-g small{font-weight:700;color:var(--az);font-size:12px;text-transform:uppercase;letter-spacing:.08em}.info-g p{margin:2px 0;font-size:14px}.info-g a{font-weight:600;color:var(--az);font-size:14px}
+.nota-m{color:var(--g);font-size:12.5px;margin-top:10px}
+footer{text-align:center;color:var(--g);font-size:12.5px;margin-top:24px}
+footer button{margin-top:8px;background:#fff;border:1px solid var(--l);border-radius:10px;padding:8px 14px;font-weight:600;cursor:pointer;color:var(--t)}
+.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;display:flex;gap:4px;background:rgba(15,29,43,.92);backdrop-filter:blur(10px);padding:6px;border-radius:20px;box-shadow:0 14px 30px -10px rgba(0,0,0,.5);width:min(420px,calc(100% - 24px))}
+.dock a,.dock button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;color:#cfd8e2;font-size:11px;font-weight:600;text-decoration:none;background:none;border:0;padding:8px 4px;border-radius:14px;cursor:pointer}
+.dock svg{width:20px;height:20px}.dock .pri{background:var(--az);color:#fff}
+@media(min-width:900px){body{background:linear-gradient(90deg,#0b4f86 0,#0b4f86 calc(50% - 300px),var(--bg) calc(50% - 300px),var(--bg) calc(50% + 300px),#0b4f86 calc(50% + 300px))}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></g></symbol>
+<symbol id="tj" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="6" width="18" height="13" rx="2.5"/><circle cx="8" cy="12.5" r="1.6" fill="currentColor"/><circle cx="12" cy="12.5" r="1.6" fill="currentColor"/><circle cx="16" cy="12.5" r="1.6"/></g></symbol>
+<symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></symbol>
+<symbol id="casa" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="M4 11 12 4l8 7v9H4z"/></symbol>
+<symbol id="bola" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/></g></symbol>
+</svg>
+<div class="app" id="inicio">
+<div class="portada"><img src="../buchacas/img/salon.jpg" alt="Salón de Buchacas"></div>
+<div class="perfil"><img class="lg" src="../buchacas/img/logo.svg" alt="Buchacas Sports Bar" width="150" height="112"><h1>Buchacas Sports Bar</h1><p>Pool · Dardos · Tejo · Futbolín — San Juan de Tibás</p><div class="estado" data-bu="estado">Horario: 3:00 p. m. a 12:00 a. m.</div></div>
+<div class="acc4"><button class="pri" data-bu-abrir="reserva"><i><svg><use href="#cal"/></svg></i>Reservar</button><button data-bu-abrir="tarjeta"><i><svg><use href="#tj"/></svg></i>Mi tarjeta</button><a href="https://wa.me/50683345009?text=Hola%20Buchacas%2C%20quiero%20hacer%20una%20consulta." target="_blank" rel="noopener"><i><svg><use href="#wa"/></svg></i>WhatsApp</a><a href="#info"><i><svg><use href="#pin"/></svg></i>Llegar</a></div>
+
+<div class="tarjeta rv" id="reservar"><h2>Mesas libres <small data-bu="hoy-libres"></small></h2><p>Toque una hora libre y confirme en el siguiente paso.</p><div data-bu="disp"></div></div>
+<div class="tarjeta rv" id="tarjeta"><h2>Cliente frecuente <small>8 sellos = 1 h de pool</small></h2><p>Su tarjeta queda guardada en este celular.</p><div data-bu="tarjeta"></div></div>
+<div class="tarjeta rv" id="juegos"><h2>Juegos</h2><p>Deslice para ver todos.</p><div class="chips"><article class="jg"><img src="../buchacas/img/mesa-azul.jpg" alt="Pool en Buchacas" loading="lazy"><div><h3>Pool</h3><p>6 mesas profesionales de paño azul. Ideal para jugar con amigos o practicar.</p><button class="b-res" data-bu-abrir="reserva" data-bu-tipo-ini="pool">Reservar pool</button></div></article><article class="jg"><img src="../buchacas/img/pared-logo.jpg" alt="Dardos en Buchacas" loading="lazy"><div><h3>Dardos</h3><p>2 dianas. Los martes hay torneo de dardos y pool.</p><button class="b-res" data-bu-abrir="reserva" data-bu-tipo-ini="dardos">Reservar dardos</button></div></article><article class="jg"><img src="../buchacas/img/sala-ancha.jpg" alt="Tejo en Buchacas" loading="lazy"><div><h3>Tejo</h3><p>Una cancha para grupos grandes y mucha diversión.</p><button class="b-res" data-bu-abrir="reserva" data-bu-tipo-ini="tejo">Reservar tejo</button></div></article><article class="jg"><img src="../buchacas/img/mural.jpg" alt="Futbolín en Buchacas" loading="lazy"><div><h3>Futbolín</h3><p>Partidos rápidos de 2 contra 2 mientras esperan mesa.</p><button class="b-res" data-bu-abrir="reserva" data-bu-tipo-ini="futbolin">Reservar futbolín</button></div></article></div></div>
+<div class="tarjeta rv" id="eventos"><h2>Esta semana</h2><div class="ev"><article class="evc"><small>Martes</small><h3>Torneo de dardos y pool</h3><p>Inscripción en el bar desde las 7:00 p. m.</p></article><article class="evc"><small>Viernes</small><h3>Amigos y diversión</h3><p>La noche más llena: reserve su mesa con tiempo.</p></article><article class="evc"><small>Fines de semana</small><h3>Partidos en pantalla</h3><p>Fútbol, NBA y más en las pantallas del bar.</p></article><article class="evc"><small>Temporada</small><h3>Torneo Bola 10</h3><p>Torneos por temporada con premios para los campeones.</p></article></div></div>
+<div class="tarjeta rv" id="menu"><h2>Menú</h2><div class="mc"><h3>Para compartir</h3><ul><li><b>Patacones especiales</b><span>Patacones con carne y salsas de la casa</span></li><li><b>Alitas</b><span>Con papas y la salsa que elija</span></li><li><b>Quesadilla</b><span>Con pico de gallo</span></li></ul></div><div class="mc"><h3>Platos</h3><ul><li><b>Chifrijo</b><span>Arroz, frijoles, chicharrón, pico de gallo y aguacate</span></li><li><b>Patrulla</b><span>Arroz con carne mechada</span></li><li><b>Postre de la casa</b><span>Para endulzar la partida</span></li></ul></div><div class="mc"><h3>Bebidas</h3><ul><li><b>Cerveza bien fría</b><span>Nacionales e importadas</span></li><li><b>Cócteles</b><span>Pregunte por el de la semana</span></li><li><b>Café</b><span>Para las tardes lluviosas</span></li></ul></div><p class="nota-m">Platos tomados de sus publicaciones. Los precios se agregan desde el panel.</p></div>
+<div class="tarjeta rv" id="info"><h2>Visítenos</h2><div class="info-g">
+  <div><small>Horario</small><p>Lunes a sábado: 3:00 p. m. a 12:00 a. m.<br>Domingo: 3:00 p. m. a 10:00 p. m.</p></div>
+  <div><small>Dirección</small><p>Avenida 63, San Juan de Tibás, San José.</p><a href="https://www.google.com/maps/search/?api=1&query=Buchacas%20Sports%20Bar%20San%20Juan%20Tibas" target="_blank" rel="noopener">Abrir en el mapa</a></div>
+  <div><small>Reservas</small><p><a href="tel:+50683345009">8334-5009</a> · <a href="https://wa.me/50683345009?text=Hola%20Buchacas%2C%20quiero%20hacer%20una%20consulta." target="_blank" rel="noopener">WhatsApp</a></p><a href="https://www.instagram.com/buchacas_sports_bar_cr/" target="_blank" rel="noopener">@buchacas_sports_bar_cr</a></div>
+</div></div>
+<footer>Demostración por RBM Solutions<br><button data-bu-abrir="admin">Panel del bar</button></footer>
+</div>
+<nav class="dock" aria-label="Accesos"><a href="#inicio"><svg><use href="#casa"/></svg>Inicio</a><a href="#juegos"><svg><use href="#bola"/></svg>Juegos</a><button class="pri" data-bu-abrir="reserva"><svg><use href="#cal"/></svg>Reservar</button><button data-bu-abrir="tarjeta"><svg><use href="#tj"/></svg>Tarjeta</button><a href="#info"><svg><use href="#pin"/></svg>Llegar</a></nav>
+<script src="../buchacas/core.js" data-v="3"></script>
+<script>const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('ok');io.unobserve(x.target)}}),{threshold:.12});document.querySelectorAll('.rv').forEach(el=>io.observe(el));</script>
+</body></html>
