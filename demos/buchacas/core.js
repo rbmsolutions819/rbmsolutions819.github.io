@@ -97,6 +97,15 @@ const css = `
 .bu-grid td button{width:54px;height:40px;margin:3px;border-radius:9px;border:0;cursor:pointer;font:700 12px var(--bu-font,system-ui);background:var(--bu-libre,rgba(46,204,113,.18));color:var(--bu-libre-fg,#55e08f)}
 .bu-grid td button.oc{background:var(--bu-oc,rgba(255,255,255,.05));color:var(--bu-mut,#6c707a);cursor:not-allowed;text-decoration:line-through}
 .bu-grid td button.sel{background:var(--bu-acc,#ff6a1a);color:var(--bu-acc-fg,#111)}
+.bu-horas{display:grid;border:1.5px solid var(--bu-line,rgba(255,255,255,.14));border-radius:14px;overflow:hidden}
+.bu-hr{display:grid;grid-template-columns:86px 1fr;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid var(--bu-line,rgba(255,255,255,.1))}
+.bu-hr:last-child{border:0}
+.bu-hr-t{font:700 13.5px var(--bu-font,system-ui);color:var(--bu-fg,#fff);white-space:nowrap}
+.bu-hr-c{display:flex;flex-wrap:wrap;gap:6px}
+.bu-hr-c button{border:0;border-radius:9px;padding:8px 11px;font:700 13px var(--bu-font,system-ui);cursor:pointer;background:var(--bu-libre,rgba(46,204,113,.18));color:var(--bu-libre-fg,#55e08f)}
+.bu-hr-c button.sel{background:var(--bu-acc,#ff6a1a);color:var(--bu-acc-fg,#111)}
+.bu-hr-c em{font-style:normal;font-size:13px;color:var(--bu-mut,#a9adb7)}
+.bu-hr.lleno .bu-hr-t{color:var(--bu-mut,#a9adb7)}
 .bu-ley{display:flex;gap:16px;font-size:12.5px;color:var(--bu-mut,#a9adb7);margin-top:10px;flex-wrap:wrap}
 .bu-ley i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
 /* tarjeta */
@@ -137,11 +146,9 @@ function pintarDisp() {
     box.innerHTML = `
       <div class="bu-dias" role="tablist" aria-label="Día">${dias.map((d, i) => `<button type="button" data-bu-dia="${iso(d)}" class="${iso(d) === estado.fecha ? "on" : ""}">${i === 0 ? "Hoy" : i === 1 ? "Mañana" : DIAS[d.getDay()]}<b>${d.getDate()}</b>${MESES[d.getMonth()]}</button>`).join("")}</div>
       <div class="bu-tipos" role="tablist" aria-label="Actividad">${TIPOS.map(x => `<button type="button" data-bu-tipo="${x.id}" class="${x.id === estado.tipo ? "on" : ""}">${x.nombre}</button>`).join("")}</div>
-      <p class="bu-nota">${esc(t.nota)} Tocá una hora libre para reservarla.</p>
-      <div class="bu-grid"><table><thead><tr><th class="r"></th>${hs.map(h => `<th>${h12(h).replace(":00", "")}</th>`).join("")}</tr></thead><tbody>
-      ${t.rec.map(r => `<tr><th class="r">${esc(r)}</th>${hs.map(h => { const oc = ocupado(estado.fecha, t.id, r, h) || pasada(estado.fecha, h); const sel = estado.rec === r && estado.h === h; return `<td><button type="button" ${oc ? `class="oc" disabled aria-label="${esc(r)} ${h12(h)} ocupado"` : `class="${sel ? "sel" : ""}" data-bu-slot="${esc(r)}|${h}" aria-label="Reservar ${esc(r)} a las ${h12(h)}"`}>${oc ? "—" : sel ? "✓" : "Libre"}</button></td>`; }).join("")}</tr>`).join("")}
-      </tbody></table></div>
-      <div class="bu-ley"><span><i style="background:var(--bu-libre,rgba(46,204,113,.35))"></i>Libre</span><span><i style="background:var(--bu-oc,rgba(255,255,255,.12))"></i>Ocupado</span><span><i style="background:var(--bu-acc,#ff6a1a)"></i>Su elección</span></div>`;
+      <p class="bu-nota">${esc(t.nota)} Toque una opción libre para reservarla.</p>
+      <div class="bu-horas">${hs.map(h => { const pas = pasada(estado.fecha, h); const libres = pas ? [] : t.rec.filter(r => !ocupado(estado.fecha, t.id, r, h)); return `<div class="bu-hr ${libres.length ? "" : "lleno"}"><span class="bu-hr-t">${h12(h)}</span><div class="bu-hr-c">${libres.length ? libres.map(r => { const sel = estado.rec === r && estado.h === h; return `<button type="button" class="${sel ? "sel" : ""}" data-bu-slot="${esc(r)}|${h}" aria-label="Reservar ${esc(r)} a las ${h12(h)}">${sel ? "✓ " : ""}${esc(t.rec.length > 1 ? r : "Libre")}</button>`; }).join("") : `<em>${pas ? "Ya pasó" : "Todo ocupado"}</em>`}</div></div>`; }).join("")}</div>
+      `;
   });
   $$("[data-bu=sel]").forEach(el => {
     el.innerHTML = estado.rec ? `<b>${esc(estado.rec)}</b> · ${fechaLarga(estado.fecha)} · ${h12(estado.h)}` : "Elija una hora libre en la tabla de disponibilidad.";
