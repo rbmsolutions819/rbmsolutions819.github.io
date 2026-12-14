@@ -167,7 +167,7 @@ button{cursor:pointer}
 .campo{display:grid;gap:6px;margin-top:10px;font-size:13px;font-weight:600;color:var(--m)}
 .campo input,.campo select{padding:11px 12px;border-radius:10px;border:1.5px solid var(--l2);background:var(--n3);color:var(--f);font-size:15px}
 .campo select option{color:#111}
-.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dos>*{min-width:0}.campo input,.campo select{width:100%;min-width:0}
 .toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:80;background:#fff;color:#111;font-weight:700;padding:12px 16px;border-radius:12px;box-shadow:0 14px 30px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .3s}
 .toast.on{opacity:1}
 
@@ -563,24 +563,61 @@ function pintarReservas() {
   const tipo = $("#rTipo").value;
   const l = reservas().filter(r => r.fecha === rFecha && (!tipo || r.tipo === tipo)).sort((a, b) => a.h - b.h);
   const estC = { pendiente: ["Pendiente", "o"], llego: ["Llegó", "v"], cancelada: ["Cancelada", "r"], nollego: ["No llegó", ""] };
-  $("#rLista").innerHTML = l.length ? l.map(r => `<div class="res"><span class="h">${h12(r.h)}</span><div class="q"><b>${esc(r.rec)} · ${TIPON[r.tipo] || ""}</b><small>${esc(r.nombre)} · ${r.tel ? r.tel.slice(0, 4) + " " + r.tel.slice(4) : "en el bar"} · ${r.personas} pers. · ${r.dur} h · ${r.id}${r.origen === "telefono" ? " · por teléfono" : r.origen === "mesa" ? " · sin reserva" : ""}${r.estado === "llego" && r.inicio && !r.fin ? ` · <b data-cd="${finPrev(r)}" data-pre="tiempo: ">${crono(finPrev(r)).txt}</b>` : ""}${r.fin ? ` · terminó ${horaDe(r.fin)}${r.extra ? ` · <b style="color:#ff8a8a">${r.extra} min extra</b>` : " a tiempo"}` : ""}</small></div><div class="acc"><span class="chip ${estC[r.estado][1]}">${estC[r.estado][0]}</span>${r.estado === "pendiente" ? `<button class="btn peq verde" data-lle="${r._p}|${r.id}">Llegó</button><button class="btn peq sec" data-nol="${r._p}|${r.id}">No llegó</button><button class="btn peq sec" data-can="${r._p}|${r.id}">Cancelar</button>` : ""}</div></div>`).join("")
+  $("#rLista").innerHTML = l.length ? l.map(r => `<div class="res"><span class="h">${h12(r.h)}</span><div class="q"><b>${esc(r.rec)} · ${TIPON[r.tipo] || ""}</b><small>${esc(r.nombre)} · ${r.tel ? r.tel.slice(0, 4) + " " + r.tel.slice(4) : "en el bar"} · ${r.personas} pers. · ${r.dur} h · ${r.id}${r.origen === "telefono" ? " · por teléfono" : r.origen === "mesa" ? " · sin reserva" : ""}${r.estado === "llego" && r.inicio && !r.fin ? ` · <b data-cd="${finPrev(r)}" data-pre="tiempo: ">${crono(finPrev(r)).txt}</b>` : ""}${r.fin ? ` · terminó ${horaDe(r.fin)}${r.extra ? ` · <b style="color:#ff8a8a">${r.extra} min extra</b>` : " a tiempo"}` : ""}</small></div><div class="acc"><span class="chip ${estC[r.estado][1]}">${estC[r.estado][0]}</span>${r.estado === "pendiente" ? `<button class="btn peq verde" data-lle="${r._p}|${r.id}">Llegó</button><button class="btn peq sec" data-nol="${r._p}|${r.id}">No llegó</button><button class="btn peq sec" data-can="${r._p}|${r.id}">Cancelar</button>${r.tel ? `<a class="btn peq sec" style="text-decoration:none" href="${waReserva(r)}" target="_blank" rel="noopener" title="Enviar confirmación por WhatsApp">WhatsApp</a>` : ""}` : ""}</div></div>`).join("")
     : `<div class="vacio">No hay reservas en línea para este día${tipo ? " en esta actividad" : ""}. Las del croquis marcadas «de ejemplo» son relleno de la demostración.</div>`;
 }
 $("#rTipo").addEventListener("change", pintarReservas);
+const RECS = { pool: MESAS, dardos: ["Diana 1", "Diana 2"], tejo: ["Cancha de tejo"], futbolin: ["Futbolín"], mesa: ["Mesa frente a pantallas"] };
+// misma regla que la página: una hora está ocupada si hay cierre, bloqueo, reserva, partida en curso o reserva de ejemplo
+function ocupadoP(f, tipo, rec, h) {
+  if (bloqueos().some(b => b.fecha === f && b.rec === rec)) return true;
+  if (cierreDe(f, rec, h)) return true;
+  if (esAhora(f, h) && activas().some(r => r.rec === rec)) return true;
+  if (ejemplo(f, tipo, rec, h)) return true;
+  return reservas().some(r => r.estado !== "cancelada" && r.estado !== "nollego" && !r.fin && r.fecha === f && r.tipo === tipo && r.rec === rec && h >= r.h && h < r.h + r.dur);
+}
+const pasadaP = (f, h) => f === hoy() && h <= new Date().getHours() - (new Date().getMinutes() < 30 ? 1 : 0);
+function libresDe(f, tipo, rec) { return horasDe(deIso(f)).filter(h => !pasadaP(f, h) && !ocupadoP(f, tipo, rec, h)); }
+function seguidas(f, tipo, rec, h) { const hs = horasDe(deIso(f)); let n = 0; while (n < 3 && hs.includes(h + n) && !ocupadoP(f, tipo, rec, h + n)) n++; return n; }
+function waReserva(r) {
+  const d = deIso(r.fecha), dia = `${["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"][d.getDay()]} ${d.getDate()} de ${["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"][d.getMonth()]}`;
+  const txt = `¡Hola, ${r.nombre.split(" ")[0]}! Le confirmamos su reserva en *Buchacas Sports Bar*:\n\n` +
+    `*Día:* ${dia}\n*Hora:* ${h12(r.h)} a ${h12(r.h + r.dur)} (${r.dur === 1 ? "1 hora" : r.dur + " horas"})\n*Lugar:* ${r.rec}${r.tipo !== "pool" ? "" : " · pool"}\n*Personas:* ${r.personas}\n*Código:* ${r.id}\n\n` +
+    `Solo llegue y listo, lo esperamos. Si no puede llegar, por favor avísenos por aquí para liberar el espacio.\n\nAvenida 63, San Juan de Tibás.`;
+  return `https://wa.me/506${r.tel}?text=${encodeURIComponent(txt)}`;
+}
 function formReserva(mesa) {
-  const hs = horasDe(deIso(rFecha)).filter(h => !(rFecha === hoy() && h < new Date().getHours()));
-  abrir(`<h3>Reserva por teléfono</h3><p style="color:var(--m);font-size:14px">Para cuando el cliente llama o llega a preguntar. Le aparece ocupada a todos en la página.</p>
-    <form id="fRes"><div class="dos"><label class="campo">Actividad<select name="tipo">${Object.entries(TIPON).map(([k, v]) => `<option value="${k}" ${k === "pool" ? "selected" : ""}>${v}</option>`).join("")}</select></label><label class="campo">Mesa o espacio<select name="rec">${MESAS.map(m => `<option ${m === mesa ? "selected" : ""}>${m}</option>`).join("")}<option>Diana 1</option><option>Diana 2</option><option>Cancha de tejo</option><option>Futbolín</option><option>Mesa frente a pantallas</option></select></label></div>
-    <div class="dos"><label class="campo">Día<input name="fecha" type="date" value="${mesa ? mFecha : rFecha}"></label><label class="campo">Hora<select name="h">${hs.map(h => `<option value="${h}">${h12(h)}</option>`).join("")}</select></label></div>
+  const f0 = mesa ? mFecha : rFecha;
+  abrir(`<h3>Reserva por teléfono</h3><p style="color:var(--m);font-size:14px">Para cuando el cliente llama o llega a preguntar. Solo salen las horas libres de esa mesa, y al guardarla le aparece ocupada a todos en la página.</p>
+    <form id="fRes"><div class="dos"><label class="campo">Actividad<select name="tipo">${Object.entries(TIPON).map(([k, v]) => `<option value="${k}" ${k === "pool" ? "selected" : ""}>${v}</option>`).join("")}</select></label><label class="campo">Mesa o espacio<select name="rec"></select></label></div>
+    <label class="campo">Día<input name="fecha" type="date" value="${f0}" min="${hoy()}"></label>
+    <div class="campo">Hora libre<div class="mesas-sel" id="rHoras"></div></div>
+    <label class="campo">Tiempo<select name="dur"></select></label>
     <label class="campo">Nombre<input name="nombre" required maxlength="40" placeholder="Nombre del cliente"></label>
-    <div class="dos"><label class="campo">Teléfono<input name="tel" inputmode="tel" required placeholder="8888 8888"></label><label class="campo">Personas<input name="personas" type="number" min="1" max="20" value="4"></label></div>
-    <label class="campo">Tiempo<select name="dur"><option value="1">1 hora</option><option value="2" selected>2 horas</option><option value="3">3 horas</option></select></label>
-    <div class="err" id="eRes"></div><div style="display:flex;gap:8px;margin-top:6px"><button class="btn" style="flex:1">Guardar reserva</button><button class="btn sec" type="button" data-cerrar>Cancelar</button></div></form>`);
-  $("#fRes").addEventListener("submit", e => { e.preventDefault(); const f = e.target; const tel = f.tel.value.replace(/\D/g, "").slice(-8);
+    <div class="dos"><label class="campo">Teléfono (WhatsApp)<input name="tel" inputmode="tel" required placeholder="8888 8888"></label><label class="campo">Personas<input name="personas" type="number" min="1" max="20" value="4"></label></div>
+    <div class="err" id="eRes"></div><div style="display:flex;gap:8px;margin-top:6px"><button class="btn" style="flex:1" id="gRes">Guardar reserva</button><button class="btn sec" type="button" data-cerrar>Cancelar</button></div></form>`);
+  const f = $("#fRes");
+  const recs = () => { const t = f.tipo.value; f.rec.innerHTML = RECS[t].map(r => `<option ${r === mesa ? "selected" : ""}>${esc(r)}</option>`).join(""); };
+  const durs = () => { const h = +(f.querySelector("[name=h]:checked") || {}).value; const n = h ? seguidas(f.fecha.value, f.tipo.value, f.rec.value, h) : 0; const prev = +f.dur.value || 2;
+    f.dur.innerHTML = n ? Array.from({ length: n }, (_, i) => `<option value="${i + 1}" ${i + 1 === Math.min(prev, n) ? "selected" : ""}>${i ? i + 1 + " horas" : "1 hora"}${i + 1 === n && n < 3 ? " (lo máximo seguido)" : ""}</option>`).join("") : `<option value="">Elija primero la hora</option>`; };
+  const horas = () => { const l = libresDe(f.fecha.value, f.tipo.value, f.rec.value);
+    $("#rHoras").innerHTML = l.length ? l.map((h, i) => `<label><input type="radio" name="h" value="${h}" ${i === 0 ? "checked" : ""}>${h12(h)}</label>`).join("") : `<p style="grid-column:1/-1;color:#ff8a8a;font-size:13.5px;font-weight:600">No quedan horas libres en ${esc(f.rec.value)} ese día. Pruebe otra mesa u otro día.</p>`;
+    $("#gRes").disabled = !l.length; $("#gRes").style.opacity = l.length ? "" : ".45"; durs(); };
+  recs(); horas();
+  f.tipo.addEventListener("change", () => { mesa = null; recs(); horas(); });
+  f.rec.addEventListener("change", horas); f.fecha.addEventListener("change", horas);
+  $("#rHoras").addEventListener("change", durs);
+  f.addEventListener("submit", e => { e.preventDefault(); const tel = f.tel.value.replace(/\D/g, "").slice(-8); const hEl = f.querySelector("[name=h]:checked");
+    if (!hEl) { $("#eRes").textContent = "Elija una hora libre."; return; }
     if (f.nombre.value.trim().length < 2 || tel.length !== 8) { $("#eRes").textContent = "Escriba el nombre y un teléfono de 8 dígitos."; return; }
-    const rec = f.rec.value, tipo = MESAS.includes(rec) ? "pool" : f.tipo.value;
-    const arr = lee("bu1_", "reservas", []); arr.push({ id: "T" + Date.now().toString(36).toUpperCase().slice(-5), fecha: f.fecha.value, tipo, rec, h: +f.h.value, dur: +f.dur.value, personas: +f.personas.value, nombre: f.nombre.value.trim(), tel, estado: "pendiente", creada: Date.now(), origen: "telefono" });
-    guarda("bu1_", "reservas", arr); cerrar(); toast("Reserva guardada"); rFecha = f.fecha.value; pintar(); });
+    const h = +hEl.value, dur = +f.dur.value, tipo = f.tipo.value, rec = f.rec.value, fecha = f.fecha.value;
+    if (seguidas(fecha, tipo, rec, h) < dur) { $("#eRes").textContent = "Alguien acaba de tomar esa hora. Elija otra."; horas(); return; }
+    const r = { id: "T" + Date.now().toString(36).toUpperCase().slice(-5), fecha, tipo, rec, h, dur, personas: +f.personas.value, nombre: f.nombre.value.trim(), tel, estado: "pendiente", creada: Date.now(), origen: "telefono" };
+    const arr = lee("bu1_", "reservas", []); arr.push(r); guarda("bu1_", "reservas", arr); rFecha = fecha; pintar();
+    abrir(`<h3>Reserva guardada</h3><div class="fila"><span class="h">${h12(h)}</span><div class="q"><b>${esc(rec)} · ${TIPON[tipo]}</b><small>${esc(r.nombre)} · ${tel.slice(0, 4)} ${tel.slice(4)} · ${r.personas} pers. · hasta ${h12(h + dur)} · ${r.id}</small></div></div>
+      <p style="color:var(--m);font-size:13.5px;margin:10px 0">Mándele la confirmación al cliente para que la tenga en su WhatsApp, con el aviso de que si no puede llegar le avise al bar.</p>
+      <a class="btn verde" style="width:100%;text-decoration:none" href="${waReserva(r)}" target="_blank" rel="noopener">Enviar confirmación por WhatsApp</a>
+      <button class="btn sec" data-cerrar style="width:100%;margin-top:8px">Listo</button>`); });
 }
 $("#nuevaRes").addEventListener("click", () => formReserva());
 
