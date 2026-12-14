@@ -76,7 +76,7 @@ const css = `
 .bu-it .acc button{flex:1;padding:8px;border-radius:9px;border:1px solid var(--bu-line,rgba(255,255,255,.2));background:none;color:inherit;font:600 13px var(--bu-font,system-ui);cursor:pointer}
 .bu-est{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.08);align-self:start}
 .bu-est.llego{background:#1fae5b;color:#fff}.bu-est.cancelada{background:#7a2b2b;color:#fff}
-.bu-toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);opacity:0;z-index:1000;background:#111;color:#fff;padding:12px 18px;border-radius:12px;font:600 14px var(--bu-font,system-ui);transition:.3s;pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.bu-toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translate(-50%,-30px);opacity:0;z-index:1000;background:#111;color:#fff;padding:12px 18px;border-radius:12px;font:600 14px var(--bu-font,system-ui);transition:.3s;pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.4)}
 .bu-toast.on{opacity:1;transform:translate(-50%,0)}
 /* disponibilidad */
 .bu-dias{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}
@@ -157,7 +157,7 @@ document.addEventListener("click", e => {
   const d = e.target.closest("[data-bu-dia]"); if (d) { estado.fecha = d.dataset.buDia; estado.rec = estado.h = null; pintarDisp(); return; }
   const t = e.target.closest("[data-bu-tipo]"); if (t) { estado.tipo = t.dataset.buTipo; estado.rec = estado.h = null; pintarDisp(); return; }
   const s = e.target.closest("[data-bu-slot]"); if (s) { const [r, h] = s.dataset.buSlot.split("|"); estado.rec = r; estado.h = +h; pintarDisp(); const f = $("[data-bu=form]"); if (f) { f.scrollIntoView({ behavior: "smooth", block: "center" }); } else abrirReserva(); return; }
-  const a = e.target.closest("[data-bu-abrir]"); if (a) { e.preventDefault(); const q = a.dataset.buAbrir; if (q === "reserva") abrirReserva(a.dataset.buTipoIni); if (q === "tarjeta") abrirTarjeta(); if (q === "admin") abrirAdmin(); return; }
+  const a = e.target.closest("[data-bu-abrir]"); if (a) { e.preventDefault(); const q = a.dataset.buAbrir; if (q === "reserva") abrirReserva(a.dataset.buTipoIni); if (q === "tarjeta") abrirTarjeta(); if (q === "admin") abrirAdmin(); if (q === "pedido") abrirPedido(); if (q === "llamar") abrirLlamar(); if (q === "mispedidos") abrirMisPedidos(); return; }
 });
 
 function formHTML() {
@@ -227,8 +227,8 @@ document.addEventListener("submit", e => {
 function abrirTarjeta() { abrir(`<h3>Mi tarjeta</h3><p>Cliente frecuente de Buchacas.</p><div data-bu="tarjeta" style="margin-top:14px"></div>`); pintarTarjetas(); }
 
 // ---------- panel del bar ----------
-let adminOk = false, adminTab = "reservas";
-function pintarAdminBadge() { const n = reservas().filter(r => r.estado === "pendiente").length; $$("[data-bu=admin-n]").forEach(el => { el.textContent = n; el.hidden = !n; }); }
+let adminOk = false, adminTab = "pedidos";
+function pintarAdminBadge() { const n = reservas().filter(r => r.estado === "pendiente").length + lee("pedidos", []).filter(p => p.estado === "nuevo").length; $$("[data-bu=admin-n]").forEach(el => { el.textContent = n; el.hidden = !n; }); }
 function abrirAdmin() {
   if (!adminOk) {
     abrir(`<h3>Panel del bar</h3><p>Reservas del día y sellos de clientes frecuentes.</p><form data-bu-login novalidate><label class="bu-campo">Clave<input name="clave" type="password" autocomplete="off" placeholder="Demostración: demo1234"></label><div class="bu-err"></div><button class="bu-btn" style="width:100%">Entrar</button></form>`);
@@ -237,8 +237,8 @@ function abrirAdmin() {
   const rs = reservas().slice().sort((a, b) => (a.fecha + String(a.h).padStart(2, "0")).localeCompare(b.fecha + String(b.h).padStart(2, "0")));
   const tj = Object.values(tarjetas());
   abrir(`<h3>Panel del bar</h3><p>Lo que ve el personal de Buchacas.</p>
-    <div class="bu-tabs"><button data-bu-tab="reservas" class="${adminTab === "reservas" ? "on" : ""}">Reservas (${rs.length})</button><button data-bu-tab="sellos" class="${adminTab === "sellos" ? "on" : ""}">Sellos (${tj.length})</button></div>
-    ${adminTab === "reservas" ? `<div class="bu-lista">${rs.length ? rs.map(r => `<div class="bu-it"><div><b>${esc(r.rec)}</b> · ${tipoDe(r.tipo).nombre}<br><small>${fechaLarga(r.fecha)} · ${h12(r.h)} a ${h12(r.h + r.dur)} · ${r.personas} pers.<br>${esc(r.nombre)} · ${r.tel.slice(0, 4)} ${r.tel.slice(4)} · ${r.id}</small></div><span class="bu-est ${r.estado}">${r.estado}</span>${r.estado === "pendiente" ? `<div class="acc"><button data-bu-r="llego|${r.id}">Llegó (+1 sello)</button><button data-bu-r="cancelada|${r.id}">Cancelar</button></div>` : ""}</div>`).join("") : `<p>Todavía no hay reservas. Haga una de prueba en la página y aparece aquí.</p>`}</div>`
+    <div class="bu-tabs"><button data-bu-tab="pedidos" class="${adminTab === "pedidos" ? "on" : ""}">Pedidos (${pedidos().filter(x => x.estado !== "entregado").length})</button><button data-bu-tab="reservas" class="${adminTab === "reservas" ? "on" : ""}">Reservas (${rs.length})</button><button data-bu-tab="sellos" class="${adminTab === "sellos" ? "on" : ""}">Sellos (${tj.length})</button></div>
+    ${adminTab === "pedidos" ? panelPedidos() : adminTab === "reservas" ? `<div class="bu-lista">${rs.length ? rs.map(r => `<div class="bu-it"><div><b>${esc(r.rec)}</b> · ${tipoDe(r.tipo).nombre}<br><small>${fechaLarga(r.fecha)} · ${h12(r.h)} a ${h12(r.h + r.dur)} · ${r.personas} pers.<br>${esc(r.nombre)} · ${r.tel.slice(0, 4)} ${r.tel.slice(4)} · ${r.id}</small></div><span class="bu-est ${r.estado}">${r.estado}</span>${r.estado === "pendiente" ? `<div class="acc"><button data-bu-r="llego|${r.id}">Llegó (+1 sello)</button><button data-bu-r="cancelada|${r.id}">Cancelar</button></div>` : ""}</div>`).join("") : `<p>Todavía no hay reservas. Haga una de prueba en la página y aparece aquí.</p>`}</div>`
     : `<form data-bu-buscar class="bu-fila" style="margin-top:12px"><input name="tel" inputmode="tel" placeholder="Teléfono del cliente" style="flex:2;font:500 16px var(--bu-font,system-ui);padding:12px;border-radius:10px;border:1.5px solid var(--bu-line,rgba(255,255,255,.18));background:var(--bu-in,transparent);color:inherit"><button class="bu-btn" style="flex:1">Buscar</button></form>
        <div class="bu-lista">${tj.length ? tj.map(t => `<div class="bu-it"><div><b>${esc(t.nombre)}</b> · N.º ${t.num}<br><small>${t.tel.slice(0, 4)} ${t.tel.slice(4)} · ${t.sellos % META} de ${META} sellos${t.premios ? ` · ${t.premios} premio(s)` : ""}</small></div><span class="bu-est">${t.sellos} total</span><div class="acc"><button data-bu-s="mas|${t.tel}">+1 sello</button>${t.premios ? `<button data-bu-s="canje|${t.tel}">Canjear premio</button>` : ""}</div></div>`).join("") : `<p>Aún no hay tarjetas. Cree una en la página y aparece aquí.</p>`}</div>`}
     <div class="bu-fila"><button class="bu-btn sec" data-bu-salir>Salir del panel</button></div>`);
@@ -261,6 +261,100 @@ function pintarEstado() {
   $$("[data-bu=estado]").forEach(el => { el.classList.toggle("abierto", abierto); el.textContent = abierto ? `Abierto ahora · hasta las ${h12(hs[hs.length - 1] + 1)}` : h < hs[0] ? "Hoy abrimos a las 3:00 p. m." : "Cerrado · abrimos mañana a las 3:00 p. m."; });
 }
 
-window.BU = { abrirReserva, abrirTarjeta, abrirAdmin, TIPOS };
-montarForms(); pintarDisp(); pintarTarjetas(); pintarAdminBadge(); pintarEstado(); setInterval(pintarEstado, 60000);
+// ---------- pedidos a la mesa ----------
+const UBIC = [["Mesas de pool", ["Mesa de pool 1", "Mesa de pool 2", "Mesa de pool 3", "Mesa de pool 4", "Mesa de pool 5", "Mesa de pool 6"]], ["Juegos", ["Diana 1", "Diana 2", "Cancha de tejo", "Futbolín"]], ["Área de mesas", ["Mesa 1", "Mesa 2", "Mesa 3", "Mesa 4", "Mesa 5", "Mesa 6", "Barra"]]];
+const ESTADOS = [["nuevo", "Recibido"], ["preparando", "Preparando"], ["camino", "En camino"], ["entregado", "Entregado"]];
+const pedidos = () => lee("pedidos", []);
+let carrito = lee("carrito", {});
+const nCarrito = () => Object.values(carrito).reduce((a, b) => a + b, 0);
+const codigo = u => u.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace("mesa de pool", "pool").replace("cancha de ", "").replace(/[^a-z0-9]/g, "");
+const QR = (() => { const m = new URLSearchParams(location.search).get("mesa"); if (!m) return ""; return UBIC.flatMap(x => x[1]).find(u => codigo(u) === codigo(m)) || ""; })();
+const miUbic = () => QR || lee("ubic", "");
+const selUbic = v => `<select name="ubic" required><option value="">Elija dónde está</option>${UBIC.map(([g, l]) => `<optgroup label="${g}">${l.map(u => `<option ${u === v ? "selected" : ""}>${u}</option>`).join("")}</optgroup>`).join("")}</select>`;
+const pill = Object.assign(document.createElement("button"), { className: "bu-pill", type: "button" });
+pill.dataset.buAbrir = "pedido"; document.body.appendChild(pill);
+function pintarCarrito() {
+  const n = nCarrito(); pill.hidden = !n; pill.innerHTML = `<b>${n}</b> Ver mi pedido →`;
+  $$("[data-bu-plato]").forEach(el => { const k = el.dataset.buPlato; const q = carrito[k] || 0; const b = $(".bu-add", el); if (b) { b.classList.toggle("on", !!q); b.textContent = q ? `${q} en el pedido` : "+ Agregar"; } });
+  const act = pedidos().filter(p => p.mio && p.estado !== "entregado");
+  $$("[data-bu=mis-pedidos]").forEach(el => { el.hidden = !act.length; el.innerHTML = act.length ? `Pedido ${act[act.length - 1].id} · ${ESTADOS.find(e => e[0] === act[act.length - 1].estado)[1]} · Ver` : ""; });
+}
+function sumar(k, d) { carrito[k] = Math.max(0, (carrito[k] || 0) + d); if (!carrito[k]) delete carrito[k]; guarda("carrito", carrito); pintarCarrito(); }
+document.addEventListener("click", e => {
+  const a = e.target.closest(".bu-add"); if (a) { const k = a.closest("[data-bu-plato]").dataset.buPlato; sumar(k, 1); toast(`${k} agregado al pedido`); return; }
+  const m = e.target.closest("[data-bu-mas]"); if (m) { sumar(m.dataset.buMas, +m.dataset.d); abrirPedido(); return; }
+  const est = e.target.closest("[data-bu-pe]"); if (est) { const [acc, id] = est.dataset.buPe.split("|"); const all = pedidos(); const x = all.find(y => y.id === id); if (x) { x.estado = acc; x.cambio = Date.now(); guarda("pedidos", all); toast(acc === "entregado" ? (x.tipo === "llamado" ? "Llamado atendido." : "Pedido entregado.") : `Pedido ${x.id}: ${ESTADOS.find(e => e[0] === acc)[1].toLowerCase()}.`); } pintarCarrito(); abrirAdmin(); return; }
+});
+function platosHTML() {
+  const ps = $$("[data-bu-plato]").map(el => el.dataset.buPlato).filter((v, i, a) => a.indexOf(v) === i);
+  const en = ps.filter(k => carrito[k]), fuera = ps.filter(k => !carrito[k]);
+  return `${en.length ? `<div class="bu-lista">${en.map(k => `<div class="bu-it" style="grid-template-columns:1fr auto;align-items:center"><b>${esc(k)}</b><span class="bu-cant"><button type="button" data-bu-mas="${esc(k)}" data-d="-1" aria-label="Quitar uno">−</button><b>${carrito[k]}</b><button type="button" data-bu-mas="${esc(k)}" data-d="1" aria-label="Agregar uno">+</button></span></div>`).join("")}</div>` : `<p style="margin-top:12px"><b>Su pedido está vacío.</b> Toque lo que quiere:</p>`}
+    ${fuera.length ? `<p style="margin-top:14px;font-size:13px">Agregar:</p><div class="bu-chips">${fuera.map(k => `<button type="button" data-bu-mas="${esc(k)}" data-d="1">+ ${esc(k)}</button>`).join("")}</div>` : ""}`;
+}
+function abrirPedido() {
+  const items = Object.entries(carrito);
+  abrir(`<h3>Pedir a mi mesa</h3><p>Elija lo que quiere, diga en cuál mesa está y la mesera se lo lleva. No tiene que levantarse ni llamar a nadie.</p>
+    ${platosHTML()}
+    <form data-bu-pedido novalidate>
+      <label class="bu-campo">¿Dónde está?${selUbic(miUbic())}</label>
+      ${QR ? `<p style="font-size:13px">Mesa detectada por el código QR: <b>${esc(QR)}</b></p>` : ""}
+      <label class="bu-campo">Notas para la cocina (opcional)<input name="notas" maxlength="120" placeholder="Ej.: alitas picantes, sin cebolla"></label>
+      <div class="bu-err"></div>
+      <div class="bu-fila"><button class="bu-btn" type="submit" ${items.length ? "" : "disabled"}>Enviar pedido${items.length ? ` (${nCarrito()})` : ""}</button><button class="bu-btn sec" type="button" data-bu-abrir="llamar">Mejor llamar a la mesera</button></div>
+      <p style="font-size:12.5px;margin-top:12px">El total se paga en caja o con la mesera, como siempre.</p>
+    </form>`);
+}
+function abrirLlamar() {
+  abrir(`<h3>Llamar a la mesera</h3><p>Le avisamos que la necesita en su mesa. Puede ser para pedir, pagar o lo que ocupe.</p>
+    <form data-bu-llamar novalidate><label class="bu-campo">¿Dónde está?${selUbic(miUbic())}</label>
+    <label class="bu-campo">¿Para qué? (opcional)<select name="motivo"><option>Quiero pedir</option><option>La cuenta, por favor</option><option>Otra consulta</option></select></label>
+    <div class="bu-err"></div><button class="bu-btn" type="submit" style="width:100%;margin-top:10px">Llamar a la mesera</button></form>`);
+}
+function seguimiento(p) {
+  const i = ESTADOS.findIndex(e => e[0] === p.estado);
+  return `<div class="bu-seg">${(p.tipo === "llamado" ? [["nuevo", "Avisada"], ["entregado", "Atendido"]] : ESTADOS).map(([k, t], j, arr) => { const idx = arr.findIndex(x => x[0] === p.estado); return `<span class="${j <= idx ? "on" : ""}"><i></i>${t}</span>`; }).join("")}</div>`;
+}
+function abrirMisPedidos() {
+  const ps = pedidos().filter(p => p.mio).slice(-5).reverse();
+  abrir(`<h3>Mis pedidos</h3><p>Se actualiza solo cuando el bar cambia el estado.</p><div class="bu-lista">${ps.length ? ps.map(p => `<div class="bu-it" style="grid-template-columns:1fr"><div><b>${p.tipo === "llamado" ? "Llamado a la mesera" : "Pedido " + p.id}</b> · ${esc(p.ubic)}<br><small>${p.tipo === "llamado" ? esc(p.motivo) : p.items.map(([k, q]) => `${q} × ${esc(k)}`).join(", ")}</small></div>${seguimiento(p)}</div>`).join("") : "<p>Todavía no ha hecho pedidos.</p>"}</div>
+    <div class="bu-fila"><button class="bu-btn" data-bu-abrir="pedido">Pedir algo más</button></div>`);
+}
+function crearPedido(obj) {
+  const n = pedidos().length + 1; const p = { id: "P-" + String(n).padStart(2, "0"), estado: "nuevo", hora: Date.now(), mio: true, ...obj };
+  guarda("pedidos", [...pedidos(), p]); guarda("ubic", obj.ubic); return p;
+}
+document.addEventListener("submit", e => {
+  const f = e.target.closest("[data-bu-pedido]"); if (f) { e.preventDefault(); const ubic = f.ubic.value; if (!ubic) { $(".bu-err", f).textContent = "Elija la mesa donde está."; return; }
+    const p = crearPedido({ tipo: "pedido", ubic, items: Object.entries(carrito), notas: f.notas.value.trim() }); carrito = {}; guarda("carrito", carrito); pintarCarrito();
+    abrir(`<h3>¡Pedido enviado!</h3><p>La mesera ya lo vio en el panel del bar. Se lo llevan a <b>${esc(ubic)}</b>.</p><div class="bu-codigo">${p.id}</div>${seguimiento(p)}
+      <div class="bu-fila"><button class="bu-btn" data-bu-abrir="mispedidos">Ver cómo va</button><button class="bu-btn sec" data-bu-abrir="pedido">Pedir algo más</button></div>
+      <p style="font-size:12.5px;margin-top:12px">Demostración: el pedido se guarda en este celular. Para ver lo que le aparece a la mesera, abra el «Panel del bar» con la clave demo1234.</p>`); return; }
+  const l = e.target.closest("[data-bu-llamar]"); if (l) { e.preventDefault(); const ubic = l.ubic.value; if (!ubic) { $(".bu-err", l).textContent = "Elija la mesa donde está."; return; }
+    const p = crearPedido({ tipo: "llamado", ubic, motivo: l.motivo.value, items: [] }); pintarCarrito();
+    abrir(`<h3>Listo, ya le avisamos</h3><p>Una mesera va para <b>${esc(ubic)}</b>.</p>${seguimiento(p)}<div class="bu-fila"><button class="bu-btn sec" data-bu-cerrar>Cerrar</button></div>`); }
+});
+function panelPedidos() {
+  const ps = pedidos().slice().sort((a, b) => (a.estado === "entregado") - (b.estado === "entregado") || b.hora - a.hora);
+  const hora = t => { const d = new Date(t); return d.toLocaleTimeString("es-CR", { hour: "numeric", minute: "2-digit" }); };
+  const sig = { nuevo: ["preparando", "Preparando"], preparando: ["camino", "En camino"], camino: ["entregado", "Entregado"] };
+  return `<div class="bu-lista">${ps.length ? ps.map(p => `<div class="bu-it ${p.estado === "nuevo" ? "nuevo" : ""}"><div><b style="font-size:16px">${esc(p.ubic)}</b><br><small>${p.tipo === "llamado" ? `Llama a la mesera: ${esc(p.motivo)}` : `${p.id} · ` + p.items.map(([k, q]) => `<b>${q} × ${esc(k)}</b>`).join(", ")}${p.notas ? `<br>Nota: ${esc(p.notas)}` : ""}<br>${hora(p.hora)}</small></div><span class="bu-est ${p.estado === "entregado" ? "llego" : ""}">${p.tipo === "llamado" ? (p.estado === "entregado" ? "atendido" : "llamando") : ESTADOS.find(x => x[0] === p.estado)[1]}</span>
+    ${p.estado !== "entregado" ? `<div class="acc">${p.tipo === "llamado" ? `<button data-bu-pe="entregado|${p.id}">Ya fui</button>` : `<button data-bu-pe="${sig[p.estado][0]}|${p.id}">Marcar: ${sig[p.estado][1]}</button>`}</div>` : ""}</div>`).join("") : "<p>No hay pedidos. Haga uno desde el menú de la página y aparece aquí al instante.</p>"}</div>`;
+}
+addEventListener("storage", e => { if (!e.key || !e.key.startsWith(K(""))) return; carrito = lee("carrito", {}); pintarCarrito(); pintarDisp(); pintarAdminBadge(); });
+setInterval(() => { const h = $(".bu-hoja h3", modal); if (modal.classList.contains("on") && h && h.textContent === "Mis pedidos") abrirMisPedidos(); }, 4000);
+const css2 = document.createElement("style"); css2.textContent = `
+.bu-pill{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom));z-index:60;border:0;border-radius:999px;padding:12px 18px;background:var(--bu-acc,#ff6a1a);color:var(--bu-acc-fg,#111);font:700 15px var(--bu-font,system-ui);box-shadow:0 12px 30px -8px rgba(0,0,0,.55);cursor:pointer;display:flex;gap:10px;align-items:center}
+.bu-pill{white-space:nowrap}.bu-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.bu-chips button{border:1.5px solid var(--bu-line,rgba(255,255,255,.2));background:none;color:inherit;border-radius:999px;padding:7px 12px;font:600 13px var(--bu-font,system-ui);cursor:pointer}
+.bu-pill b{display:grid;place-items:center;min-width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.2)}
+.bu-pill[hidden]{display:none}
+.bu-add{margin-top:8px;align-self:flex-start;border:1.5px solid var(--bu-acc,#ff6a1a);background:none;color:inherit;border-radius:999px;padding:6px 12px;font:700 13px var(--bu-font,system-ui);cursor:pointer}
+.bu-add.on{background:var(--bu-acc,#ff6a1a);color:var(--bu-acc-fg,#111)}
+.bu-cant{display:flex;align-items:center;gap:10px}.bu-cant button{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--bu-line,rgba(255,255,255,.25));background:none;color:inherit;font:700 18px var(--bu-font,system-ui);cursor:pointer}
+.bu-seg{display:flex;gap:6px;margin:12px 0}.bu-seg span{flex:1;font-size:11.5px;font-weight:700;text-align:center;color:var(--bu-mut,#a9adb7)}.bu-seg i{display:block;height:6px;border-radius:3px;background:var(--bu-line,rgba(255,255,255,.18));margin-bottom:6px}.bu-seg .on{color:var(--bu-fg,#fff)}.bu-seg .on i{background:var(--bu-acc,#ff6a1a)}
+.bu-it.nuevo{outline:2px solid var(--bu-acc,#ff6a1a)}
+[data-bu=mis-pedidos]{cursor:pointer}
+`; document.head.appendChild(css2);
+
+window.BU = { abrirReserva, abrirTarjeta, abrirAdmin, abrirPedido, TIPOS };
+montarForms(); pintarDisp(); pintarTarjetas(); pintarAdminBadge(); pintarEstado(); pintarCarrito(); if (QR) toast(`Está en ${QR}. Pida desde el menú y se lo llevan.`); setInterval(pintarEstado, 60000);
 })();
