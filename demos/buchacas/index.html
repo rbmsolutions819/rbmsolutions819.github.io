@@ -38,7 +38,7 @@ header .cta{padding:10px 14px;font-size:14px}
 @media(max-width:600px){.cifras{grid-template-columns:1fr 1fr}.cifras div:nth-child(2){border-right:0}.cifras div:nth-child(-n+2){border-bottom:1px solid var(--l)}}
 section{padding:84px 0}
 .cab{margin-bottom:28px}.cab small{color:var(--o);font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-size:12.5px}.cab h2{font-size:clamp(46px,8vw,76px);margin-top:6px}.cab p{color:var(--m);max-width:560px;margin-top:8px}
-.res-g{display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:start}
+.res-g{display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:start}.res-g>*{min-width:0}
 .panel{background:var(--n2);border:1px solid var(--l);border-radius:18px;padding:20px}
 .panel h3{font:400 30px "Bebas Neue";margin-bottom:4px}
 @media(max-width:900px){.res-g{grid-template-columns:1fr}}
@@ -137,17 +137,17 @@ animate([
 <p>Reserve su mesa de pool, diana, cancha de tejo o futbolín en segundos, sin llamar. Y con cada visita sume sellos en su tarjeta de cliente frecuente.</p>
 <div class="acc"><a class="cta" href="#reservar">Ver mesas libres</a><button class="cta sec" data-bu-abrir="tarjeta">Mi tarjeta</button></div>
 <div class="estado" data-bu="estado">Horario: 3:00 p. m. a 12:00 a. m.</div></div></section>
-<div class="cifras"><div><b data-mo-num="6">6</b><span>mesas de pool</span></div><div><b data-mo-num="2">2</b><span>dianas</span></div><div><b data-mo-num="1">1</b><span>cancha de tejo</span></div><div><b data-mo-num="1">1</b><span>futbolín</span></div></div>
+<div class="cifras"><div><b data-mo-num="8">8</b><span>mesas de pool</span></div><div><b data-mo-num="2">2</b><span>salas exclusivas</span></div><div><b data-mo-num="2">2</b><span>dianas</span></div><div><b data-mo-num="1">1</b><span>cancha de tejo</span></div></div>
 
 <section id="reservar"><div class="w">
-<div class="cab rv"><small>Reservas en línea</small><h2>Elija mesa y hora</h2><p>Vea en tiempo real qué está libre. Tocá una hora, llene sus datos y listo: recibe un código para mostrar al llegar.</p></div>
+<div class="cab rv"><small>Reservas en línea</small><h2>Elija su mesa en el croquis</h2><p>Vea el salón desde arriba, toque la mesa que quiere y escoja una de sus horas libres. Recibe un código para mostrar al llegar.</p></div>
 <div class="res-g"><div class="panel rv"><div data-bu="disp"></div></div>
 <div class="panel rv"><h3>Sus datos</h3><form data-bu="form" novalidate></form></div></div>
 </div></section>
 
 <section id="juegos" style="padding-top:0"><div class="w">
 <div class="cab rv"><small>Qué jugar</small><h2>Cuatro formas de pasarla bien</h2></div>
-<div class="juegos"><article class="jg rv"><img src="img/mesa-azul.jpg" alt="Pool en Buchacas" loading="lazy"><div><h3>Pool</h3><p>6 mesas profesionales de paño azul. Ideal para jugar con amigos o practicar.</p><button class="b-res" data-bu-abrir="reserva" data-bu-tipo-ini="pool">Reservar pool</button></div></article><article class="jg rv"><img src="img/pared-logo.jpg" alt="Dardos en Buchacas" loading="lazy"><div><h3>Dardos</h3><p>2 dianas. Los martes hay torneo de dardos y pool.</p><button class="b-res" data-bu-abrir="reserva" data-bu-tipo-ini="dardos">Reservar dardos</button></div></article><article class="jg rv"><img src="img/sala-ancha.jpg" alt="Tejo en Buchacas" loading="lazy"><div><h3>Tejo</h3><p>Una cancha para grupos grandes y mucha diversión.</p><button class="b-res" data-bu-abrir="reserva" data-bu-tipo-ini="tejo">Reservar tejo</button></div></article><article class="jg rv"><img src="img/mural.jpg" alt="Futbolín en Buchacas" loading="lazy"><div><h3>Futbolín</h3><p>Partidos rápidos de 2 contra 2 mientras esperan mesa.</p><button class="b-res" data-bu-abrir="reserva" data-bu-tipo-ini="futbolin">Reservar futbolín</button></div></article></div></div></section>
+<div class="juegos"><article class="jg rv"><img src="img/mesa-azul.jpg" alt="Pool en Buchacas" loading="lazy"><div><h3>Pool</h3><p>8 mesas en el salón y 2 exclusivas cerradas con aire acondicionado, una en cada piso.</p><button class="b-res" data-bu-abrir="reserva" data-bu-tipo-ini="pool">Reservar pool</button></div></article><article class="jg rv"><img src="img/pared-logo.jpg" alt="Dardos en Buchacas" loading="lazy"><div><h3>Dardos</h3><p>2 dianas. Los martes hay torneo de dardos y pool.</p><button class="b-res" data-bu-abrir="reserva" data-bu-tipo-ini="dardos">Reservar dardos</button></div></article><article class="jg rv"><img src="img/sala-ancha.jpg" alt="Tejo en Buchacas" loading="lazy"><div><h3>Tejo</h3><p>Una cancha para grupos grandes y mucha diversión.</p><button class="b-res" data-bu-abrir="reserva" data-bu-tipo-ini="tejo">Reservar tejo</button></div></article><article class="jg rv"><img src="img/mural.jpg" alt="Futbolín en Buchacas" loading="lazy"><div><h3>Futbolín</h3><p>Partidos rápidos de 2 contra 2 mientras esperan mesa.</p><button class="b-res" data-bu-abrir="reserva" data-bu-tipo-ini="futbolin">Reservar futbolín</button></div></article></div></div></section>
 
 <section class="fid" id="tarjeta"><div class="w fid-g">
 <div class="rv"><div class="cab" style="margin:0"><small>Cliente frecuente</small><h2>Juegue, sume y gane</h2><p>Su tarjeta vive en el celular: no se pierde ni se moja.</p></div>

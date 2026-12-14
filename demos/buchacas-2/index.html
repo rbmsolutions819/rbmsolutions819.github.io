@@ -5,7 +5,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://cdn.jsdelivr.net"><script src="https://cdn.jsdelivr.net/npm/motion@15.0.2/dist/motion.js"></script><style>
 :root{--neg:#111;--o:#e8461f;--am:#ffc21a;--cr:#f4f1ea;--g:#6b6760;--l:#e2ddd2;
---bu-bg:#fff;--bu-card:#fff;--bu-fg:#111;--bu-mut:#6b6760;--bu-acc:#e8461f;--bu-acc-fg:#fff;--bu-line:#ddd6c8;--bu-in:#f6f3ec;--bu-font:"Barlow",system-ui;--bu-tit:"Oswald","Barlow";--bu-rad:6px;--bu-libre:#e6f6ea;--bu-libre-fg:#1a7f3c;--bu-oc:#f1eee7;--bu-tj-bg:linear-gradient(135deg,#111 0 55%,#e8461f 55% 100%)}
+--bu-bg:#fff;--bu-card:#fff;--bu-fg:#111;--bu-mut:#6b6760;--bu-acc:#e8461f;--bu-acc-fg:#fff;--bu-line:#ddd6c8;--bu-in:#f6f3ec;--bu-font:"Barlow",system-ui;--bu-tit:"Oswald","Barlow";--bu-rad:6px;--bu-libre:#e6f6ea;--bu-libre-fg:#1a7f3c;--bu-oc:#f1eee7;--bu-plano:#f6f3ec;--bu-piso:#fff;--bu-exc:rgba(232,70,31,.07);--bu-tj-bg:linear-gradient(135deg,#111 0 55%,#e8461f 55% 100%)}
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:110px}
 html,body{overflow-x:clip}body{background:var(--cr);color:var(--neg);font-family:Barlow,system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}a{color:inherit}button{font:inherit}
@@ -45,7 +45,7 @@ header nav{display:flex;margin-left:auto}header nav a{color:#ddd;text-decoration
 section{padding:76px 0}
 .cab{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:26px;border-bottom:4px solid #111;padding-bottom:12px}
 .cab h2{font-size:clamp(38px,6vw,60px)}.cab p{color:var(--g);max-width:420px}
-.res-g{display:grid;grid-template-columns:1fr 360px;gap:22px;align-items:start}
+.res-g{display:grid;grid-template-columns:1fr 360px;gap:22px;align-items:start}.res-g>*{min-width:0}
 .panel{background:#fff;border:2px solid #111;border-radius:8px;padding:18px;box-shadow:8px 8px 0 #111}
 .panel h3{font-size:24px;margin-bottom:6px}
 @media(max-width:960px){.res-g{grid-template-columns:1fr}}
@@ -141,7 +141,7 @@ animate([
 ]).then(()=>setTimeout(()=>terminar(SALIDA),650));
 })();</script>
 
-<div class="ticker" aria-hidden="true"><div><span>Martes: torneo de dardos y pool</span><span>Viernes: amigos y diversión</span><span>Reservas en línea las 24 horas</span><span>8 sellos = 1 hora de pool gratis</span><span>Pida comida desde su mesa con el celular</span><span>Martes: torneo de dardos y pool</span><span>Viernes: amigos y diversión</span><span>Reservas en línea las 24 horas</span><span>8 sellos = 1 hora de pool gratis</span></div></div>
+<div class="ticker" aria-hidden="true"><div><span>Martes: torneo de dardos y pool</span><span>Viernes: amigos y diversión</span><span>Reservas en línea las 24 horas</span><span>8 sellos = 1 hora de pool gratis</span><span>2 mesas exclusivas con aire acondicionado</span><span>Pida comida desde su mesa con el celular</span><span>Martes: torneo de dardos y pool</span><span>Viernes: amigos y diversión</span><span>Reservas en línea las 24 horas</span><span>8 sellos = 1 hora de pool gratis</span></div></div>
 <header><div class="w"><a href="#"><img src="../buchacas/img/logo.svg" alt="Buchacas Sports Bar" width="64" height="48"></a>
 <nav><a href="#reservar">Reservar</a><a href="#menu">Pedir</a><a href="#juegos">Juegos</a><a href="#tarjeta">Tarjeta</a><a href="#eventos">Eventos</a><a href="#info">Contacto</a></nav>
 <button class="cta" data-bu-abrir="reserva">Reservar</button></div></header>
@@ -153,14 +153,14 @@ animate([
 <div class="estado" data-bu="estado">Horario: 3:00 p. m. a 12:00 a. m.</div></div>
 <div class="h-foto"><img src="../buchacas/img/bolas.jpg" alt="Mesa de pool de Buchacas"><div class="marcador"><div class="t">Disponibilidad de hoy</div><div class="c" data-bu="hoy-libres">Revisando mesas…</div></div></div>
 </div></section>
-<div class="franja"><div><b>6</b><span>Mesas de pool</span></div><div><b>2</b><span>Dianas de dardos</span></div><div><b>1</b><span>Cancha de tejo</span></div><div><b>1</b><span>Futbolín</span></div></div>
+<div class="franja"><div><b>8</b><span>Mesas de pool</span></div><div><b>2</b><span>Exclusivas con A/C</span></div><div><b>2</b><span>Dianas de dardos</span></div><div><b>1</b><span>Tejo y futbolín</span></div></div>
 
 <section id="reservar"><div class="w">
-<div class="cab rv"><h2>Tabla de disponibilidad</h2><p>Escoja el día y la actividad. Verde es libre; tóquelo para reservar.</p></div>
+<div class="cab rv"><h2>Escoja su mesa</h2><p>Toque la mesa en el croquis del salón y luego la hora. Verde es libre.</p></div>
 <div class="res-g"><div class="panel rv"><div data-bu="disp"></div></div><div class="panel rv"><h3>Confirmar reserva</h3><form data-bu="form" novalidate></form></div></div>
 </div></section>
 
-<section id="juegos" style="padding-top:0"><div class="w"><div class="cab rv"><h2>Los juegos</h2><p>Cada uno se reserva por hora.</p></div><div class="juegos"><article class="jg rv"><img src="../buchacas/img/mesa-azul.jpg" alt="Pool en Buchacas" loading="lazy"><div><h3>Pool</h3><p>6 mesas profesionales de paño azul. Ideal para jugar con amigos o practicar.</p><button class="b-res" data-bu-abrir="reserva" data-bu-tipo-ini="pool">Reservar pool</button></div></article><article class="jg rv"><img src="../buchacas/img/pared-logo.jpg" alt="Dardos en Buchacas" loading="lazy"><div><h3>Dardos</h3><p>2 dianas. Los martes hay torneo de dardos y pool.</p><button class="b-res" data-bu-abrir="reserva" data-bu-tipo-ini="dardos">Reservar dardos</button></div></article><article class="jg rv"><img src="../buchacas/img/sala-ancha.jpg" alt="Tejo en Buchacas" loading="lazy"><div><h3>Tejo</h3><p>Una cancha para grupos grandes y mucha diversión.</p><button class="b-res" data-bu-abrir="reserva" data-bu-tipo-ini="tejo">Reservar tejo</button></div></article><article class="jg rv"><img src="../buchacas/img/mural.jpg" alt="Futbolín en Buchacas" loading="lazy"><div><h3>Futbolín</h3><p>Partidos rápidos de 2 contra 2 mientras esperan mesa.</p><button class="b-res" data-bu-abrir="reserva" data-bu-tipo-ini="futbolin">Reservar futbolín</button></div></article></div></div></section>
+<section id="juegos" style="padding-top:0"><div class="w"><div class="cab rv"><h2>Los juegos</h2><p>Cada uno se reserva por hora.</p></div><div class="juegos"><article class="jg rv"><img src="../buchacas/img/mesa-azul.jpg" alt="Pool en Buchacas" loading="lazy"><div><h3>Pool</h3><p>8 mesas en el salón y 2 exclusivas cerradas con aire acondicionado, una en cada piso.</p><button class="b-res" data-bu-abrir="reserva" data-bu-tipo-ini="pool">Reservar pool</button></div></article><article class="jg rv"><img src="../buchacas/img/pared-logo.jpg" alt="Dardos en Buchacas" loading="lazy"><div><h3>Dardos</h3><p>2 dianas. Los martes hay torneo de dardos y pool.</p><button class="b-res" data-bu-abrir="reserva" data-bu-tipo-ini="dardos">Reservar dardos</button></div></article><article class="jg rv"><img src="../buchacas/img/sala-ancha.jpg" alt="Tejo en Buchacas" loading="lazy"><div><h3>Tejo</h3><p>Una cancha para grupos grandes y mucha diversión.</p><button class="b-res" data-bu-abrir="reserva" data-bu-tipo-ini="tejo">Reservar tejo</button></div></article><article class="jg rv"><img src="../buchacas/img/mural.jpg" alt="Futbolín en Buchacas" loading="lazy"><div><h3>Futbolín</h3><p>Partidos rápidos de 2 contra 2 mientras esperan mesa.</p><button class="b-res" data-bu-abrir="reserva" data-bu-tipo-ini="futbolin">Reservar futbolín</button></div></article></div></div></section>
 
 <section class="oscura" id="tarjeta"><div class="w"><div class="cab rv"><h2>Cliente frecuente</h2><p>La tarjeta vive en su celular. Sin cartón, sin perderla.</p></div>
 <div class="fid-g"><div class="rv"><div class="reglas"><div><b>1</b><span>Cree su tarjeta: primer sello gratis</span></div><div><b>+1</b><span>Un sello por visita o reserva</span></div><div><b>8</b><span>Sellos = 1 hora de pool gratis</span></div></div></div>

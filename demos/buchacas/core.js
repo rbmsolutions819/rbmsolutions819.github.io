@@ -11,7 +11,7 @@ const META = 8;            // sellos para el premio
 const PREMIO = "1 hora de pool gratis";
 
 const TIPOS = [
-  { id: "pool", nombre: "Pool", ic: "🎱", rec: ["Mesa 1", "Mesa 2", "Mesa 3", "Mesa 4", "Mesa 5", "Mesa 6"], nota: "Mesas profesionales, hasta 6 personas por mesa." },
+  { id: "pool", nombre: "Pool", ic: "🎱", rec: ["Mesa 1", "Mesa 2", "Mesa 3", "Mesa 4", "Mesa 5", "Mesa 6", "Mesa 7", "Mesa 8", "Exclusiva 1.er piso", "Exclusiva 2.º piso"], nota: "8 mesas en el salón y 2 exclusivas cerradas con aire acondicionado." },
   { id: "dardos", nombre: "Dardos", ic: "🎯", rec: ["Diana 1", "Diana 2"], nota: "Dianas electrónicas, hasta 8 personas." },
   { id: "tejo", nombre: "Tejo", ic: "🥏", rec: ["Cancha de tejo"], nota: "Cancha para grupos, hasta 10 personas." },
   { id: "futbolin", nombre: "Futbolín", ic: "⚽", rec: ["Futbolín"], nota: "Partidos de 2 contra 2." },
@@ -33,7 +33,7 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 
 // Ocupación de ejemplo: fija por fecha, más llena viernes y sábado de noche
 function ejemploOcupado(fecha, tipo, rec, h) {
-  let x = 0; const s = fecha + tipo + rec + h; for (let i = 0; i < s.length; i++) x = (x * 31 + s.charCodeAt(i)) >>> 0;
+  let x = 2166136261; const s = fecha + "|" + tipo + "|" + rec + "|" + h; for (let i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 16777619) >>> 0; } x ^= x >>> 15; x = Math.imul(x, 0x2c1b3c6d) >>> 0; x = (x ^ (x >>> 12)) >>> 0;
   const d = deIso(fecha).getDay(); let p = 0.22 + (h >= 19 ? 0.2 : 0) + ((d === 5 || d === 6) ? 0.18 : 0) + (d === 2 && (tipo === "pool" || tipo === "dardos") && h >= 19 ? 0.35 : 0);
   return (x % 1000) / 1000 < p;
 }
@@ -97,6 +97,32 @@ const css = `
 .bu-grid td button{width:54px;height:40px;margin:3px;border-radius:9px;border:0;cursor:pointer;font:700 12px var(--bu-font,system-ui);background:var(--bu-libre,rgba(46,204,113,.18));color:var(--bu-libre-fg,#55e08f)}
 .bu-grid td button.oc{background:var(--bu-oc,rgba(255,255,255,.05));color:var(--bu-mut,#6c707a);cursor:not-allowed;text-decoration:line-through}
 .bu-grid td button.sel{background:var(--bu-acc,#ff6a1a);color:var(--bu-acc-fg,#111)}
+
+.bu-croquis{border-radius:16px;background:var(--bu-plano,#0f1114);border:1.5px solid var(--bu-line,rgba(255,255,255,.14));padding:6px;margin-bottom:12px}
+.bu-croquis svg{display:block;width:100%;height:auto;max-height:70svh}
+.bu-z{fill:var(--bu-piso,#1a1c21);stroke:var(--bu-line,rgba(255,255,255,.2));stroke-width:1.5}
+.bu-z.exc{fill:var(--bu-exc,rgba(255,106,26,.08));stroke:var(--bu-acc,#ff6a1a);stroke-dasharray:5 4}
+.bu-z-t{font:700 8.5px var(--bu-font,system-ui);letter-spacing:.08em;fill:var(--bu-mut,#a9adb7)}
+.bu-z-s{font:600 8px var(--bu-font,system-ui);fill:var(--bu-mut,#8a8f99)}
+.bu-barra{fill:#6b4423;stroke:#3a240f}.bu-tv{fill:#2b8be8}
+.bu-vidrio{stroke:#8fd3ff;stroke-width:3;opacity:.8}.bu-puerta{stroke:var(--bu-acc,#ff6a1a);stroke-width:4;stroke-linecap:round}.bu-esc{fill:none;stroke:var(--bu-mut,#a9adb7);stroke-width:1.5}
+.bu-m{cursor:pointer;transform-box:fill-box;transform-origin:center;outline:none}
+.bu-m-borde{fill:#8a5a2b;stroke:#4a2e12;stroke-width:1}
+.bu-m-n{fill:rgba(0,0,0,.55)}.bu-m-t{font:800 11px var(--bu-font,system-ui);fill:#fff}
+.bu-m-l{font:700 8px var(--bu-font,system-ui);fill:var(--bu-libre-fg,#55e08f)}
+.bu-m.lleno{opacity:.45}.bu-m.lleno .bu-m-l{fill:var(--bu-mut,#a9adb7)}
+.bu-m:hover .bu-m-borde,.bu-m:focus-visible .bu-m-borde{stroke:var(--bu-acc,#ff6a1a);stroke-width:2}
+.bu-m.sel .bu-m-borde{stroke:var(--bu-acc,#ff6a1a);stroke-width:3.5;filter:drop-shadow(0 0 6px var(--bu-acc,#ff6a1a))}
+.bu-m.sel .bu-m-n{fill:var(--bu-acc,#ff6a1a)}
+.bu-mh{border:1.5px solid var(--bu-line,rgba(255,255,255,.14));border-radius:14px;padding:14px}
+.bu-mh.vacio{text-align:center;color:var(--bu-mut,#a9adb7);font-size:14px;border-style:dashed}
+.bu-mh-cab b{display:block;font:800 17px var(--bu-tit,var(--bu-font,system-ui));color:var(--bu-fg,#fff)}
+.bu-mh-cab span{font-size:12.5px;color:var(--bu-mut,#a9adb7)}
+.bu-mh-h{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:7px;margin-top:12px}
+.bu-mh-h button,.bu-mh-h span{border:0;border-radius:9px;padding:10px 4px;font:700 13px var(--bu-font,system-ui);text-align:center}
+.bu-mh-h button{cursor:pointer;background:var(--bu-libre,rgba(46,204,113,.18));color:var(--bu-libre-fg,#55e08f)}
+.bu-mh-h button.sel{background:var(--bu-acc,#ff6a1a);color:var(--bu-acc-fg,#111)}
+.bu-mh-h span.oc{background:var(--bu-oc,rgba(255,255,255,.05));color:var(--bu-mut,#6c707a);text-decoration:line-through}
 .bu-horas{display:grid;border:1.5px solid var(--bu-line,rgba(255,255,255,.14));border-radius:14px;overflow:hidden}
 .bu-hr{display:grid;grid-template-columns:86px 1fr;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid var(--bu-line,rgba(255,255,255,.1))}
 .bu-hr:last-child{border:0}
@@ -135,14 +161,54 @@ const abrir = html => { const ya = modal.classList.contains("on"); hoja.innerHTM
   M.animate(hoja.querySelectorAll(".bu-lista > *, .bu-codigo, .bu-tj, .bu-seg span, .bu-chips button"), { opacity: [0, 1], y: [12, 0] }, { delay: M.stagger(.035), duration: .35 }); };
 const cerrar = () => { const M = MO(); const fin = () => { modal.classList.remove("on"); modal.style.opacity = ""; hoja.style.transform = ""; document.body.style.overflow = ""; }; if (M && modal.classList.contains("on")) { M.animate(hoja, { y: [0, 60], opacity: [1, 0] }, { duration: .2 }); M.animate(modal, { opacity: [1, 0] }, { duration: .22 }).then(fin); } else fin(); };
 modal.addEventListener("click", e => { if (e.target === modal || e.target.closest("[data-bu-cerrar]")) cerrar(); });
-addEventListener("keydown", e => { if (e.key === "Escape") cerrar(); });
+addEventListener("keydown", e => { if (e.key === "Escape") cerrar(); if ((e.key === "Enter" || e.key === " ") && e.target.closest && e.target.closest("[data-bu-mesa]")) { e.preventDefault(); e.target.closest("[data-bu-mesa]").dispatchEvent(new MouseEvent("click", { bubbles: true })); } });
 const waLink = t => `https://wa.me/${TEL_BAR}?text=${encodeURIComponent(t)}`;
 
 // ---------- disponibilidad y reserva ----------
-const estado = { fecha: iso(new Date()), tipo: "pool", rec: null, h: null };
+const estado = { fecha: iso(new Date()), tipo: "pool", rec: null, h: null, mesa: null };
 (() => { const n = new Date(); if (n.getHours() >= horasDe(n).slice(-1)[0] - 1) { n.setDate(n.getDate() + 1); estado.fecha = iso(n); } })();
 const tipoDe = id => TIPOS.find(t => t.id === id);
 
+// ---------- croquis del salón (vista desde arriba) ----------
+const MESAS_XY = { // x, y, ancho, alto  (viewBox 0 0 360 470)
+  "Exclusiva 2.º piso": [150, 26, 96, 50],
+  "Mesa 6": [140, 132, 46, 84], "Mesa 7": [212, 132, 46, 84], "Mesa 8": [284, 132, 46, 84],
+  "Mesa 4": [176, 234, 46, 84], "Mesa 5": [248, 234, 46, 84],
+  "Mesa 1": [140, 336, 46, 84], "Mesa 2": [212, 336, 46, 84], "Mesa 3": [284, 336, 46, 84],
+  "Exclusiva 1.er piso": [44, 350, 46, 84]
+};
+function horasLibres(r) { return horasDe(deIso(estado.fecha)).filter(h => !pasada(estado.fecha, h) && !ocupado(estado.fecha, "pool", r, h)).length; }
+function mesaSVG(r) {
+  const [x, y, w, h] = MESAS_XY[r]; const exc = r.startsWith("Exclusiva"); const libres = horasLibres(r);
+  const sel = estado.mesa === r; const num = exc ? (r.includes("1.er") ? "E1" : "E2") : r.replace("Mesa ", "");
+  const fel = r.includes("1.er") ? "#3f9a52" : "#9fc0d3"; const b = 6;
+  const bolsas = (w > h ? [[0, 0], [w / 2, 0], [w, 0], [0, h], [w / 2, h], [w, h]] : [[0, 0], [w, 0], [0, h / 2], [w, h / 2], [0, h], [w, h]]).map(([px, py]) => `<circle cx="${x + px + (px ? (px === w ? -b : 0) : b)}" cy="${y + py + (py ? (py === h ? -b : 0) : b)}" r="3.6" fill="#141414"/>`).join("");
+  return `<g class="bu-m ${sel ? "sel" : ""} ${libres ? "" : "lleno"}" data-bu-mesa="${esc(r)}" role="button" tabindex="0" aria-label="${esc(r)}: ${libres ? libres + " horas libres" : "sin espacio"}">
+    <rect class="bu-m-borde" x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/>
+    <rect x="${x + b}" y="${y + b}" width="${w - 2 * b}" height="${h - 2 * b}" rx="2" fill="${fel}"/>${bolsas}
+    <circle cx="${x + w / 2}" cy="${y + h / 2}" r="12" class="bu-m-n"/><text x="${x + w / 2}" y="${y + h / 2 + 4}" text-anchor="middle" class="bu-m-t">${num}</text>
+    <text x="${x + w / 2}" y="${y + h + 13}" text-anchor="middle" class="bu-m-l">${libres ? libres + " h libres" : "Lleno"}</text></g>`;
+}
+function croquisHTML() {
+  return `<div class="bu-croquis"><svg viewBox="0 0 360 470" role="group" aria-label="Croquis del salón: toque una mesa">
+    <rect x="128" y="8" width="140" height="92" rx="10" class="bu-z exc"/><text x="198" y="20" text-anchor="middle" class="bu-z-t">2.º PISO · EXCLUSIVA · A/C</text>
+    <path d="M276 60h24v-8h10v-8h10v-8h10" class="bu-esc"/><text x="300" y="80" text-anchor="middle" class="bu-z-s">gradas</text>
+    <rect x="10" y="108" width="340" height="352" rx="12" class="bu-z"/><text x="235" y="124" text-anchor="middle" class="bu-z-t">SALÓN PRINCIPAL</text>
+    <rect x="22" y="132" width="26" height="160" rx="5" class="bu-barra"/><text x="35" y="216" text-anchor="middle" class="bu-z-s" transform="rotate(-90 35 216)">BARRA</text>
+    <rect x="64" y="138" width="44" height="6" rx="2" class="bu-tv"/><rect x="64" y="236" width="44" height="6" rx="2" class="bu-tv"/><text x="86" y="160" text-anchor="middle" class="bu-z-s">pantallas</text>
+    <rect x="26" y="318" width="96" height="136" rx="8" class="bu-z exc"/><path d="M122 322v128" class="bu-vidrio"/><text x="74" y="331" text-anchor="middle" class="bu-z-t">EXCLUSIVA</text><text x="74" y="342" text-anchor="middle" class="bu-z-s">1.er piso · vidrio · A/C</text>
+    <path d="M170 460h60" class="bu-puerta"/><text x="200" y="454" text-anchor="middle" class="bu-z-s">entrada</text>
+    ${Object.keys(MESAS_XY).map(mesaSVG).join("")}
+  </svg></div>`;
+}
+function horasMesaHTML(hs) {
+  const r = estado.mesa;
+  if (!r) return `<div class="bu-mh vacio">Elija una mesa en el croquis.</div>`;
+  const exc = r.startsWith("Exclusiva");
+  return `<div class="bu-mh" data-bu-mh><div class="bu-mh-cab"><b>${esc(r)}</b><span>${exc ? "Sala cerrada con aire acondicionado" : "Salón principal"} · ${fechaLarga(estado.fecha)}</span></div>
+    <div class="bu-mh-h">${hs.map(h => { const oc = pasada(estado.fecha, h) || ocupado(estado.fecha, "pool", r, h); const sel = estado.rec === r && estado.h === h;
+      return oc ? `<span class="oc">${h12(h)}</span>` : `<button type="button" class="${sel ? "sel" : ""}" data-bu-slot="${esc(r)}|${h}">${h12(h)}</button>`; }).join("")}</div></div>`;
+}
 function pintarDisp() {
   $$("[data-bu=disp]").forEach(box => {
     const hoy = new Date(); const dias = []; for (let i = 0; i < 8; i++) { const d = new Date(hoy); d.setDate(hoy.getDate() + i); dias.push(d); }
@@ -150,8 +216,8 @@ function pintarDisp() {
     box.innerHTML = `
       <div class="bu-dias" role="tablist" aria-label="Día">${dias.map((d, i) => `<button type="button" data-bu-dia="${iso(d)}" class="${iso(d) === estado.fecha ? "on" : ""}">${i === 0 ? "Hoy" : i === 1 ? "Mañana" : DIAS[d.getDay()]}<b>${d.getDate()}</b>${MESES[d.getMonth()]}</button>`).join("")}</div>
       <div class="bu-tipos" role="tablist" aria-label="Actividad">${TIPOS.map(x => `<button type="button" data-bu-tipo="${x.id}" class="${x.id === estado.tipo ? "on" : ""}">${x.nombre}</button>`).join("")}</div>
-      <p class="bu-nota">${esc(t.nota)} Toque una opción libre para reservarla.</p>
-      <div class="bu-horas">${hs.map(h => { const pas = pasada(estado.fecha, h); const libres = pas ? [] : t.rec.filter(r => !ocupado(estado.fecha, t.id, r, h)); return `<div class="bu-hr ${libres.length ? "" : "lleno"}"><span class="bu-hr-t">${h12(h)}</span><div class="bu-hr-c">${libres.length ? libres.map(r => { const sel = estado.rec === r && estado.h === h; return `<button type="button" class="${sel ? "sel" : ""}" data-bu-slot="${esc(r)}|${h}" aria-label="Reservar ${esc(r)} a las ${h12(h)}">${sel ? "✓ " : ""}${esc(t.rec.length > 1 ? r : "Libre")}</button>`; }).join("") : `<em>${pas ? "Ya pasó" : "Todo ocupado"}</em>`}</div></div>`; }).join("")}</div>
+      <p class="bu-nota">${esc(t.nota)} ${t.id === "pool" ? "Toque una mesa en el croquis para ver sus horas libres." : "Toque una opción libre para reservarla."}</p>
+      ${t.id === "pool" ? croquisHTML() + horasMesaHTML(hs) : `<div class="bu-horas">${hs.map(h => { const pas = pasada(estado.fecha, h); const libres = pas ? [] : t.rec.filter(r => !ocupado(estado.fecha, t.id, r, h)); return `<div class="bu-hr ${libres.length ? "" : "lleno"}"><span class="bu-hr-t">${h12(h)}</span><div class="bu-hr-c">${libres.length ? libres.map(r => { const sel = estado.rec === r && estado.h === h; return `<button type="button" class="${sel ? "sel" : ""}" data-bu-slot="${esc(r)}|${h}" aria-label="Reservar ${esc(r)} a las ${h12(h)}">${sel ? "✓ " : ""}${esc(t.rec.length > 1 ? r : "Libre")}</button>`; }).join("") : `<em>${pas ? "Ya pasó" : "Todo ocupado"}</em>`}</div></div>`; }).join("")}</div>`}
       `;
   });
   $$("[data-bu=sel]").forEach(el => {
@@ -160,12 +226,16 @@ function pintarDisp() {
   $$("[data-bu=hoy-libres]").forEach(el => {
     const f = iso(new Date()); const hs = horasDe(new Date()).filter(h => !pasada(f, h));
     const libres = TIPOS[0].rec.filter(r => hs.some(h => !ocupado(f, "pool", r, h))).length;
-    el.textContent = !hs.length ? "Hoy ya cerramos · reserve para mañana" : libres ? `${libres} de 6 mesas de pool con espacio hoy` : "Hoy está lleno · reserve para mañana";
+    el.textContent = !hs.length ? "Hoy ya cerramos · reserve para mañana" : libres ? `${libres} de ${TIPOS[0].rec.length} mesas con espacio hoy` : "Hoy está lleno · reserve para mañana";
   });
 }
 
 document.addEventListener("click", e => {
   const d = e.target.closest("[data-bu-dia]"); if (d) { estado.fecha = d.dataset.buDia; estado.rec = estado.h = null; pintarDisp(); return; }
+  const me = e.target.closest("[data-bu-mesa]"); if (me) { estado.mesa = me.dataset.buMesa; estado.rec = estado.h = null; pintarDisp();
+    const M = window.Motion; const box = me.closest("[data-bu=disp]") || document; const g = box.querySelector(`[data-bu-mesa="${CSS.escape(estado.mesa)}"]`); const mh = box.querySelector("[data-bu-mh]");
+    if (M && !matchMedia("(prefers-reduced-motion: reduce)").matches) { if (g) M.animate(g, { scale: [0.9, 1.06, 1] }, { duration: .45, ease: [.2, .7, .2, 1] }); if (mh) { M.animate(mh, { opacity: [0, 1], y: [16, 0] }, { duration: .4 }); M.animate(mh.querySelectorAll(".bu-mh-h > *"), { opacity: [0, 1], y: [8, 0] }, { delay: M.stagger(.03), duration: .3 }); } }
+    if (mh && mh.getBoundingClientRect().top > innerHeight - 120) mh.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
   const t = e.target.closest("[data-bu-tipo]"); if (t) { estado.tipo = t.dataset.buTipo; estado.rec = estado.h = null; pintarDisp(); return; }
   const s = e.target.closest("[data-bu-slot]"); if (s) { const [r, h] = s.dataset.buSlot.split("|"); estado.rec = r; estado.h = +h; pintarDisp(); const f = $("[data-bu=form]"); if (f) { f.scrollIntoView({ behavior: "smooth", block: "center" }); } else abrirReserva(); return; }
   const a = e.target.closest("[data-bu-abrir]"); if (a) { e.preventDefault(); const q = a.dataset.buAbrir; if (q === "reserva") abrirReserva(a.dataset.buTipoIni); if (q === "tarjeta") abrirTarjeta(); if (q === "admin") abrirAdmin(); if (q === "pedido") abrirPedido(); if (q === "llamar") abrirLlamar(); if (q === "mispedidos") abrirMisPedidos(); return; }
