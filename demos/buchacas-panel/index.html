@@ -186,6 +186,28 @@ button{cursor:pointer}
   .cli{grid-template-columns:44px 1fr}.cli .acc{grid-column:1/-1;display:flex;gap:6px}.cli .acc .btn{flex:1}
 }
 .mo .ani{opacity:0}
+/* tiempo de juego */
+.m.poco .est{stroke:var(--am)}.m.poco .lb{fill:var(--am)}.m.extra .est{stroke:var(--r)}.m.extra .lb{fill:#ff8a8a}
+.m .lb.cd{font:800 9px Inter;font-variant-numeric:tabular-nums}
+.timer{border-radius:16px;padding:16px;margin:4px 0 14px;background:rgba(31,163,232,.1);border:1px solid rgba(31,163,232,.35)}
+.timer.poco{background:rgba(255,194,26,.1);border-color:rgba(255,194,26,.5)}.timer.extra{background:rgba(255,91,91,.12);border-color:rgba(255,91,91,.55)}
+.timer small{display:block;color:var(--m);font-size:12.5px;font-weight:600}
+.timer .big{display:block;font:400 64px/1 "Bebas Neue";letter-spacing:.02em;font-variant-numeric:tabular-nums;margin:6px 0 2px;color:#8fd8ff}
+.timer.poco .big{color:var(--am)}.timer.extra .big{color:#ff8a8a}
+.timer .pb{height:8px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden;margin:8px 0}
+.timer .pb i{display:block;height:100%;background:currentColor;color:#1fa3e8;border-radius:9px;transition:width 1s linear}
+.timer.poco .pb i{color:var(--am)}.timer.extra .pb i{color:var(--r)}
+.timer p{font-size:13px;color:#cfcfd6}.timer p b{color:#fff}
+.timer .acc{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.timer .acc .btn{flex:1}
+.btn.rojo{background:var(--r);color:#fff}
+.iniciar{border:1.5px dashed var(--l2);border-radius:14px;padding:12px;margin:4px 0 14px}
+.iniciar p{font-size:13px;color:var(--m);margin-bottom:8px}.iniciar div{display:flex;gap:8px}.iniciar .btn{flex:1}
+.cd{font:400 30px/1 "Bebas Neue";font-variant-numeric:tabular-nums;color:#8fd8ff;min-width:84px;text-align:right}
+.cd.poco{color:var(--am)}.cd.extra{color:#ff8a8a}
+.alerta.rojo{background:linear-gradient(90deg,rgba(255,91,91,.22),rgba(255,91,91,.05));border-color:rgba(255,91,91,.55)}.alerta.rojo b{color:#ff8a8a}
+.alerta [data-cd]{font-variant-numeric:tabular-nums;font-weight:800}
+.ico-b{width:38px;height:38px;border-radius:10px;border:1px solid var(--l2);background:var(--n2);display:grid;place-items:center;color:var(--am)}
+.ico-b svg{width:19px;height:19px}
 </style>
 </head>
 <body>
@@ -223,7 +245,7 @@ button{cursor:pointer}
     <div class="pie"><a href="../buchacas-cocina/" target="_blank" rel="noopener">Abrir pantalla de cocina ↗</a><a href="../buchacas/" target="_blank" rel="noopener">Ver la página de clientes ↗</a><button class="btn sec peq" id="salir">Salir</button></div>
   </aside>
   <main class="main">
-    <header class="top"><h2 id="titulo">Inicio</h2><span class="en-vivo"><i></i>En vivo</span><div class="reloj"><b id="hora">--:--</b><span id="fecha"></span></div></header>
+    <header class="top"><h2 id="titulo">Inicio</h2><span class="en-vivo"><i></i>En vivo</span><button class="ico-b" id="bAvisos" hidden title="Activar avisos en esta pantalla" aria-label="Activar avisos"><svg><use href="#i-campana"/></svg></button><div class="reloj"><b id="hora">--:--</b><span id="fecha"></span></div></header>
     <div id="alertas"></div>
 
     <section class="vista on" id="v-inicio">
@@ -234,6 +256,7 @@ button{cursor:pointer}
         <div class="kpi v ani"><small>Reservas hoy</small><b data-k="reservas">0</b><span>en línea</span></div>
         <div class="kpi ani"><small>Clientes frecuentes</small><b data-k="clientes">0</b><span>con tarjeta</span></div>
       </div>
+      <div class="card ani" style="margin-bottom:16px"><h3>Tiempo de las mesas <small id="tiempoN"></small></h3><div id="tiempos"></div></div>
       <div class="g2">
         <div class="card ani"><h3>Ahora mismo <small id="ahoraN"></small></h3><div id="ahora"></div></div>
         <div class="card ani"><h3>Próximas reservas <small>de hoy</small></h3><div id="proximas"></div></div>
@@ -255,7 +278,7 @@ button{cursor:pointer}
       <div class="hora-sel"><span>Hora</span><input type="range" id="mHora" min="15" max="23" step="1"><b id="mHoraT"></b></div>
       <div class="mesas-g">
         <div class="plano"><div id="plano"></div>
-          <div class="ley"><span><i style="border-color:var(--v)"></i>Libre</span><span><i style="border-color:var(--o)"></i>Reservada</span><span><i style="border-color:var(--az)"></i>Jugando</span><span><i style="border-color:#666;border-style:dashed"></i>Bloqueada</span><span><i style="border-color:var(--am);border-radius:50%"></i>Pedido activo</span></div></div>
+          <div class="ley"><span><i style="border-color:var(--v)"></i>Libre</span><span><i style="border-color:var(--o)"></i>Reservada</span><span><i style="border-color:var(--az)"></i>Jugando</span><span><i style="border-color:#666;border-style:dashed"></i>Bloqueada</span><span><i style="border-color:var(--am)"></i>Quedan 5 min</span><span><i style="border-color:var(--r)"></i>Tiempo extra</span><span><i style="border-color:var(--am);border-radius:50%"></i>Pedido activo</span></div></div>
         <div class="card" id="mDet"></div>
       </div>
     </section>
@@ -368,7 +391,12 @@ function pintar() {
   $$("[data-c=reservas]").forEach(c => { const n = rs.filter(r => r.estado === "pendiente" && r.fecha === F).length; c.textContent = n; c.hidden = !n; });
   // llamados como alerta arriba, en todas las vistas
   const listas = ps.filter(p => p.tipo !== "llamado" && p.estado === "lista");
-  $("#alertas").innerHTML = listas.map(p => `<div class="alerta ok"><svg width="22" height="22" style="color:var(--v)"><use href="#i-campana"/></svg><span><b>Cocina: orden lista</b> · ${esc(p.ubic)} · ${p.id} · pase a recogerla${p.listaEn ? ` · hace ${mins(p.listaEn)} min` : ""}</span><button class="btn peq verde" data-pe="${p._p}|${p.id}|entregado">Entregado</button></div>`).join("") + llamados.map(p => `<div class="alerta" data-al="${p._p}${p.id}"><svg width="22" height="22" style="color:var(--am)"><use href="#i-campana"/></svg><span><b>${esc(p.ubic)}</b> llama a la mesera · ${esc(p.motivo || "")} · ${hace(p.hora)}</span><button class="btn peq" data-ok="${p._p}|${p.id}">Ya fui</button></div>`).join("");
+  const act = activas().sort((a, b) => finPrev(a) - finPrev(b));
+  const avTiempo = act.filter(r => finPrev(r) - Date.now() <= AVISO).map(r => { const ex = finPrev(r) <= Date.now();
+    return `<div class="alerta ${ex ? "rojo" : ""}"><svg width="22" height="22" style="color:${ex ? "var(--r)" : "var(--am)"}"><use href="#i-mesas"/></svg><span><b>${esc(r.rec)}</b> ${ex ? "se pasó del tiempo" : "se desocupa en"} <span data-cd="${finPrev(r)}">${crono(finPrev(r)).txt}</span> · ${esc(r.nombre)}</span><button class="btn peq ${ex ? "rojo" : "sec"}" data-fin="${r._p}|${r.id}">Terminar</button></div>`; }).join("");
+  $("#tiempos").innerHTML = act.length ? act.map(r => { const c = crono(finPrev(r)); return `<div class="fila"><span class="chip ${c.k === "extra" ? "r" : c.k === "poco" ? "am" : "az"}">${c.k === "extra" ? "Extra" : c.k === "poco" ? "Por terminar" : "Jugando"}</span><div class="q"><b>${esc(r.rec)}</b><small>${esc(r.nombre)} · ${durTxt(r.dur)} · termina ${horaDe(finPrev(r))}</small></div><span class="cd ${c.k}" data-cd="${finPrev(r)}">${c.txt}</span><button class="btn peq sec" data-vermesa="${esc(r.rec)}">Ver</button></div>`; }).join("") : `<div class="vacio">No hay tiempo corriendo. Al marcar «Llegó» en una reserva, o al iniciar una mesa sin reserva, empieza la cuenta regresiva.</div>`;
+  $("#tiempoN").textContent = act.length ? `${act.length} mesa${act.length > 1 ? "s" : ""} con tiempo` : "";
+  $("#alertas").innerHTML = avTiempo + listas.map(p => `<div class="alerta ok"><svg width="22" height="22" style="color:var(--v)"><use href="#i-campana"/></svg><span><b>Cocina: orden lista</b> · ${esc(p.ubic)} · ${p.id} · pase a recogerla${p.listaEn ? ` · hace ${mins(p.listaEn)} min` : ""}</span><button class="btn peq verde" data-pe="${p._p}|${p.id}|entregado">Entregado</button></div>`).join("") + llamados.map(p => `<div class="alerta" data-al="${p._p}${p.id}"><svg width="22" height="22" style="color:var(--am)"><use href="#i-campana"/></svg><span><b>${esc(p.ubic)}</b> llama a la mesera · ${esc(p.motivo || "")} · ${hace(p.hora)}</span><button class="btn peq" data-ok="${p._p}|${p.id}">Ya fui</button></div>`).join("");
   // inicio
   const uso = MESAS.filter(m => estadoMesa(m, F, H).k === "jugando").length;
   const k = { pedidos: activos.length, llamados: llamados.length, uso, reservas: rs.filter(r => r.fecha === F && r.estado !== "cancelada").length, clientes: tj.length };
@@ -399,24 +427,58 @@ function pintar() {
   if (vista === "clientes") pintarClientes();
 }
 
+// ---------- tiempo de juego ----------
+const HORA = 3600000, AVISO = 5 * 60000;
+const finPrev = r => r.inicio + r.dur * HORA;
+const activas = () => reservas().filter(r => r.estado === "llego" && r.inicio && !r.fin);
+const reloj2 = ms => { const s = Math.floor(Math.abs(ms) / 1000), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ":" + String(m).padStart(2, "0") : String(m).padStart(2, "0")) + ":" + String(x).padStart(2, "0"); };
+const crono = fin => { const q = fin - Date.now(); return q > 0 ? { txt: reloj2(q), k: q <= AVISO ? "poco" : "ok", q } : { txt: "+" + reloj2(q), k: "extra", q }; };
+const horaDe = t => new Date(t).toLocaleTimeString("es-CR", { hour: "numeric", minute: "2-digit" });
+const durTxt = d => d === 1 ? "1 hora" : d % 1 ? `${Math.floor(d) ? Math.floor(d) + " h " : ""}30 min` : `${d} horas`;
+const hAhora = () => { const hs = horasDe(new Date()); return Math.min(Math.max(new Date().getHours(), hs[0]), hs[hs.length - 1]); };
+const esAhora = (f, h) => f === hoy() && h === hAhora();
+const finEjemplo = () => { const d = new Date(); d.setHours(d.getHours() + 1, 0, 0, 0); return d.getTime(); };
+async function notificar(titulo, cuerpo) {
+  try { if (!("Notification" in window) || Notification.permission !== "granted") return; const reg = await navigator.serviceWorker?.getRegistration?.();
+    if (reg) reg.showNotification(titulo, { body: cuerpo, icon: "../buchacas/img/icon-192.png", tag: titulo }); else new Notification(titulo, { body: cuerpo, icon: "../buchacas/img/icon-192.png", tag: titulo }); } catch {}
+}
+const avisados = new Set(); let tiempoListo = false;
+function revisarTiempos() {   // cada segundo: avisa una vez a los 5 minutos y otra al acabarse
+  activas().forEach(r => { const q = finPrev(r) - Date.now(), k = r._p + r.id;
+    if (q <= AVISO && !avisados.has(k + "5")) { avisados.add(k + "5"); if (tiempoListo && q > 0) { sonar(); toast(`${r.rec} se desocupa en 5 minutos`); notificar(`${r.rec}: quedan 5 minutos`, `${r.nombre} · se desocupa a las ${horaDe(finPrev(r))}`); pintar(); } }
+    if (q <= 0 && !avisados.has(k + "0")) { avisados.add(k + "0"); if (tiempoListo) { sonar(); toast(`${r.rec}: se acabó el tiempo. Empieza a contar el extra.`); notificar(`${r.rec}: se acabó el tiempo`, `${r.nombre} · desde ahora corre el tiempo extra`); pintar(); } } });
+  tiempoListo = true;
+  $$("[data-cd]").forEach(el => { const c = crono(+el.dataset.cd); el.textContent = (el.dataset.pre || "") + c.txt; if (el.classList.contains("cd")) { el.classList.toggle("poco", c.k === "poco"); el.classList.toggle("extra", c.k === "extra"); } });
+  $$("[data-pb]").forEach(el => { const [a, b] = el.dataset.pb.split("|").map(Number); el.style.width = Math.min(100, Math.max(0, (Date.now() - a) / (b - a) * 100)) + "%"; });
+}
+function bloqueTiempo(r) {
+  const c = crono(finPrev(r)), ex = c.k === "extra";
+  return `<div class="timer ${c.k}"><small>${ex ? "Tiempo extra" : "Le queda"} · ${esc(r.nombre)} · ${durTxt(r.dur)}</small><b class="big" data-cd="${finPrev(r)}">${c.txt}</b>
+    <div class="pb"><i data-pb="${r.inicio}|${finPrev(r)}"></i></div>
+    <p>Empezó a las <b>${horaDe(r.inicio)}</b> · termina a las <b>${horaDe(finPrev(r))}</b>${ex ? `<br>Se pasó del tiempo: recuerde cobrar el extra al terminar.` : c.k === "poco" ? `<br>Faltan menos de 5 minutos: ya se le avisó al cliente.` : ""}</p>
+    <div class="acc"><button class="btn sec peq" data-mas="${r._p}|${r.id}">+30 min</button><button class="btn peq ${ex ? "rojo" : "verde"}" data-fin="${r._p}|${r.id}">Terminar y liberar</button></div></div>`;
+}
+function iniciarHTML(m) { return `<div class="iniciar"><p>¿Llegó alguien sin reserva? Inicie el tiempo de ${esc(m)} ahora:</p><div>${[1, 2, 3].map(h => `<button class="btn peq az" data-ini="${esc(m)}|${h}">${h} h</button>`).join("")}</div></div>`; }
+
 // ---------- mesas ----------
 const XY = { "Exclusiva 2.º piso": [150, 26, 96, 50], "Mesa 6": [140, 132, 46, 84], "Mesa 7": [212, 132, 46, 84], "Mesa 8": [284, 132, 46, 84], "Mesa 4": [176, 234, 46, 84], "Mesa 5": [248, 234, 46, 84], "Mesa 1": [140, 336, 46, 84], "Mesa 2": [212, 336, 46, 84], "Mesa 3": [284, 336, 46, 84], "Exclusiva 1.er piso": [44, 350, 46, 84] };
 function estadoMesa(m, f, h) {
   if (bloqueos().some(b => b.fecha === f && b.rec === m)) return { k: "bloq", t: "Bloqueada" };
-  const r = reservas().find(r => r.estado !== "cancelada" && r.tipo === "pool" && r.fecha === f && r.rec === m && h >= r.h && h < r.h + r.dur);
+  if (esAhora(f, h)) { const a = activas().find(r => r.rec === m); if (a) { const c = crono(finPrev(a)); return { k: "jugando", t: "Jugando", r: a, act: c.k, fin: finPrev(a) }; } }
+  const r = reservas().find(r => r.estado !== "cancelada" && !(r.fin && esAhora(f, h)) && r.tipo === "pool" && r.fecha === f && r.rec === m && h >= r.h && h < r.h + r.dur);
   if (r) return r.estado === "llego" ? { k: "jugando", t: "Jugando", r } : { k: "reservada", t: "Reservada", r };
-  const e = ejemplo(f, "pool", m, h); if (e) return f === hoy() && h <= new Date().getHours() ? { k: "jugando", t: "Jugando", e } : { k: "reservada", t: "Reservada", e };
+  const e = ejemplo(f, "pool", m, h); if (e) return f === hoy() && h <= new Date().getHours() ? { k: "jugando", t: "Jugando", e, fin: h === new Date().getHours() ? finEjemplo() : null } : { k: "reservada", t: "Reservada", e };
   return { k: "libre", t: "Libre" };
 }
 function diasHTML(sel, attr) { const d0 = new Date(); return Array.from({ length: 8 }, (_, i) => { const d = new Date(d0); d.setDate(d0.getDate() + i); const v = iso(d); return `<button data-${attr}="${v}" class="${v === sel ? "on" : ""}">${i === 0 ? "Hoy" : i === 1 ? "Mañana" : DIAS[d.getDay()]}<b>${d.getDate()}</b>${MESES[d.getMonth()]}</button>`; }).join(""); }
 function pintarMesas() {
   $("#mDias").innerHTML = diasHTML(mFecha, "md");
   const hs = horasDe(deIso(mFecha)); const r = $("#mHora"); r.min = hs[0]; r.max = hs[hs.length - 1];
-  if (!r.dataset.toc) r.value = Math.min(Math.max(new Date().getHours(), hs[0]), hs[hs.length - 1]);
+  if (!r.dataset.toc) r.value = mFecha === hoy() ? hAhora() : hs[0];
   const h = +r.value; $("#mHoraT").textContent = h12(h);
   const pedAct = new Set(pedidos().filter(p => p.estado !== "entregado").map(p => mesaDePedido(p.ubic)));
   const mesa = m => { const [x, y, w, hh] = XY[m]; const e = estadoMesa(m, mFecha, h); const exc = m.startsWith("Exclusiva"); const num = exc ? (m.includes("1.er") ? "E1" : "E2") : m.replace("Mesa ", "");
-    return `<g class="m ${e.k} ${mMesa === m ? "sel" : ""}" data-mm="${esc(m)}" role="button" tabindex="0" aria-label="${esc(m)}: ${e.t}"><rect class="bd" x="${x}" y="${y}" width="${w}" height="${hh}" rx="6"/><rect x="${x + 6}" y="${y + 6}" width="${w - 12}" height="${hh - 12}" rx="2" fill="${m.includes("1.er") ? "#3f9a52" : "#9fc0d3"}"/><rect class="est" x="${x - 3}" y="${y - 3}" width="${w + 6}" height="${hh + 6}" rx="8"/><circle class="nb" cx="${x + w / 2}" cy="${y + hh / 2}" r="12"/><text class="nt" x="${x + w / 2}" y="${y + hh / 2 + 4}" text-anchor="middle">${num}</text><text class="lb" x="${x + w / 2}" y="${y + hh + 13}" text-anchor="middle">${e.t}</text>${pedAct.has(m) ? `<circle class="ped-dot" cx="${x + w - 2}" cy="${y + 2}" r="6"/>` : ""}</g>`; };
+    return `<g class="m ${e.k} ${e.act || ""} ${mMesa === m ? "sel" : ""}" data-mm="${esc(m)}" role="button" tabindex="0" aria-label="${esc(m)}: ${e.t}"><rect class="bd" x="${x}" y="${y}" width="${w}" height="${hh}" rx="6"/><rect x="${x + 6}" y="${y + 6}" width="${w - 12}" height="${hh - 12}" rx="2" fill="${m.includes("1.er") ? "#3f9a52" : "#9fc0d3"}"/><rect class="est" x="${x - 3}" y="${y - 3}" width="${w + 6}" height="${hh + 6}" rx="8"/><circle class="nb" cx="${x + w / 2}" cy="${y + hh / 2}" r="12"/><text class="nt" x="${x + w / 2}" y="${y + hh / 2 + 4}" text-anchor="middle">${num}</text>${e.fin ? `<text class="lb cd" x="${x + w / 2}" y="${y + hh + 13}" text-anchor="middle" data-cd="${e.fin}">${crono(e.fin).txt}</text>` : `<text class="lb" x="${x + w / 2}" y="${y + hh + 13}" text-anchor="middle">${e.t}</text>`}${pedAct.has(m) ? `<circle class="ped-dot" cx="${x + w - 2}" cy="${y + 2}" r="6"/>` : ""}</g>`; };
   $("#plano").innerHTML = `<svg viewBox="0 0 360 470" aria-label="Croquis del salón"><rect x="128" y="8" width="140" height="92" rx="10" class="z exc"/><text x="198" y="20" text-anchor="middle" class="zt">2.º PISO · EXCLUSIVA · A/C</text><path d="M276 60h24v-8h10v-8h10v-8h10" class="esc"/><rect x="10" y="108" width="340" height="352" rx="12" class="z"/><text x="235" y="124" text-anchor="middle" class="zt">SALÓN PRINCIPAL</text><rect x="22" y="132" width="26" height="160" rx="5" class="barra"/><text x="35" y="216" text-anchor="middle" class="zs" transform="rotate(-90 35 216)">BARRA</text><rect x="64" y="138" width="44" height="6" rx="2" class="tv"/><rect x="64" y="236" width="44" height="6" rx="2" class="tv"/><rect x="26" y="318" width="96" height="136" rx="8" class="z exc"/><path d="M122 322v128" class="vid"/><text x="74" y="331" text-anchor="middle" class="zt">EXCLUSIVA</text><text x="74" y="342" text-anchor="middle" class="zs">1.er piso · vidrio · A/C</text><path d="M170 460h60" class="pta"/><text x="200" y="454" text-anchor="middle" class="zs">entrada</text>${MESAS.map(mesa).join("")}</svg>`;
   pintarDetalle();
 }
@@ -430,7 +492,7 @@ function pintarDetalle() {
     const cls = e.k === "bloq" ? "bl" : e.r ? (e.r.estado === "llego" ? "jug" : "res") : e.e ? "ej" : "";
     return `<div class="ag"><span class="t">${h12(h)}</span><span class="b ${cls} ${pas ? "pas" : ""}">${txt}${e.r && e.r.estado === "pendiente" && e.r.h === h ? ` <button class="btn peq verde" style="margin-left:8px;padding:4px 8px" data-lle="${e.r._p}|${e.r.id}">Llegó</button>` : ""}</span></div>`; }).join("");
   box.innerHTML = `<h3>${esc(mMesa)} <small>${mMesa.startsWith("Exclusiva") ? "Sala exclusiva · A/C" : "Salón principal"}</small></h3>
-    <div class="agenda">${rows}</div>
+    ${(() => { if (!esHoy) return ""; const a = activas().find(r => r.rec === mMesa); if (a) return bloqueTiempo(a); const e = estadoMesa(mMesa, mFecha, hAhora()); if (e.e && e.fin) return `<div class="timer ${crono(e.fin).k}"><small>Jugando · ${e.e} · reserva de ejemplo</small><b class="big" data-cd="${e.fin}">${crono(e.fin).txt}</b><p>Se desocupa a las <b>${horaDe(e.fin)}</b></p></div>`; return e.k === "libre" ? iniciarHTML(mMesa) : ""; })()}<div class="agenda">${rows}</div>
     <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn ${bl ? "verde" : "sec"} peq" data-blq="${esc(mMesa)}">${bl ? "Desbloquear este día" : "Bloquear este día"}</button><button class="btn peq" data-resm="${esc(mMesa)}">+ Reservar esta mesa</button><button class="btn sec peq" data-mm="">Ver resumen</button></div>`;
   if (M && box.dataset.ult !== mMesa + mFecha) M.animate(box.querySelectorAll(".ag"), { opacity: [0, 1], x: [10, 0] }, { delay: M.stagger(.025), duration: .3 });
   box.dataset.ult = mMesa + mFecha;
@@ -443,7 +505,7 @@ function pintarReservas() {
   const tipo = $("#rTipo").value;
   const l = reservas().filter(r => r.fecha === rFecha && (!tipo || r.tipo === tipo)).sort((a, b) => a.h - b.h);
   const estC = { pendiente: ["Pendiente", "o"], llego: ["Llegó", "v"], cancelada: ["Cancelada", "r"], nollego: ["No llegó", ""] };
-  $("#rLista").innerHTML = l.length ? l.map(r => `<div class="res"><span class="h">${h12(r.h)}</span><div class="q"><b>${esc(r.rec)} · ${TIPON[r.tipo] || ""}</b><small>${esc(r.nombre)} · ${r.tel.slice(0, 4)} ${r.tel.slice(4)} · ${r.personas} pers. · ${r.dur} h · ${r.id}${r.origen === "telefono" ? " · por teléfono" : ""}</small></div><div class="acc"><span class="chip ${estC[r.estado][1]}">${estC[r.estado][0]}</span>${r.estado === "pendiente" ? `<button class="btn peq verde" data-lle="${r._p}|${r.id}">Llegó</button><button class="btn peq sec" data-nol="${r._p}|${r.id}">No llegó</button><button class="btn peq sec" data-can="${r._p}|${r.id}">Cancelar</button>` : ""}</div></div>`).join("")
+  $("#rLista").innerHTML = l.length ? l.map(r => `<div class="res"><span class="h">${h12(r.h)}</span><div class="q"><b>${esc(r.rec)} · ${TIPON[r.tipo] || ""}</b><small>${esc(r.nombre)} · ${r.tel ? r.tel.slice(0, 4) + " " + r.tel.slice(4) : "en el bar"} · ${r.personas} pers. · ${r.dur} h · ${r.id}${r.origen === "telefono" ? " · por teléfono" : r.origen === "mesa" ? " · sin reserva" : ""}${r.estado === "llego" && r.inicio && !r.fin ? ` · <b data-cd="${finPrev(r)}" data-pre="tiempo: ">${crono(finPrev(r)).txt}</b>` : ""}${r.fin ? ` · terminó ${horaDe(r.fin)}${r.extra ? ` · <b style="color:#ff8a8a">${r.extra} min extra</b>` : " a tiempo"}` : ""}</small></div><div class="acc"><span class="chip ${estC[r.estado][1]}">${estC[r.estado][0]}</span>${r.estado === "pendiente" ? `<button class="btn peq verde" data-lle="${r._p}|${r.id}">Llegó</button><button class="btn peq sec" data-nol="${r._p}|${r.id}">No llegó</button><button class="btn peq sec" data-can="${r._p}|${r.id}">Cancelar</button>` : ""}</div></div>`).join("")
     : `<div class="vacio">No hay reservas en línea para este día${tipo ? " en esta actividad" : ""}. Las del croquis marcadas «de ejemplo» son relleno de la demostración.</div>`;
 }
 $("#rTipo").addEventListener("change", pintarReservas);
@@ -489,7 +551,13 @@ document.addEventListener("click", e => {
   if (d.pe) { const [p, id, est] = d.pe.split("|"); const x = busca("pedidos", p + "|" + id); if (x) cambiar("pedidos", x, y => { y.estado = est; y.cambio = Date.now(); if (est === "cocina") y.envCocina = Date.now(); });
     const card = b.closest(".ped"); toast({ cocina: "Enviado a cocina", entregado: "Pedido entregado" }[est] || "Listo");
     if (card && M) M.animate(card, { opacity: [1, 0], x: [0, 60], scale: [1, .96] }, { duration: .25 }).then(() => { pintar(); const n = $(`[data-pid="${p}${id}"]`); if (n) M.animate(n, { opacity: [0, 1], y: [-12, 0] }, { type: "spring", stiffness: 400, damping: 26 }); }); else pintar(); return; }
-  if (d.lle) { const r = busca("reservas", d.lle); if (r) { cambiar("reservas", r, y => y.estado = "llego"); const t = lee(r._p, "tarjetas", {}); if (t[r.tel]) sello(r._p, r.tel); else toast(`${r.nombre} llegó a ${r.rec}`); } pintar(); return; }
+  if (d.lle) { const r = busca("reservas", d.lle); if (r) { cambiar("reservas", r, y => { y.estado = "llego"; y.inicio = Date.now(); }); const t = lee(r._p, "tarjetas", {}); if (t[r.tel]) sello(r._p, r.tel); else toast(`${r.nombre} llegó a ${r.rec}`); } pintar(); return; }
+  if (d.fin) { const r = busca("reservas", d.fin); if (r) { const ex = Math.max(0, Math.round((Date.now() - finPrev(r)) / 60000)); cambiar("reservas", r, y => { y.fin = Date.now(); y.extra = ex; }); toast(ex ? `${r.rec} liberada · se pasó ${ex} min: cobrar tiempo extra` : `${r.rec} liberada a tiempo`); } pintar(); return; }
+  if (d.mas) { const r = busca("reservas", d.mas); if (r) { cambiar("reservas", r, y => { y.dur += .5; }); avisados.delete(r._p + r.id + "5"); avisados.delete(r._p + r.id + "0"); toast(`${r.rec}: 30 minutos más`); } pintar(); return; }
+  if (d.ini) { const [m, hs] = d.ini.split("|"); const arr = lee("bu1_", "reservas", []); const now = Date.now();
+    arr.push({ id: "M" + now.toString(36).toUpperCase().slice(-5), fecha: hoy(), tipo: "pool", rec: m, h: hAhora(), dur: +hs, personas: 2, nombre: "Cliente en mesa", tel: "", estado: "llego", inicio: now, creada: now, origen: "mesa" });
+    guarda("bu1_", "reservas", arr); toast(`${m}: empezó el tiempo (${hs} h)`); pintar(); return; }
+  if (d.vermesa) { mMesa = d.vermesa; mFecha = hoy(); $(`.lat [data-v=mesas]`).click(); return; }
   if (d.nol) { const r = busca("reservas", d.nol); if (r) cambiar("reservas", r, y => y.estado = "nollego"); toast("Marcada: no llegó. La mesa queda libre."); pintar(); return; }
   if (d.can) { const r = busca("reservas", d.can); if (r) cambiar("reservas", r, y => y.estado = "cancelada"); toast("Reserva cancelada"); pintar(); return; }
   if (d.sel) { const [p, tel] = d.sel.split("|"); sello(p, tel); pintar(); return; }
@@ -513,7 +581,10 @@ $("#simular").addEventListener("click", () => {
     { id: "P-" + String(n + 4).padStart(2, "0"), tipo: "llamado", ubic: "Mesa de pool 7", motivo: "La cuenta, por favor", items: [], estado: "nuevo", hora: now - 60000 });
   guarda("bu1_", "pedidos", ps);
   const rs = lee("bu1_", "reservas", []); const libre = (m, h) => !ejemplo(F, "pool", m, h) && !rs.some(r => r.fecha === F && r.rec === m && h >= r.h && h < r.h + r.dur);
-  [["Mesa 2", "Carolina Vargas", "88112233"], ["Mesa 5", "Ronald Jiménez", "87001122"], ["Exclusiva 1.er piso", "Empresa Tico Data", "22334455"]].forEach(([m, nom, tel], i) => { const h = [H, H + 1, H + 2].find(x => x < 24 && libre(m, x)); if (h) rs.push({ id: "D" + (now + i).toString(36).toUpperCase().slice(-5), fecha: F, tipo: "pool", rec: m, h, dur: 2, personas: 4 + i, nombre: nom, tel, estado: i === 0 && h === H ? "llego" : "pendiente", creada: now }); });
+  [["Mesa 2", "Carolina Vargas", "88112233"], ["Mesa 5", "Ronald Jiménez", "87001122"], ["Exclusiva 1.er piso", "Empresa Tico Data", "22334455"]].forEach(([m, nom, tel], i) => { const h = [H, H + 1, H + 2].find(x => x < 24 && libre(m, x)); if (h) rs.push({ id: "D" + (now + i).toString(36).toUpperCase().slice(-5), fecha: F, tipo: "pool", rec: m, h, dur: 2, personas: 4 + i, nombre: nom, tel, estado: "pendiente", creada: now }); });
+  [["Mesa 6", "Andrés Mora", "88776655", 2, 116], ["Mesa 8", "Kevin Solís", "86001234", 1, 72], ["Mesa 3", "Daniela Rojas", "70112233", 1, 15]].forEach(([m, nom, tel, dur, hace], i) => {
+    if (rs.some(r => r.rec === m && r.inicio && !r.fin)) return; const ini = now - hace * 60000;
+    rs.push({ id: "J" + (now + i).toString(36).toUpperCase().slice(-5), fecha: F, tipo: "pool", rec: m, h: hAhora(), dur, personas: 3, nombre: nom, tel, estado: "llego", inicio: ini, creada: ini }); });
   guarda("bu1_", "reservas", rs);
   const tj = lee("bu1_", "tarjetas", {}); [["Carolina Vargas", "88112233", 6], ["Ronald Jiménez", "87001122", 3], ["Luis Alfaro", "83334444", 15]].forEach(([nom, tel, s], i) => { if (!tj[tel]) tj[tel] = { nombre: nom, tel, num: String(1040 + i), sellos: s, premios: Math.floor(s / META), creada: now }; });
   guarda("bu1_", "tarjetas", tj);
@@ -528,7 +599,8 @@ $("#limpiar").addEventListener("click", () => {
 function reloj() { const d = new Date(); $("#hora").textContent = d.toLocaleTimeString("es-CR", { hour: "numeric", minute: "2-digit" }); $("#fecha").textContent = d.toLocaleDateString("es-CR", { weekday: "long", day: "numeric", month: "long" }); }
 function iniciarVivo() {
   pedidos().forEach(p => visto.add(p._p + p.id));
-  reloj(); setInterval(reloj, 15000);
+  reloj(); setInterval(reloj, 15000); setInterval(revisarTiempos, 1000); revisarTiempos();
+  const bA = $("#bAvisos"); if ("Notification" in window && Notification.permission === "default") { bA.hidden = false; bA.onclick = () => Notification.requestPermission().then(p => { bA.hidden = true; toast(p === "granted" ? "Listo: esta pantalla avisará cuando una mesa esté por terminar" : "Avisos no activados; igual suena y sale el aviso aquí"); }); }
   addEventListener("storage", e => { if (e.key && /^bu[123]_/.test(e.key)) pintar(); });   // otra pestaña con la página de clientes
   setInterval(pintar, 4000);
 }

@@ -266,7 +266,7 @@ function enviar(e) {
   const hs = horasDe(deIso(estado.fecha));
   for (let i = 0; i < dur; i++) { const h = estado.h + i; if (!hs.includes(h) || ocupado(estado.fecha, estado.tipo, estado.rec, h)) { err.textContent = i === 0 ? "Esa hora ya no está libre." : `Solo hay ${i} hora${i > 1 ? "s" : ""} seguida${i > 1 ? "s" : ""} libre${i > 1 ? "s" : ""} desde esa hora. Elija menos tiempo.`; return; } }
   err.textContent = "";
-  const r = { id: "R" + Date.now().toString(36).toUpperCase().slice(-5), fecha: estado.fecha, tipo: estado.tipo, rec: estado.rec, h: estado.h, dur, personas, nombre, tel, estado: "pendiente", creada: Date.now() };
+  const r = { id: "R" + Date.now().toString(36).toUpperCase().slice(-5), fecha: estado.fecha, tipo: estado.tipo, rec: estado.rec, h: estado.h, dur, personas, nombre, tel, estado: "pendiente", creada: Date.now(), mio: true };
   guarda("reservas", [...reservas(), r]); guarda("yo", { nombre, tel });
   estado.rec = estado.h = null; pintarDisp(); pintarAdminBadge(); f.reset();
   const txt = `Hola Buchacas, reservé ${r.rec} (${tipoDe(r.tipo).nombre}) para el ${fechaLarga(r.fecha)} a las ${h12(r.h)}, ${r.dur} h, ${r.personas} personas. A nombre de ${r.nombre}. Código ${r.id}.`;
@@ -332,7 +332,7 @@ document.addEventListener("submit", e => {
 });
 document.addEventListener("click", e => {
   const tb = e.target.closest("[data-bu-tab]"); if (tb) { adminTab = tb.dataset.buTab; abrirAdmin(); return; }
-  const r = e.target.closest("[data-bu-r]"); if (r) { const [acc, id] = r.dataset.buR.split("|"); const all = reservas(); const x = all.find(y => y.id === id); if (x) { x.estado = acc; guarda("reservas", all); if (acc === "llego") { const tjs = tarjetas(); if (tjs[x.tel]) sello(x.tel); else toast("Marcada como llegada."); } else toast("Reserva cancelada."); } pintarDisp(); pintarAdminBadge(); abrirAdmin(); return; }
+  const r = e.target.closest("[data-bu-r]"); if (r) { const [acc, id] = r.dataset.buR.split("|"); const all = reservas(); const x = all.find(y => y.id === id); if (x) { x.estado = acc; if (acc === "llego") x.inicio = Date.now(); guarda("reservas", all); if (acc === "llego") { const tjs = tarjetas(); if (tjs[x.tel]) sello(x.tel); else toast("Marcada como llegada."); } else toast("Reserva cancelada."); } pintarDisp(); pintarAdminBadge(); abrirAdmin(); return; }
   const s = e.target.closest("[data-bu-s]"); if (s) { const [acc, tel] = s.dataset.buS.split("|"); if (acc === "mas") sello(tel); else { const all = tarjetas(); if (all[tel] && all[tel].premios) { all[tel].premios--; guarda("tarjetas", all); toast("Premio canjeado: 1 hora de pool."); pintarTarjetas(); } } abrirAdmin(); return; }
   if (e.target.closest("[data-bu-salir]")) { adminOk = false; cerrar(); }
 });
@@ -443,5 +443,53 @@ const css2 = document.createElement("style"); css2.textContent = `
 `; document.head.appendChild(css2);
 
 window.BU = { abrirReserva, abrirTarjeta, abrirAdmin, abrirPedido, TIPOS };
+// ---------- tiempo de juego del cliente: cuenta regresiva y aviso a los 5 minutos ----------
+(() => {
+  const st = document.createElement("style");
+  st.textContent = `.bu-crono{position:fixed;left:0;right:0;margin:0 auto;width:min(420px,calc(100vw - 24px));bottom:calc(86px + env(safe-area-inset-bottom));z-index:61;display:flex;align-items:center;gap:12px;padding:10px 12px 10px 10px;border:0;border-radius:18px;background:#111317;color:#fff;font:600 13px var(--bu-font,system-ui);text-align:left;box-shadow:0 16px 40px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.08);cursor:pointer;transition:bottom .3s}
+.bu-crono svg{width:46px;height:46px;flex:none;transform:rotate(-90deg)}.bu-crono circle{fill:none;stroke-width:5}.bu-crono .fo{stroke:rgba(255,255,255,.12)}.bu-crono .an{stroke:#2fb6ff;stroke-linecap:round;transition:stroke-dashoffset 1s linear}
+.bu-crono div{flex:1;min-width:0}.bu-crono small{display:block;color:#a9adb7;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bu-crono b{display:block;font:800 26px/1.05 var(--bu-font,system-ui);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.bu-crono em{font-style:normal;font-size:11.5px;font-weight:800;padding:5px 9px;border-radius:999px;background:rgba(47,182,255,.16);color:#8fd8ff;white-space:nowrap}
+.bu-crono.poco .an{stroke:#ffc21a}.bu-crono.poco b{color:#ffc21a}.bu-crono.poco em{background:rgba(255,194,26,.16);color:#ffc21a}
+.bu-crono.extra{background:#2a0f10}.bu-crono.extra .an{stroke:#ff5b5b}.bu-crono.extra b{color:#ff8a8a}.bu-crono.extra em{background:rgba(255,91,91,.2);color:#ff8a8a}
+.bu-crono-big{text-align:center;margin:8px 0 4px}.bu-crono-big b{display:block;font:800 64px/1 var(--bu-font,system-ui);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.bu-crono-big.poco b{color:#e0a500}.bu-crono-big.extra b{color:#e53e3e}.bu-crono-big small{font-weight:700;opacity:.75}`;
+  document.head.appendChild(st);
+  const HORA = 3600000, AVISO = 5 * 60000, C = 2 * Math.PI * 19;
+  const el = document.createElement("button"); el.className = "bu-crono"; el.type = "button"; el.hidden = true; el.setAttribute("aria-live", "polite"); document.body.appendChild(el);
+  const mia = () => reservas().filter(r => r.mio && r.estado === "llego" && r.inicio && !r.fin).sort((a, b) => b.inicio - a.inicio)[0];
+  const fin = r => r.inicio + r.dur * HORA;
+  const fmt = ms => { const s = Math.floor(Math.abs(ms) / 1000), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ":" + String(m).padStart(2, "0") : String(m).padStart(2, "0")) + ":" + String(x).padStart(2, "0"); };
+  const horaDe = t => new Date(t).toLocaleTimeString("es-CR", { hour: "numeric", minute: "2-digit" });
+  const avisos = () => lee("avisos", {});
+  async function notificar(t, b) { if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+    try { const a = new (window.AudioContext || window.webkitAudioContext)(); [0, .25].forEach(d => { const o = a.createOscillator(), g = a.createGain(); o.frequency.value = 1046; o.connect(g); g.connect(a.destination); g.gain.setValueAtTime(.0001, a.currentTime + d); g.gain.exponentialRampToValueAtTime(.3, a.currentTime + d + .02); g.gain.exponentialRampToValueAtTime(.0001, a.currentTime + d + .35); o.start(a.currentTime + d); o.stop(a.currentTime + d + .4); }); } catch {}
+    try { if ("Notification" in window && Notification.permission === "granted") { const reg = await navigator.serviceWorker?.getRegistration?.(); const op = { body: b, icon: (document.querySelector('link[rel="apple-touch-icon"]') || {}).href, tag: "bu-tiempo" }; if (reg) reg.showNotification(t, op); else new Notification(t, op); } } catch {} }
+  let abierto = false;
+  function tick() {
+    const r = mia(); if (!r) { el.hidden = true; return; }
+    const q = fin(r) - Date.now(), k = q <= 0 ? "extra" : q <= AVISO ? "poco" : "ok", ex = k === "extra";
+    const av = avisos();
+    if (q <= AVISO && q > 0 && !av[r.id + "5"]) { av[r.id + "5"] = 1; guarda("avisos", av); toast(`Le quedan 5 minutos en ${r.rec}.`); notificar("Buchacas: le quedan 5 minutos", `Su tiempo en ${r.rec} termina a las ${horaDe(fin(r))}. ¿Quiere más? Pídalo desde la página.`); }
+    if (q <= 0 && !av[r.id + "0"]) { av[r.id + "0"] = 1; guarda("avisos", av); toast(`Se acabó su tiempo en ${r.rec}. Desde ahora corre el tiempo extra.`); notificar("Buchacas: se acabó su tiempo", `En ${r.rec} empieza a contar el tiempo extra.`); }
+    const pct = Math.min(1, Math.max(0, (Date.now() - r.inicio) / (fin(r) - r.inicio)));
+    el.hidden = false; el.className = "bu-crono " + k;
+    const pill = $(".bu-pill"); el.style.bottom = pill && pill.offsetParent ? "calc(146px + env(safe-area-inset-bottom))" : "";
+    el.innerHTML = `<svg viewBox="0 0 46 46"><circle class="fo" cx="23" cy="23" r="19"/><circle class="an" cx="23" cy="23" r="19" stroke-dasharray="${C}" stroke-dashoffset="${ex ? 0 : C * pct}"/></svg><div><small>${esc(r.rec)} · ${ex ? "tiempo extra" : "le queda"}</small><b>${ex ? "+" : ""}${fmt(q)}</b></div><em>${ex ? "Se pasó" : k === "poco" ? "¡5 min!" : "Jugando"}</em>`;
+    if (abierto && modal.classList.contains("on")) { const g = $(".bu-crono-big", modal); if (g) { g.className = "bu-crono-big " + k; $("b", g).textContent = (ex ? "+" : "") + fmt(q); $("small", g).textContent = ex ? "de tiempo extra" : "le queda"; } } else abierto = false;
+  }
+  el.addEventListener("click", () => { const r = mia(); if (!r) return; abierto = true;
+    const puede = "Notification" in window && Notification.permission === "default";
+    abrir(`<h3>Su tiempo en ${esc(r.rec)}</h3><div class="bu-crono-big"><small>le queda</small><b>--:--</b></div>
+      <p>Empezó a las <b>${horaDe(r.inicio)}</b> y termina a las <b>${horaDe(fin(r))}</b> (${r.dur === 1 ? "1 hora" : r.dur + " horas"}). Le avisamos en este teléfono cuando le queden 5 minutos. Si se pasa, el reloj sigue contando el tiempo extra.</p>
+      ${puede ? `<button class="bu-btn" data-bu-avisos style="width:100%;margin-top:10px">Activar avisos en este teléfono</button>` : ""}
+      <div class="bu-fila"><button class="bu-btn sec" data-bu-mas>Quiero más tiempo</button><button class="bu-btn sec" data-bu-cerrar>Cerrar</button></div>`); tick(); });
+  document.addEventListener("click", e => {
+    if (e.target.closest("[data-bu-avisos]")) Notification.requestPermission().then(p => { toast(p === "granted" ? "Listo, le avisamos cuando le queden 5 minutos." : "Sin permiso: igual le avisamos aquí en la página."); const b = $("[data-bu-avisos]"); if (b) b.remove(); });
+    if (e.target.closest("[data-bu-mas]")) { const r = mia(); if (r) { crearPedido({ tipo: "llamado", ubic: r.rec.replace("Mesa ", "Mesa de pool ").replace("Mesa de pool de pool", "Mesa de pool"), motivo: "Quiero más tiempo de juego", items: [] }); toast("Listo, la mesera ya sabe que quiere más tiempo."); } }
+  });
+  setInterval(tick, 1000); tick();
+})();
 montarForms(); pintarDisp(); pintarTarjetas(); pintarAdminBadge(); pintarEstado(); pintarCarrito(); if (QR) toast(`Está en ${QR}. Pida desde el menú y se lo llevan.`); setInterval(pintarEstado, 60000);
 })();
