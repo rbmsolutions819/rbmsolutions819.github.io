@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="es-CR" class="mo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cocina · Buchacas Sports Bar</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#121110">
+<link rel="icon" href="../buchacas/img/icon-192.png"><link rel="apple-touch-icon" href="../buchacas/img/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/motion@15.0.2/dist/motion.js"></script>
+<style>
+:root{--n:#121110;--n2:#1c1a18;--n3:#26231f;--l:rgba(255,255,255,.1);--f:#f6f2ea;--m:#a39d92;--o:#ff5a1f;--v:#22c55e;--am:#f5b301;--r:#ef4444;--papel:#fbf7ee;--tinta:#1d1b18}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%;overflow-x:clip}
+body{background:var(--n);color:var(--f);font:16px/1.45 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+[hidden]{display:none!important}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:12px 16px;font-weight:800;background:var(--o);color:#111}
+.btn.sec{background:transparent;color:var(--f);border:1.5px solid rgba(255,255,255,.2)}
+
+/* entrada */
+.login{min-height:100svh;display:grid;place-items:center;padding:24px;background:radial-gradient(60% 45% at 50% 0%,rgba(245,179,1,.14),transparent 70%),var(--n)}
+.login form{width:min(380px,100%);text-align:center}
+.login img{width:150px;margin:0 auto 10px}
+.login h1{font:400 48px/1 "Bebas Neue";letter-spacing:.06em}
+.login p{color:var(--m);margin:6px 0 22px}
+.login input{width:100%;padding:15px;border-radius:12px;border:1.5px solid rgba(255,255,255,.2);background:var(--n2);font-size:18px;text-align:center;letter-spacing:.2em}
+.login input:focus{outline:none;border-color:var(--am)}
+.login .btn{width:100%;margin-top:8px;padding:16px;font-size:17px;background:var(--am)}
+.err{color:#ff8a8a;font-size:14px;min-height:20px;margin-top:8px}
+.login small{display:block;color:var(--m);margin-top:16px;font-size:13px}
+
+/* barra superior */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:16px;padding:12px 20px;background:rgba(18,17,16,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--l)}
+.top img{width:52px}
+.top h1{font:400 34px/1 "Bebas Neue";letter-spacing:.06em}
+.top h1 small{display:block;font:600 12px Inter;letter-spacing:0;color:var(--m)}
+.stats{display:flex;gap:10px;margin-left:auto}
+.st{background:var(--n2);border:1px solid var(--l);border-radius:12px;padding:6px 14px;text-align:center;min-width:86px}
+.st b{display:block;font:400 30px/1 "Bebas Neue"}
+.st span{font-size:11px;font-weight:700;color:var(--m);text-transform:uppercase;letter-spacing:.06em}
+.st.am b{color:var(--am)}.st.v b{color:var(--v)}
+.reloj{font:400 38px/1 "Bebas Neue";letter-spacing:.04em;min-width:96px;text-align:right}
+.ico{width:46px;height:46px;border-radius:12px;border:1.5px solid rgba(255,255,255,.18);background:var(--n2);display:grid;place-items:center}
+.ico svg{width:22px;height:22px}
+.ico.off{opacity:.45}
+
+/* órdenes */
+main{padding:20px 20px 150px}
+.fila{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;align-items:start}
+.tk{background:var(--papel);color:var(--tinta);border-radius:6px 6px 14px 14px;box-shadow:0 18px 40px -18px rgba(0,0,0,.8);position:relative;display:flex;flex-direction:column;--c:var(--v)}
+.tk::before{content:"";position:absolute;left:0;right:0;top:-7px;height:8px;background:radial-gradient(circle at 7px 0,transparent 6px,var(--papel) 6.5px) 0 0/14px 8px repeat-x}
+.tk.am{--c:var(--am)}.tk.r{--c:var(--r)}
+.tk-h{background:var(--c);color:#111;padding:12px 14px 10px;display:flex;align-items:flex-end;gap:10px;border-radius:4px 4px 0 0}
+.tk.r .tk-h{color:#fff}
+.tk-h b{font:400 34px/.9 "Bebas Neue";letter-spacing:.03em;flex:1;min-width:0}
+.tk-h .t{font:400 30px/.9 "Bebas Neue";font-variant-numeric:tabular-nums}
+.tk.r .tk-h .t{animation:lat 1s steps(2) infinite}
+@keyframes lat{50%{opacity:.35}}
+.tk-m{display:flex;justify-content:space-between;padding:8px 14px 4px;font-size:12.5px;font-weight:700;color:#7a7368;border-bottom:2px dashed #ddd5c6}
+.tk ul{list-style:none;padding:6px 8px}
+.tk li{display:flex;align-items:center;gap:12px;padding:10px 8px;border-radius:10px;cursor:pointer;user-select:none;font-size:20px;font-weight:800;line-height:1.15}
+.tk li:hover{background:rgba(0,0,0,.04)}
+.tk li em{font:400 34px/1 "Bebas Neue";font-style:normal;min-width:40px;height:40px;display:grid;place-items:center;border-radius:10px;background:var(--tinta);color:var(--papel)}
+.tk li.ok{color:#a59d90;text-decoration:line-through;text-decoration-thickness:3px}
+.tk li.ok em{background:var(--v);color:#fff}
+.tk .nota{margin:2px 14px 8px;padding:10px 12px;border-radius:10px;background:#fff1c2;border:2px solid #f0c64a;font-weight:800;font-size:16px}
+.tk .nota small{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8a6a00}
+.tk .barra{margin:0 14px 8px;font-size:13px;color:#7a7368;font-weight:600}
+.tk .listo{margin:6px 12px 12px;padding:16px;border:0;border-radius:12px;background:var(--tinta);color:var(--papel);font:800 17px Inter;letter-spacing:.06em;text-transform:uppercase;transition:background .2s}
+.tk .listo:hover{background:#000}
+.tk.todo .listo{background:var(--v);color:#fff}
+.vacio{grid-column:1/-1;text-align:center;padding:70px 20px;color:var(--m)}
+.vacio svg{width:84px;height:84px;color:#4a453e;margin-bottom:12px}
+.vacio h2{font:400 40px "Bebas Neue";letter-spacing:.05em;color:var(--f)}
+.vacio .btn{margin-top:18px}
+
+/* listas esperando a la mesera */
+.esperan{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(28,26,24,.97);backdrop-filter:blur(10px);border-top:1px solid var(--l);padding:12px 20px calc(12px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px}
+.esperan h3{font:400 22px/1 "Bebas Neue";letter-spacing:.05em;color:var(--v);white-space:nowrap}
+.esperan h3 small{display:block;font:600 11px Inter;color:var(--m);letter-spacing:0}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 12px;border-radius:12px;background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.4);font-weight:700;font-size:14px}
+.chip small{color:var(--m);font-weight:600}
+.chip button{border:0;border-radius:8px;padding:6px 9px;background:rgba(255,255,255,.08);font-size:12px;font-weight:700}
+.chips .nada{color:var(--m);font-size:14px}
+.toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:80;display:flex;align-items:center;gap:12px;background:#fff;color:#111;font-weight:800;padding:12px 14px 12px 18px;border-radius:14px;box-shadow:0 14px 30px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .25s;width:max-content;max-width:calc(100vw - 24px)}
+.toast.on{opacity:1;pointer-events:auto}
+.toast button{border:0;border-radius:9px;padding:7px 11px;background:#111;color:#fff;font-weight:800}
+.flash{position:fixed;inset:0;z-index:70;pointer-events:none;box-shadow:inset 0 0 0 10px var(--am);opacity:0}
+@media (max-width:760px){
+  .top{gap:10px;padding:10px 12px;flex-wrap:wrap}.top img{width:40px}.top h1{font-size:28px}
+  .stats{order:5;width:100%;margin:0}.st{flex:1;min-width:0}.reloj{font-size:30px;margin-left:auto;min-width:0}
+  main{padding:16px 12px 150px}.fila{grid-template-columns:1fr}
+  .esperan{flex-direction:column;align-items:stretch;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+}
+.mo .ani{opacity:0}
+</style>
+</head>
+<body>
+<section class="login" id="login">
+  <form id="fLogin" autocomplete="off">
+    <img src="../buchacas/img/logo.svg" alt="Buchacas Sports Bar" width="150" height="113">
+    <h1>Pantalla de cocina</h1>
+    <p>Aquí llegan las órdenes de comida que la mesera envía desde el panel.</p>
+    <input id="clave" type="password" inputmode="numeric" placeholder="Clave" aria-label="Clave de cocina">
+    <div class="err" id="eLogin"></div>
+    <button class="btn" type="submit">Abrir cocina</button>
+    <small>Demostración: la clave es demo1234</small>
+  </form>
+</section>
+
+<div id="app" hidden>
+  <header class="top">
+    <img src="../buchacas/img/logo.svg" alt="">
+    <h1>Cocina<small>Buchacas Sports Bar</small></h1>
+    <div class="stats">
+      <div class="st am"><b id="sFila">0</b><span>En fila</span></div>
+      <div class="st"><b id="sProm">–</b><span>Promedio</span></div>
+      <div class="st v"><b id="sHoy">0</b><span>Listas hoy</span></div>
+    </div>
+    <div class="reloj" id="reloj">--:--</div>
+    <button class="ico" id="bSon" aria-label="Sonido encendido" title="Sonido"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path id="onda" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
+    <button class="ico" id="bFull" aria-label="Pantalla completa" title="Pantalla completa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  </header>
+  <main><div class="fila" id="fila"></div></main>
+  <footer class="esperan"><h3>Listas<small>esperando a la mesera</small></h3><div class="chips" id="listas"></div></footer>
+</div>
+<div class="toast" id="toast"><span id="tTxt"></span><button id="tBtn" hidden>Deshacer</button></div>
+<div class="flash" id="flash"></div>
+
+<script>
+"use strict";
+/* Pantalla de cocina de Buchacas. Muestra solo la comida de los pedidos que el panel envió a cocina.
+   Al marcar «Orden lista» el panel avisa a la mesera para que la recoja. Mismos datos que bu1_, bu2_ y bu3_. */
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const M = window.Motion && !matchMedia("(prefers-reduced-motion: reduce)").matches ? window.Motion : null;
+if (!M) document.documentElement.classList.remove("mo");
+const PRE = ["bu1_", "bu2_", "bu3_"], CLAVE = "demo1234";
+const BEBIDAS = new Set(["Cerveza bien fría", "Cócteles", "Café"]);
+const VIEJO = { preparando: "cocina", camino: "lista" };
+const lee = (p, k, d) => { try { const v = JSON.parse(localStorage.getItem(p + k)); return v ?? d; } catch { return d; } };
+const guarda = (p, k, v) => { try { localStorage.setItem(p + k, JSON.stringify(v)); } catch {} };
+const ss = { get: k => { try { return JSON.parse(sessionStorage.getItem(k)); } catch { return null; } }, set: (k, v) => { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const pedidos = () => PRE.flatMap(p => lee(p, "pedidos", []).map(x => ({ ...x, estado: VIEJO[x.estado] || x.estado, _p: p }))).filter(x => x.tipo !== "llamado");
+const comida = p => p.items.filter(([n]) => !BEBIDAS.has(n));
+const enviado = p => p.envCocina || p.cambio || p.hora;
+function cambiar(x, fn) { const arr = lee(x._p, "pedidos", []); const y = arr.find(z => z.id === x.id); if (y) { fn(y); guarda(x._p, "pedidos", arr); } }
+
+// ---------- sonido, aviso y toast ----------
+let sonido = ss.get("bu-cocina-son") !== false, audio;
+const pintarSon = () => { $("#bSon").classList.toggle("off", !sonido); $("#onda").style.display = sonido ? "" : "none"; $("#bSon").setAttribute("aria-label", sonido ? "Sonido encendido" : "Sonido apagado"); };
+function campana() {
+  if (!sonido) return;
+  try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); const t0 = audio.currentTime;
+    [0, .18, .36].forEach((d, i) => { const o = audio.createOscillator(), g = audio.createGain(); o.type = "triangle"; o.frequency.value = [988, 1319, 1568][i]; o.connect(g); g.connect(audio.destination); g.gain.setValueAtTime(.0001, t0 + d); g.gain.exponentialRampToValueAtTime(.35, t0 + d + .02); g.gain.exponentialRampToValueAtTime(.0001, t0 + d + .5); o.start(t0 + d); o.stop(t0 + d + .52); });
+    if (navigator.vibrate) navigator.vibrate([80, 50, 80]); } catch {}
+}
+let tT; function toast(txt, deshacer) { $("#tTxt").textContent = txt; const b = $("#tBtn"); b.hidden = !deshacer; b.onclick = () => { deshacer(); $("#toast").classList.remove("on"); }; $("#toast").classList.add("on"); clearTimeout(tT); tT = setTimeout(() => $("#toast").classList.remove("on"), deshacer ? 6000 : 2600); }
+const destello = () => { if (M) M.animate("#flash", { opacity: [0, 1, 0, 1, 0] }, { duration: 1.1 }); };
+
+// ---------- entrada ----------
+function entrar() {
+  $("#login").hidden = true; $("#app").hidden = false; pintarSon(); pintar(true);
+  if (M) { M.animate(".top > *", { opacity: [0, 1], y: [-12, 0] }, { delay: M.stagger(.05), duration: .4 }); M.animate(".tk, .vacio", { opacity: [0, 1], y: [24, 0], scale: [.97, 1] }, { delay: M.stagger(.07, { startDelay: .15 }), type: "spring", stiffness: 260, damping: 24 }); }
+  setInterval(reloj, 1000); reloj(); setInterval(() => pintar(), 3000);
+  addEventListener("storage", e => { if (e.key && /^bu[123]_pedidos$/.test(e.key)) pintar(); });
+  despierto();
+}
+$("#fLogin").addEventListener("submit", e => { e.preventDefault();
+  if ($("#clave").value !== CLAVE) { $("#eLogin").textContent = "Clave incorrecta. En la demostración es demo1234."; if (M) M.animate("#clave", { x: [0, -10, 10, -6, 6, 0] }, { duration: .4 }); return; }
+  ss.set("bu-cocina", 1); campana(); if (M) M.animate("#fLogin", { opacity: 0, scale: .96 }, { duration: .25 }).then(entrar); else entrar(); });
+if (M) M.animate("#fLogin > *", { opacity: [0, 1], y: [16, 0] }, { delay: M.stagger(.07), duration: .5 });
+$("#bSon").addEventListener("click", () => { sonido = !sonido; ss.set("bu-cocina-son", sonido); pintarSon(); if (sonido) campana(); });
+$("#bFull").addEventListener("click", () => { const d = document; if (d.fullscreenElement) d.exitFullscreen?.(); else d.documentElement.requestFullscreen?.().catch(() => toast("Este navegador no permite pantalla completa")); });
+let candado; async function despierto() { try { candado = await navigator.wakeLock?.request("screen"); } catch {} }   // que la tablet no se apague
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && $("#login").hidden) despierto(); });
+
+// ---------- pintar ----------
+const listos = () => ss.get("bu-cocina-ok") || {};   // platos tachados en cada orden
+const vistos = new Set();
+const mmss = ms => { const s = Math.max(0, Math.floor(ms / 1000)); return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`; };
+const color = ms => ms >= 15 * 60000 ? "r" : ms >= 8 * 60000 ? "am" : "";
+function pintar(primera) {
+  const ps = pedidos(), now = Date.now();
+  const fila = ps.filter(p => p.estado === "cocina" && comida(p).length).sort((a, b) => enviado(a) - enviado(b));
+  const nuevas = fila.filter(p => !vistos.has(p._p + p.id)); fila.forEach(p => vistos.add(p._p + p.id));
+  const ok = listos();
+  const html = fila.length ? fila.map((p, i) => { const k = p._p + p.id, c = comida(p), b = p.items.length - c.length, hechos = ok[k] || [];
+    const todo = c.every(([n]) => hechos.includes(n));
+    return `<article class="tk ${color(now - enviado(p))} ${todo ? "todo" : ""}" data-k="${k}">
+      <div class="tk-h"><b>${esc(p.ubic)}</b><span class="t" data-t="${enviado(p)}">${mmss(now - enviado(p))}</span></div>
+      <div class="tk-m"><span>${p.id}</span><span>${i === 0 ? "Siguiente" : `#${i + 1} en fila`}</span></div>
+      <ul>${c.map(([n, q]) => `<li class="${hechos.includes(n) ? "ok" : ""}" data-pl="${esc(n)}"><em>${q}</em>${esc(n)}</li>`).join("")}</ul>
+      ${p.notas ? `<div class="nota"><small>Nota del cliente</small>${esc(p.notas)}</div>` : ""}
+      ${b ? `<div class="barra">+ ${b} bebida${b > 1 ? "s" : ""}: las prepara la barra</div>` : ""}
+      <button class="listo" data-listo="${k}">Orden lista</button></article>`; }).join("")
+    : `<div class="vacio"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 30a10 10 0 0 1 4-19 12 12 0 0 1 20 0 10 10 0 0 1 4 19v14H18z"/><path d="M18 52h28M24 36v8M32 36v8M40 36v8"/></svg><h2>Todo al día</h2><p>Cuando la mesera envíe un pedido desde el panel, aparece aquí con sonido.</p><button class="btn sec" id="prueba">Enviar una orden de prueba</button></div>`;
+  const firma = fila.map(p => p._p + p.id + (ok[p._p + p.id] || []).join()).join("|");
+  if (firma !== $("#fila").dataset.f || !$("#fila").children.length) { $("#fila").innerHTML = html; $("#fila").dataset.f = firma; }
+  if (!primera && nuevas.length) { campana(); destello(); toast(nuevas.length > 1 ? `${nuevas.length} órdenes nuevas` : `Orden nueva: ${nuevas[0].ubic}`);
+    if (M) nuevas.forEach(p => { const el = $(`[data-k="${p._p + p.id}"]`); if (el) M.animate(el, { opacity: [0, 1], y: [-40, 0], scale: [.9, 1] }, { type: "spring", stiffness: 320, damping: 20 }); }); }
+  // listas esperando
+  const esp = ps.filter(p => p.estado === "lista" && comida(p).length).sort((a, b) => (a.listaEn || 0) - (b.listaEn || 0));
+  $("#listas").innerHTML = esp.length ? esp.map(p => `<div class="chip">${esc(p.ubic)} <small>${p.id} · hace ${Math.max(0, Math.round((now - (p.listaEn || now)) / 60000))} min</small><button data-volver="${p._p}${p.id}">Devolver</button></div>`).join("") : `<span class="nada">Ninguna. Cuando marque «Orden lista», la mesera recibe el aviso en el panel.</span>`;
+  // números
+  const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+  const hechas = ps.filter(p => p.listaEn && p.listaEn >= hoy.getTime() && comida(p).length);
+  $("#sFila").textContent = fila.length; $("#sHoy").textContent = hechas.length;
+  $("#sProm").textContent = hechas.length ? Math.round(hechas.reduce((s, p) => s + (p.listaEn - enviado(p)), 0) / hechas.length / 60000) + " min" : "–";
+}
+function reloj() {
+  const d = new Date(); $("#reloj").textContent = d.toLocaleTimeString("es-CR", { hour: "numeric", minute: "2-digit" }).replace(/\s?[ap]\.\s?m\./i, "");
+  $$("[data-t]").forEach(el => { const ms = Date.now() - +el.dataset.t; el.textContent = mmss(ms); const tk = el.closest(".tk"); const c = color(ms); tk.classList.toggle("am", c === "am"); tk.classList.toggle("r", c === "r"); });
+}
+
+// ---------- acciones ----------
+const busca = k => pedidos().find(p => p._p + p.id === k);
+document.addEventListener("click", e => {
+  const li = e.target.closest("[data-pl]");
+  if (li) { const k = li.closest(".tk").dataset.k, n = li.dataset.pl, ok = listos(); const a = new Set(ok[k] || []); a.has(n) ? a.delete(n) : a.add(n); ok[k] = [...a]; ss.set("bu-cocina-ok", ok);
+    li.classList.toggle("ok"); const tk = li.closest(".tk"); const todo = [...tk.querySelectorAll("[data-pl]")].every(x => x.classList.contains("ok")); tk.classList.toggle("todo", todo);
+    if (M) { M.animate(li.querySelector("em"), { scale: [1, 1.25, 1] }, { duration: .3 }); if (todo) M.animate(tk.querySelector(".listo"), { scale: [1, 1.05, 1] }, { duration: .5, repeat: 1 }); }
+    $("#fila").dataset.f = "~"; return; }
+  const bl = e.target.closest("[data-listo]");
+  if (bl) { const k = bl.dataset.listo, p = busca(k); if (!p) return; const tk = bl.closest(".tk");
+    const hacer = () => { cambiar(p, y => { y.estado = "lista"; y.listaEn = Date.now(); y.cambio = Date.now(); }); pintar(); };
+    toast(`Orden lista: ${p.ubic}. Se avisó a la mesera.`, () => { cambiar(p, y => { y.estado = "cocina"; delete y.listaEn; }); vistos.add(k); pintar(); });
+    if (M && tk) M.animate(tk, { opacity: [1, 0], y: [0, -30], scale: [1, .92] }, { duration: .3 }).then(hacer); else hacer(); return; }
+  const dv = e.target.closest("[data-volver]");
+  if (dv) { const p = busca(dv.dataset.volver); if (p) cambiar(p, y => { y.estado = "cocina"; delete y.listaEn; }); pintar(); return; }
+  if (e.target.closest("#prueba")) {
+    const arr = lee("bu1_", "pedidos", []); const now = Date.now();
+    const op = [["Mesa de pool 3", [["Alitas", 2], ["Patacones especiales", 1], ["Cerveza bien fría", 3]], "Alitas BBQ, sin picante"], ["Exclusiva 1.er piso", [["Chifrijo", 3], ["Quesadilla", 1], ["Cócteles", 2]], ""], ["Diana 2", [["Patrulla", 1], ["Postre de la casa", 2]], "Postre al final"]];
+    const [ubic, items, notas] = op[arr.length % op.length];
+    arr.push({ id: "P-" + String(arr.length + 1).padStart(2, "0"), tipo: "pedido", ubic, items, notas, estado: "cocina", hora: now - 60000, envCocina: now, cambio: now });
+    guarda("bu1_", "pedidos", arr); pintar(); return; }
+});
+if (ss.get("bu-cocina")) entrar();
+</script>
+</body>
+</html>

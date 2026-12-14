@@ -106,6 +106,13 @@ button{cursor:pointer}
 .ped li{display:flex;gap:8px}.ped li em{font-style:normal;font-weight:800;color:var(--o2);min-width:24px}
 .ped .nota{font-size:13px;color:var(--am);background:rgba(255,194,26,.08);border-radius:8px;padding:6px 8px;margin-bottom:8px}
 .ped .btn{width:100%}
+.ped.lista{border-color:var(--v);box-shadow:0 0 0 1px var(--v),0 10px 30px -14px rgba(46,204,113,.7)}
+.ped .zona{font:800 10.5px Inter;letter-spacing:.1em;text-transform:uppercase;color:var(--m);margin-top:8px}
+.ped .zona+ul{margin-top:3px}
+.ped ul.bar li em{color:#7fd0ff}
+.espera{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--am);background:rgba(255,194,26,.08);border-radius:9px;padding:9px 10px}
+.espera i{width:8px;height:8px;border-radius:50%;background:var(--am);animation:lat 1.2s infinite}
+.alerta.ok{background:linear-gradient(90deg,rgba(46,204,113,.2),rgba(46,204,113,.05));border-color:rgba(46,204,113,.5)}.alerta.ok b{color:#5fe39a}
 .hechos{margin-top:16px}
 .hechos summary{cursor:pointer;color:var(--m);font-weight:600;padding:8px 0}
 
@@ -213,7 +220,7 @@ button{cursor:pointer}
     <button class="nav" data-v="mesas"><svg><use href="#i-mesas"/></svg>Mesas</button>
     <button class="nav" data-v="reservas"><svg><use href="#i-reservas"/></svg>Reservas<span class="cnt" data-c="reservas" hidden></span></button>
     <button class="nav" data-v="clientes"><svg><use href="#i-clientes"/></svg>Clientes</button>
-    <div class="pie"><a href="../buchacas/" target="_blank" rel="noopener">Ver la página de clientes ↗</a><button class="btn sec peq" id="salir">Salir</button></div>
+    <div class="pie"><a href="../buchacas-cocina/" target="_blank" rel="noopener">Abrir pantalla de cocina ↗</a><a href="../buchacas/" target="_blank" rel="noopener">Ver la página de clientes ↗</a><button class="btn sec peq" id="salir">Salir</button></div>
   </aside>
   <main class="main">
     <header class="top"><h2 id="titulo">Inicio</h2><span class="en-vivo"><i></i>En vivo</span><div class="reloj"><b id="hora">--:--</b><span id="fecha"></span></div></header>
@@ -237,8 +244,8 @@ button{cursor:pointer}
     <section class="vista" id="v-pedidos">
       <div class="kanban">
         <div class="col"><h4><i style="background:var(--o)"></i>Nuevos<span data-n="nuevo"></span></h4><div class="lista" data-col="nuevo"></div></div>
-        <div class="col"><h4><i style="background:var(--am)"></i>En cocina<span data-n="preparando"></span></h4><div class="lista" data-col="preparando"></div></div>
-        <div class="col"><h4><i style="background:var(--az)"></i>En camino<span data-n="camino"></span></h4><div class="lista" data-col="camino"></div></div>
+        <div class="col"><h4><i style="background:var(--am)"></i>En cocina<span data-n="cocina"></span></h4><div class="lista" data-col="cocina"></div></div>
+        <div class="col"><h4><i style="background:var(--v)"></i>Listos para llevar<span data-n="lista"></span></h4><div class="lista" data-col="lista"></div></div>
       </div>
       <details class="hechos"><summary>Entregados hoy (<span id="nEnt">0</span>)</summary><div class="tabla" id="entregados" style="margin-top:8px"></div></details>
     </section>
@@ -305,7 +312,11 @@ function ejemplo(fecha, tipo, rec, h) {
 // datos de las tres páginas juntos, recordando de cuál vienen
 const todos = k => PRE.flatMap(p => lee(p, k, []).map(x => ({ ...x, _p: p })));
 const reservas = () => todos("reservas");
-const pedidos = () => todos("pedidos");
+const VIEJO = { preparando: "cocina", camino: "lista" };
+const pedidos = () => todos("pedidos").map(p => (VIEJO[p.estado] ? { ...p, estado: VIEJO[p.estado] } : p));
+const BEBIDAS = new Set(["Cerveza bien fría", "Cócteles", "Café"]);   // las prepara la barra
+const comida = p => p.items.filter(([n]) => !BEBIDAS.has(n)), bebidas = p => p.items.filter(([n]) => BEBIDAS.has(n));
+const mins = t => Math.max(0, Math.round((Date.now() - t) / 60000));
 const tarjetas = () => PRE.flatMap(p => Object.values(lee(p, "tarjetas", {})).map(t => ({ ...t, _p: p })));
 const bloqueos = () => lee("bu1_", "bloqueos", []);
 function cambiar(k, x, fn) { const arr = lee(x._p, k, []); const y = arr.find(z => z.id === x.id); if (y) { fn(y); guarda(x._p, k, arr); } }
@@ -342,7 +353,7 @@ $$("[data-v]").forEach(b => b.addEventListener("click", () => { vista = b.datase
 // ---------- pintar ----------
 const hoy = () => iso(new Date());
 let mFecha = hoy(), mMesa = null, rFecha = hoy();
-const visto = new Set(); let primera = true;
+const visto = new Set(); let primera = true; const estAnt = new Map();
 function pintar() {
   const ps = pedidos(), rs = reservas(), tj = tarjetas(), now = new Date(), H = now.getHours(), F = hoy();
   const activos = ps.filter(p => p.tipo !== "llamado" && p.estado !== "entregado");
@@ -350,28 +361,35 @@ function pintar() {
   // avisos de cosas nuevas
   const nuevos = ps.filter(p => !visto.has(p._p + p.id)); nuevos.forEach(p => visto.add(p._p + p.id));
   if (!primera && nuevos.some(p => p.estado === "nuevo")) { sonar(); toast(nuevos[0].tipo === "llamado" ? `Llaman a la mesera en ${nuevos[0].ubic}` : `Nuevo pedido para ${nuevos[0].ubic}`); }
+  ps.forEach(p => { const k = p._p + p.id, a = estAnt.get(k); if (!primera && a && a !== p.estado && p.estado === "lista") { sonar(); toast(`Cocina: la orden de ${p.ubic} está lista para recoger`); } estAnt.set(k, p.estado); });
   primera = false;
   // contadores
   $$("[data-c=pedidos]").forEach(c => { const n = ps.filter(p => p.estado === "nuevo").length; c.textContent = n; c.hidden = !n; });
   $$("[data-c=reservas]").forEach(c => { const n = rs.filter(r => r.estado === "pendiente" && r.fecha === F).length; c.textContent = n; c.hidden = !n; });
   // llamados como alerta arriba, en todas las vistas
-  $("#alertas").innerHTML = llamados.map(p => `<div class="alerta" data-al="${p._p}${p.id}"><svg width="22" height="22" style="color:var(--am)"><use href="#i-campana"/></svg><span><b>${esc(p.ubic)}</b> llama a la mesera · ${esc(p.motivo || "")} · ${hace(p.hora)}</span><button class="btn peq" data-ok="${p._p}|${p.id}">Ya fui</button></div>`).join("");
+  const listas = ps.filter(p => p.tipo !== "llamado" && p.estado === "lista");
+  $("#alertas").innerHTML = listas.map(p => `<div class="alerta ok"><svg width="22" height="22" style="color:var(--v)"><use href="#i-campana"/></svg><span><b>Cocina: orden lista</b> · ${esc(p.ubic)} · ${p.id} · pase a recogerla${p.listaEn ? ` · hace ${mins(p.listaEn)} min` : ""}</span><button class="btn peq verde" data-pe="${p._p}|${p.id}|entregado">Entregado</button></div>`).join("") + llamados.map(p => `<div class="alerta" data-al="${p._p}${p.id}"><svg width="22" height="22" style="color:var(--am)"><use href="#i-campana"/></svg><span><b>${esc(p.ubic)}</b> llama a la mesera · ${esc(p.motivo || "")} · ${hace(p.hora)}</span><button class="btn peq" data-ok="${p._p}|${p.id}">Ya fui</button></div>`).join("");
   // inicio
   const uso = MESAS.filter(m => estadoMesa(m, F, H).k === "jugando").length;
   const k = { pedidos: activos.length, llamados: llamados.length, uso, reservas: rs.filter(r => r.fecha === F && r.estado !== "cancelada").length, clientes: tj.length };
   $$("[data-k]").forEach(b => b.textContent = k[b.dataset.k]);
   const ahora = [...llamados.map(p => ({ t: p.hora, html: `<div class="fila"><span class="chip am">Llamado</span><div class="q"><b>${esc(p.ubic)}</b><small>${esc(p.motivo || "")} · ${hace(p.hora)}</small></div><button class="btn peq" data-ok="${p._p}|${p.id}">Ya fui</button></div>` })),
-    ...activos.map(p => ({ t: p.hora, html: `<div class="fila"><span class="chip ${p.estado === "nuevo" ? "o" : p.estado === "camino" ? "az" : "am"}">${{ nuevo: "Nuevo", preparando: "Cocina", camino: "En camino" }[p.estado]}</span><div class="q"><b>${esc(p.ubic)}</b><small>${p.items.map(([n, q]) => `${q} × ${esc(n)}`).join(", ")} · ${hace(p.hora)}</small></div><button class="btn peq sec" data-ir="pedidos">Ver</button></div>` }))].sort((a, b) => b.t - a.t);
+    ...activos.map(p => ({ t: p.hora, html: `<div class="fila"><span class="chip ${p.estado === "nuevo" ? "o" : p.estado === "lista" ? "v" : "am"}">${{ nuevo: "Nuevo", cocina: "En cocina", lista: "Listo" }[p.estado]}</span><div class="q"><b>${esc(p.ubic)}</b><small>${p.items.map(([n, q]) => `${q} × ${esc(n)}`).join(", ")} · ${hace(p.hora)}</small></div><button class="btn peq sec" data-ir="pedidos">Ver</button></div>` }))].sort((a, b) => b.t - a.t);
   $("#ahora").innerHTML = ahora.length ? ahora.map(x => x.html).join("") : `<div class="vacio">Todo tranquilo: no hay pedidos ni llamados pendientes.</div>`;
   $("#ahoraN").textContent = ahora.length ? `${ahora.length} pendiente${ahora.length > 1 ? "s" : ""}` : "";
   const prox = rs.filter(r => r.fecha === F && r.estado === "pendiente" && r.h >= H).sort((a, b) => a.h - b.h).slice(0, 6);
   $("#proximas").innerHTML = prox.length ? prox.map(r => `<div class="fila"><span class="h">${h12(r.h)}</span><div class="q"><b>${esc(r.rec)}</b><small>${esc(r.nombre)} · ${r.personas} pers. · ${r.dur} h</small></div><button class="btn peq verde" data-lle="${r._p}|${r.id}">Llegó</button></div>`).join("") : `<div class="vacio">No hay más reservas en línea para hoy.</div>`;
   // pedidos
-  ["nuevo", "preparando", "camino"].forEach(est => {
+  ["nuevo", "cocina", "lista"].forEach(est => {
     const l = ps.filter(p => p.tipo !== "llamado" && p.estado === est).sort((a, b) => a.hora - b.hora);
     $(`[data-n=${est}]`).textContent = l.length;
-    const sig = { nuevo: ["preparando", "Pasar a cocina", ""], preparando: ["camino", "Va en camino", "az"], camino: ["entregado", "Entregado", "verde"] }[est];
-    $(`[data-col=${est}]`).innerHTML = l.length ? l.map(p => `<article class="ped ${est === "nuevo" ? "nuevo" : ""}" data-pid="${p._p}${p.id}"><div class="u"><b>${esc(p.ubic)}</b><small>${p.id} · ${hace(p.hora)}</small></div><ul>${p.items.map(([n, q]) => `<li><em>${q}×</em>${esc(n)}</li>`).join("")}</ul>${p.notas ? `<div class="nota">Nota: ${esc(p.notas)}</div>` : ""}<button class="btn peq ${sig[2]}" data-pe="${p._p}|${p.id}|${sig[0]}">${sig[1]}</button></article>`).join("") : `<div class="vacio">Sin pedidos</div>`;
+    const lis = (its, cls) => `<ul class="${cls || ""}">${its.map(([n, q]) => `<li><em>${q}×</em>${esc(n)}</li>`).join("")}</ul>`;
+    $(`[data-col=${est}]`).innerHTML = l.length ? l.map(p => { const c = comida(p), b = bebidas(p);
+      const cuerpo = (c.length ? `<div class="zona">Cocina</div>${lis(c)}` : "") + (b.length ? `<div class="zona">Barra</div>${lis(b, "bar")}` : "");
+      const acc = est === "nuevo" ? (c.length ? `<button class="btn peq" data-pe="${p._p}|${p.id}|cocina">Enviar a cocina</button>` : `<button class="btn peq verde" data-pe="${p._p}|${p.id}|entregado">Entregado (solo barra)</button>`)
+        : est === "cocina" ? `<div class="espera"><i></i>Cocinando · ${mins(p.envCocina || p.cambio || p.hora)} min</div>`
+        : `<button class="btn peq verde" data-pe="${p._p}|${p.id}|entregado">Recogido y entregado</button>`;
+      return `<article class="ped ${est === "nuevo" ? "nuevo" : est === "lista" ? "lista" : ""}" data-pid="${p._p}${p.id}"><div class="u"><b>${esc(p.ubic)}</b><small>${p.id} · ${hace(p.hora)}</small></div>${cuerpo}${p.notas ? `<div class="nota">Nota: ${esc(p.notas)}</div>` : ""}${acc}</article>`; }).join("") : `<div class="vacio">${{ nuevo: "Sin pedidos nuevos", cocina: "La cocina está libre", lista: "Nada esperando" }[est]}</div>`;
   });
   const ent = ps.filter(p => p.tipo !== "llamado" && p.estado === "entregado").sort((a, b) => (b.cambio || b.hora) - (a.cambio || a.hora));
   $("#nEnt").textContent = ent.length;
@@ -468,8 +486,8 @@ document.addEventListener("click", e => {
   const d = b.dataset;
   if (d.ir) { $(`.lat [data-v=${d.ir}]`).click(); return; }
   if (d.ok) { const p = busca("pedidos", d.ok); if (p) cambiar("pedidos", p, y => { y.estado = "entregado"; y.cambio = Date.now(); }); toast("Llamado atendido"); const al = b.closest(".alerta"); if (al && M) M.animate(al, { opacity: 0, x: 40 }, { duration: .25 }).then(pintar); else pintar(); return; }
-  if (d.pe) { const [p, id, est] = d.pe.split("|"); const x = busca("pedidos", p + "|" + id); if (x) cambiar("pedidos", x, y => { y.estado = est; y.cambio = Date.now(); });
-    const card = b.closest(".ped"); toast({ preparando: "Pedido en cocina", camino: "Pedido en camino", entregado: "Pedido entregado" }[est]);
+  if (d.pe) { const [p, id, est] = d.pe.split("|"); const x = busca("pedidos", p + "|" + id); if (x) cambiar("pedidos", x, y => { y.estado = est; y.cambio = Date.now(); if (est === "cocina") y.envCocina = Date.now(); });
+    const card = b.closest(".ped"); toast({ cocina: "Enviado a cocina", entregado: "Pedido entregado" }[est] || "Listo");
     if (card && M) M.animate(card, { opacity: [1, 0], x: [0, 60], scale: [1, .96] }, { duration: .25 }).then(() => { pintar(); const n = $(`[data-pid="${p}${id}"]`); if (n) M.animate(n, { opacity: [0, 1], y: [-12, 0] }, { type: "spring", stiffness: 400, damping: 26 }); }); else pintar(); return; }
   if (d.lle) { const r = busca("reservas", d.lle); if (r) { cambiar("reservas", r, y => y.estado = "llego"); const t = lee(r._p, "tarjetas", {}); if (t[r.tel]) sello(r._p, r.tel); else toast(`${r.nombre} llegó a ${r.rec}`); } pintar(); return; }
   if (d.nol) { const r = busca("reservas", d.nol); if (r) cambiar("reservas", r, y => y.estado = "nollego"); toast("Marcada: no llegó. La mesa queda libre."); pintar(); return; }
@@ -490,8 +508,8 @@ $("#simular").addEventListener("click", () => {
   const F = hoy(), H = Math.max(15, Math.min(new Date().getHours(), 22)); const now = Date.now();
   const ps = lee("bu1_", "pedidos", []); const n = ps.length;
   ps.push({ id: "P-" + String(n + 1).padStart(2, "0"), tipo: "pedido", ubic: "Mesa de pool 4", items: [["Alitas", 2], ["Cerveza bien fría", 4]], notas: "Alitas picantes", estado: "nuevo", hora: now - 2 * 60000 },
-    { id: "P-" + String(n + 2).padStart(2, "0"), tipo: "pedido", ubic: "Exclusiva 2.º piso", items: [["Patacones especiales", 1], ["Chifrijo", 2]], notas: "", estado: "preparando", hora: now - 9 * 60000 },
-    { id: "P-" + String(n + 3).padStart(2, "0"), tipo: "pedido", ubic: "Diana 1", items: [["Quesadilla", 1], ["Cócteles", 2]], notas: "", estado: "camino", hora: now - 14 * 60000 },
+    { id: "P-" + String(n + 2).padStart(2, "0"), tipo: "pedido", ubic: "Exclusiva 2.º piso", items: [["Patacones especiales", 1], ["Chifrijo", 2]], notas: "", estado: "cocina", envCocina: now - 7 * 60000, hora: now - 9 * 60000 },
+    { id: "P-" + String(n + 3).padStart(2, "0"), tipo: "pedido", ubic: "Diana 1", items: [["Quesadilla", 1], ["Cócteles", 2]], notas: "", estado: "lista", envCocina: now - 13 * 60000, listaEn: now - 60000, hora: now - 14 * 60000 },
     { id: "P-" + String(n + 4).padStart(2, "0"), tipo: "llamado", ubic: "Mesa de pool 7", motivo: "La cuenta, por favor", items: [], estado: "nuevo", hora: now - 60000 });
   guarda("bu1_", "pedidos", ps);
   const rs = lee("bu1_", "reservas", []); const libre = (m, h) => !ejemplo(F, "pool", m, h) && !rs.some(r => r.fecha === F && r.rec === m && h >= r.h && h < r.h + r.dur);

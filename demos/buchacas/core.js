@@ -345,8 +345,11 @@ function pintarEstado() {
 
 // ---------- pedidos a la mesa ----------
 const UBIC = [["Mesas de pool", ["Mesa de pool 1", "Mesa de pool 2", "Mesa de pool 3", "Mesa de pool 4", "Mesa de pool 5", "Mesa de pool 6", "Mesa de pool 7", "Mesa de pool 8"]], ["Salas exclusivas", ["Exclusiva 1.er piso", "Exclusiva 2.º piso"]], ["Juegos", ["Diana 1", "Diana 2", "Cancha de tejo", "Futbolín"]], ["Área de mesas", ["Mesa 1", "Mesa 2", "Mesa 3", "Mesa 4", "Mesa 5", "Mesa 6", "Barra"]]];
-const ESTADOS = [["nuevo", "Recibido"], ["preparando", "Preparando"], ["camino", "En camino"], ["entregado", "Entregado"]];
-const pedidos = () => lee("pedidos", []);
+const ESTADOS = [["nuevo", "Recibido"], ["cocina", "En cocina"], ["lista", "Listo, ya va"], ["entregado", "Entregado"]];
+const BEBIDAS = new Set(["Cerveza bien fría", "Cócteles", "Café"]);   // salen de la barra, no pasan por cocina
+const VIEJO = { preparando: "cocina", camino: "lista" };
+const pedidos = () => lee("pedidos", []).map(p => (VIEJO[p.estado] ? { ...p, estado: VIEJO[p.estado] } : p));
+const conComida = p => p.items.some(([n]) => !BEBIDAS.has(n));
 let carrito = lee("carrito", {});
 const nCarrito = () => Object.values(carrito).reduce((a, b) => a + b, 0);
 const codigo = u => u.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace("mesa de pool", "pool").replace("cancha de ", "").replace(/[^a-z0-9]/g, "");
@@ -365,7 +368,7 @@ function sumar(k, d) { carrito[k] = Math.max(0, (carrito[k] || 0) + d); if (!car
 document.addEventListener("click", e => {
   const a = e.target.closest(".bu-add"); if (a) { const k = a.closest("[data-bu-plato]").dataset.buPlato; sumar(k, 1); toast(`${k} agregado al pedido`); return; }
   const m = e.target.closest("[data-bu-mas]"); if (m) { sumar(m.dataset.buMas, +m.dataset.d); abrirPedido(); return; }
-  const est = e.target.closest("[data-bu-pe]"); if (est) { const [acc, id] = est.dataset.buPe.split("|"); const all = pedidos(); const x = all.find(y => y.id === id); if (x) { x.estado = acc; x.cambio = Date.now(); guarda("pedidos", all); toast(acc === "entregado" ? (x.tipo === "llamado" ? "Llamado atendido." : "Pedido entregado.") : `Pedido ${x.id}: ${ESTADOS.find(e => e[0] === acc)[1].toLowerCase()}.`); } pintarCarrito(); abrirAdmin(); return; }
+  const est = e.target.closest("[data-bu-pe]"); if (est) { const [acc, id] = est.dataset.buPe.split("|"); const all = pedidos(); const x = all.find(y => y.id === id); if (x) { x.estado = acc; x.cambio = Date.now(); if (acc === "cocina") x.envCocina = Date.now(); if (acc === "lista") x.listaEn = Date.now(); guarda("pedidos", all); toast(acc === "entregado" ? (x.tipo === "llamado" ? "Llamado atendido." : "Pedido entregado.") : `Pedido ${x.id}: ${ESTADOS.find(e => e[0] === acc)[1].toLowerCase()}.`); } pintarCarrito(); abrirAdmin(); return; }
 });
 function platosHTML() {
   const ps = $$("[data-bu-plato]").map(el => el.dataset.buPlato).filter((v, i, a) => a.indexOf(v) === i);
@@ -394,7 +397,7 @@ function abrirLlamar() {
 }
 function seguimiento(p) {
   const i = ESTADOS.findIndex(e => e[0] === p.estado);
-  return `<div class="bu-seg">${(p.tipo === "llamado" ? [["nuevo", "Avisada"], ["entregado", "Atendido"]] : ESTADOS).map(([k, t], j, arr) => { const idx = arr.findIndex(x => x[0] === p.estado); return `<span class="${j <= idx ? "on" : ""}"><i></i>${t}</span>`; }).join("")}</div>`;
+  return `<div class="bu-seg">${(p.tipo === "llamado" ? [["nuevo", "Avisada"], ["entregado", "Atendido"]] : conComida(p) ? ESTADOS : [["nuevo", "Recibido"], ["entregado", "En su mesa"]]).map(([k, t], j, arr) => { const idx = arr.findIndex(x => x[0] === p.estado); return `<span class="${j <= idx ? "on" : ""}"><i></i>${t}</span>`; }).join("")}</div>`;
 }
 function abrirMisPedidos() {
   const ps = pedidos().filter(p => p.mio).slice(-5).reverse();
@@ -418,11 +421,13 @@ document.addEventListener("submit", e => {
 function panelPedidos() {
   const ps = pedidos().slice().sort((a, b) => (a.estado === "entregado") - (b.estado === "entregado") || b.hora - a.hora);
   const hora = t => { const d = new Date(t); return d.toLocaleTimeString("es-CR", { hour: "numeric", minute: "2-digit" }); };
-  const sig = { nuevo: ["preparando", "Preparando"], preparando: ["camino", "En camino"], camino: ["entregado", "Entregado"] };
+  const sig = p => p.estado === "nuevo" ? (conComida(p) ? ["cocina", "Enviar a cocina"] : ["entregado", "Entregado (barra)"]) : p.estado === "lista" ? ["entregado", "Entregado"] : null;
   return `<div class="bu-lista">${ps.length ? ps.map(p => `<div class="bu-it ${p.estado === "nuevo" ? "nuevo" : ""}"><div><b style="font-size:16px">${esc(p.ubic)}</b><br><small>${p.tipo === "llamado" ? `Llama a la mesera: ${esc(p.motivo)}` : `${p.id} · ` + p.items.map(([k, q]) => `<b>${q} × ${esc(k)}</b>`).join(", ")}${p.notas ? `<br>Nota: ${esc(p.notas)}` : ""}<br>${hora(p.hora)}</small></div><span class="bu-est ${p.estado === "entregado" ? "llego" : ""}">${p.tipo === "llamado" ? (p.estado === "entregado" ? "atendido" : "llamando") : ESTADOS.find(x => x[0] === p.estado)[1]}</span>
-    ${p.estado !== "entregado" ? `<div class="acc">${p.tipo === "llamado" ? `<button data-bu-pe="entregado|${p.id}">Ya fui</button>` : `<button data-bu-pe="${sig[p.estado][0]}|${p.id}">Marcar: ${sig[p.estado][1]}</button>`}</div>` : ""}</div>`).join("") : "<p>No hay pedidos. Haga uno desde el menú de la página y aparece aquí al instante.</p>"}</div>`;
+    ${p.estado !== "entregado" ? `<div class="acc">${p.tipo === "llamado" ? `<button data-bu-pe="entregado|${p.id}">Ya fui</button>` : (sig(p) ? `<button data-bu-pe="${sig(p)[0]}|${p.id}">${sig(p)[1]}</button>` : `<small>La cocina lo está preparando</small>`)}</div>` : ""}</div>`).join("") : "<p>No hay pedidos. Haga uno desde el menú de la página y aparece aquí al instante.</p>"}</div>`;
 }
-addEventListener("storage", e => { if (!e.key || !e.key.startsWith(K(""))) return; carrito = lee("carrito", {}); pintarCarrito(); pintarDisp(); pintarAdminBadge(); });
+const estMio = {}; pedidos().forEach(p => estMio[p.id] = p.estado);
+function avisarMios() { pedidos().filter(p => p.mio && p.tipo !== "llamado").forEach(p => { if (estMio[p.id] && estMio[p.id] !== p.estado) { if (p.estado === "cocina") toast(`Su pedido ${p.id} ya está en la cocina.`); if (p.estado === "lista") toast(`¡Su pedido ${p.id} está listo! Ya se lo llevan a ${p.ubic}.`); if (p.estado === "entregado") toast(`Pedido ${p.id} entregado. ¡Buen provecho!`); } estMio[p.id] = p.estado; }); }
+addEventListener("storage", e => { if (!e.key || !e.key.startsWith(K(""))) return; carrito = lee("carrito", {}); avisarMios(); pintarCarrito(); pintarDisp(); pintarAdminBadge(); });
 setInterval(() => { const h = $(".bu-hoja h3", modal); if (modal.classList.contains("on") && h && h.textContent === "Mis pedidos") abrirMisPedidos(); }, 4000);
 const css2 = document.createElement("style"); css2.textContent = `
 .bu-pill{position:fixed;left:0;right:0;margin:0 auto;width:max-content;bottom:calc(86px + env(safe-area-inset-bottom));z-index:60;border:0;border-radius:999px;padding:12px 18px;background:var(--bu-acc,#ff6a1a);color:var(--bu-acc-fg,#111);font:700 15px var(--bu-font,system-ui);box-shadow:0 12px 30px -8px rgba(0,0,0,.55);cursor:pointer;display:flex;gap:10px;align-items:center}
