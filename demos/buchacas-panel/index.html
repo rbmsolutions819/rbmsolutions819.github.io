@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="es-CR" class="mo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Panel · Buchacas Sports Bar</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0b0d">
+<link rel="icon" href="../buchacas/img/icon-192.png"><link rel="apple-touch-icon" href="../buchacas/img/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Bebas+Neue&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/motion@15.0.2/dist/motion.js"></script>
+<style>
+:root{--n:#0b0b0d;--n2:#131317;--n3:#1b1b21;--l:rgba(255,255,255,.1);--l2:rgba(255,255,255,.18);--f:#f3f3f5;--m:#9a9aa6;--o:#ff5a1f;--o2:#ff8a3d;--az:#1fa3e8;--v:#2ecc71;--am:#ffc21a;--r:#ff5b5b}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow-x:clip}
+body{background:var(--n);color:var(--f);font:15px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+.bb{font-family:"Bebas Neue",Inter,sans-serif;font-weight:400;letter-spacing:.02em}
+
+/* entrada */
+.login{min-height:100svh;display:grid;place-items:center;padding:24px;background:radial-gradient(70% 50% at 50% 0%,rgba(255,90,31,.18),transparent 70%),var(--n)}
+.login-c{width:min(380px,100%);text-align:center}
+.login-c img{width:170px;margin:0 auto 8px}
+.login-c h1{font:400 40px "Bebas Neue";letter-spacing:.04em}
+.login-c p{color:var(--m);margin:2px 0 22px}
+.login-c input{width:100%;padding:15px 16px;border-radius:12px;border:1.5px solid var(--l2);background:var(--n2);font-size:17px;text-align:center;letter-spacing:.2em}
+.login-c input:focus{outline:none;border-color:var(--o)}
+.err{color:var(--r);font-size:13.5px;min-height:20px;margin-top:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:11px;padding:12px 16px;font-weight:700;background:var(--o);color:#111}
+.btn.sec{background:transparent;color:var(--f);border:1.5px solid var(--l2)}
+.btn.peq{padding:8px 11px;font-size:13px;border-radius:9px}
+.btn.verde{background:var(--v);color:#0b2414}
+.btn.az{background:var(--az);color:#06202f}
+.login-c .btn{width:100%;margin-top:6px;padding:15px}
+.login-c small{display:block;color:var(--m);margin-top:16px;font-size:12.5px}
+
+/* estructura */
+.app{display:grid;grid-template-columns:240px 1fr;min-height:100svh}
+.lat{background:var(--n2);border-right:1px solid var(--l);padding:18px 12px;position:sticky;top:0;height:100svh;display:flex;flex-direction:column;gap:4px}
+.lat .marca{display:flex;align-items:center;gap:10px;padding:4px 8px 18px}
+.lat .marca img{width:54px}
+.lat .marca b{display:block;font:400 24px "Bebas Neue";letter-spacing:.04em;line-height:1}
+.lat .marca small{color:var(--m);font-size:12px}
+.nav{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:11px;border:0;background:none;color:#cfcfd6;font-weight:600;text-align:left;position:relative}
+.nav svg{width:20px;height:20px;flex:none}
+.nav:hover{background:rgba(255,255,255,.05)}
+.nav.on{background:rgba(255,90,31,.14);color:#fff}
+.nav.on::before{content:"";position:absolute;left:-12px;top:10px;bottom:10px;width:4px;border-radius:0 4px 4px 0;background:var(--o)}
+.nav .cnt{margin-left:auto;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--o);color:#111;font-size:12px;font-weight:800;display:grid;place-items:center}
+.lat .pie{margin-top:auto;display:grid;gap:8px;padding:8px}
+.lat .pie a{color:var(--m);font-size:13px}
+.main{min-width:0;display:flex;flex-direction:column}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:14px 24px;background:rgba(11,11,13,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--l)}
+.top h2{font:400 30px "Bebas Neue";letter-spacing:.03em;line-height:1}
+.top .reloj{margin-left:auto;text-align:right}
+.top .reloj b{display:block;font:700 18px Inter;font-variant-numeric:tabular-nums}
+.top .reloj span{font-size:12px;color:var(--m)}
+.en-vivo{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--v);background:rgba(46,204,113,.1);border:1px solid rgba(46,204,113,.3);padding:5px 10px;border-radius:999px}
+.en-vivo i{width:7px;height:7px;border-radius:50%;background:var(--v);animation:lat 1.6s infinite}
+@keyframes lat{50%{opacity:.25}}
+.vista{padding:22px 24px 110px;display:none}
+.vista.on{display:block}
+.alerta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:linear-gradient(90deg,rgba(255,194,26,.18),rgba(255,194,26,.05));border:1px solid rgba(255,194,26,.45);color:#fff;border-radius:14px;padding:12px 14px;margin:0 24px 0;margin-top:14px}
+.alerta b{color:var(--am)}
+.alerta .btn{margin-left:auto}
+#alertas{display:grid;gap:8px}
+
+/* tarjetas y kpis */
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:18px}
+.kpi{background:var(--n2);border:1px solid var(--l);border-radius:16px;padding:16px}
+.kpi small{color:var(--m);font-size:12.5px;font-weight:600}
+.kpi b{display:block;font:400 44px/1 "Bebas Neue";margin-top:6px}
+.kpi span{font-size:12px;color:var(--m)}
+.kpi.o b{color:var(--o)}.kpi.v b{color:var(--v)}.kpi.am b{color:var(--am)}.kpi.az b{color:var(--az)}
+.g2{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}
+.card{background:var(--n2);border:1px solid var(--l);border-radius:18px;padding:18px;min-width:0}
+.card h3{font:400 24px "Bebas Neue";letter-spacing:.03em;display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.card h3 small{font:600 12px Inter;color:var(--m);margin-left:auto}
+.vacio{color:var(--m);font-size:14px;padding:16px;text-align:center;border:1.5px dashed var(--l2);border-radius:12px}
+.fila{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--l)}
+.fila:last-child{border:0}
+.fila .h{font-weight:800;font-variant-numeric:tabular-nums;min-width:74px}
+.fila .q{flex:1;min-width:0}
+.fila .q b{display:block}.fila .q small{color:var(--m)}
+.chip{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.08);white-space:nowrap}
+.chip.o{background:rgba(255,90,31,.18);color:var(--o2)}.chip.v{background:rgba(46,204,113,.16);color:#5fe39a}.chip.r{background:rgba(255,91,91,.16);color:#ff8a8a}.chip.az{background:rgba(31,163,232,.16);color:#7fd0ff}.chip.am{background:rgba(255,194,26,.16);color:var(--am)}
+.demo{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px;padding:14px;border-radius:14px;background:rgba(31,163,232,.07);border:1px solid rgba(31,163,232,.25);font-size:13.5px;color:#cfe9f8}
+.demo .btn{margin-left:auto}
+
+/* pedidos */
+.kanban{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:start}
+.col{background:var(--n2);border:1px solid var(--l);border-radius:18px;padding:12px;min-width:0}
+.col>h4{display:flex;align-items:center;gap:8px;font:400 22px "Bebas Neue";letter-spacing:.03em;padding:4px 6px 10px}
+.col>h4 i{width:10px;height:10px;border-radius:50%}
+.col>h4 span{margin-left:auto;font:800 13px Inter;color:var(--m)}
+.lista{display:grid;gap:10px;min-height:60px}
+.ped{background:var(--n3);border:1px solid var(--l);border-radius:14px;padding:13px}
+.ped.nuevo{border-color:var(--o);box-shadow:0 0 0 1px var(--o),0 10px 30px -14px rgba(255,90,31,.7)}
+.ped .u{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.ped .u b{font:400 26px/1 "Bebas Neue";letter-spacing:.03em}
+.ped .u small{color:var(--m);font-size:12px;white-space:nowrap}
+.ped ul{list-style:none;margin:8px 0;display:grid;gap:3px}
+.ped li{display:flex;gap:8px}.ped li em{font-style:normal;font-weight:800;color:var(--o2);min-width:24px}
+.ped .nota{font-size:13px;color:var(--am);background:rgba(255,194,26,.08);border-radius:8px;padding:6px 8px;margin-bottom:8px}
+.ped .btn{width:100%}
+.hechos{margin-top:16px}
+.hechos summary{cursor:pointer;color:var(--m);font-weight:600;padding:8px 0}
+
+/* mesas */
+.mesas-g{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px;align-items:start}
+.plano{background:#0f1114;border:1px solid var(--l);border-radius:18px;padding:10px}
+.plano svg{display:block;width:100%;height:auto;max-height:78svh}
+.z{fill:#17191e;stroke:rgba(255,255,255,.18);stroke-width:1.5}.z.exc{fill:rgba(255,90,31,.06);stroke:var(--o);stroke-dasharray:5 4}
+.zt{font:700 8.5px Inter;letter-spacing:.08em;fill:#9a9aa6}.zs{font:600 8px Inter;fill:#7e7e8a}
+.barra{fill:#6b4423}.tv{fill:#2b8be8}.vid{stroke:#8fd3ff;stroke-width:3;opacity:.8}.pta{stroke:var(--o);stroke-width:4;stroke-linecap:round}.esc{fill:none;stroke:#9a9aa6;stroke-width:1.5}
+.m{cursor:pointer;transform-box:fill-box;transform-origin:center}
+.m .bd{fill:#8a5a2b;stroke:#4a2e12}
+.m .est{stroke-width:3.5;fill:none;rx:8}
+.m.libre .est{stroke:var(--v)}.m.reservada .est{stroke:var(--o)}.m.jugando .est{stroke:var(--az)}.m.bloq .est{stroke:#666;stroke-dasharray:4 3}.m.bloq{opacity:.55}
+.m.sel .est{stroke-width:5;filter:drop-shadow(0 0 6px currentColor)}
+.m .nb{fill:rgba(0,0,0,.6)}.m .nt{font:800 11px Inter;fill:#fff}
+.m .lb{font:700 7.5px Inter}
+.m.libre .lb{fill:#5fe39a}.m.reservada .lb{fill:var(--o2)}.m.jugando .lb{fill:#7fd0ff}.m.bloq .lb{fill:#999}
+.m .ped-dot{fill:var(--am)}
+.ley{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--m);margin-top:10px;padding:0 6px}
+.ley i{display:inline-block;width:12px;height:12px;border-radius:4px;border:3px solid;margin-right:6px;vertical-align:-2px}
+.dias{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
+.dias::-webkit-scrollbar{display:none}
+.dias button{flex:0 0 auto;min-width:62px;padding:8px;border-radius:12px;border:1.5px solid var(--l2);background:var(--n2);font-weight:600;font-size:12.5px;line-height:1.2}
+.dias button b{display:block;font-size:19px}
+.dias button.on{background:var(--o);color:#111;border-color:transparent}
+.hora-sel{display:flex;align-items:center;gap:12px;margin:4px 0 12px;font-size:13.5px;color:var(--m)}
+.hora-sel input{flex:1;accent-color:var(--o)}
+.hora-sel b{color:var(--f);min-width:80px;text-align:right}
+.agenda{display:grid;gap:6px;margin-top:8px}
+.ag{display:grid;grid-template-columns:72px 1fr;gap:10px;align-items:center;font-size:13.5px}
+.ag .t{color:var(--m);font-weight:700;font-variant-numeric:tabular-nums}
+.ag .b{border-radius:9px;padding:8px 10px;background:rgba(46,204,113,.1);color:#5fe39a;font-weight:600}
+.ag .b.res{background:rgba(255,90,31,.15);color:#ffb28a}.ag .b.jug{background:rgba(31,163,232,.15);color:#8fd8ff}.ag .b.ej{background:rgba(255,255,255,.05);color:#bdbdc6}.ag .b.bl{background:rgba(255,255,255,.04);color:#888}.ag .b.pas{opacity:.45}
+
+/* reservas y clientes */
+.herr{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.herr input,.herr select{padding:10px 12px;border-radius:10px;border:1.5px solid var(--l2);background:var(--n2);min-width:0}
+.herr input{flex:1;min-width:180px}
+.tabla{display:grid;gap:8px}
+.res{display:grid;grid-template-columns:86px 1fr auto;gap:12px;align-items:center;background:var(--n2);border:1px solid var(--l);border-radius:14px;padding:12px 14px}
+.res .h{font:400 26px/1 "Bebas Neue";white-space:nowrap}
+.res .q b{display:block}.res .q small{color:var(--m)}
+.res .acc{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.cli{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;background:var(--n2);border:1px solid var(--l);border-radius:14px;padding:12px 14px}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:linear-gradient(135deg,var(--o),#b8360d);color:#fff}
+.sell{display:flex;gap:3px;margin-top:4px}.sell i{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.1)}.sell i.on{background:var(--o)}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px}
+.modal.on{display:flex}
+.hoja{width:min(460px,100%);background:var(--n2);border:1px solid var(--l2);border-radius:20px;padding:20px;max-height:92svh;overflow:auto}
+.hoja h3{font:400 28px "Bebas Neue";letter-spacing:.03em;margin-bottom:6px}
+.campo{display:grid;gap:6px;margin-top:10px;font-size:13px;font-weight:600;color:var(--m)}
+.campo input,.campo select{padding:11px 12px;border-radius:10px;border:1.5px solid var(--l2);background:var(--n3);color:var(--f);font-size:15px}
+.campo select option{color:#111}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:80;background:#fff;color:#111;font-weight:700;padding:12px 16px;border-radius:12px;box-shadow:0 14px 30px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .3s}
+.toast.on{opacity:1}
+
+/* celular */
+.tabs-m{display:none}
+@media (max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}.g2,.mesas-g{grid-template-columns:1fr}.kanban{grid-template-columns:1fr}}
+@media (max-width:820px){
+  .app{grid-template-columns:1fr}.lat{display:none}
+  .top{padding:12px 16px}.top h2{font-size:26px}.vista{padding:16px 14px 120px}.alerta{margin:12px 14px 0}
+  .kpis{grid-template-columns:1fr 1fr}.kpi b{font-size:38px}
+  .tabs-m{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(19,19,23,.96);backdrop-filter:blur(10px);border-top:1px solid var(--l);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+  .tabs-m .nav{flex:1;flex-direction:column;gap:3px;padding:8px 2px;font-size:11px;text-align:center}
+  .tabs-m .nav.on::before{display:none}
+  .tabs-m .nav .cnt{position:absolute;top:2px;right:calc(50% - 22px);margin:0;min-width:18px;height:18px;font-size:10.5px}
+  .res{grid-template-columns:78px 1fr}.res .h{font-size:21px}.top .en-vivo,#fecha{display:none}.top h2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.res .acc{grid-column:1/-1;justify-content:stretch}.res .acc .btn{flex:1}
+  .cli{grid-template-columns:44px 1fr}.cli .acc{grid-column:1/-1;display:flex;gap:6px}.cli .acc .btn{flex:1}
+}
+.mo .ani{opacity:0}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-inicio" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></symbol>
+ <symbol id="i-pedidos" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="13" r="7"/><circle cx="12" cy="13" r="3"/><path d="M3 4v6M21 4v16"/></g></symbol>
+ <symbol id="i-mesas" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="7" cy="6" r="1" fill="currentColor"/><circle cx="17" cy="6" r="1" fill="currentColor"/><circle cx="7" cy="18" r="1" fill="currentColor"/><circle cx="17" cy="18" r="1" fill="currentColor"/></g></symbol>
+ <symbol id="i-reservas" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></g></symbol>
+ <symbol id="i-clientes" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5M16 4.5a3.5 3.5 0 0 1 0 7M18 13.7c2 .8 3.5 3 3.5 6.3"/></g></symbol>
+ <symbol id="i-campana" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></symbol>
+</svg>
+
+<!-- entrada -->
+<section class="login" id="login">
+  <form class="login-c" id="fLogin" autocomplete="off">
+    <img src="../buchacas/img/logo.svg" alt="Buchacas Sports Bar" width="170" height="128">
+    <h1>Panel del bar</h1>
+    <p>Pedidos, mesas, reservas y clientes frecuentes en un solo lugar.</p>
+    <input id="clave" type="password" inputmode="numeric" placeholder="Clave" aria-label="Clave del panel">
+    <div class="err" id="eLogin"></div>
+    <button class="btn" type="submit">Entrar</button>
+    <small>Demostración: la clave es demo1234</small>
+  </form>
+</section>
+
+<!-- panel -->
+<div class="app" id="app" hidden>
+  <aside class="lat">
+    <div class="marca"><img src="../buchacas/img/logo.svg" alt=""><div><b>Buchacas</b><small>Panel del bar</small></div></div>
+    <button class="nav on" data-v="inicio"><svg><use href="#i-inicio"/></svg>Inicio</button>
+    <button class="nav" data-v="pedidos"><svg><use href="#i-pedidos"/></svg>Pedidos<span class="cnt" data-c="pedidos" hidden></span></button>
+    <button class="nav" data-v="mesas"><svg><use href="#i-mesas"/></svg>Mesas</button>
+    <button class="nav" data-v="reservas"><svg><use href="#i-reservas"/></svg>Reservas<span class="cnt" data-c="reservas" hidden></span></button>
+    <button class="nav" data-v="clientes"><svg><use href="#i-clientes"/></svg>Clientes</button>
+    <div class="pie"><a href="../buchacas/" target="_blank" rel="noopener">Ver la página de clientes ↗</a><button class="btn sec peq" id="salir">Salir</button></div>
+  </aside>
+  <main class="main">
+    <header class="top"><h2 id="titulo">Inicio</h2><span class="en-vivo"><i></i>En vivo</span><div class="reloj"><b id="hora">--:--</b><span id="fecha"></span></div></header>
+    <div id="alertas"></div>
+
+    <section class="vista on" id="v-inicio">
+      <div class="kpis">
+        <div class="kpi o ani"><small>Pedidos activos</small><b data-k="pedidos">0</b><span>por entregar</span></div>
+        <div class="kpi am ani"><small>Llamados</small><b data-k="llamados">0</b><span>mesas esperando</span></div>
+        <div class="kpi az ani"><small>Mesas en uso</small><b data-k="uso">0</b><span>ahora mismo</span></div>
+        <div class="kpi v ani"><small>Reservas hoy</small><b data-k="reservas">0</b><span>en línea</span></div>
+        <div class="kpi ani"><small>Clientes frecuentes</small><b data-k="clientes">0</b><span>con tarjeta</span></div>
+      </div>
+      <div class="g2">
+        <div class="card ani"><h3>Ahora mismo <small id="ahoraN"></small></h3><div id="ahora"></div></div>
+        <div class="card ani"><h3>Próximas reservas <small>de hoy</small></h3><div id="proximas"></div></div>
+      </div>
+      <div class="demo ani"><span><b>Demostración.</b> Este panel lee las reservas, pedidos y tarjetas que se hacen en las páginas de Buchacas desde este mismo dispositivo. Para presentarlo, puede llenar el panel con movimiento de ejemplo.</span><button class="btn az peq" id="simular">Simular movimiento</button><button class="btn sec peq" id="limpiar">Borrar datos de prueba</button></div>
+    </section>
+
+    <section class="vista" id="v-pedidos">
+      <div class="kanban">
+        <div class="col"><h4><i style="background:var(--o)"></i>Nuevos<span data-n="nuevo"></span></h4><div class="lista" data-col="nuevo"></div></div>
+        <div class="col"><h4><i style="background:var(--am)"></i>En cocina<span data-n="preparando"></span></h4><div class="lista" data-col="preparando"></div></div>
+        <div class="col"><h4><i style="background:var(--az)"></i>En camino<span data-n="camino"></span></h4><div class="lista" data-col="camino"></div></div>
+      </div>
+      <details class="hechos"><summary>Entregados hoy (<span id="nEnt">0</span>)</summary><div class="tabla" id="entregados" style="margin-top:8px"></div></details>
+    </section>
+
+    <section class="vista" id="v-mesas">
+      <div class="dias" id="mDias"></div>
+      <div class="hora-sel"><span>Hora</span><input type="range" id="mHora" min="15" max="23" step="1"><b id="mHoraT"></b></div>
+      <div class="mesas-g">
+        <div class="plano"><div id="plano"></div>
+          <div class="ley"><span><i style="border-color:var(--v)"></i>Libre</span><span><i style="border-color:var(--o)"></i>Reservada</span><span><i style="border-color:var(--az)"></i>Jugando</span><span><i style="border-color:#666;border-style:dashed"></i>Bloqueada</span><span><i style="border-color:var(--am);border-radius:50%"></i>Pedido activo</span></div></div>
+        <div class="card" id="mDet"></div>
+      </div>
+    </section>
+
+    <section class="vista" id="v-reservas">
+      <div class="dias" id="rDias"></div>
+      <div class="herr"><select id="rTipo" aria-label="Actividad"><option value="">Todas las actividades</option><option value="pool">Pool</option><option value="dardos">Dardos</option><option value="tejo">Tejo</option><option value="futbolin">Futbolín</option><option value="mesa">Mesa para partido</option></select><button class="btn" id="nuevaRes">+ Reserva por teléfono</button></div>
+      <div class="tabla" id="rLista"></div>
+    </section>
+
+    <section class="vista" id="v-clientes">
+      <div class="herr"><input id="cBus" placeholder="Buscar por nombre o teléfono" aria-label="Buscar cliente"><button class="btn" id="nuevoCli">+ Nueva tarjeta</button></div>
+      <div class="tabla" id="cLista"></div>
+    </section>
+  </main>
+  <nav class="tabs-m">
+    <button class="nav on" data-v="inicio"><svg><use href="#i-inicio"/></svg>Inicio</button>
+    <button class="nav" data-v="pedidos"><svg><use href="#i-pedidos"/></svg>Pedidos<span class="cnt" data-c="pedidos" hidden></span></button>
+    <button class="nav" data-v="mesas"><svg><use href="#i-mesas"/></svg>Mesas</button>
+    <button class="nav" data-v="reservas"><svg><use href="#i-reservas"/></svg>Reservas<span class="cnt" data-c="reservas" hidden></span></button>
+    <button class="nav" data-v="clientes"><svg><use href="#i-clientes"/></svg>Clientes</button>
+  </nav>
+</div>
+
+<div class="modal" id="modal"><div class="hoja" id="hoja"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* Panel de administración de Buchacas, separado de la página de clientes.
+   Lee y escribe los mismos datos que las tres versiones de la página (bu1_, bu2_, bu3_). */
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const M = window.Motion && !matchMedia("(prefers-reduced-motion: reduce)").matches ? window.Motion : null;
+if (!M) document.documentElement.classList.remove("mo");
+const PRE = ["bu1_", "bu2_", "bu3_"];
+const CLAVE = "demo1234", META = 8;
+const lee = (p, k, d) => { try { const v = JSON.parse(localStorage.getItem(p + k)); return v ?? d; } catch { return d; } };
+const guarda = (p, k, v) => { try { localStorage.setItem(p + k, JSON.stringify(v)); } catch {} };
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const deIso = s => { const [a, m, d] = s.split("-").map(Number); return new Date(a, m - 1, d); };
+const horasDe = d => { const f = d.getDay() === 0 ? 22 : 24; const h = []; for (let x = 15; x < f; x++) h.push(x); return h; };
+const h12 = h => { const x = h % 24; return `${x % 12 || 12}:00 ${x >= 12 ? "p. m." : "a. m."}`; };
+const DIAS = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"], MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+const TIPON = { pool: "Pool", dardos: "Dardos", tejo: "Tejo", futbolin: "Futbolín", mesa: "Mesa para partido" };
+const MESAS = ["Mesa 1", "Mesa 2", "Mesa 3", "Mesa 4", "Mesa 5", "Mesa 6", "Mesa 7", "Mesa 8", "Exclusiva 1.er piso", "Exclusiva 2.º piso"];
+const NOMBRES = ["Andrés M.", "Daniela R.", "Kevin S.", "María F.", "José P.", "Valeria C.", "Luis A.", "Fabián G.", "Sofía V.", "Esteban Q.", "Paola J.", "Diego H."];
+// igual que en la página: ocupación de ejemplo fija por fecha
+function ejemplo(fecha, tipo, rec, h) {
+  let x = 2166136261; const s = fecha + "|" + tipo + "|" + rec + "|" + h; for (let i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 16777619) >>> 0; } x ^= x >>> 15; x = Math.imul(x, 0x2c1b3c6d) >>> 0; x = (x ^ (x >>> 12)) >>> 0;
+  const d = deIso(fecha).getDay(); const p = 0.22 + (h >= 19 ? 0.2 : 0) + ((d === 5 || d === 6) ? 0.18 : 0) + (d === 2 && (tipo === "pool" || tipo === "dardos") && h >= 19 ? 0.35 : 0);
+  return (x % 1000) / 1000 < p ? NOMBRES[x % NOMBRES.length] : null;
+}
+// datos de las tres páginas juntos, recordando de cuál vienen
+const todos = k => PRE.flatMap(p => lee(p, k, []).map(x => ({ ...x, _p: p })));
+const reservas = () => todos("reservas");
+const pedidos = () => todos("pedidos");
+const tarjetas = () => PRE.flatMap(p => Object.values(lee(p, "tarjetas", {})).map(t => ({ ...t, _p: p })));
+const bloqueos = () => lee("bu1_", "bloqueos", []);
+function cambiar(k, x, fn) { const arr = lee(x._p, k, []); const y = arr.find(z => z.id === x.id); if (y) { fn(y); guarda(x._p, k, arr); } }
+const mesaDePedido = u => u.replace("Mesa de pool ", "Mesa ");
+
+// ---------- utilidades de interfaz ----------
+let tT; const toast = m => { const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(tT); tT = setTimeout(() => t.classList.remove("on"), 2400); };
+const abrir = html => { $("#hoja").innerHTML = html; $("#modal").classList.add("on"); if (M) M.animate("#hoja", { opacity: [0, 1], y: [30, 0], scale: [.97, 1] }, { type: "spring", stiffness: 380, damping: 30 }); };
+const cerrar = () => $("#modal").classList.remove("on");
+$("#modal").addEventListener("click", e => { if (e.target.id === "modal" || e.target.closest("[data-cerrar]")) cerrar(); });
+let audio; const sonar = () => { try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); const o = audio.createOscillator(), g = audio.createGain(); o.connect(g); g.connect(audio.destination); o.frequency.setValueAtTime(880, audio.currentTime); o.frequency.setValueAtTime(1320, audio.currentTime + .12); g.gain.setValueAtTime(.0001, audio.currentTime); g.gain.exponentialRampToValueAtTime(.25, audio.currentTime + .02); g.gain.exponentialRampToValueAtTime(.0001, audio.currentTime + .4); o.start(); o.stop(audio.currentTime + .42); if (navigator.vibrate) navigator.vibrate([60, 40, 60]); } catch {} };
+const hace = t => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? "ahora" : m < 60 ? `hace ${m} min` : `hace ${Math.floor(m / 60)} h`; };
+
+// ---------- entrada ----------
+const entrar = () => {
+  $("#login").hidden = true; $("#app").hidden = false; pintar(); iniciarVivo();
+  if (M) { M.animate(".lat > *", { opacity: [0, 1], x: [-16, 0] }, { delay: M.stagger(.05), duration: .45 }); animarVista("inicio"); }
+  else $$(".ani").forEach(e => e.style.opacity = 1);
+};
+$("#fLogin").addEventListener("submit", e => { e.preventDefault(); if ($("#clave").value === CLAVE) { try { sessionStorage.setItem("bu-panel", "1"); } catch {} sonar(); if (M) M.animate(".login-c", { opacity: [1, 0], scale: [1, .96] }, { duration: .3 }).then(entrar); else entrar(); } else { $("#eLogin").textContent = "Clave incorrecta. En la demostración es demo1234."; if (M) M.animate("#clave", { x: [0, -10, 10, -6, 6, 0] }, { duration: .4 }); } });
+$("#salir").addEventListener("click", () => { try { sessionStorage.removeItem("bu-panel"); } catch {} location.reload(); });
+if (M) M.animate(".login-c > *", { opacity: [0, 1], y: [18, 0] }, { delay: M.stagger(.07), duration: .5 });
+
+// ---------- navegación ----------
+const TIT = { inicio: "Inicio", pedidos: "Pedidos a la mesa", mesas: "Mesas en vivo", reservas: "Reservas", clientes: "Clientes frecuentes" };
+let vista = "inicio";
+function animarVista(v) {
+  if (!M) return; const el = $("#v-" + v);
+  M.animate(el.querySelectorAll(".ani, .kpi, .col, .ped, .res, .cli, .plano, .card"), { opacity: [0, 1], y: [18, 0] }, { delay: M.stagger(.035), duration: .4, ease: [.2, .7, .2, 1] });
+  $$(".kpi b").forEach(b => { const n = +b.textContent; if (n > 0) M.animate(0, n, { duration: .9, ease: "easeOut", onUpdate: x => b.textContent = Math.round(x) }); });
+}
+$$("[data-v]").forEach(b => b.addEventListener("click", () => { vista = b.dataset.v; $$("[data-v]").forEach(x => x.classList.toggle("on", x.dataset.v === vista)); $$(".vista").forEach(s => s.classList.toggle("on", s.id === "v-" + vista)); $("#titulo").textContent = TIT[vista]; pintar(); animarVista(vista); scrollTo(0, 0); }));
+
+// ---------- pintar ----------
+const hoy = () => iso(new Date());
+let mFecha = hoy(), mMesa = null, rFecha = hoy();
+const visto = new Set(); let primera = true;
+function pintar() {
+  const ps = pedidos(), rs = reservas(), tj = tarjetas(), now = new Date(), H = now.getHours(), F = hoy();
+  const activos = ps.filter(p => p.tipo !== "llamado" && p.estado !== "entregado");
+  const llamados = ps.filter(p => p.tipo === "llamado" && p.estado !== "entregado");
+  // avisos de cosas nuevas
+  const nuevos = ps.filter(p => !visto.has(p._p + p.id)); nuevos.forEach(p => visto.add(p._p + p.id));
+  if (!primera && nuevos.some(p => p.estado === "nuevo")) { sonar(); toast(nuevos[0].tipo === "llamado" ? `Llaman a la mesera en ${nuevos[0].ubic}` : `Nuevo pedido para ${nuevos[0].ubic}`); }
+  primera = false;
+  // contadores
+  $$("[data-c=pedidos]").forEach(c => { const n = ps.filter(p => p.estado === "nuevo").length; c.textContent = n; c.hidden = !n; });
+  $$("[data-c=reservas]").forEach(c => { const n = rs.filter(r => r.estado === "pendiente" && r.fecha === F).length; c.textContent = n; c.hidden = !n; });
+  // llamados como alerta arriba, en todas las vistas
+  $("#alertas").innerHTML = llamados.map(p => `<div class="alerta" data-al="${p._p}${p.id}"><svg width="22" height="22" style="color:var(--am)"><use href="#i-campana"/></svg><span><b>${esc(p.ubic)}</b> llama a la mesera · ${esc(p.motivo || "")} · ${hace(p.hora)}</span><button class="btn peq" data-ok="${p._p}|${p.id}">Ya fui</button></div>`).join("");
+  // inicio
+  const uso = MESAS.filter(m => estadoMesa(m, F, H).k === "jugando").length;
+  const k = { pedidos: activos.length, llamados: llamados.length, uso, reservas: rs.filter(r => r.fecha === F && r.estado !== "cancelada").length, clientes: tj.length };
+  $$("[data-k]").forEach(b => b.textContent = k[b.dataset.k]);
+  const ahora = [...llamados.map(p => ({ t: p.hora, html: `<div class="fila"><span class="chip am">Llamado</span><div class="q"><b>${esc(p.ubic)}</b><small>${esc(p.motivo || "")} · ${hace(p.hora)}</small></div><button class="btn peq" data-ok="${p._p}|${p.id}">Ya fui</button></div>` })),
+    ...activos.map(p => ({ t: p.hora, html: `<div class="fila"><span class="chip ${p.estado === "nuevo" ? "o" : p.estado === "camino" ? "az" : "am"}">${{ nuevo: "Nuevo", preparando: "Cocina", camino: "En camino" }[p.estado]}</span><div class="q"><b>${esc(p.ubic)}</b><small>${p.items.map(([n, q]) => `${q} × ${esc(n)}`).join(", ")} · ${hace(p.hora)}</small></div><button class="btn peq sec" data-ir="pedidos">Ver</button></div>` }))].sort((a, b) => b.t - a.t);
+  $("#ahora").innerHTML = ahora.length ? ahora.map(x => x.html).join("") : `<div class="vacio">Todo tranquilo: no hay pedidos ni llamados pendientes.</div>`;
+  $("#ahoraN").textContent = ahora.length ? `${ahora.length} pendiente${ahora.length > 1 ? "s" : ""}` : "";
+  const prox = rs.filter(r => r.fecha === F && r.estado === "pendiente" && r.h >= H).sort((a, b) => a.h - b.h).slice(0, 6);
+  $("#proximas").innerHTML = prox.length ? prox.map(r => `<div class="fila"><span class="h">${h12(r.h)}</span><div class="q"><b>${esc(r.rec)}</b><small>${esc(r.nombre)} · ${r.personas} pers. · ${r.dur} h</small></div><button class="btn peq verde" data-lle="${r._p}|${r.id}">Llegó</button></div>`).join("") : `<div class="vacio">No hay más reservas en línea para hoy.</div>`;
+  // pedidos
+  ["nuevo", "preparando", "camino"].forEach(est => {
+    const l = ps.filter(p => p.tipo !== "llamado" && p.estado === est).sort((a, b) => a.hora - b.hora);
+    $(`[data-n=${est}]`).textContent = l.length;
+    const sig = { nuevo: ["preparando", "Pasar a cocina", ""], preparando: ["camino", "Va en camino", "az"], camino: ["entregado", "Entregado", "verde"] }[est];
+    $(`[data-col=${est}]`).innerHTML = l.length ? l.map(p => `<article class="ped ${est === "nuevo" ? "nuevo" : ""}" data-pid="${p._p}${p.id}"><div class="u"><b>${esc(p.ubic)}</b><small>${p.id} · ${hace(p.hora)}</small></div><ul>${p.items.map(([n, q]) => `<li><em>${q}×</em>${esc(n)}</li>`).join("")}</ul>${p.notas ? `<div class="nota">Nota: ${esc(p.notas)}</div>` : ""}<button class="btn peq ${sig[2]}" data-pe="${p._p}|${p.id}|${sig[0]}">${sig[1]}</button></article>`).join("") : `<div class="vacio">Sin pedidos</div>`;
+  });
+  const ent = ps.filter(p => p.tipo !== "llamado" && p.estado === "entregado").sort((a, b) => (b.cambio || b.hora) - (a.cambio || a.hora));
+  $("#nEnt").textContent = ent.length;
+  $("#entregados").innerHTML = ent.slice(0, 20).map(p => `<div class="fila"><span class="chip v">Entregado</span><div class="q"><b>${esc(p.ubic)}</b><small>${p.items.map(([n, q]) => `${q} × ${esc(n)}`).join(", ")}</small></div><small style="color:var(--m)">${hace(p.cambio || p.hora)}</small></div>`).join("") || `<div class="vacio">Todavía no hay entregados.</div>`;
+  if (vista === "mesas") pintarMesas();
+  if (vista === "reservas") pintarReservas();
+  if (vista === "clientes") pintarClientes();
+}
+
+// ---------- mesas ----------
+const XY = { "Exclusiva 2.º piso": [150, 26, 96, 50], "Mesa 6": [140, 132, 46, 84], "Mesa 7": [212, 132, 46, 84], "Mesa 8": [284, 132, 46, 84], "Mesa 4": [176, 234, 46, 84], "Mesa 5": [248, 234, 46, 84], "Mesa 1": [140, 336, 46, 84], "Mesa 2": [212, 336, 46, 84], "Mesa 3": [284, 336, 46, 84], "Exclusiva 1.er piso": [44, 350, 46, 84] };
+function estadoMesa(m, f, h) {
+  if (bloqueos().some(b => b.fecha === f && b.rec === m)) return { k: "bloq", t: "Bloqueada" };
+  const r = reservas().find(r => r.estado !== "cancelada" && r.tipo === "pool" && r.fecha === f && r.rec === m && h >= r.h && h < r.h + r.dur);
+  if (r) return r.estado === "llego" ? { k: "jugando", t: "Jugando", r } : { k: "reservada", t: "Reservada", r };
+  const e = ejemplo(f, "pool", m, h); if (e) return f === hoy() && h <= new Date().getHours() ? { k: "jugando", t: "Jugando", e } : { k: "reservada", t: "Reservada", e };
+  return { k: "libre", t: "Libre" };
+}
+function diasHTML(sel, attr) { const d0 = new Date(); return Array.from({ length: 8 }, (_, i) => { const d = new Date(d0); d.setDate(d0.getDate() + i); const v = iso(d); return `<button data-${attr}="${v}" class="${v === sel ? "on" : ""}">${i === 0 ? "Hoy" : i === 1 ? "Mañana" : DIAS[d.getDay()]}<b>${d.getDate()}</b>${MESES[d.getMonth()]}</button>`; }).join(""); }
+function pintarMesas() {
+  $("#mDias").innerHTML = diasHTML(mFecha, "md");
+  const hs = horasDe(deIso(mFecha)); const r = $("#mHora"); r.min = hs[0]; r.max = hs[hs.length - 1];
+  if (!r.dataset.toc) r.value = Math.min(Math.max(new Date().getHours(), hs[0]), hs[hs.length - 1]);
+  const h = +r.value; $("#mHoraT").textContent = h12(h);
+  const pedAct = new Set(pedidos().filter(p => p.estado !== "entregado").map(p => mesaDePedido(p.ubic)));
+  const mesa = m => { const [x, y, w, hh] = XY[m]; const e = estadoMesa(m, mFecha, h); const exc = m.startsWith("Exclusiva"); const num = exc ? (m.includes("1.er") ? "E1" : "E2") : m.replace("Mesa ", "");
+    return `<g class="m ${e.k} ${mMesa === m ? "sel" : ""}" data-mm="${esc(m)}" role="button" tabindex="0" aria-label="${esc(m)}: ${e.t}"><rect class="bd" x="${x}" y="${y}" width="${w}" height="${hh}" rx="6"/><rect x="${x + 6}" y="${y + 6}" width="${w - 12}" height="${hh - 12}" rx="2" fill="${m.includes("1.er") ? "#3f9a52" : "#9fc0d3"}"/><rect class="est" x="${x - 3}" y="${y - 3}" width="${w + 6}" height="${hh + 6}" rx="8"/><circle class="nb" cx="${x + w / 2}" cy="${y + hh / 2}" r="12"/><text class="nt" x="${x + w / 2}" y="${y + hh / 2 + 4}" text-anchor="middle">${num}</text><text class="lb" x="${x + w / 2}" y="${y + hh + 13}" text-anchor="middle">${e.t}</text>${pedAct.has(m) ? `<circle class="ped-dot" cx="${x + w - 2}" cy="${y + 2}" r="6"/>` : ""}</g>`; };
+  $("#plano").innerHTML = `<svg viewBox="0 0 360 470" aria-label="Croquis del salón"><rect x="128" y="8" width="140" height="92" rx="10" class="z exc"/><text x="198" y="20" text-anchor="middle" class="zt">2.º PISO · EXCLUSIVA · A/C</text><path d="M276 60h24v-8h10v-8h10v-8h10" class="esc"/><rect x="10" y="108" width="340" height="352" rx="12" class="z"/><text x="235" y="124" text-anchor="middle" class="zt">SALÓN PRINCIPAL</text><rect x="22" y="132" width="26" height="160" rx="5" class="barra"/><text x="35" y="216" text-anchor="middle" class="zs" transform="rotate(-90 35 216)">BARRA</text><rect x="64" y="138" width="44" height="6" rx="2" class="tv"/><rect x="64" y="236" width="44" height="6" rx="2" class="tv"/><rect x="26" y="318" width="96" height="136" rx="8" class="z exc"/><path d="M122 322v128" class="vid"/><text x="74" y="331" text-anchor="middle" class="zt">EXCLUSIVA</text><text x="74" y="342" text-anchor="middle" class="zs">1.er piso · vidrio · A/C</text><path d="M170 460h60" class="pta"/><text x="200" y="454" text-anchor="middle" class="zs">entrada</text>${MESAS.map(mesa).join("")}</svg>`;
+  pintarDetalle();
+}
+function pintarDetalle() {
+  const box = $("#mDet");
+  if (!mMesa) { const c = { libre: 0, reservada: 0, jugando: 0, bloq: 0 }; const h = +$("#mHora").value; MESAS.forEach(m => c[estadoMesa(m, mFecha, h).k]++);
+    box.innerHTML = `<h3>Resumen · ${h12(h)}</h3><div class="fila"><span class="chip v">Libres</span><div class="q"></div><b>${c.libre}</b></div><div class="fila"><span class="chip o">Reservadas</span><div class="q"></div><b>${c.reservada}</b></div><div class="fila"><span class="chip az">Jugando</span><div class="q"></div><b>${c.jugando}</b></div><div class="fila"><span class="chip">Bloqueadas</span><div class="q"></div><b>${c.bloq}</b></div><p style="color:var(--m);font-size:13.5px;margin-top:12px">Toque una mesa para ver su agenda del día, marcar llegadas o bloquearla.</p>`; return; }
+  const bl = bloqueos().some(b => b.fecha === mFecha && b.rec === mMesa); const ahoraH = new Date().getHours(); const esHoy = mFecha === hoy();
+  const rows = horasDe(deIso(mFecha)).map(h => { const e = estadoMesa(mMesa, mFecha, h); const pas = esHoy && h < ahoraH;
+    const txt = e.k === "bloq" ? "Bloqueada" : e.r ? `${esc(e.r.nombre)} · ${e.r.personas} pers. ${e.r.estado === "llego" ? "· jugando" : ""}` : e.e ? `${e.e} · reserva de ejemplo` : "Libre";
+    const cls = e.k === "bloq" ? "bl" : e.r ? (e.r.estado === "llego" ? "jug" : "res") : e.e ? "ej" : "";
+    return `<div class="ag"><span class="t">${h12(h)}</span><span class="b ${cls} ${pas ? "pas" : ""}">${txt}${e.r && e.r.estado === "pendiente" && e.r.h === h ? ` <button class="btn peq verde" style="margin-left:8px;padding:4px 8px" data-lle="${e.r._p}|${e.r.id}">Llegó</button>` : ""}</span></div>`; }).join("");
+  box.innerHTML = `<h3>${esc(mMesa)} <small>${mMesa.startsWith("Exclusiva") ? "Sala exclusiva · A/C" : "Salón principal"}</small></h3>
+    <div class="agenda">${rows}</div>
+    <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn ${bl ? "verde" : "sec"} peq" data-blq="${esc(mMesa)}">${bl ? "Desbloquear este día" : "Bloquear este día"}</button><button class="btn peq" data-resm="${esc(mMesa)}">+ Reservar esta mesa</button><button class="btn sec peq" data-mm="">Ver resumen</button></div>`;
+  if (M && box.dataset.ult !== mMesa + mFecha) M.animate(box.querySelectorAll(".ag"), { opacity: [0, 1], x: [10, 0] }, { delay: M.stagger(.025), duration: .3 });
+  box.dataset.ult = mMesa + mFecha;
+}
+$("#mHora").addEventListener("input", e => { e.target.dataset.toc = 1; pintarMesas(); });
+
+// ---------- reservas ----------
+function pintarReservas() {
+  $("#rDias").innerHTML = diasHTML(rFecha, "rd");
+  const tipo = $("#rTipo").value;
+  const l = reservas().filter(r => r.fecha === rFecha && (!tipo || r.tipo === tipo)).sort((a, b) => a.h - b.h);
+  const estC = { pendiente: ["Pendiente", "o"], llego: ["Llegó", "v"], cancelada: ["Cancelada", "r"], nollego: ["No llegó", ""] };
+  $("#rLista").innerHTML = l.length ? l.map(r => `<div class="res"><span class="h">${h12(r.h)}</span><div class="q"><b>${esc(r.rec)} · ${TIPON[r.tipo] || ""}</b><small>${esc(r.nombre)} · ${r.tel.slice(0, 4)} ${r.tel.slice(4)} · ${r.personas} pers. · ${r.dur} h · ${r.id}${r.origen === "telefono" ? " · por teléfono" : ""}</small></div><div class="acc"><span class="chip ${estC[r.estado][1]}">${estC[r.estado][0]}</span>${r.estado === "pendiente" ? `<button class="btn peq verde" data-lle="${r._p}|${r.id}">Llegó</button><button class="btn peq sec" data-nol="${r._p}|${r.id}">No llegó</button><button class="btn peq sec" data-can="${r._p}|${r.id}">Cancelar</button>` : ""}</div></div>`).join("")
+    : `<div class="vacio">No hay reservas en línea para este día${tipo ? " en esta actividad" : ""}. Las del croquis marcadas «de ejemplo» son relleno de la demostración.</div>`;
+}
+$("#rTipo").addEventListener("change", pintarReservas);
+function formReserva(mesa) {
+  const hs = horasDe(deIso(rFecha)).filter(h => !(rFecha === hoy() && h < new Date().getHours()));
+  abrir(`<h3>Reserva por teléfono</h3><p style="color:var(--m);font-size:14px">Para cuando el cliente llama o llega a preguntar. Le aparece ocupada a todos en la página.</p>
+    <form id="fRes"><div class="dos"><label class="campo">Actividad<select name="tipo">${Object.entries(TIPON).map(([k, v]) => `<option value="${k}" ${k === "pool" ? "selected" : ""}>${v}</option>`).join("")}</select></label><label class="campo">Mesa o espacio<select name="rec">${MESAS.map(m => `<option ${m === mesa ? "selected" : ""}>${m}</option>`).join("")}<option>Diana 1</option><option>Diana 2</option><option>Cancha de tejo</option><option>Futbolín</option><option>Mesa frente a pantallas</option></select></label></div>
+    <div class="dos"><label class="campo">Día<input name="fecha" type="date" value="${mesa ? mFecha : rFecha}"></label><label class="campo">Hora<select name="h">${hs.map(h => `<option value="${h}">${h12(h)}</option>`).join("")}</select></label></div>
+    <label class="campo">Nombre<input name="nombre" required maxlength="40" placeholder="Nombre del cliente"></label>
+    <div class="dos"><label class="campo">Teléfono<input name="tel" inputmode="tel" required placeholder="8888 8888"></label><label class="campo">Personas<input name="personas" type="number" min="1" max="20" value="4"></label></div>
+    <label class="campo">Tiempo<select name="dur"><option value="1">1 hora</option><option value="2" selected>2 horas</option><option value="3">3 horas</option></select></label>
+    <div class="err" id="eRes"></div><div style="display:flex;gap:8px;margin-top:6px"><button class="btn" style="flex:1">Guardar reserva</button><button class="btn sec" type="button" data-cerrar>Cancelar</button></div></form>`);
+  $("#fRes").addEventListener("submit", e => { e.preventDefault(); const f = e.target; const tel = f.tel.value.replace(/\D/g, "").slice(-8);
+    if (f.nombre.value.trim().length < 2 || tel.length !== 8) { $("#eRes").textContent = "Escriba el nombre y un teléfono de 8 dígitos."; return; }
+    const rec = f.rec.value, tipo = MESAS.includes(rec) ? "pool" : f.tipo.value;
+    const arr = lee("bu1_", "reservas", []); arr.push({ id: "T" + Date.now().toString(36).toUpperCase().slice(-5), fecha: f.fecha.value, tipo, rec, h: +f.h.value, dur: +f.dur.value, personas: +f.personas.value, nombre: f.nombre.value.trim(), tel, estado: "pendiente", creada: Date.now(), origen: "telefono" });
+    guarda("bu1_", "reservas", arr); cerrar(); toast("Reserva guardada"); rFecha = f.fecha.value; pintar(); });
+}
+$("#nuevaRes").addEventListener("click", () => formReserva());
+
+// ---------- clientes ----------
+function pintarClientes() {
+  const q = $("#cBus").value.trim().toLowerCase();
+  const l = tarjetas().filter(t => !q || t.nombre.toLowerCase().includes(q) || t.tel.includes(q.replace(/\D/g, "") || "~")).sort((a, b) => b.sellos - a.sellos);
+  $("#cLista").innerHTML = l.length ? l.map(t => { const n = t.sellos % META; return `<div class="cli"><span class="av">${esc(t.nombre.trim()[0] || "?").toUpperCase()}</span><div><b>${esc(t.nombre)}</b> <small style="color:var(--m)">N.º ${t.num} · ${t.tel.slice(0, 4)} ${t.tel.slice(4)}</small><div class="sell">${Array.from({ length: META }, (_, i) => `<i class="${i < n ? "on" : ""}"></i>`).join("")}</div><small style="color:var(--m)">${t.sellos} visitas en total${t.premios ? ` · <b style="color:var(--v)">${t.premios} hora${t.premios > 1 ? "s" : ""} gratis por canjear</b>` : ""}</small></div><div class="acc"><button class="btn peq" data-sel="${t._p}|${t.tel}">+1 sello</button>${t.premios ? `<button class="btn peq verde" data-can2="${t._p}|${t.tel}">Canjear</button>` : ""}</div></div>`; }).join("")
+    : `<div class="vacio">${q ? "No hay clientes con esa búsqueda." : "Todavía no hay tarjetas. Se crean desde la página o con «+ Nueva tarjeta»."}</div>`;
+}
+$("#cBus").addEventListener("input", pintarClientes);
+function sello(p, tel) { const all = lee(p, "tarjetas", {}); const t = all[tel]; if (!t) return; t.sellos++; if (t.sellos % META === 0) { t.premios = (t.premios || 0) + 1; toast(`¡${t.nombre} completó la tarjeta! Ganó 1 hora de pool.`); } else toast(`Sello para ${t.nombre} (${t.sellos % META} de ${META})`); guarda(p, "tarjetas", all); }
+$("#nuevoCli").addEventListener("click", () => {
+  abrir(`<h3>Nueva tarjeta</h3><form id="fCli"><label class="campo">Nombre<input name="nombre" maxlength="40" required></label><label class="campo">Teléfono<input name="tel" inputmode="tel" required placeholder="8888 8888"></label><div class="err" id="eCli"></div><div style="display:flex;gap:8px;margin-top:6px"><button class="btn" style="flex:1">Crear con 1 sello</button><button class="btn sec" type="button" data-cerrar>Cancelar</button></div></form>`);
+  $("#fCli").addEventListener("submit", e => { e.preventDefault(); const f = e.target; const tel = f.tel.value.replace(/\D/g, "").slice(-8); if (tel.length !== 8 || f.nombre.value.trim().length < 2) { $("#eCli").textContent = "Escriba el nombre y un teléfono de 8 dígitos."; return; }
+    const all = lee("bu1_", "tarjetas", {}); if (!all[tel]) all[tel] = { nombre: f.nombre.value.trim(), tel, num: String(1037 + tarjetas().length), sellos: 1, premios: 0, creada: Date.now() }; guarda("bu1_", "tarjetas", all); cerrar(); toast("Tarjeta creada"); pintar(); });
+});
+
+// ---------- acciones ----------
+const busca = (k, v) => { const [p, id] = v.split("|"); return todos(k).find(x => x._p === p && x.id === id); };
+document.addEventListener("click", e => {
+  const b = e.target.closest("button,[data-mm],[data-md],[data-rd]"); if (!b) return;
+  const d = b.dataset;
+  if (d.ir) { $(`.lat [data-v=${d.ir}]`).click(); return; }
+  if (d.ok) { const p = busca("pedidos", d.ok); if (p) cambiar("pedidos", p, y => { y.estado = "entregado"; y.cambio = Date.now(); }); toast("Llamado atendido"); const al = b.closest(".alerta"); if (al && M) M.animate(al, { opacity: 0, x: 40 }, { duration: .25 }).then(pintar); else pintar(); return; }
+  if (d.pe) { const [p, id, est] = d.pe.split("|"); const x = busca("pedidos", p + "|" + id); if (x) cambiar("pedidos", x, y => { y.estado = est; y.cambio = Date.now(); });
+    const card = b.closest(".ped"); toast({ preparando: "Pedido en cocina", camino: "Pedido en camino", entregado: "Pedido entregado" }[est]);
+    if (card && M) M.animate(card, { opacity: [1, 0], x: [0, 60], scale: [1, .96] }, { duration: .25 }).then(() => { pintar(); const n = $(`[data-pid="${p}${id}"]`); if (n) M.animate(n, { opacity: [0, 1], y: [-12, 0] }, { type: "spring", stiffness: 400, damping: 26 }); }); else pintar(); return; }
+  if (d.lle) { const r = busca("reservas", d.lle); if (r) { cambiar("reservas", r, y => y.estado = "llego"); const t = lee(r._p, "tarjetas", {}); if (t[r.tel]) sello(r._p, r.tel); else toast(`${r.nombre} llegó a ${r.rec}`); } pintar(); return; }
+  if (d.nol) { const r = busca("reservas", d.nol); if (r) cambiar("reservas", r, y => y.estado = "nollego"); toast("Marcada: no llegó. La mesa queda libre."); pintar(); return; }
+  if (d.can) { const r = busca("reservas", d.can); if (r) cambiar("reservas", r, y => y.estado = "cancelada"); toast("Reserva cancelada"); pintar(); return; }
+  if (d.sel) { const [p, tel] = d.sel.split("|"); sello(p, tel); pintar(); return; }
+  if (d.can2) { const [p, tel] = d.can2.split("|"); const all = lee(p, "tarjetas", {}); if (all[tel] && all[tel].premios) { all[tel].premios--; guarda(p, "tarjetas", all); toast("Premio canjeado: 1 hora de pool"); } pintar(); return; }
+  if (d.md !== undefined) { mFecha = d.md; pintarMesas(); return; }
+  if (d.rd !== undefined) { rFecha = d.rd; pintarReservas(); return; }
+  if (d.mm !== undefined) { mMesa = d.mm || null; pintarMesas(); if (M && mMesa) { const g = $(`[data-mm="${CSS.escape(mMesa)}"]`); if (g) M.animate(g, { scale: [.9, 1.06, 1] }, { duration: .4 }); if (innerWidth < 1100) $("#mDet").scrollIntoView({ behavior: "smooth", block: "start" }); } return; }
+  if (d.blq) { const arr = lee("bu1_", "bloqueos", []); const i = arr.findIndex(x => x.fecha === mFecha && x.rec === d.blq); if (i >= 0) arr.splice(i, 1); else arr.push({ fecha: mFecha, rec: d.blq });
+    PRE.forEach(p => guarda(p, "bloqueos", arr)); toast(i >= 0 ? `${d.blq} vuelve a estar disponible` : `${d.blq} bloqueada: en la página sale ocupada`); pintarMesas(); return; }
+  if (d.resm) { rFecha = mFecha; formReserva(d.resm); return; }
+});
+document.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.closest && e.target.closest("[data-mm]")) { e.preventDefault(); e.target.closest("[data-mm]").dispatchEvent(new MouseEvent("click", { bubbles: true })); } if (e.key === "Escape") cerrar(); });
+
+// ---------- demostración ----------
+$("#simular").addEventListener("click", () => {
+  const F = hoy(), H = Math.max(15, Math.min(new Date().getHours(), 22)); const now = Date.now();
+  const ps = lee("bu1_", "pedidos", []); const n = ps.length;
+  ps.push({ id: "P-" + String(n + 1).padStart(2, "0"), tipo: "pedido", ubic: "Mesa de pool 4", items: [["Alitas", 2], ["Cerveza bien fría", 4]], notas: "Alitas picantes", estado: "nuevo", hora: now - 2 * 60000 },
+    { id: "P-" + String(n + 2).padStart(2, "0"), tipo: "pedido", ubic: "Exclusiva 2.º piso", items: [["Patacones especiales", 1], ["Chifrijo", 2]], notas: "", estado: "preparando", hora: now - 9 * 60000 },
+    { id: "P-" + String(n + 3).padStart(2, "0"), tipo: "pedido", ubic: "Diana 1", items: [["Quesadilla", 1], ["Cócteles", 2]], notas: "", estado: "camino", hora: now - 14 * 60000 },
+    { id: "P-" + String(n + 4).padStart(2, "0"), tipo: "llamado", ubic: "Mesa de pool 7", motivo: "La cuenta, por favor", items: [], estado: "nuevo", hora: now - 60000 });
+  guarda("bu1_", "pedidos", ps);
+  const rs = lee("bu1_", "reservas", []); const libre = (m, h) => !ejemplo(F, "pool", m, h) && !rs.some(r => r.fecha === F && r.rec === m && h >= r.h && h < r.h + r.dur);
+  [["Mesa 2", "Carolina Vargas", "88112233"], ["Mesa 5", "Ronald Jiménez", "87001122"], ["Exclusiva 1.er piso", "Empresa Tico Data", "22334455"]].forEach(([m, nom, tel], i) => { const h = [H, H + 1, H + 2].find(x => x < 24 && libre(m, x)); if (h) rs.push({ id: "D" + (now + i).toString(36).toUpperCase().slice(-5), fecha: F, tipo: "pool", rec: m, h, dur: 2, personas: 4 + i, nombre: nom, tel, estado: i === 0 && h === H ? "llego" : "pendiente", creada: now }); });
+  guarda("bu1_", "reservas", rs);
+  const tj = lee("bu1_", "tarjetas", {}); [["Carolina Vargas", "88112233", 6], ["Ronald Jiménez", "87001122", 3], ["Luis Alfaro", "83334444", 15]].forEach(([nom, tel, s], i) => { if (!tj[tel]) tj[tel] = { nombre: nom, tel, num: String(1040 + i), sellos: s, premios: Math.floor(s / META), creada: now }; });
+  guarda("bu1_", "tarjetas", tj);
+  toast("Listo: hay pedidos, un llamado, reservas y clientes de ejemplo"); sonar(); pintar(); animarVista(vista);
+});
+$("#limpiar").addEventListener("click", () => {
+  abrir(`<h3>¿Borrar los datos de prueba?</h3><p style="color:var(--m)">Se borran las reservas, pedidos, tarjetas y bloqueos guardados en este dispositivo por la demostración. No se puede deshacer.</p><div style="display:flex;gap:8px;margin-top:14px"><button class="btn" id="siBorrar" style="flex:1">Sí, borrar</button><button class="btn sec" data-cerrar>Cancelar</button></div>`);
+  $("#siBorrar").addEventListener("click", () => { PRE.forEach(p => ["reservas", "pedidos", "tarjetas", "bloqueos", "carrito"].forEach(k => localStorage.removeItem(p + k))); cerrar(); toast("Datos de prueba borrados"); pintar(); });
+});
+
+// ---------- en vivo ----------
+function reloj() { const d = new Date(); $("#hora").textContent = d.toLocaleTimeString("es-CR", { hour: "numeric", minute: "2-digit" }); $("#fecha").textContent = d.toLocaleDateString("es-CR", { weekday: "long", day: "numeric", month: "long" }); }
+function iniciarVivo() {
+  pedidos().forEach(p => visto.add(p._p + p.id));
+  reloj(); setInterval(reloj, 15000);
+  addEventListener("storage", e => { if (e.key && /^bu[123]_/.test(e.key)) pintar(); });   // otra pestaña con la página de clientes
+  setInterval(pintar, 4000);
+}
+let ok = false; try { ok = sessionStorage.getItem("bu-panel") === "1"; } catch {}
+if (ok) entrar();
+</script>
+</body>
+</html>

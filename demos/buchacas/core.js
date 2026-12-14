@@ -39,6 +39,7 @@ function ejemploOcupado(fecha, tipo, rec, h) {
 }
 const reservas = () => lee("reservas", []);
 function ocupado(fecha, tipo, rec, h) {
+  if (lee("bloqueos", []).some(b => b.fecha === fecha && b.rec === rec)) return true;   // mesa bloqueada desde el panel
   if (ejemploOcupado(fecha, tipo, rec, h)) return true;
   return reservas().some(r => r.estado !== "cancelada" && r.fecha === fecha && r.tipo === tipo && r.rec === rec && h >= r.h && h < r.h + r.dur);
 }
@@ -343,7 +344,7 @@ function pintarEstado() {
 }
 
 // ---------- pedidos a la mesa ----------
-const UBIC = [["Mesas de pool", ["Mesa de pool 1", "Mesa de pool 2", "Mesa de pool 3", "Mesa de pool 4", "Mesa de pool 5", "Mesa de pool 6"]], ["Juegos", ["Diana 1", "Diana 2", "Cancha de tejo", "Futbolín"]], ["Área de mesas", ["Mesa 1", "Mesa 2", "Mesa 3", "Mesa 4", "Mesa 5", "Mesa 6", "Barra"]]];
+const UBIC = [["Mesas de pool", ["Mesa de pool 1", "Mesa de pool 2", "Mesa de pool 3", "Mesa de pool 4", "Mesa de pool 5", "Mesa de pool 6", "Mesa de pool 7", "Mesa de pool 8"]], ["Salas exclusivas", ["Exclusiva 1.er piso", "Exclusiva 2.º piso"]], ["Juegos", ["Diana 1", "Diana 2", "Cancha de tejo", "Futbolín"]], ["Área de mesas", ["Mesa 1", "Mesa 2", "Mesa 3", "Mesa 4", "Mesa 5", "Mesa 6", "Barra"]]];
 const ESTADOS = [["nuevo", "Recibido"], ["preparando", "Preparando"], ["camino", "En camino"], ["entregado", "Entregado"]];
 const pedidos = () => lee("pedidos", []);
 let carrito = lee("carrito", {});
