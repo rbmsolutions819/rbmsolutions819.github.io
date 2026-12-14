@@ -81,7 +81,65 @@ footer button{background:var(--am);border:0;color:#111;padding:9px 14px;border-r
 .pd{display:grid;grid-template-columns:1fr auto;gap:14px 20px;align-items:center;background:#111;color:#fff;border-radius:8px;padding:20px;margin-bottom:22px;box-shadow:8px 8px 0 var(--o)}
 .pd b{font:700 26px Oswald;text-transform:uppercase}.pd p{color:#cfcac0}.pd-acc{display:flex;gap:10px;flex-wrap:wrap}.pd .bu-btn.sec{border-color:#555}.pd-est{grid-column:1/-1;color:var(--am);font-weight:700}
 @media(max-width:700px){.pd{grid-template-columns:1fr}}
-</style></head><body>
+</style></head><body><div class="ix ix2" id="intro" aria-hidden="true">
+  <div class="ix2-p a"></div><div class="ix2-p b"></div><div class="ix2-p c"></div>
+  <div class="ix2-cont">
+    <div class="ix2-linea"><span></span><b>Sports bar · San Juan de Tibás</b></div>
+    <h2 class="ix2-tit"><span><i>BUCHACAS</i></span></h2>
+    <div class="ix2-sub"><span><i>Pool &amp; diversión</i></span></div>
+  </div>
+  <div class="ix2-bajo"><em><b></b>En vivo</em><span>Pool · Dardos · Tejo · Futbolín · Reservas en línea</span></div>
+  <img class="ix2-logo" src="../buchacas/img/logo.svg" alt="">
+  <button class="ix-saltar" type="button">Saltar intro</button>
+</div>
+<style>
+.ix{position:fixed;inset:0;z-index:3000;overflow:hidden}
+.ix2{background:transparent}
+.ix2-p{position:absolute;inset:0;transform:translateX(-130%)}
+.ix2-p::before{content:"";position:absolute;top:-20%;bottom:-20%;left:-30%;width:160%;transform:skewX(-14deg);background:var(--c)}
+.ix2-p.a{--c:#e8461f}.ix2-p.b{--c:#ffc21a}.ix2-p.c{--c:#0d0d0d}
+.ix2-cont{position:absolute;left:0;right:0;top:50%;transform:translateY(-58%);padding:0 7vw;color:#fff}
+.ix2-linea{display:flex;align-items:center;gap:12px;font:700 clamp(12px,3.2vw,16px) Oswald,Barlow,sans-serif;text-transform:uppercase;letter-spacing:.2em;color:#ffc21a}
+.ix2-linea span{display:block;height:4px;width:0;background:#e8461f}
+.ix2-linea b{opacity:0}
+.ix2-tit{font:700 clamp(58px,16vw,180px)/.86 Oswald,Impact,sans-serif;letter-spacing:-.01em;margin:10px 0 4px}
+.ix2-tit span,.ix2-sub span{display:block;overflow:hidden}
+.ix2-tit i,.ix2-sub i{display:block;font-style:normal;transform:translateY(105%)}
+.ix2-sub{font:600 clamp(22px,6vw,48px)/1.05 Oswald,sans-serif;text-transform:uppercase;color:#e8461f;letter-spacing:.04em}
+.ix2-bajo{position:absolute;left:0;right:0;bottom:calc(70px + env(safe-area-inset-bottom));display:flex;align-items:stretch;transform:translateY(160%);font:700 clamp(12px,3.3vw,15px) Oswald,sans-serif;text-transform:uppercase;letter-spacing:.12em}
+.ix2-bajo em{font-style:normal;background:#e8461f;color:#fff;padding:11px 14px;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.ix2-bajo em b{width:9px;height:9px;border-radius:50%;background:#fff}
+.ix2-bajo span{flex:1;background:#fff;color:#111;padding:11px 14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ix2-logo{position:absolute;right:6vw;top:13vh;width:clamp(110px,30vw,240px);height:auto;opacity:0}
+@media(min-width:900px){.ix2-logo{top:auto;bottom:22vh;right:9vw}}
+.ix-saltar{position:absolute;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:9;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);color:#eee;border-radius:999px;padding:9px 15px;font:600 13px Inter,system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(6px)}
+</style>
+<script>(()=>{
+const M=window.Motion,el=document.getElementById('intro');
+if(!M||matchMedia('(prefers-reduced-motion: reduce)').matches){el.remove();return}
+const {animate,stagger}=M;const raiz=document.documentElement;raiz.style.overflow='hidden';
+let listo=false;
+const terminar=(salida)=>{if(listo)return;listo=true;raiz.style.overflow='';dispatchEvent(new Event('bu-intro-fin'));
+  const a=salida();(a&&a.then?a:Promise.resolve()).then(()=>el.remove());setTimeout(()=>el.isConnected&&el.remove(),2500)};
+el.querySelector('.ix-saltar').addEventListener('click',()=>terminar(SALIDA));
+// si el navegador no está dibujando (pestaña oculta), no dejar la intro pegada
+setTimeout(()=>{if(!listo&&(document.timeline&&document.timeline.currentTime||0)<300){listo=true;raiz.style.overflow='';dispatchEvent(new Event('bu-intro-fin'));el.remove()}},3500);
+
+const ease=[.76,0,.24,1];
+const SALIDA=()=>{animate('.ix2-cont,.ix2-logo,.ix2-bajo',{x:[0,'40vw'],opacity:[1,0]},{duration:.45,ease});
+  return animate('.ix2-p',{x:['0%','130%']},{duration:.7,ease,delay:stagger(.07,{from:'last'})})};
+animate([
+  ['.ix2-p',{x:['-130%','0%']},{duration:.62,ease,delay:stagger(.09)}],
+  ['.ix2-linea span',{width:['0px','46px']},{duration:.4,at:'-.15',ease}],
+  ['.ix2-linea b',{opacity:[0,1],x:[-14,0]},{duration:.4,at:'<'}],
+  ['.ix2-tit i',{y:['105%','0%']},{duration:.7,at:'-.25',ease:[.2,.9,.2,1]}],
+  ['.ix2-sub i',{y:['105%','0%']},{duration:.55,at:'-.4',ease:[.2,.9,.2,1]}],
+  ['.ix2-logo',{opacity:[0,1],rotate:[-200,0],scale:[.2,1]},{type:'spring',stiffness:140,damping:14,at:'-.45'}],
+  ['.ix2-bajo',{y:['160%','0%']},{duration:.5,at:'-.6',ease:[.2,.9,.2,1]}],
+  ['.ix2-bajo em b',{opacity:[1,.2,1,.2,1]},{duration:1,at:'<'}]
+]).then(()=>setTimeout(()=>terminar(SALIDA),650));
+})();</script>
+
 <div class="ticker" aria-hidden="true"><div><span>Martes: torneo de dardos y pool</span><span>Viernes: amigos y diversión</span><span>Reservas en línea las 24 horas</span><span>8 sellos = 1 hora de pool gratis</span><span>Pida comida desde su mesa con el celular</span><span>Martes: torneo de dardos y pool</span><span>Viernes: amigos y diversión</span><span>Reservas en línea las 24 horas</span><span>8 sellos = 1 hora de pool gratis</span></div></div>
 <header><div class="w"><a href="#"><img src="../buchacas/img/logo.svg" alt="Buchacas Sports Bar" width="64" height="48"></a>
 <nav><a href="#reservar">Reservar</a><a href="#menu">Pedir</a><a href="#juegos">Juegos</a><a href="#tarjeta">Tarjeta</a><a href="#eventos">Eventos</a><a href="#info">Contacto</a></nav>
@@ -123,7 +181,10 @@ footer button{background:var(--am);border:0;color:#111;padding:9px 14px;border-r
 const {animate,inView,stagger,press}=M;const ease=[.2,.7,.2,1];
 setTimeout(()=>{if((document.timeline&&document.timeline.currentTime||0)<300){document.documentElement.classList.remove('mo');document.getAnimations().forEach(x=>{try{x.finish()}catch{}})}},3000);
 const heroDelay=.15;const hero=()=>animate('[data-mo-hero] > *',{opacity:[0,1],y:[34,0],filter:['blur(6px)','blur(0px)']},{delay:stagger(.09,{startDelay:heroDelay}),duration:.8,ease});
-if(document.getElementById('intro'))addEventListener('bu-intro-fin',hero,{once:true});else hero();
+const foto=document.querySelector('.hero>img, .h-foto img, .portada img');
+const hero2=()=>{hero();if(foto)animate(foto,{scale:[1.22,1],filter:['brightness(.4)','brightness(1)']},{duration:1.8,ease:[.2,.7,.2,1]})};
+if(document.getElementById('intro'))addEventListener('bu-intro-fin',hero2,{once:true});else hero2();
+if(foto&&M.scroll)M.scroll(animate(foto.parentElement===document.querySelector('.hero')?foto:foto,{y:[0,90]},{ease:'linear'}),{target:foto.closest('section,.portada,.h-foto')||foto,offset:['start start','end start']});
 inView('.rv',el=>{animate(el,{opacity:[0,1],y:[30,0]},{duration:.75,ease});const k=el.querySelectorAll(':scope > [data-mo-item], :scope [data-mo-item]');if(k.length)animate(k,{opacity:[0,1],y:[22,0],scale:[.95,1]},{delay:stagger(.07,{startDelay:.12}),duration:.55,ease})},{amount:.12});
 document.querySelectorAll('[data-mo-num]').forEach(el=>{const fin=+el.dataset.moNum;inView(el,()=>{animate(0,fin,{duration:1.2,delay:heroDelay+.3,ease:'easeOut',onUpdate:v=>el.textContent=Math.round(v)})})});
 press('.cta,.bu-btn,.b-res,.bu-add,.acc4 > *,.dock > *,.bu-hr-c button',el=>{animate(el,{scale:.94},{type:'spring',stiffness:700,damping:22});return()=>animate(el,{scale:1},{type:'spring',stiffness:500,damping:14})});
