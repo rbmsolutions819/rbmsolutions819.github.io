@@ -81,6 +81,7 @@ footer button{margin-top:8px;background:#fff;border:1px solid var(--l);border-ra
 <script>
 (()=>{const M=window.Motion;if(!M||matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.remove('mo');return}
 const {animate,inView,stagger,press}=M;const ease=[.2,.7,.2,1];
+setTimeout(()=>{if((document.timeline&&document.timeline.currentTime||0)<300){document.documentElement.classList.remove('mo');document.getAnimations().forEach(x=>{try{x.finish()}catch{}})}},3000);
 const heroDelay=.15;const hero=()=>animate('[data-mo-hero] > *',{opacity:[0,1],y:[34,0],filter:['blur(6px)','blur(0px)']},{delay:stagger(.09,{startDelay:heroDelay}),duration:.8,ease});
 if(document.getElementById('intro'))addEventListener('bu-intro-fin',hero,{once:true});else hero();
 inView('.rv',el=>{animate(el,{opacity:[0,1],y:[30,0]},{duration:.75,ease});const k=el.querySelectorAll(':scope > [data-mo-item], :scope [data-mo-item]');if(k.length)animate(k,{opacity:[0,1],y:[22,0],scale:[.95,1]},{delay:stagger(.07,{startDelay:.12}),duration:.55,ease})},{amount:.12});
