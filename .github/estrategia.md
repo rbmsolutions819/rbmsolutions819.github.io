@@ -4,6 +4,31 @@ La tarea de contenido (copywriter y creativo) lee la semana más reciente (la de
 
 ---
 
+## Semana del 14 de diciembre de 2026
+
+**Ángulo:** "Que la clienta nueva de diciembre vuelva en enero." Diciembre te trae clientas que nunca habían venido (regalo, fiesta, graduación). Si se van sin un motivo para volver, en enero la agenda se vacía. Con tu propia página, la clienta se lleva tu estudio en el celular (se instala como app), junta sellos en una tarjeta digital que no se pierde, y vuelve a reservar sola en 3 toques.
+
+- **Dolor concreto:** la "cuesta de enero": después de las fiestas baja la plata y bajan las citas, y las clientas nuevas de diciembre no regresan porque no quedó nada que las haga volver (la tarjeta de papel se pierde, el número de WhatsApp se queda en el chat).
+- **Función que lo resuelve:** tarjeta de sellos digital (opcional) + página que se instala en el celular como app + agenda en línea para re-reservar sola + recordatorio 20 min antes.
+- **Público:** dueñas de estudios pequeños de pestañas, cejas y uñas (también cabello) en Costa Rica, 22–45 años, que en diciembre están recibiendo clientas nuevas y les preocupa enero.
+
+**3 ganchos (primeros 2 segundos):**
+1. "Diciembre te llena la agenda. ¿Y enero?"
+2. "¿Cuántas clientas nuevas te llegaron este diciembre… y cuántas van a volver?"
+3. "La tarjeta de sellos que no se pierde en la cartera." (visual: tarjeta de papel arrugada en el fondo de una cartera → corte a los sellos en el celular)
+
+**CTA:** "Escribime DEMO al WhatsApp 6157-2339 y te armo la demo de tu estudio gratis, sin compromiso."
+
+**Ideas de piezas:**
+- Reel: calendario de diciembre lleno → pasa la página a enero vacío → la clienta abre la app del estudio en su celular, ve "te falta 1 sello para tu regalo" y reserva sola.
+- Carrusel: "3 cosas para que tu clienta de diciembre vuelva en enero" (que se lleve tu estudio en el celular, que junte sellos, que reserve sola en 3 toques) → última lámina: la demo.
+- Historia con encuesta: "¿Cuántas de tus clientas de diciembre son nuevas? Pocas / Varias / Muchas". Otra: "¿Usás tarjeta de sellos? Sí, de papel / Digital / No".
+
+**Por qué:** las dos semanas anteriores fueron "conseguir y apartar la cita" (plantones y contestar el chat); sus 6 ganchos ya se usaron. Esta es la última semana fuerte antes de Navidad, cuando la dueña ve más clientas nuevas que nunca, y es el momento justo para hablarle de enero. Las plataformas grandes (Booksy, Zenoti, Treatwell) están empujando fidelización para 2026: sellos digitales, avisos cuando una clienta lleva semanas sin reservar, paquetes y tarjetas de regalo para enero. Ojo: Booksy dice que "cerca del 70% de las clientas nuevas no regresan", pero no da fuente, así que NO lo usamos como dato en público; usamos preguntas ("¿cuántas van a volver?"). En Costa Rica ya hay software de salones que se cobra desde ₡25.000 al mes (El Financiero); nuestra diferencia sigue siendo la página propia del estudio con SINPE y una mensualidad baja. Es un cambio de dolor (de captar a retener), por eso conviene que Ricardo lo revise.
+
+**Campaña pagada sugerida:** Mensajes a WhatsApp, ₡3.000/día por 7 días (mar 15 al lun 21 dic, ₡21.000), promocionando el reel "Diciembre te llena la agenda. ¿Y enero?" (gancho 1). Se corta antes del 24 porque en Navidad las dueñas están trabajando a full y no revisan propuestas.
+
+
 ## Semana del 7 de diciembre de 2026
 
 **Ángulo:** "Tu página contesta el '¿tiene espacio?' por vos." Mientras estás con una clienta (con las manos ocupadas pegando pestañas o haciendo uñas) o ya dormida a las 11 p. m., otras clientas te escriben para preguntar horarios y precios. En tu propia página ven los espacios libres, eligen servicio y hora, y apartan solas con depósito SINPE; a vos solo te llega el aviso al celular de la cita nueva.

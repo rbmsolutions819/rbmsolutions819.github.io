@@ -1,18 +1,18 @@
 {
-  "fecha": "2026-12-07T10:48:00-06:00",
-  "titulo": "Tu página contesta «¿tiene espacio?»",
-  "resumen": "Ángulo de la semana: el tiempo que se va contestando el mismo chat de citas. Para la dueña que trabaja sola, cada \"¿tiene espacio?\" la interrumpe con una clienta en la camilla, y los mensajes de noche sin respuesta pueden irse a otro estudio. Mostramos cómo la página deja ver espacios libres, reservar y apartar con SINPE a cualquier hora, y a ella solo le llega el aviso de la cita nueva. Cambiamos de dolor (la semana pasada fue el plantón) para no repetir ganchos.",
+  "fecha": "2026-12-14T10:55:00-06:00",
+  "titulo": "Que la clienta de diciembre vuelva",
+  "resumen": "Ángulo de la semana: la cuesta de enero. Diciembre trae clientas nuevas al estudio, pero si se van sin un motivo para volver, en enero la agenda se vacía. Mostramos cómo la página se instala en el celular de la clienta como app, le guarda sus sellos en una tarjeta digital que no se pierde y le deja volver a reservar sola. Cambiamos de captar citas (las 2 semanas pasadas) a retener clientas.",
   "puntos": [
-    "Dolor: horas al día contestando horarios y precios por WhatsApp, con las manos ocupadas",
-    "Función: agenda 24/7 con espacios libres + precios visibles + depósito SINPE + aviso al celular",
-    "Público: dueñas de estudios de pestañas, cejas y uñas en CR que trabajan solas, 22–45 años",
-    "Gancho 1: «¿Cuántas veces al día te escriben \"¿tiene espacio?\"?» · Gancho 2: «Estás pegando pestañas… y el celular no para de sonar»",
-    "Gancho 3: «Son las 11 de la noche y una clienta quiere cita. ¿Quién le contesta?»",
+    "Dolor: clientas nuevas de diciembre que no vuelven en enero; la tarjeta de papel se pierde",
+    "Función: tarjeta de sellos digital + se instala como app + reserva sola + recordatorio 20 min antes",
+    "Público: dueñas de estudios de pestañas, cejas y uñas en CR, 22–45 años, con clientas nuevas este diciembre",
+    "Gancho 1: «Diciembre te llena la agenda. ¿Y enero?» · Gancho 2: «¿Cuántas clientas nuevas te llegaron este diciembre… y cuántas van a volver?»",
+    "Gancho 3: «La tarjeta de sellos que no se pierde en la cartera»",
     "CTA: «Escribime DEMO al 6157-2339 y te armo la demo de tu estudio gratis»"
   ],
   "links": [
     "https://rbmsolutionscr.com"
   ],
-  "pendiente": "",
+  "pendiente": "Revisá el ángulo de la semana",
   "hecho": false
 }
