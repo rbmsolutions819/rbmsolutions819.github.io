@@ -200,6 +200,18 @@ button{cursor:pointer}
 .timer p{font-size:13px;color:#cfcfd6}.timer p b{color:#fff}
 .timer .acc{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.timer .acc .btn{flex:1}
 .btn.rojo{background:var(--r);color:#fff}
+.cierres-c{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 16px;border-radius:16px;background:linear-gradient(90deg,rgba(255,194,26,.14),rgba(255,194,26,.03));border:1px solid rgba(255,194,26,.4);margin-bottom:10px}
+.cierres-c div{flex:1;min-width:200px}.cierres-c b{display:block;font:400 24px/1 "Bebas Neue";letter-spacing:.03em;color:var(--am)}.cierres-c small{color:#d6d0bf;font-size:13px}
+.cierres-c .btn{background:var(--am)}
+.cie{display:flex;align-items:center;gap:12px;background:var(--n2);border:1px solid var(--l);border-left:4px solid var(--am);border-radius:12px;padding:11px 14px;margin-bottom:8px}
+.cie div{flex:1;min-width:0}.cie b{display:block}.cie small{color:var(--m)}
+#cierresL:not(:empty){margin-bottom:14px}
+.m.bloq.ev .est{stroke:var(--am);stroke-dasharray:4 3}.m.bloq.ev .lb{fill:var(--am)}.m.bloq.ev{opacity:.8}
+.mesas-sel{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}
+.mesas-sel label{display:flex;align-items:center;justify-content:center;padding:9px 4px;border-radius:9px;border:1.5px solid var(--l2);font-size:12.5px;font-weight:700;color:var(--f);cursor:pointer;text-align:center}
+.mesas-sel input{display:none}.mesas-sel label:has(input:checked){background:var(--am);color:#111;border-color:transparent}
+.seg2{display:flex;gap:6px}.seg2 label{flex:1;padding:10px;border-radius:10px;border:1.5px solid var(--l2);text-align:center;font-weight:700;color:var(--f);cursor:pointer}.seg2 input{display:none}.seg2 label:has(input:checked){background:var(--o);color:#111;border-color:transparent}
+.choques{margin-top:12px;display:grid;gap:6px}.choques .fila{padding:8px 0}
 .iniciar{border:1.5px dashed var(--l2);border-radius:14px;padding:12px;margin:4px 0 14px}
 .iniciar p{font-size:13px;color:var(--m);margin-bottom:8px}.iniciar div{display:flex;gap:8px}.iniciar .btn{flex:1}
 .cd{font:400 30px/1 "Bebas Neue";font-variant-numeric:tabular-nums;color:#8fd8ff;min-width:84px;text-align:right}
@@ -274,6 +286,8 @@ button{cursor:pointer}
     </section>
 
     <section class="vista" id="v-mesas">
+      <div class="cierres-c"><div><b>Torneos y eventos</b><small>Cierre mesas para que nadie las pueda reservar en la página.</small></div><button class="btn" id="nuevoCierre">Cerrar mesas</button></div>
+      <div id="cierresL"></div>
       <div class="dias" id="mDias"></div>
       <div class="hora-sel"><span>Hora</span><input type="range" id="mHora" min="15" max="23" step="1"><b id="mHoraT"></b></div>
       <div class="mesas-g">
@@ -422,10 +436,53 @@ function pintar() {
   const ent = ps.filter(p => p.tipo !== "llamado" && p.estado === "entregado").sort((a, b) => (b.cambio || b.hora) - (a.cambio || a.hora));
   $("#nEnt").textContent = ent.length;
   $("#entregados").innerHTML = ent.slice(0, 20).map(p => `<div class="fila"><span class="chip v">Entregado</span><div class="q"><b>${esc(p.ubic)}</b><small>${p.items.map(([n, q]) => `${q} × ${esc(n)}`).join(", ")}</small></div><small style="color:var(--m)">${hace(p.cambio || p.hora)}</small></div>`).join("") || `<div class="vacio">Todavía no hay entregados.</div>`;
-  if (vista === "mesas") pintarMesas();
+  if (vista === "mesas") { pintarMesas(); pintarCierres(); }
   if (vista === "reservas") pintarReservas();
   if (vista === "clientes") pintarClientes();
 }
+
+// ---------- cierres para torneos y eventos (solo desde este panel) ----------
+const cierres = () => lee("bu1_", "cierres", []);
+const guardaCierres = arr => PRE.forEach(p => guarda(p, "cierres", arr));
+const DSEM = ["domingos", "lunes", "martes", "miércoles", "jueves", "viernes", "sábados"];
+function cierresDia(f) { const d = deIso(f).getDay(); return cierres().filter(c => c.semanal ? c.dow === d && f >= c.desdeFecha : c.fecha === f); }
+function cierreDe(f, rec, h) { return cierresDia(f).find(c => c.recs.includes(rec) && h >= c.desde && (c.hasta == null || h < c.hasta)); }
+const recsTxt = rs => MESAS.every(m => rs.includes(m)) ? "Todas las mesas de pool" + (rs.length > 10 ? " + " + rs.filter(r => !MESAS.includes(r)).join(", ") : "") : rs.join(", ");
+const cuandoTxt = c => (c.semanal ? `Todos los ${DSEM[c.dow]}` : (() => { const d = deIso(c.fecha); return `${DIAS[d.getDay()]} ${d.getDate()} ${MESES[d.getMonth()]}`; })()) + ` · desde ${h12(c.desde)}${c.hasta == null ? " hasta el cierre" : ` hasta ${h12(c.hasta)}`}`;
+function choquesDe(c) {   // reservas en línea que caen dentro del cierre
+  return reservas().filter(r => r.estado === "pendiente" && r.fecha >= hoy() && c.recs.includes(r.rec) && (c.semanal ? deIso(r.fecha).getDay() === c.dow && r.fecha >= c.desdeFecha : r.fecha === c.fecha) && r.h + r.dur > c.desde && (c.hasta == null || r.h < c.hasta));
+}
+function pintarCierres() {
+  const l = cierres().filter(c => c.semanal || c.fecha >= hoy());
+  $("#cierresL").innerHTML = l.map(c => { const ch = choquesDe(c).length; return `<div class="cie"><div><b>${esc(c.motivo)}</b><small>${cuandoTxt(c)} · ${esc(recsTxt(c.recs))}${ch ? ` · <span style="color:#ff8a8a">${ch} reserva${ch > 1 ? "s" : ""} choca${ch > 1 ? "n" : ""}</span>` : ""}</small></div>${ch ? `<button class="btn sec peq" data-chq="${c.id}">Ver reservas</button>` : ""}<button class="btn sec peq" data-qcie="${c.id}">Quitar</button></div>`; }).join("");
+}
+function choquesHTML(c) { const ch = choquesDe(c); return ch.length ? `<div class="choques"><p style="color:#ffb3b3;font-size:13.5px">Ojo: ${ch.length} reserva${ch.length > 1 ? "s" : ""} ya hecha${ch.length > 1 ? "s" : ""} cae${ch.length > 1 ? "n" : ""} en ese horario. Llame al cliente y cancélela si hace falta:</p>${ch.map(r => `<div class="fila"><span class="h">${h12(r.h)}</span><div class="q"><b>${esc(r.rec)}</b><small>${esc(r.nombre)} · ${r.tel ? r.tel.slice(0, 4) + " " + r.tel.slice(4) : ""} · ${r.fecha}</small></div><button class="btn peq sec" data-can="${r._p}|${r.id}">Cancelar</button></div>`).join("")}</div>` : ""; }
+function formCierre() {
+  const ld = new Date(); ld.setDate(ld.getDate() + ((1 - ld.getDay() + 7) % 7)); const lunes = iso(ld);
+  const hs = [15, 16, 17, 18, 19, 20, 21, 22, 23];
+  abrir(`<h3>Cerrar mesas</h3><p style="color:var(--m);font-size:14px">Para torneos, eventos o reservas privadas. Las mesas que elija salen cerradas en la página y nadie las puede reservar en ese horario.</p>
+    <form id="fCie"><label class="campo">Motivo (lo ven los clientes)<input name="motivo" maxlength="40" value="Torneo de pool" required></label>
+    <div class="campo">¿Cuándo?<div class="seg2"><label><input type="radio" name="cuando" value="semanal" checked>Todas las semanas</label><label><input type="radio" name="cuando" value="dia">Una sola fecha</label></div></div>
+    <label class="campo" data-q="semanal">Día de la semana<select name="dow">${DSEM.map((d, i) => `<option value="${i}" ${i === 1 ? "selected" : ""}>Los ${d}</option>`).join("")}</select></label>
+    <label class="campo" data-q="dia" hidden>Fecha<input name="fecha" type="date" value="${lunes}" min="${hoy()}"></label>
+    <div class="dos"><label class="campo">Desde<select name="desde">${hs.map(h => `<option value="${h}" ${h === 19 ? "selected" : ""}>${h12(h)}</option>`).join("")}</select></label>
+    <label class="campo">Hasta<select name="hasta"><option value="">El cierre del bar</option>${hs.slice(1).map(h => `<option value="${h}">${h12(h)}</option>`).join("")}</select></label></div>
+    <div class="campo">Mesas que se cierran <button type="button" class="btn sec peq" id="todas" style="margin-left:auto;padding:4px 9px">Todas / ninguna</button>
+      <div class="mesas-sel">${[...MESAS, "Diana 1", "Diana 2"].map(m => `<label><input type="checkbox" name="rec" value="${esc(m)}" ${MESAS.includes(m) ? "checked" : ""}>${esc(m.replace("Exclusiva ", "Excl. "))}</label>`).join("")}</div></div>
+    <div class="err" id="eCie"></div><div style="display:flex;gap:8px;margin-top:8px"><button class="btn" style="flex:1;background:var(--am)">Cerrar estas mesas</button><button class="btn sec" type="button" data-cerrar>Cancelar</button></div></form>`);
+  const f = $("#fCie");
+  f.addEventListener("change", () => { const v = f.cuando.value; $$("[data-q]").forEach(x => x.hidden = x.dataset.q !== v); });
+  $("#todas").addEventListener("click", () => { const cb = $$("#fCie [name=rec]"); const todas = cb.every(x => x.checked); cb.forEach(x => x.checked = !todas); });
+  f.addEventListener("submit", e => { e.preventDefault();
+    const recs = $$("#fCie [name=rec]").filter(x => x.checked).map(x => x.value); const desde = +f.desde.value, hasta = f.hasta.value ? +f.hasta.value : null;
+    if (!recs.length) { $("#eCie").textContent = "Elija al menos una mesa."; return; }
+    if (hasta != null && hasta <= desde) { $("#eCie").textContent = "La hora de fin tiene que ser después de la de inicio."; return; }
+    const c = { id: "C" + Date.now().toString(36).toUpperCase().slice(-5), motivo: f.motivo.value.trim() || "Evento privado", recs, desde, hasta, creado: Date.now() };
+    if (f.cuando.value === "semanal") Object.assign(c, { semanal: true, dow: +f.dow.value, desdeFecha: hoy() }); else c.fecha = f.fecha.value;
+    guardaCierres([...cierres(), c]); pintar();
+    abrir(`<h3>Listo: mesas cerradas</h3><p><b>${esc(c.motivo)}</b><br><span style="color:var(--m)">${cuandoTxt(c)}<br>${esc(recsTxt(c.recs))}</span></p><p style="color:var(--m);font-size:13.5px;margin-top:8px">En la página de clientes esas mesas ya salen cerradas, con el aviso del ${c.motivo.toLowerCase().startsWith("torneo") ? "torneo" : "evento"}.</p>${choquesHTML(c)}<button class="btn" data-cerrar style="width:100%;margin-top:14px">Entendido</button>`); });
+}
+$("#nuevoCierre").addEventListener("click", formCierre);
 
 // ---------- tiempo de juego ----------
 const HORA = 3600000, AVISO = 5 * 60000;
@@ -465,6 +522,7 @@ const XY = { "Exclusiva 2.º piso": [150, 26, 96, 50], "Mesa 6": [140, 132, 46, 
 function estadoMesa(m, f, h) {
   if (bloqueos().some(b => b.fecha === f && b.rec === m)) return { k: "bloq", t: "Bloqueada" };
   if (esAhora(f, h)) { const a = activas().find(r => r.rec === m); if (a) { const c = crono(finPrev(a)); return { k: "jugando", t: "Jugando", r: a, act: c.k, fin: finPrev(a) }; } }
+  const ci = cierreDe(f, m, h); if (ci) return { k: "bloq ev", t: ci.motivo.length > 12 ? ci.motivo.split(" ")[0] : ci.motivo, c: ci };
   const r = reservas().find(r => r.estado !== "cancelada" && !(r.fin && esAhora(f, h)) && r.tipo === "pool" && r.fecha === f && r.rec === m && h >= r.h && h < r.h + r.dur);
   if (r) return r.estado === "llego" ? { k: "jugando", t: "Jugando", r } : { k: "reservada", t: "Reservada", r };
   const e = ejemplo(f, "pool", m, h); if (e) return f === hoy() && h <= new Date().getHours() ? { k: "jugando", t: "Jugando", e, fin: h === new Date().getHours() ? finEjemplo() : null } : { k: "reservada", t: "Reservada", e };
@@ -484,12 +542,12 @@ function pintarMesas() {
 }
 function pintarDetalle() {
   const box = $("#mDet");
-  if (!mMesa) { const c = { libre: 0, reservada: 0, jugando: 0, bloq: 0 }; const h = +$("#mHora").value; MESAS.forEach(m => c[estadoMesa(m, mFecha, h).k]++);
+  if (!mMesa) { const c = { libre: 0, reservada: 0, jugando: 0, bloq: 0 }; const h = +$("#mHora").value; MESAS.forEach(m => c[estadoMesa(m, mFecha, h).k.split(" ")[0]]++);
     box.innerHTML = `<h3>Resumen · ${h12(h)}</h3><div class="fila"><span class="chip v">Libres</span><div class="q"></div><b>${c.libre}</b></div><div class="fila"><span class="chip o">Reservadas</span><div class="q"></div><b>${c.reservada}</b></div><div class="fila"><span class="chip az">Jugando</span><div class="q"></div><b>${c.jugando}</b></div><div class="fila"><span class="chip">Bloqueadas</span><div class="q"></div><b>${c.bloq}</b></div><p style="color:var(--m);font-size:13.5px;margin-top:12px">Toque una mesa para ver su agenda del día, marcar llegadas o bloquearla.</p>`; return; }
   const bl = bloqueos().some(b => b.fecha === mFecha && b.rec === mMesa); const ahoraH = new Date().getHours(); const esHoy = mFecha === hoy();
   const rows = horasDe(deIso(mFecha)).map(h => { const e = estadoMesa(mMesa, mFecha, h); const pas = esHoy && h < ahoraH;
-    const txt = e.k === "bloq" ? "Bloqueada" : e.r ? `${esc(e.r.nombre)} · ${e.r.personas} pers. ${e.r.estado === "llego" ? "· jugando" : ""}` : e.e ? `${e.e} · reserva de ejemplo` : "Libre";
-    const cls = e.k === "bloq" ? "bl" : e.r ? (e.r.estado === "llego" ? "jug" : "res") : e.e ? "ej" : "";
+    const txt = e.c ? `Cerrada · ${esc(e.c.motivo)}` : e.k === "bloq" ? "Bloqueada" : e.r ? `${esc(e.r.nombre)} · ${e.r.personas} pers. ${e.r.estado === "llego" ? "· jugando" : ""}` : e.e ? `${e.e} · reserva de ejemplo` : "Libre";
+    const cls = e.k.startsWith("bloq") ? "bl" : e.r ? (e.r.estado === "llego" ? "jug" : "res") : e.e ? "ej" : "";
     return `<div class="ag"><span class="t">${h12(h)}</span><span class="b ${cls} ${pas ? "pas" : ""}">${txt}${e.r && e.r.estado === "pendiente" && e.r.h === h ? ` <button class="btn peq verde" style="margin-left:8px;padding:4px 8px" data-lle="${e.r._p}|${e.r.id}">Llegó</button>` : ""}</span></div>`; }).join("");
   box.innerHTML = `<h3>${esc(mMesa)} <small>${mMesa.startsWith("Exclusiva") ? "Sala exclusiva · A/C" : "Salón principal"}</small></h3>
     ${(() => { if (!esHoy) return ""; const a = activas().find(r => r.rec === mMesa); if (a) return bloqueTiempo(a); const e = estadoMesa(mMesa, mFecha, hAhora()); if (e.e && e.fin) return `<div class="timer ${crono(e.fin).k}"><small>Jugando · ${e.e} · reserva de ejemplo</small><b class="big" data-cd="${e.fin}">${crono(e.fin).txt}</b><p>Se desocupa a las <b>${horaDe(e.fin)}</b></p></div>`; return e.k === "libre" ? iniciarHTML(mMesa) : ""; })()}<div class="agenda">${rows}</div>
@@ -558,8 +616,11 @@ document.addEventListener("click", e => {
     arr.push({ id: "M" + now.toString(36).toUpperCase().slice(-5), fecha: hoy(), tipo: "pool", rec: m, h: hAhora(), dur: +hs, personas: 2, nombre: "Cliente en mesa", tel: "", estado: "llego", inicio: now, creada: now, origen: "mesa" });
     guarda("bu1_", "reservas", arr); toast(`${m}: empezó el tiempo (${hs} h)`); pintar(); return; }
   if (d.vermesa) { mMesa = d.vermesa; mFecha = hoy(); $(`.lat [data-v=mesas]`).click(); return; }
+  if (d.qcie) { const c = cierres().find(x => x.id === d.qcie); abrir(`<h3>¿Quitar este cierre?</h3><p><b>${esc(c.motivo)}</b><br><span style="color:var(--m)">${cuandoTxt(c)}</span></p><p style="color:var(--m);font-size:13.5px;margin-top:8px">Las mesas vuelven a estar disponibles para reservar en la página.</p><div style="display:flex;gap:8px;margin-top:14px"><button class="btn" style="flex:1" data-sicie="${c.id}">Sí, quitar</button><button class="btn sec" data-cerrar>No</button></div>`); return; }
+  if (d.sicie) { guardaCierres(cierres().filter(x => x.id !== d.sicie)); cerrar(); toast("Cierre quitado: las mesas se pueden reservar otra vez"); pintar(); return; }
+  if (d.chq) { const c = cierres().find(x => x.id === d.chq); abrir(`<h3>Reservas que chocan</h3><p style="color:var(--m)">${esc(c.motivo)} · ${cuandoTxt(c)}</p>${choquesHTML(c) || "<p>Ya no hay reservas que choquen.</p>"}<button class="btn sec" data-cerrar style="width:100%;margin-top:14px">Cerrar</button>`); return; }
   if (d.nol) { const r = busca("reservas", d.nol); if (r) cambiar("reservas", r, y => y.estado = "nollego"); toast("Marcada: no llegó. La mesa queda libre."); pintar(); return; }
-  if (d.can) { const r = busca("reservas", d.can); if (r) cambiar("reservas", r, y => y.estado = "cancelada"); toast("Reserva cancelada"); pintar(); return; }
+  if (d.can) { const r = busca("reservas", d.can); if (r) cambiar("reservas", r, y => y.estado = "cancelada"); b.closest(".choques .fila")?.remove(); toast("Reserva cancelada"); pintar(); return; }
   if (d.sel) { const [p, tel] = d.sel.split("|"); sello(p, tel); pintar(); return; }
   if (d.can2) { const [p, tel] = d.can2.split("|"); const all = lee(p, "tarjetas", {}); if (all[tel] && all[tel].premios) { all[tel].premios--; guarda(p, "tarjetas", all); toast("Premio canjeado: 1 hora de pool"); } pintar(); return; }
   if (d.md !== undefined) { mFecha = d.md; pintarMesas(); return; }

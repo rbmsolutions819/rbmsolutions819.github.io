@@ -38,7 +38,14 @@ function ejemploOcupado(fecha, tipo, rec, h) {
   return (x % 1000) / 1000 < p;
 }
 const reservas = () => lee("reservas", []);
+// cierres para torneos o eventos: los crea el panel del bar (solo administradores)
+function cierresDia(fecha) { const d = deIso(fecha).getDay(); return lee("cierres", []).filter(c => c.semanal ? c.dow === d && fecha >= c.desdeFecha : c.fecha === fecha); }
+function cierreDe(fecha, rec, h) { return cierresDia(fecha).find(c => c.recs.includes(rec) && h >= c.desde && (c.hasta == null || h < c.hasta)); }
+const POOL10 = ["Mesa 1", "Mesa 2", "Mesa 3", "Mesa 4", "Mesa 5", "Mesa 6", "Mesa 7", "Mesa 8", "Exclusiva 1.er piso", "Exclusiva 2.º piso"];
+const recsTxt = rs => POOL10.every(m => rs.includes(m)) ? "Todas las mesas de pool" + (rs.length > 10 ? " y " + rs.filter(r => !POOL10.includes(r)).join(", ") : "") : rs.join(", ");
+const corto = m => m.length > 12 ? m.split(" ")[0] : m;
 function ocupado(fecha, tipo, rec, h) {
+  if (cierreDe(fecha, rec, h)) return true;
   if (lee("bloqueos", []).some(b => b.fecha === fecha && b.rec === rec)) return true;   // mesa bloqueada desde el panel
   if (ejemploOcupado(fecha, tipo, rec, h)) return true;
   return reservas().some(r => r.estado !== "cancelada" && r.fecha === fecha && r.tipo === tipo && r.rec === rec && h >= r.h && h < r.h + r.dur);
@@ -90,6 +97,10 @@ const css = `
 .bu-tipos button{flex:0 0 auto;padding:9px 14px;border-radius:999px;border:1.5px solid var(--bu-line,rgba(255,255,255,.18));background:none;color:inherit;font:600 14px var(--bu-font,system-ui);cursor:pointer}
 .bu-tipos button.on{background:var(--bu-fg,#fff);color:var(--bu-bg,#111);border-color:transparent}
 .bu-nota{font-size:13.5px;color:var(--bu-mut,#a9adb7);margin:0 0 10px}
+.bu-ev{display:flex;flex-direction:column;gap:2px;margin:0 0 12px;padding:11px 14px;border-radius:12px;border:1.5px solid #e0a500;background:rgba(255,194,26,.12);font-size:13.5px}
+.bu-ev b{font-size:15px}.bu-mh-ev{margin:8px 0 0;font-size:13px;font-weight:600;color:#c98a00}
+.bu-m.cerrada .bu-m-borde{stroke:#e0a500;stroke-dasharray:5 3}.bu-m.cerrada .bu-m-l{fill:#e0a500}
+.bu-mh-h span.oc.ev{text-decoration:none;border:1.5px dashed #e0a500;color:#c98a00}
 .bu-grid{overflow-x:auto;border-radius:14px;border:1.5px solid var(--bu-line,rgba(255,255,255,.14))}
 .bu-grid table{border-collapse:collapse;min-width:100%;font:600 12.5px var(--bu-font,system-ui)}
 .bu-grid th,.bu-grid td{padding:0;border-bottom:1px solid var(--bu-line,rgba(255,255,255,.1));text-align:center}
@@ -181,14 +192,14 @@ const MESAS_XY = { // x, y, ancho, alto  (viewBox 0 0 360 470)
 function horasLibres(r) { return horasDe(deIso(estado.fecha)).filter(h => !pasada(estado.fecha, h) && !ocupado(estado.fecha, "pool", r, h)).length; }
 function mesaSVG(r) {
   const [x, y, w, h] = MESAS_XY[r]; const exc = r.startsWith("Exclusiva"); const libres = horasLibres(r);
-  const sel = estado.mesa === r; const num = exc ? (r.includes("1.er") ? "E1" : "E2") : r.replace("Mesa ", "");
+  const cie = cierresDia(estado.fecha).find(c => c.recs.includes(r)); const sel = estado.mesa === r; const num = exc ? (r.includes("1.er") ? "E1" : "E2") : r.replace("Mesa ", "");
   const fel = r.includes("1.er") ? "#3f9a52" : "#9fc0d3"; const b = 6;
   const bolsas = (w > h ? [[0, 0], [w / 2, 0], [w, 0], [0, h], [w / 2, h], [w, h]] : [[0, 0], [w, 0], [0, h / 2], [w, h / 2], [0, h], [w, h]]).map(([px, py]) => `<circle cx="${x + px + (px ? (px === w ? -b : 0) : b)}" cy="${y + py + (py ? (py === h ? -b : 0) : b)}" r="3.6" fill="#141414"/>`).join("");
-  return `<g class="bu-m ${sel ? "sel" : ""} ${libres ? "" : "lleno"}" data-bu-mesa="${esc(r)}" role="button" tabindex="0" aria-label="${esc(r)}: ${libres ? libres + " horas libres" : "sin espacio"}">
+  return `<g class="bu-m ${sel ? "sel" : ""} ${libres ? "" : "lleno"} ${cie && !libres ? "cerrada" : ""}" data-bu-mesa="${esc(r)}" role="button" tabindex="0" aria-label="${esc(r)}: ${libres ? libres + " horas libres" : "sin espacio"}">
     <rect class="bu-m-borde" x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/>
     <rect x="${x + b}" y="${y + b}" width="${w - 2 * b}" height="${h - 2 * b}" rx="2" fill="${fel}"/>${bolsas}
     <circle cx="${x + w / 2}" cy="${y + h / 2}" r="12" class="bu-m-n"/><text x="${x + w / 2}" y="${y + h / 2 + 4}" text-anchor="middle" class="bu-m-t">${num}</text>
-    <text x="${x + w / 2}" y="${y + h + 13}" text-anchor="middle" class="bu-m-l">${libres ? libres + " h libres" : "Lleno"}</text></g>`;
+    <text x="${x + w / 2}" y="${y + h + 13}" text-anchor="middle" class="bu-m-l">${libres ? libres + " h libres" : cie ? esc(corto(cie.motivo)) : "Lleno"}</text></g>`;
 }
 function croquisHTML() {
   return `<div class="bu-croquis"><svg viewBox="0 0 360 470" role="group" aria-label="Croquis del salón: toque una mesa">
@@ -206,9 +217,9 @@ function horasMesaHTML(hs) {
   const r = estado.mesa;
   if (!r) return `<div class="bu-mh vacio">Elija una mesa en el croquis.</div>`;
   const exc = r.startsWith("Exclusiva");
-  return `<div class="bu-mh" data-bu-mh><div class="bu-mh-cab"><b>${esc(r)}</b><span>${exc ? "Sala cerrada con aire acondicionado" : "Salón principal"} · ${fechaLarga(estado.fecha)}</span></div>
+  return `<div class="bu-mh" data-bu-mh><div class="bu-mh-cab"><b>${esc(r)}</b><span>${exc ? "Sala cerrada con aire acondicionado" : "Salón principal"} · ${fechaLarga(estado.fecha)}</span></div>${(() => { const c = cierresDia(estado.fecha).find(c => c.recs.includes(r)); return c ? `<p class="bu-mh-ev">${esc(c.motivo)}: esta mesa no se puede reservar desde las ${h12(c.desde)}${c.hasta == null ? "" : ` hasta las ${h12(c.hasta)}`}</p>` : ""; })()}
     <div class="bu-mh-h">${hs.map(h => { const oc = pasada(estado.fecha, h) || ocupado(estado.fecha, "pool", r, h); const sel = estado.rec === r && estado.h === h;
-      return oc ? `<span class="oc">${h12(h)}</span>` : `<button type="button" class="${sel ? "sel" : ""}" data-bu-slot="${esc(r)}|${h}">${h12(h)}</button>`; }).join("")}</div></div>`;
+      return oc ? `<span class="oc ${cierreDe(estado.fecha, r, h) ? "ev" : ""}">${h12(h)}</span>` : `<button type="button" class="${sel ? "sel" : ""}" data-bu-slot="${esc(r)}|${h}">${h12(h)}</button>`; }).join("")}</div></div>`;
 }
 function pintarDisp() {
   $$("[data-bu=disp]").forEach(box => {
@@ -218,6 +229,7 @@ function pintarDisp() {
       <div class="bu-dias" role="tablist" aria-label="Día">${dias.map((d, i) => `<button type="button" data-bu-dia="${iso(d)}" class="${iso(d) === estado.fecha ? "on" : ""}">${i === 0 ? "Hoy" : i === 1 ? "Mañana" : DIAS[d.getDay()]}<b>${d.getDate()}</b>${MESES[d.getMonth()]}</button>`).join("")}</div>
       <div class="bu-tipos" role="tablist" aria-label="Actividad">${TIPOS.map(x => `<button type="button" data-bu-tipo="${x.id}" class="${x.id === estado.tipo ? "on" : ""}">${x.nombre}</button>`).join("")}</div>
       <p class="bu-nota">${esc(t.nota)} ${t.id === "pool" ? "Toque una mesa en el croquis para ver sus horas libres." : "Toque una opción libre para reservarla."}</p>
+      ${cierresDia(estado.fecha).map(c => `<div class="bu-ev"><b>${esc(c.motivo)}</b><span>${c.semanal ? "Todos los " + ["domingos", "lunes", "martes", "miércoles", "jueves", "viernes", "sábados"][c.dow] : fechaLarga(estado.fecha)} desde las ${h12(c.desde)}${c.hasta == null ? "" : ` hasta las ${h12(c.hasta)}`}: ${esc(recsTxt(c.recs).replace(/^Todas/, "todas"))} quedan cerradas para reservas. ¡Venga a jugar o a verlo!</span></div>`).join("")}
       ${t.id === "pool" ? croquisHTML() + horasMesaHTML(hs) : `<div class="bu-horas">${hs.map(h => { const pas = pasada(estado.fecha, h); const libres = pas ? [] : t.rec.filter(r => !ocupado(estado.fecha, t.id, r, h)); return `<div class="bu-hr ${libres.length ? "" : "lleno"}"><span class="bu-hr-t">${h12(h)}</span><div class="bu-hr-c">${libres.length ? libres.map(r => { const sel = estado.rec === r && estado.h === h; return `<button type="button" class="${sel ? "sel" : ""}" data-bu-slot="${esc(r)}|${h}" aria-label="Reservar ${esc(r)} a las ${h12(h)}">${sel ? "✓ " : ""}${esc(t.rec.length > 1 ? r : "Libre")}</button>`; }).join("") : `<em>${pas ? "Ya pasó" : "Todo ocupado"}</em>`}</div></div>`; }).join("")}</div>`}
       `;
   });
@@ -447,6 +459,7 @@ window.BU = { abrirReserva, abrirTarjeta, abrirAdmin, abrirPedido, TIPOS };
 (() => {
   const st = document.createElement("style");
   st.textContent = `.bu-crono{position:fixed;left:0;right:0;margin:0 auto;width:min(420px,calc(100vw - 24px));bottom:calc(86px + env(safe-area-inset-bottom));z-index:61;display:flex;align-items:center;gap:12px;padding:10px 12px 10px 10px;border:0;border-radius:18px;background:#111317;color:#fff;font:600 13px var(--bu-font,system-ui);text-align:left;box-shadow:0 16px 40px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.08);cursor:pointer;transition:bottom .3s}
+.bu-crono[hidden]{display:none}
 .bu-crono svg{width:46px;height:46px;flex:none;transform:rotate(-90deg)}.bu-crono circle{fill:none;stroke-width:5}.bu-crono .fo{stroke:rgba(255,255,255,.12)}.bu-crono .an{stroke:#2fb6ff;stroke-linecap:round;transition:stroke-dashoffset 1s linear}
 .bu-crono div{flex:1;min-width:0}.bu-crono small{display:block;color:#a9adb7;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bu-crono b{display:block;font:800 26px/1.05 var(--bu-font,system-ui);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
