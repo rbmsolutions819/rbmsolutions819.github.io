@@ -1,8 +1,9 @@
 <!doctype html>
-<html lang="es-CR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="es-CR" class="mo"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Buchacas Sports Bar · Reserve su mesa de pool</title><meta name="robots" content="noindex"><meta name="description" content="Buchacas Sports Bar en San Juan de Tibás: pool, dardos, tejo y futbolín. Reserve su mesa en línea y sume sellos con la tarjeta de cliente frecuente.">
 <meta name="theme-color" content="#0b0b0d"><link rel="icon" href="img/icon-192.png"><link rel="apple-touch-icon" href="img/icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://cdn.jsdelivr.net"><script src="https://cdn.jsdelivr.net/npm/motion@15.0.2/dist/motion.js"></script><style>
 :root{--n:#0b0b0d;--n2:#141418;--o:#ff5a1f;--o2:#ff8a3d;--az:#1fa3e8;--f:#f5f3ef;--m:#a3a3ad;--l:rgba(255,255,255,.12);
 --bu-bg:#0b0b0d;--bu-card:#17171c;--bu-fg:#f5f3ef;--bu-mut:#a3a3ad;--bu-acc:#ff5a1f;--bu-acc-fg:#0b0b0d;--bu-line:rgba(255,255,255,.14);--bu-font:"Inter",system-ui;--bu-tit:"Bebas Neue","Inter";--bu-libre:rgba(31,163,232,.16);--bu-libre-fg:#5cc4ff;--bu-tj-bg:linear-gradient(140deg,#1a1a20,#3a1608 70%,#ff5a1f 160%)}
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:70px}
@@ -10,7 +11,7 @@ html,body{overflow-x:clip}body{background:var(--n);color:var(--f);font-family:In
 img{display:block;max-width:100%}a{color:inherit}button{font:inherit}
 .w{max-width:1160px;margin:0 auto;padding:0 20px}
 h1,h2,.bb{font-family:"Bebas Neue",Inter,sans-serif;font-weight:400;letter-spacing:.02em;line-height:.95}
-.rv{opacity:0;transform:translateY(20px);transition:.7s}.rv.ok{opacity:1;transform:none}
+.mo .rv,.mo [data-mo-hero]>*{opacity:0}
 header{position:sticky;top:0;z-index:50;background:rgba(11,11,13,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--l)}
 header .w{display:flex;align-items:center;gap:16px;height:64px}
 header img{height:44px;width:auto}
@@ -71,10 +72,10 @@ footer button{background:none;border:1px solid var(--l);color:#d6d6dc;padding:8p
 @media(max-width:860px){.barra{display:flex}}
 .intro{position:fixed;inset:0;z-index:2000;background:#08080a;display:grid;place-items:center;transition:transform .8s cubic-bezier(.7,0,.2,1),opacity .8s}
 .intro canvas{position:absolute;inset:0;width:100%;height:100%}
-.intro-logo{position:relative;text-align:center;opacity:0;transform:scale(.6);filter:drop-shadow(0 0 30px rgba(255,90,31,.7));transition:opacity .5s .25s,transform .7s .25s cubic-bezier(.2,1.4,.4,1)}
+.intro-logo{position:relative;text-align:center;opacity:0;filter:drop-shadow(0 0 30px rgba(255,90,31,.7))}
 .intro-logo img{width:min(340px,76vw);height:auto;margin:0 auto}
 .intro-logo p{margin-top:10px;font:400 clamp(20px,5vw,30px) "Bebas Neue",Inter,sans-serif;letter-spacing:.18em;color:#ff8a3d;text-shadow:0 0 18px rgba(255,90,31,.8)}
-.intro.logo .intro-logo{opacity:1;transform:none}
+.intro.logo .intro-logo{opacity:1}
 .intro.fuera{transform:translateY(-100%);opacity:.6}
 .intro-saltar{position:absolute;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#ddd;border-radius:999px;padding:8px 14px;font:600 13px Inter,sans-serif;cursor:pointer}
 .pd{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:linear-gradient(120deg,rgba(255,90,31,.16),rgba(31,163,232,.1));border:1px solid rgba(255,90,31,.4);border-radius:18px;padding:20px;margin-bottom:26px}
@@ -105,9 +106,9 @@ bolas.forEach(b=>{const a=Math.atan2(b.y-(cy+R*3),b.x-cx)+(Math.random()-.5)*.9,
 else{[...bolas,blanca].forEach(b=>{b.x+=b.vx;b.y+=b.vy;b.vx*=.965;b.vy*=.965;if(b.x<R||b.x>W-R){b.vx*=-.8;b.x=Math.max(R,Math.min(W-R,b.x))}if(b.y<R||b.y>H-R){b.vy*=-.8;b.y=Math.max(R,Math.min(H-R,b.y))}})}
 bolas.forEach(bola);bola(blanca);
 if(flash>0){x.fillStyle=`rgba(255,120,40,${flash*.35})`;x.fillRect(0,0,W,H);flash*=.86}
-if(rota&&!el.classList.contains('logo'))el.classList.add('logo');
+if(rota&&!el.classList.contains('logo')){el.classList.add('logo');const M=window.Motion;if(M){M.animate('.intro-logo',{opacity:[0,1],scale:[.35,1],rotate:[-12,0]},{type:'spring',stiffness:260,damping:13});M.animate('.intro-logo p',{opacity:[0,1],letterSpacing:['.6em','.18em'],y:[16,0]},{duration:.9,delay:.25,ease:[.2,.7,.2,1]})}}
 if(t>3.9&&!fin)cerrar();if(!fin)requestAnimationFrame(paso)}
-function cerrar(){if(fin)return;fin=true;el.classList.add('fuera');document.documentElement.style.overflow='';setTimeout(()=>el.remove(),900)}
+function cerrar(){if(fin)return;fin=true;document.documentElement.style.overflow='';dispatchEvent(new Event('bu-intro-fin'));const M=window.Motion;if(M){M.animate(el,{clipPath:['circle(150% at 50% 40%)','circle(0% at 50% 40%)']},{duration:.85,ease:[.7,0,.2,1]}).then(()=>el.remove())}else{el.classList.add('fuera');setTimeout(()=>el.remove(),900)}}
 el.querySelector('.intro-saltar').onclick=cerrar;el.addEventListener('click',e=>{if(rota)cerrar()});
 x.fillStyle='#08080a';x.fillRect(0,0,W,H);requestAnimationFrame(paso)})();
 </script>
@@ -115,13 +116,13 @@ x.fillStyle='#08080a';x.fillRect(0,0,W,H);requestAnimationFrame(paso)})();
 <nav><a href="#reservar">Reservar</a><a href="#menu">Pedir a la mesa</a><a href="#juegos">Juegos</a><a href="#tarjeta">Cliente frecuente</a><a href="#eventos">Eventos</a><a href="#info">Ubicación</a></nav>
 <button class="cta" data-bu-abrir="reserva">Reservar</button></div></header>
 <main>
-<section class="hero" style="padding:0"><img src="img/salon.jpg" alt="Salón de pool de Buchacas"><div class="w">
+<section class="hero" style="padding:0"><img src="img/salon.jpg" alt="Salón de pool de Buchacas"><div class="w" data-mo-hero>
 <span class="k">Sports bar · San Juan de Tibás</span>
 <h1>Pool, dardos<br>y <span>#MuchaDiversión</span></h1>
 <p>Reserve su mesa de pool, diana, cancha de tejo o futbolín en segundos, sin llamar. Y con cada visita sume sellos en su tarjeta de cliente frecuente.</p>
 <div class="acc"><a class="cta" href="#reservar">Ver mesas libres</a><button class="cta sec" data-bu-abrir="tarjeta">Mi tarjeta</button></div>
 <div class="estado" data-bu="estado">Horario: 3:00 p. m. a 12:00 a. m.</div></div></section>
-<div class="cifras"><div><b>6</b><span>mesas de pool</span></div><div><b>2</b><span>dianas</span></div><div><b>1</b><span>cancha de tejo</span></div><div><b>1</b><span>futbolín</span></div></div>
+<div class="cifras"><div><b data-mo-num="6">6</b><span>mesas de pool</span></div><div><b data-mo-num="2">2</b><span>dianas</span></div><div><b data-mo-num="1">1</b><span>cancha de tejo</span></div><div><b data-mo-num="1">1</b><span>futbolín</span></div></div>
 
 <section id="reservar"><div class="w">
 <div class="cab rv"><small>Reservas en línea</small><h2>Elija mesa y hora</h2><p>Vea en tiempo real qué está libre. Tocá una hora, llene sus datos y listo: recibe un código para mostrar al llegar.</p></div>
@@ -138,9 +139,9 @@ x.fillStyle='#08080a';x.fillRect(0,0,W,H);requestAnimationFrame(paso)})();
 <ol class="pasos"><li><b>1</b><span>Cree su tarjeta con su nombre y teléfono. El primer sello va de regalo.</span></li><li><b>2</b><span>En cada visita o reserva, el bar le pone un sello.</span></li><li><b>3</b><span>Al completar 8 sellos: 1 hora de pool gratis.</span></li></ol></div>
 <div class="rv" data-bu="tarjeta"></div></div></section>
 
-<section id="eventos"><div class="w"><div class="cab rv"><small>Agenda</small><h2>Siempre pasa algo</h2></div><div class="ev"><article class="evc rv"><small>Martes</small><h3>Torneo de dardos y pool</h3><p>Inscripción en el bar desde las 7:00 p. m.</p></article><article class="evc rv"><small>Viernes</small><h3>Amigos y diversión</h3><p>La noche más llena: reserve su mesa con tiempo.</p></article><article class="evc rv"><small>Fines de semana</small><h3>Partidos en pantalla</h3><p>Fútbol, NBA y más en las pantallas del bar.</p></article><article class="evc rv"><small>Temporada</small><h3>Torneo Bola 10</h3><p>Torneos por temporada con premios para los campeones.</p></article></div></div></section>
+<section id="eventos"><div class="w"><div class="cab rv"><small>Agenda</small><h2>Siempre pasa algo</h2></div><div class="ev"><article data-mo-item class="evc rv"><small>Martes</small><h3>Torneo de dardos y pool</h3><p>Inscripción en el bar desde las 7:00 p. m.</p></article><article data-mo-item class="evc rv"><small>Viernes</small><h3>Amigos y diversión</h3><p>La noche más llena: reserve su mesa con tiempo.</p></article><article data-mo-item class="evc rv"><small>Fines de semana</small><h3>Partidos en pantalla</h3><p>Fútbol, NBA y más en las pantallas del bar.</p></article><article data-mo-item class="evc rv"><small>Temporada</small><h3>Torneo Bola 10</h3><p>Torneos por temporada con premios para los campeones.</p></article></div></div></section>
 
-<section id="menu" style="padding-top:0"><div class="w"><div class="cab rv"><small>Pida desde su mesa</small><h2>Menú</h2></div><div class="pd rv"><div><b>¿Ya está en Buchacas?</b><p>Agregue lo que quiere del menú, elija la mesa donde está y la mesera se lo lleva. O llámela con un toque.</p></div><div class="pd-acc"><button class="bu-btn" data-bu-abrir="pedido">Pedir a mi mesa</button><button class="bu-btn sec" data-bu-abrir="llamar">Llamar a la mesera</button></div><p class="pd-est" data-bu="mis-pedidos" data-bu-abrir="mispedidos" hidden></p></div><div class="menu rv"><div class="mc"><h3>Para compartir</h3><ul><li data-bu-plato="Patacones especiales" style="display:flex;flex-direction:column"><b>Patacones especiales</b><span>Patacones con carne y salsas de la casa</span><button class="bu-add" type="button">+ Agregar</button></li><li data-bu-plato="Alitas" style="display:flex;flex-direction:column"><b>Alitas</b><span>Con papas y la salsa que elija</span><button class="bu-add" type="button">+ Agregar</button></li><li data-bu-plato="Quesadilla" style="display:flex;flex-direction:column"><b>Quesadilla</b><span>Con pico de gallo</span><button class="bu-add" type="button">+ Agregar</button></li></ul></div><div class="mc"><h3>Platos</h3><ul><li data-bu-plato="Chifrijo" style="display:flex;flex-direction:column"><b>Chifrijo</b><span>Arroz, frijoles, chicharrón, pico de gallo y aguacate</span><button class="bu-add" type="button">+ Agregar</button></li><li data-bu-plato="Patrulla" style="display:flex;flex-direction:column"><b>Patrulla</b><span>Arroz con carne mechada</span><button class="bu-add" type="button">+ Agregar</button></li><li data-bu-plato="Postre de la casa" style="display:flex;flex-direction:column"><b>Postre de la casa</b><span>Para endulzar la partida</span><button class="bu-add" type="button">+ Agregar</button></li></ul></div><div class="mc"><h3>Bebidas</h3><ul><li data-bu-plato="Cerveza bien fría" style="display:flex;flex-direction:column"><b>Cerveza bien fría</b><span>Nacionales e importadas</span><button class="bu-add" type="button">+ Agregar</button></li><li data-bu-plato="Cócteles" style="display:flex;flex-direction:column"><b>Cócteles</b><span>Pregunte por el de la semana</span><button class="bu-add" type="button">+ Agregar</button></li><li data-bu-plato="Café" style="display:flex;flex-direction:column"><b>Café</b><span>Para las tardes lluviosas</span><button class="bu-add" type="button">+ Agregar</button></li></ul></div></div><p class="nota-m">Platos tomados de sus publicaciones. Los precios se agregan desde el panel. Con un código QR en cada mesa, el pedido ya sabe en cuál mesa está el cliente.</p></div></section>
+<section id="menu" style="padding-top:0"><div class="w"><div class="cab rv"><small>Pida desde su mesa</small><h2>Menú</h2></div><div class="pd rv"><div><b>¿Ya está en Buchacas?</b><p>Agregue lo que quiere del menú, elija la mesa donde está y la mesera se lo lleva. O llámela con un toque.</p></div><div class="pd-acc"><button class="bu-btn" data-bu-abrir="pedido">Pedir a mi mesa</button><button class="bu-btn sec" data-bu-abrir="llamar">Llamar a la mesera</button></div><p class="pd-est" data-bu="mis-pedidos" data-bu-abrir="mispedidos" hidden></p></div><div class="menu rv"><div class="mc"><h3>Para compartir</h3><ul><li data-mo-item data-bu-plato="Patacones especiales" style="display:flex;flex-direction:column"><b>Patacones especiales</b><span>Patacones con carne y salsas de la casa</span><button class="bu-add" type="button">+ Agregar</button></li><li data-mo-item data-bu-plato="Alitas" style="display:flex;flex-direction:column"><b>Alitas</b><span>Con papas y la salsa que elija</span><button class="bu-add" type="button">+ Agregar</button></li><li data-mo-item data-bu-plato="Quesadilla" style="display:flex;flex-direction:column"><b>Quesadilla</b><span>Con pico de gallo</span><button class="bu-add" type="button">+ Agregar</button></li></ul></div><div class="mc"><h3>Platos</h3><ul><li data-mo-item data-bu-plato="Chifrijo" style="display:flex;flex-direction:column"><b>Chifrijo</b><span>Arroz, frijoles, chicharrón, pico de gallo y aguacate</span><button class="bu-add" type="button">+ Agregar</button></li><li data-mo-item data-bu-plato="Patrulla" style="display:flex;flex-direction:column"><b>Patrulla</b><span>Arroz con carne mechada</span><button class="bu-add" type="button">+ Agregar</button></li><li data-mo-item data-bu-plato="Postre de la casa" style="display:flex;flex-direction:column"><b>Postre de la casa</b><span>Para endulzar la partida</span><button class="bu-add" type="button">+ Agregar</button></li></ul></div><div class="mc"><h3>Bebidas</h3><ul><li data-mo-item data-bu-plato="Cerveza bien fría" style="display:flex;flex-direction:column"><b>Cerveza bien fría</b><span>Nacionales e importadas</span><button class="bu-add" type="button">+ Agregar</button></li><li data-mo-item data-bu-plato="Cócteles" style="display:flex;flex-direction:column"><b>Cócteles</b><span>Pregunte por el de la semana</span><button class="bu-add" type="button">+ Agregar</button></li><li data-mo-item data-bu-plato="Café" style="display:flex;flex-direction:column"><b>Café</b><span>Para las tardes lluviosas</span><button class="bu-add" type="button">+ Agregar</button></li></ul></div></div><p class="nota-m">Platos tomados de sus publicaciones. Los precios se agregan desde el panel. Con un código QR en cada mesa, el pedido ya sabe en cuál mesa está el cliente.</p></div></section>
 
 <section class="info" id="info"><div class="w"><div class="cab rv"><small>Visítenos</small><h2>Buchacas Sports Bar</h2></div><div class="info-g">
   <div><small>Horario</small><p>Lunes a sábado: 3:00 p. m. a 12:00 a. m.<br>Domingo: 3:00 p. m. a 10:00 p. m.</p></div>
@@ -151,5 +152,14 @@ x.fillStyle='#08080a';x.fillRect(0,0,W,H);requestAnimationFrame(paso)})();
 <footer><div class="w"><span>© Buchacas Sports Bar CR · Demostración por RBM Solutions</span><button data-bu-abrir="admin">Panel del bar</button></div></footer>
 <div class="barra"><button class="cta" data-bu-abrir="reserva">Reservar</button><button class="cta sec" data-bu-abrir="pedido">Pedir</button><button class="cta sec" data-bu-abrir="tarjeta">Tarjeta</button></div>
 <script src="core.js" data-v="1"></script>
-<script>const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('ok');io.unobserve(x.target)}}),{threshold:.12});document.querySelectorAll('.rv').forEach(el=>io.observe(el));</script>
+<script>
+(()=>{const M=window.Motion;if(!M||matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.remove('mo');return}
+const {animate,inView,stagger,press}=M;const ease=[.2,.7,.2,1];
+const heroDelay=.15;const hero=()=>animate('[data-mo-hero] > *',{opacity:[0,1],y:[34,0],filter:['blur(6px)','blur(0px)']},{delay:stagger(.09,{startDelay:heroDelay}),duration:.8,ease});
+if(document.getElementById('intro'))addEventListener('bu-intro-fin',hero,{once:true});else hero();
+inView('.rv',el=>{animate(el,{opacity:[0,1],y:[30,0]},{duration:.75,ease});const k=el.querySelectorAll(':scope > [data-mo-item], :scope [data-mo-item]');if(k.length)animate(k,{opacity:[0,1],y:[22,0],scale:[.95,1]},{delay:stagger(.07,{startDelay:.12}),duration:.55,ease})},{amount:.12});
+document.querySelectorAll('[data-mo-num]').forEach(el=>{const fin=+el.dataset.moNum;inView(el,()=>{animate(0,fin,{duration:1.2,delay:heroDelay+.3,ease:'easeOut',onUpdate:v=>el.textContent=Math.round(v)})})});
+press('.cta,.bu-btn,.b-res,.bu-add,.acc4 > *,.dock > *,.bu-hr-c button',el=>{animate(el,{scale:.94},{type:'spring',stiffness:700,damping:22});return()=>animate(el,{scale:1},{type:'spring',stiffness:500,damping:14})});
+})();
+</script>
 </body></html>

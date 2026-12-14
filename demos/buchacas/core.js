@@ -128,8 +128,12 @@ let tT; const toast = m => { toastEl.textContent = m; toastEl.classList.add("on"
 const modal = Object.assign(document.createElement("div"), { className: "bu-modal" });
 modal.innerHTML = `<div class="bu-hoja" role="dialog" aria-modal="true"></div>`; document.body.appendChild(modal);
 const hoja = $(".bu-hoja", modal);
-const abrir = html => { hoja.innerHTML = `<button class="bu-x" aria-label="Cerrar" data-bu-cerrar>×</button>` + html; modal.classList.add("on"); document.body.style.overflow = "hidden"; };
-const cerrar = () => { modal.classList.remove("on"); document.body.style.overflow = ""; };
+const MO = () => window.Motion && !matchMedia("(prefers-reduced-motion: reduce)").matches ? window.Motion : null;
+const abrir = html => { const ya = modal.classList.contains("on"); hoja.innerHTML = `<button class="bu-x" aria-label="Cerrar" data-bu-cerrar>×</button>` + html; modal.classList.add("on"); document.body.style.overflow = "hidden";
+  const M = MO(); if (!M) return;
+  if (!ya) { M.animate(modal, { opacity: [0, 1] }, { duration: .25 }); M.animate(hoja, { y: [80, 0], opacity: [0, 1] }, { type: "spring", stiffness: 320, damping: 28 }); }
+  M.animate(hoja.querySelectorAll(".bu-lista > *, .bu-codigo, .bu-tj, .bu-seg span, .bu-chips button"), { opacity: [0, 1], y: [12, 0] }, { delay: M.stagger(.035), duration: .35 }); };
+const cerrar = () => { const M = MO(); const fin = () => { modal.classList.remove("on"); modal.style.opacity = ""; hoja.style.transform = ""; document.body.style.overflow = ""; }; if (M && modal.classList.contains("on")) { M.animate(hoja, { y: [0, 60], opacity: [1, 0] }, { duration: .2 }); M.animate(modal, { opacity: [1, 0] }, { duration: .22 }).then(fin); } else fin(); };
 modal.addEventListener("click", e => { if (e.target === modal || e.target.closest("[data-bu-cerrar]")) cerrar(); });
 addEventListener("keydown", e => { if (e.key === "Escape") cerrar(); });
 const waLink = t => `https://wa.me/${TEL_BAR}?text=${encodeURIComponent(t)}`;
@@ -281,7 +285,7 @@ const selUbic = v => `<select name="ubic" required><option value="">Elija dónde
 const pill = Object.assign(document.createElement("button"), { className: "bu-pill", type: "button" });
 pill.dataset.buAbrir = "pedido"; document.body.appendChild(pill);
 function pintarCarrito() {
-  const n = nCarrito(); pill.hidden = !n; pill.innerHTML = `<b>${n}</b> Ver mi pedido →`;
+  const n = nCarrito(); const antes = pill.hidden; pill.hidden = !n; pill.innerHTML = `<b>${n}</b> Ver mi pedido →`; const M = MO(); if (M && n) M.animate(pill, antes ? { y: [40, 0], opacity: [0, 1] } : { scale: [1.12, 1] }, { type: "spring", stiffness: 500, damping: 18 });
   $$("[data-bu-plato]").forEach(el => { const k = el.dataset.buPlato; const q = carrito[k] || 0; const b = $(".bu-add", el); if (b) { b.classList.toggle("on", !!q); b.textContent = q ? `${q} en el pedido` : "+ Agregar"; } });
   const act = pedidos().filter(p => p.mio && p.estado !== "entregado");
   $$("[data-bu=mis-pedidos]").forEach(el => { el.hidden = !act.length; el.innerHTML = act.length ? `Pedido ${act[act.length - 1].id} · ${ESTADOS.find(e => e[0] === act[act.length - 1].estado)[1]} · Ver` : ""; });
@@ -350,7 +354,7 @@ function panelPedidos() {
 addEventListener("storage", e => { if (!e.key || !e.key.startsWith(K(""))) return; carrito = lee("carrito", {}); pintarCarrito(); pintarDisp(); pintarAdminBadge(); });
 setInterval(() => { const h = $(".bu-hoja h3", modal); if (modal.classList.contains("on") && h && h.textContent === "Mis pedidos") abrirMisPedidos(); }, 4000);
 const css2 = document.createElement("style"); css2.textContent = `
-.bu-pill{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom));z-index:60;border:0;border-radius:999px;padding:12px 18px;background:var(--bu-acc,#ff6a1a);color:var(--bu-acc-fg,#111);font:700 15px var(--bu-font,system-ui);box-shadow:0 12px 30px -8px rgba(0,0,0,.55);cursor:pointer;display:flex;gap:10px;align-items:center}
+.bu-pill{position:fixed;left:0;right:0;margin:0 auto;width:max-content;bottom:calc(86px + env(safe-area-inset-bottom));z-index:60;border:0;border-radius:999px;padding:12px 18px;background:var(--bu-acc,#ff6a1a);color:var(--bu-acc-fg,#111);font:700 15px var(--bu-font,system-ui);box-shadow:0 12px 30px -8px rgba(0,0,0,.55);cursor:pointer;display:flex;gap:10px;align-items:center}
 .bu-pill{white-space:nowrap}.bu-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.bu-chips button{border:1.5px solid var(--bu-line,rgba(255,255,255,.2));background:none;color:inherit;border-radius:999px;padding:7px 12px;font:600 13px var(--bu-font,system-ui);cursor:pointer}
 .bu-pill b{display:grid;place-items:center;min-width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.2)}
 .bu-pill[hidden]{display:none}
