@@ -186,6 +186,43 @@ button{cursor:pointer}
   .cli{grid-template-columns:44px 1fr}.cli .acc{grid-column:1/-1;display:flex;gap:6px}.cli .acc .btn{flex:1}
 }
 .mo .ani{opacity:0}
+/* ganancias */
+:root{--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05}
+.g-herr{justify-content:space-between}
+.seg-p{display:flex;background:var(--n2);border:1px solid var(--l2);border-radius:12px;padding:4px;gap:4px}
+.seg-p button{border:0;background:none;padding:8px 14px;border-radius:9px;font-weight:700;color:#cfcfd6}
+.seg-p button.on{background:var(--o);color:#111}
+.sw{display:flex;align-items:center;gap:9px;font-size:13.5px;font-weight:600;color:#cfcfd6;cursor:pointer;margin-left:auto}
+.sw input{display:none}.sw span{width:38px;height:22px;border-radius:99px;background:#3a3a44;position:relative;transition:.2s}
+.sw span::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s}
+.sw input:checked+span{background:var(--v)}.sw input:checked+span::after{left:19px}
+.g-kpis{display:grid;grid-template-columns:1.5fr repeat(4,1fr);gap:12px;margin-bottom:16px}
+.gk{background:var(--n2);border:1px solid var(--l);border-radius:16px;padding:16px;min-width:0}
+.gk small{display:flex;align-items:center;gap:7px;color:var(--m);font-size:12.5px;font-weight:600}
+.gk small i{width:10px;height:10px;border-radius:3px}
+.gk b{display:block;font:400 34px/1.05 "Bebas Neue";margin-top:6px;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gk span{font-size:12px;color:var(--m)}
+.gk.tot{background:linear-gradient(135deg,rgba(255,90,31,.18),rgba(255,90,31,.04));border-color:rgba(255,90,31,.4)}
+.gk.tot b{font-size:52px}
+.var{font-weight:800}.var.up{color:#5fe39a}.var.dn{color:#ff8a8a}
+.g-ley{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:#cfcfd6;margin:-2px 0 10px}
+.g-ley span{display:flex;align-items:center;gap:7px}.g-ley i{width:12px;height:12px;border-radius:3px}
+.g-graf{position:relative}.g-graf path,.g-graf rect{transform-box:fill-box;transform-origin:50% 100%}.g-graf svg{display:block;width:100%;height:auto}
+.g-graf .ax{font:600 11px Inter;fill:#8b8b96}.g-graf .gl{stroke:rgba(255,255,255,.07)}.g-graf .base{stroke:rgba(255,255,255,.25)}
+.g-graf .hit{fill:transparent;cursor:pointer}.g-graf .hit:hover,.g-graf .hit.on{fill:rgba(255,255,255,.05)}
+.tip{position:absolute;pointer-events:none;background:#0b0b0d;border:1px solid var(--l2);border-radius:12px;padding:10px 12px;font-size:13px;min-width:190px;box-shadow:0 14px 30px rgba(0,0,0,.5);z-index:5}
+.tip b{display:block;margin-bottom:6px}.tip div{display:flex;align-items:center;gap:8px;justify-content:space-between}.tip div span{display:flex;align-items:center;gap:7px;color:#cfcfd6}.tip i{width:10px;height:10px;border-radius:3px}
+.tip .t{border-top:1px solid var(--l);margin-top:6px;padding-top:6px;font-weight:800}
+.g-tabla{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px;font-variant-numeric:tabular-nums}
+.g-tabla th,.g-tabla td{padding:7px 8px;border-bottom:1px solid var(--l);text-align:right;white-space:nowrap}.g-tabla th:first-child,.g-tabla td:first-child{text-align:left}
+.g-tabla th{color:var(--m);font-weight:700}
+#gTabla{overflow-x:auto}
+.hb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:7px 0}
+.hb b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hb small{color:var(--m);font-size:12.5px;text-align:right;white-space:nowrap}
+.hb .bar{grid-column:1/-1;height:8px;border-radius:0 4px 4px 0;background:rgba(255,255,255,.06)}.hb .bar i{display:block;height:100%;border-radius:0 4px 4px 0}
+.g-nota{color:var(--m);font-size:12.5px;margin-top:14px}
+@media (max-width:1100px){.g-kpis{grid-template-columns:1fr 1fr}.gk.tot{grid-column:1/-1}}
+@media (max-width:820px){.gk b{font-size:28px}.gk.tot b{font-size:44px}.sw{margin-left:0}.tabs-m .nav{font-size:10px}}
 /* tiempo de juego */
 .m.poco .est{stroke:var(--am)}.m.poco .lb{fill:var(--am)}.m.extra .est{stroke:var(--r)}.m.extra .lb{fill:#ff8a8a}
 .m .lb.cd{font:800 9px Inter;font-variant-numeric:tabular-nums}
@@ -229,6 +266,7 @@ button{cursor:pointer}
  <symbol id="i-mesas" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="7" cy="6" r="1" fill="currentColor"/><circle cx="17" cy="6" r="1" fill="currentColor"/><circle cx="7" cy="18" r="1" fill="currentColor"/><circle cx="17" cy="18" r="1" fill="currentColor"/></g></symbol>
  <symbol id="i-reservas" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></g></symbol>
  <symbol id="i-clientes" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5M16 4.5a3.5 3.5 0 0 1 0 7M18 13.7c2 .8 3.5 3 3.5 6.3"/></g></symbol>
+ <symbol id="i-ganancias" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></g></symbol>
  <symbol id="i-campana" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></symbol>
 </svg>
 
@@ -254,6 +292,7 @@ button{cursor:pointer}
     <button class="nav" data-v="mesas"><svg><use href="#i-mesas"/></svg>Mesas</button>
     <button class="nav" data-v="reservas"><svg><use href="#i-reservas"/></svg>Reservas<span class="cnt" data-c="reservas" hidden></span></button>
     <button class="nav" data-v="clientes"><svg><use href="#i-clientes"/></svg>Clientes</button>
+    <button class="nav" data-v="ganancias"><svg><use href="#i-ganancias"/></svg>Ganancias</button>
     <div class="pie"><a href="../buchacas-cocina/" target="_blank" rel="noopener">Abrir pantalla de cocina ↗</a><a href="../buchacas/" target="_blank" rel="noopener">Ver la página de clientes ↗</a><button class="btn sec peq" id="salir">Salir</button></div>
   </aside>
   <main class="main">
@@ -303,6 +342,15 @@ button{cursor:pointer}
       <div class="tabla" id="rLista"></div>
     </section>
 
+    <section class="vista" id="v-ganancias">
+      <div class="herr g-herr"><div class="seg-p" role="tablist" aria-label="Periodo"><button data-per="hoy" class="on">Hoy</button><button data-per="7">7 días</button><button data-per="30">30 días</button></div>
+        <label class="sw"><input type="checkbox" id="gEj" checked><span></span>Incluir datos de ejemplo</label><button class="btn sec peq" id="gPrecios">Precios</button></div>
+      <div class="g-kpis" id="gKpis"></div>
+      <div class="card g-chart"><h3 id="gTit">Ingresos por hora</h3><div class="g-ley" id="gLey"></div><div id="gGraf" class="g-graf"></div><button class="btn sec peq" id="gTablaB" style="margin-top:10px">Ver como tabla</button><div id="gTabla" hidden></div></div>
+      <div class="g2" style="margin-top:16px"><div class="card"><h3>Lo que más se vende <small>comida y bebidas</small></h3><div id="gProd"></div></div><div class="card"><h3>Lo que deja cada mesa <small>pool y juegos</small></h3><div id="gMesas"></div></div></div>
+      <p class="g-nota" id="gNota"></p>
+    </section>
+
     <section class="vista" id="v-clientes">
       <div class="herr"><input id="cBus" placeholder="Buscar por nombre o teléfono" aria-label="Buscar cliente"><button class="btn" id="nuevoCli">+ Nueva tarjeta</button></div>
       <div class="tabla" id="cLista"></div>
@@ -314,6 +362,7 @@ button{cursor:pointer}
     <button class="nav" data-v="mesas"><svg><use href="#i-mesas"/></svg>Mesas</button>
     <button class="nav" data-v="reservas"><svg><use href="#i-reservas"/></svg>Reservas<span class="cnt" data-c="reservas" hidden></span></button>
     <button class="nav" data-v="clientes"><svg><use href="#i-clientes"/></svg>Clientes</button>
+    <button class="nav" data-v="ganancias"><svg><use href="#i-ganancias"/></svg>Ganancias</button>
   </nav>
 </div>
 
@@ -378,7 +427,7 @@ $("#salir").addEventListener("click", () => { try { sessionStorage.removeItem("b
 if (M) M.animate(".login-c > *", { opacity: [0, 1], y: [18, 0] }, { delay: M.stagger(.07), duration: .5 });
 
 // ---------- navegación ----------
-const TIT = { inicio: "Inicio", pedidos: "Pedidos a la mesa", mesas: "Mesas en vivo", reservas: "Reservas", clientes: "Clientes frecuentes" };
+const TIT = { inicio: "Inicio", pedidos: "Pedidos a la mesa", mesas: "Mesas en vivo", reservas: "Reservas", clientes: "Clientes frecuentes", ganancias: "Ganancias" };
 let vista = "inicio";
 function animarVista(v) {
   if (!M) return; const el = $("#v-" + v);
@@ -439,6 +488,7 @@ function pintar() {
   if (vista === "mesas") { pintarMesas(); pintarCierres(); }
   if (vista === "reservas") pintarReservas();
   if (vista === "clientes") pintarClientes();
+  if (vista === "ganancias") pintarGanancias();
 }
 
 // ---------- cierres para torneos y eventos (solo desde este panel) ----------
@@ -556,6 +606,115 @@ function pintarDetalle() {
   box.dataset.ult = mMesa + mFecha;
 }
 $("#mHora").addEventListener("input", e => { e.target.dataset.toc = 1; pintarMesas(); });
+
+// ---------- ganancias ----------
+const PRECIOS0 = { "Patacones especiales": 5500, "Alitas": 6500, "Quesadilla": 4500, "Chifrijo": 4800, "Patrulla": 4500, "Postre de la casa": 2800, "Cerveza bien fría": 1800, "Cócteles": 3800, "Café": 1200 };
+const TARIFAS0 = { pool: 3000, exclusiva: 5000, dardos: 2000, tejo: 3000, futbolin: 1500, mesa: 0 };
+const TARN = { pool: "Mesa de pool (hora)", exclusiva: "Sala exclusiva (hora)", dardos: "Diana de dardos (hora)", tejo: "Cancha de tejo (hora)", futbolin: "Futbolín (hora)", mesa: "Mesa frente a pantallas (hora)" };
+const precios = () => ({ ...PRECIOS0, ...lee("bu1_", "precios", {}) });
+const tarifas = () => ({ ...TARIFAS0, ...lee("bu1_", "tarifas", {}) });
+const tarifaDe = (r, t) => r.tipo === "pool" ? (r.rec.startsWith("Exclusiva") ? t.exclusiva : t.pool) : (t[r.tipo] || 0);
+const col = n => "₡" + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+const colC = n => n >= 1e6 ? "₡" + (n / 1e6).toFixed(n >= 1e7 ? 0 : 1).replace(".", ",") + " M" : n >= 1000 ? "₡" + Math.round(n / 1000) + " mil" : col(n);
+const SER = [["comida", "Comida", "var(--s1)"], ["bebidas", "Bebidas", "var(--s2)"], ["mesas", "Mesas y juegos", "var(--s3)"], ["extra", "Tiempo extra", "var(--s4)"]];
+const COMIDAS = Object.keys(PRECIOS0).filter(n => !BEBIDAS.has(n));
+function azar(semilla) { let a = 0; for (let i = 0; i < semilla.length; i++) a = Math.imul(a ^ semilla.charCodeAt(i), 2654435761) >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+// un día de ejemplo, siempre igual para la misma fecha; usa la misma ocupación de ejemplo que el croquis
+function diaEjemplo(f, hasta) {
+  const P = precios(), T = tarifas(), rnd = azar("bu-gan-" + f), d = deIso(f).getDay();
+  const mult = [0.75, 0.9, 1.15, 0.85, 1, 1.55, 1.7][d], peso = { 15: .35, 16: .45, 17: .6, 18: .8, 19: 1, 20: 1.2, 21: 1.25, 22: 1.1, 23: .8 };
+  const out = { horas: {}, prod: {}, mesas: {}, pedidos: 0 };
+  const sum = (h, k, v) => { (out.horas[h] = out.horas[h] || { comida: 0, bebidas: 0, mesas: 0, extra: 0 })[k] += v; };
+  horasDe(deIso(f)).filter(h => hasta == null || h < hasta).forEach(h => {
+    const n = Math.round(4.2 * mult * peso[h] * (0.75 + rnd() * 0.5));
+    for (let i = 0; i < n; i++) { out.pedidos++;
+      if (rnd() < 0.7) { const c = COMIDAS[Math.floor(rnd() * rnd() * COMIDAS.length)], q = 1 + (rnd() < 0.3 ? 1 : 0); sum(h, "comida", P[c] * q); out.prod[c] = (out.prod[c] || 0) + q; }
+      if (rnd() < 0.85) { const x = rnd(), b = x < 0.65 ? "Cerveza bien fría" : x < 0.95 ? "Cócteles" : "Café", q = 1 + Math.floor(rnd() * 4); sum(h, "bebidas", P[b] * q); out.prod[b] = (out.prod[b] || 0) + q; } }
+    [["pool", MESAS], ["dardos", ["Diana 1", "Diana 2"]], ["tejo", ["Cancha de tejo"]], ["futbolin", ["Futbolín"]]].forEach(([tipo, rs]) => rs.forEach(rec => {
+      if (!ejemplo(f, tipo, rec, h)) return; const t = tarifaDe({ tipo, rec }, T); sum(h, "mesas", t);
+      const m = (out.mesas[rec] = out.mesas[rec] || { horas: 0, monto: 0 }); m.horas++; m.monto += t;
+      if (rnd() < 0.22) { const ex = 5 + Math.floor(rnd() * 25); sum(h, "extra", t * ex / 60); m.monto += t * ex / 60; } }));
+  });
+  return out;
+}
+function diaReal(f) {   // lo que de verdad se hizo en el panel y en la página ese día
+  const P = precios(), T = tarifas(), out = { horas: {}, prod: {}, mesas: {}, pedidos: 0 };
+  const sum = (h, k, v) => { (out.horas[h] = out.horas[h] || { comida: 0, bebidas: 0, mesas: 0, extra: 0 })[k] += v; };
+  pedidos().filter(p => p.tipo !== "llamado" && iso(new Date(p.hora)) === f).forEach(p => { const h = Math.max(15, new Date(p.hora).getHours()); out.pedidos++;
+    p.items.forEach(([n, q]) => { sum(h, BEBIDAS.has(n) ? "bebidas" : "comida", (P[n] || 0) * q); out.prod[n] = (out.prod[n] || 0) + q; }); });
+  reservas().filter(r => r.fecha === f && r.fin && r.inicio).forEach(r => { const t = tarifaDe(r, T), h = r.h, ex = r.extra || 0;
+    sum(h, "mesas", t * r.dur); sum(h, "extra", t * ex / 60); const m = (out.mesas[r.rec] = out.mesas[r.rec] || { horas: 0, monto: 0 }); m.horas += r.dur; m.monto += t * (r.dur + ex / 60); });
+  return out;
+}
+function juntar(dias, conEj) {
+  const hoyF = hoy(), hNow = new Date().getHours(), tot = { comida: 0, bebidas: 0, mesas: 0, extra: 0 }, prod = {}, mesas = {}, porDia = {}, porHora = {}; let ped = 0;
+  dias.forEach(f => { [conEj ? diaEjemplo(f, f === hoyF ? hNow : null) : null, diaReal(f)].filter(Boolean).forEach(x => {
+    ped += x.pedidos; Object.entries(x.prod).forEach(([k, v]) => prod[k] = (prod[k] || 0) + v);
+    Object.entries(x.mesas).forEach(([k, v]) => { const m = (mesas[k] = mesas[k] || { horas: 0, monto: 0 }); m.horas += v.horas; m.monto += v.monto; });
+    Object.entries(x.horas).forEach(([h, v]) => { const d = (porDia[f] = porDia[f] || { comida: 0, bebidas: 0, mesas: 0, extra: 0 }), hh = (porHora[h] = porHora[h] || { comida: 0, bebidas: 0, mesas: 0, extra: 0 });
+      SER.forEach(([k]) => { tot[k] += v[k]; d[k] += v[k]; hh[k] += v[k]; }); }); }); });
+  return { tot, total: SER.reduce((a, [k]) => a + tot[k], 0), prod, mesas, porDia, porHora, ped };
+}
+let gPer = "hoy", gFirma = "";
+const diasAtras = (n, desde = 0) => Array.from({ length: n }, (_, i) => { const d = new Date(); d.setDate(d.getDate() - desde - (n - 1 - i)); return iso(d); });
+function pintarGanancias(forzar) {
+  const conEj = $("#gEj").checked, n = gPer === "hoy" ? 1 : +gPer;
+  const act = gPer === "hoy" ? juntar([hoy()], conEj) : juntar(diasAtras(n), conEj);
+  // comparación: hoy contra el mismo día de la semana pasada a la misma hora; 7 y 30 días contra el periodo anterior
+  let prev; if (gPer === "hoy") { const d = new Date(); d.setDate(d.getDate() - 7); const f = iso(d); const x = conEj ? diaEjemplo(f, new Date().getHours()) : { horas: {} }; prev = Object.values(x.horas).reduce((a, v) => a + v.comida + v.bebidas + v.mesas + v.extra, 0); }
+  else prev = juntar(diasAtras(n, n), conEj).total;
+  const firma = JSON.stringify([gPer, conEj, Math.round(act.total), act.ped, precios(), tarifas()]); if (!forzar && firma === gFirma) return; gFirma = firma;
+  const pct = prev ? Math.round((act.total - prev) / prev * 100) : null;
+  const comp = gPer === "hoy" ? "que el lunes pasado a esta hora".replace("lunes", ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"][new Date().getDay()]) : `que los ${n} días anteriores`;
+  $("#gKpis").innerHTML = `<div class="gk tot"><small>Ingresos ${gPer === "hoy" ? "de hoy" : `de los últimos ${n} días`}</small><b data-num="${Math.round(act.total)}">${col(act.total)}</b><span>${pct == null ? "Sin datos para comparar" : `<span class="var ${pct >= 0 ? "up" : "dn"}">${pct >= 0 ? "▲" : "▼"} ${Math.abs(pct)} %</span> ${pct >= 0 ? "más" : "menos"} ${comp}`} · ${act.ped} pedidos</span></div>` +
+    SER.map(([k, nom, c]) => `<div class="gk"><small><i style="background:${c}"></i>${nom}</small><b>${col(act.tot[k])}</b><span>${act.total ? Math.round(act.tot[k] / act.total * 100) : 0} % del total</span></div>`).join("");
+  $("#gLey").innerHTML = SER.map(([, nom, c]) => `<span><i style="background:${c}"></i>${nom}</span>`).join("");
+  // gráfico de barras apiladas
+  let cubos; if (gPer === "hoy") { $("#gTit").textContent = "Ingresos por hora · hoy"; cubos = horasDe(new Date()).map(h => [h12(h).replace(":00", ""), act.porHora[h] || { comida: 0, bebidas: 0, mesas: 0, extra: 0 }, h12(h)]); }
+  else { $("#gTit").textContent = `Ingresos por día · últimos ${n} días`; cubos = diasAtras(n).map(f => { const d = deIso(f); return [`${DIAS[d.getDay()][0]} ${d.getDate()}`, act.porDia[f] || { comida: 0, bebidas: 0, mesas: 0, extra: 0 }, `${DIAS[d.getDay()]} ${d.getDate()} ${MESES[d.getMonth()]}`]; }); }
+  graficar(cubos);
+  $("#gTabla").innerHTML = `<table class="g-tabla"><thead><tr><th>${gPer === "hoy" ? "Hora" : "Día"}</th>${SER.map(([, nom]) => `<th>${nom}</th>`).join("")}<th>Total</th></tr></thead><tbody>${cubos.map(([, v, lt]) => `<tr><td>${lt}</td>${SER.map(([k]) => `<td>${col(v[k])}</td>`).join("")}<td><b>${col(SER.reduce((a, [k]) => a + v[k], 0))}</b></td></tr>`).join("")}</tbody></table>`;
+  // productos y mesas
+  const P = precios(), prods = Object.entries(act.prod).map(([k, q]) => [k, q, q * (P[k] || 0)]).sort((a, b) => b[2] - a[2]).slice(0, 7), maxP = Math.max(1, ...prods.map(x => x[2]));
+  $("#gProd").innerHTML = prods.length ? prods.map(([k, q, m]) => `<div class="hb"><b>${esc(k)}</b><small>${q} vendidos · <b style="color:var(--f)">${col(m)}</b></small><div class="bar"><i style="width:${m / maxP * 100}%;background:${BEBIDAS.has(k) ? "var(--s2)" : "var(--s1)"}"></i></div></div>`).join("") : `<div class="vacio">Todavía no hay ventas en este periodo.</div>`;
+  const ms = Object.entries(act.mesas).sort((a, b) => b[1].monto - a[1].monto).slice(0, 8), maxM = Math.max(1, ...ms.map(x => x[1].monto));
+  $("#gMesas").innerHTML = ms.length ? ms.map(([k, v]) => `<div class="hb"><b>${esc(k)}</b><small>${Math.round(v.horas)} h jugadas · <b style="color:var(--f)">${col(v.monto)}</b></small><div class="bar"><i style="width:${v.monto / maxM * 100}%;background:var(--s3)"></i></div></div>`).join("") : `<div class="vacio">Todavía no hay tiempo cobrado en este periodo.</div>`;
+  $("#gNota").textContent = conEj ? "Los montos incluyen datos de ejemplo para la demostración, calculados con precios de muestra (botón «Precios»). Lo que se hace de verdad en el panel y en la página se suma encima: pedidos y tiempo de mesas terminado." : "Solo lo que se ha hecho de verdad en este dispositivo: pedidos de la página y tiempo de mesas terminado desde el panel.";
+}
+function graficar(cubos) {
+  const box = $("#gGraf"), W = Math.max(300, box.clientWidth || 700), H = W < 560 ? 220 : 270, pl = 56, pr = 8, pt = 10, pb = 28, iw = W - pl - pr, ih = H - pt - pb;
+  const tots = cubos.map(([, v]) => SER.reduce((a, [k]) => a + v[k], 0)), max = Math.max(...tots, 1);
+  const paso = [5e3, 1e4, 2e4, 5e4, 1e5, 2e5, 5e5, 1e6, 2e6].find(p => max / p <= 4) || 5e6, top = Math.ceil(max / paso) * paso, y = v => pt + ih - v / top * ih;
+  const bw = iw / cubos.length, w = Math.max(4, Math.min(38, bw * 0.62)), cada = cubos.length > 14 ? (W < 560 ? 6 : 3) : W < 560 && cubos.length > 7 ? 2 : 1;
+  let g = ""; for (let v = 0; v <= top; v += paso) g += `<line class="${v ? "gl" : "base"}" x1="${pl}" x2="${W - pr}" y1="${y(v)}" y2="${y(v)}"/><text class="ax" x="${pl - 8}" y="${y(v) + 4}" text-anchor="end">${colC(v)}</text>`;
+  cubos.forEach(([lab, v], i) => { const x = pl + i * bw + (bw - w) / 2; let base = 0; const segs = SER.filter(([k]) => v[k] > 0);
+    segs.forEach(([k, , c], j) => { const y0 = y(base), y1 = y(base + v[k]); base += v[k]; const hgt = Math.max(0, y0 - y1 - (j ? 2 : 0)), yy = y1, ult = j === segs.length - 1, r = Math.min(4, w / 2, hgt);
+      g += ult && hgt > 0 ? `<path d="M${x} ${yy + hgt}V${yy + r}Q${x} ${yy} ${x + r} ${yy}H${x + w - r}Q${x + w} ${yy} ${x + w} ${yy + r}V${yy + hgt}Z" fill="${c}"/>` : hgt > 0 ? `<rect x="${x}" y="${yy}" width="${w}" height="${hgt}" fill="${c}"/>` : ""; });
+    if (i % cada === 0 || i === cubos.length - 1) g += `<text class="ax" x="${pl + i * bw + bw / 2}" y="${H - 8}" text-anchor="middle">${lab}</text>`;
+    g += `<rect class="hit" data-i="${i}" x="${pl + i * bw}" y="${pt}" width="${bw}" height="${ih}"/>`; });
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Ingresos apilados por categoría">${g}</svg><div class="tip" hidden></div>`;
+  const tip = box.querySelector(".tip");
+  const ver = el => { box.querySelectorAll(".hit.on").forEach(x => x.classList.remove("on")); if (!el) { tip.hidden = true; return; } el.classList.add("on"); const i = +el.dataset.i, [, v, lt] = cubos[i];
+    tip.innerHTML = `<b>${lt}</b>${SER.slice().reverse().map(([k, nom, c]) => `<div><span><i style="background:${c}"></i>${nom}</span>${col(v[k])}</div>`).join("")}<div class="t"><span>Total</span>${col(tots[i])}</div>`;
+    tip.hidden = false; const bx = box.getBoundingClientRect(), r = el.getBoundingClientRect(); let left = r.left - bx.left + r.width / 2 + 12; if (left + tip.offsetWidth > bx.width) left = r.left - bx.left + r.width / 2 - tip.offsetWidth - 12; tip.style.left = Math.max(0, left) + "px"; tip.style.top = "6px"; };
+  box.onpointermove = e => ver(e.target.closest(".hit")); box.onpointerleave = () => ver(null); box.onclick = e => ver(e.target.closest(".hit"));
+  if (M) M.animate(box.querySelectorAll("path,rect:not(.hit)"), { opacity: [0, 1], transform: ["scaleY(0)", "scaleY(1)"] }, { delay: M.stagger(.004), duration: .45, ease: [.2, .7, .2, 1] });
+}
+$$("[data-per]").forEach(b => b.addEventListener("click", () => { gPer = b.dataset.per; $$("[data-per]").forEach(x => x.classList.toggle("on", x === b)); pintarGanancias(true); }));
+$("#gEj").addEventListener("change", () => pintarGanancias(true));
+$("#gTablaB").addEventListener("click", () => { const t = $("#gTabla"); t.hidden = !t.hidden; $("#gTablaB").textContent = t.hidden ? "Ver como tabla" : "Ocultar tabla"; });
+let gRz; addEventListener("resize", () => { clearTimeout(gRz); gRz = setTimeout(() => { if (vista === "ganancias") pintarGanancias(true); }, 200); });
+$("#gPrecios").addEventListener("click", () => {
+  const P = precios(), T = tarifas();
+  abrir(`<h3>Precios</h3><p style="color:var(--m);font-size:14px">Con estos precios se calculan las ganancias. Póngale los precios reales del bar.</p><form id="fPre">
+    <div class="campo" style="margin-top:14px">Menú</div>${Object.keys(PRECIOS0).map(k => `<label class="campo" style="grid-template-columns:1fr 130px;align-items:center;margin-top:6px"><span>${esc(k)}</span><input name="p" data-k="${esc(k)}" inputmode="numeric" value="${P[k]}"></label>`).join("")}
+    <div class="campo" style="margin-top:16px">Tiempo de juego</div>${Object.keys(TARIFAS0).map(k => `<label class="campo" style="grid-template-columns:1fr 130px;align-items:center;margin-top:6px"><span>${TARN[k]}</span><input name="t" data-k="${k}" inputmode="numeric" value="${T[k]}"></label>`).join("")}
+    <p style="color:var(--m);font-size:12.5px;margin-top:10px">El tiempo extra se cobra por minuto según la tarifa de la hora.</p>
+    <div style="display:flex;gap:8px;margin-top:12px"><button class="btn" style="flex:1">Guardar precios</button><button class="btn sec" type="button" data-cerrar>Cancelar</button></div></form>`);
+  $("#fPre").addEventListener("submit", e => { e.preventDefault(); const p = {}, t = {};
+    $$("#fPre [name=p]").forEach(i => p[i.dataset.k] = Math.max(0, +i.value.replace(/\D/g, "") || 0)); $$("#fPre [name=t]").forEach(i => t[i.dataset.k] = Math.max(0, +i.value.replace(/\D/g, "") || 0));
+    guarda("bu1_", "precios", p); guarda("bu1_", "tarifas", t); cerrar(); toast("Precios guardados"); pintarGanancias(true); });
+});
 
 // ---------- reservas ----------
 function pintarReservas() {
