@@ -1,12 +1,12 @@
 {
-  "fecha": "2026-12-14T13:05:00-06:00",
-  "titulo": "Reel de 24 s + 3 historias",
-  "resumen": "Reel 1080x1920: diciembre lleno → enero vacío → la clienta abre tu estudio en el celular, ve que le falta 1 sello, reserva sola en 3 toques y a la dueña le llega el aviso. Cierre con DEMO al 6157-2339. Demo genérica, sin nombres de clientas.",
+  "fecha": "2026-12-16T13:10:00-06:00",
+  "titulo": "Carrusel de 8 láminas + 3 historias",
+  "resumen": "Carrusel 1080x1350 «3 cosas para que tu clienta de diciembre vuelva en enero» con la demo genérica (nombre y logo reemplazados por «Tu Estudio»): portada con 2 calendarios (diciembre lleno, enero vacío), el problema, el índice, la app en la pantalla de inicio, la tarjeta de sellos 7 de 8, el calendario de enero y los avisos al celular. Cierre con DEMO al 6157-2339.",
   "puntos": [
-    "reel_diciembre_enero.mp4 (24 s, 30 fps, con pista silenciosa: agregar música en Instagram)",
-    "historia_1_encuesta.jpg: sticker de ENCUESTA en el espacio del centro (Pocas / Varias / Muchas)",
-    "historia_2_tarjeta_sellos.jpg: compartir el reel encima o sticker de mención @rbmsolutionscr",
-    "historia_3_demo.jpg: sticker de ENLACE en el espacio libre a rbmsolutionscr.com/wa con el texto «Pedí tu demo»"
+    "carrusel-01.jpg a carrusel-08.jpg: portada, problema, índice, 01 app en el celular, 02 sellos, 03 reserva sola en enero, avisos, CTA",
+    "historia-1.jpg: sticker de ENCUESTA en el espacio libre del medio: «¿Usás tarjeta de sellos?» · Sí, de papel / Sí, digital / No uso",
+    "historia-2.jpg: anuncio del nuevo post; subirla justo después de publicar el carrusel (o compartir el post encima)",
+    "historia-3.jpg: sticker de ENLACE debajo de la flecha: wa.me/50661572339?text=DEMO con el texto «Pedir mi demo»"
   ],
   "links": [],
   "pendiente": "Publicar hoy entre 6 y 8 p. m.",
