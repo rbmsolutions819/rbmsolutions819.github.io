@@ -1,12 +1,12 @@
 {
-  "fecha": "2026-12-16T13:10:00-06:00",
-  "titulo": "Carrusel de 8 láminas + 3 historias",
-  "resumen": "Carrusel 1080x1350 «3 cosas para que tu clienta de diciembre vuelva en enero» con la demo genérica (nombre y logo reemplazados por «Tu Estudio»): portada con 2 calendarios (diciembre lleno, enero vacío), el problema, el índice, la app en la pantalla de inicio, la tarjeta de sellos 7 de 8, el calendario de enero y los avisos al celular. Cierre con DEMO al 6157-2339.",
+  "fecha": "2026-12-18T13:20:00-06:00",
+  "titulo": "Reel de 22 s + 3 historias",
+  "resumen": "Reel 1080x1920 «La tarjeta de sellos que no se pierde en la cartera»: tarjeta de papel que cae arrugada en una cartera, el problema (se arruga, se olvida, se pierde), la tarjeta en el celular con la demo genérica (nombre y logo reemplazados por «Tu Estudio»), el sello 7 que se suma («te falta 1»), la clienta que vuelve a reservar sola con aviso «Nueva cita», y cierre con DEMO al 6157-2339.",
   "puntos": [
-    "carrusel-01.jpg a carrusel-08.jpg: portada, problema, índice, 01 app en el celular, 02 sellos, 03 reserva sola en enero, avisos, CTA",
-    "historia-1.jpg: sticker de ENCUESTA en el espacio libre del medio: «¿Usás tarjeta de sellos?» · Sí, de papel / Sí, digital / No uso",
-    "historia-2.jpg: anuncio del nuevo post; subirla justo después de publicar el carrusel (o compartir el post encima)",
-    "historia-3.jpg: sticker de ENLACE debajo de la flecha: wa.me/50661572339?text=DEMO con el texto «Pedir mi demo»"
+    "reel-tarjeta-de-sellos.mp4: 22,5 s, 30 fps, H.264 con pista de audio silenciosa (agregá música en Instagram)",
+    "historia-1-encuesta.jpg: sticker de ENCUESTA en el espacio libre del medio: «¿Tus clientas traen la tarjeta?» · Siempre / Casi nunca",
+    "historia-2-papel-vs-celular.jpg: subirla después de publicar el reel y compartir el reel encima o mencionar el perfil",
+    "historia-3-cuenta-regresiva.jpg: sticker de CUENTA REGRESIVA en el espacio libre del medio: «Llega enero», fecha 1 ene 2027, 12:00 a. m."
   ],
   "links": [],
   "pendiente": "Publicar hoy entre 6 y 8 p. m.",
