@@ -499,7 +499,7 @@ footer .cont{display:flex;gap:30px;flex-wrap:wrap;justify-content:space-between;
 
 <footer><div class="cont">
   <a href="#inicio" class="marca"><img src="img/logo.jpg" alt=""><b>Piedra Grande<small>Gimnasio</small></b></a>
-  <span>Sedes en Heredia y San Rafael · Grande en fuerza, firme como piedra</span>
+  <span>Sedes en Heredia y San Rafael · Grande en fuerza, firme como piedra · <a href="../piedra-grande-panel/" style="text-decoration:underline">Panel del gimnasio</a></span>
   <div class="redes"><a href="https://www.instagram.com/piedragrandecr/" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#ig"/></svg></a><a href="https://www.facebook.com/share/1BJygvuigv/" target="_blank" rel="noopener" aria-label="Facebook"><svg><use href="#fb"/></svg></a><a href="https://www.tiktok.com/@piedragrandecr" target="_blank" rel="noopener" aria-label="TikTok"><svg><use href="#tt"/></svg></a></div>
 </div></footer>
 
@@ -529,6 +529,15 @@ const CLASES = {
   heredia:   [[1, 1140, "baile"], [2, 1140, "gap"], [3, 1080, "funcional"], [4, 1140, "baile"], [6, 540, "funcional"]],
   sanrafael: [[1, 480, "baile"], [1, 1140, "baile"], [2, 480, "baile"], [2, 1080, "gap"], [3, 480, "funcional"], [3, 1140, "baile"], [4, 480, "baile"], [4, 1080, "funcional"], [4, 1140, "baile"], [6, 540, "funcional"]]
 };
+// lo que el gimnasio cambia desde su panel (clases, aforo, espacios extra, horas cerradas)
+const CLASES0 = JSON.parse(JSON.stringify(CLASES));
+let CFG = {};
+function leerCFG() { try { CFG = JSON.parse(localStorage.getItem("pg_cfg")) || {}; } catch { CFG = {}; } for (const k in CLASES0) CLASES[k] = (CFG.clases && CFG.clases[k]) || CLASES0[k]; }
+leerCFG();
+const fechaDia = dd => { const b = cr(); for (let i = 0; i < 7; i++) { const d = new Date(b.getTime() + i * 864e5); if (d.getUTCDay() === dd) return d.toISOString().slice(0, 10); } };
+const cupoClase = (k, f, m) => (CFG.cupo || 22) + ((CFG.extra || {})[`c|${k}|${f}|${m}`] || 0);
+const aforoDe = (k, f, m) => ((CFG.aforo || {})[k] || 35) + ((CFG.extra || {})[`s|${k}|${f}|${m}`] || 0);
+const cerrada = (k, f, m) => (CFG.cerradas || []).includes(`${k}|${f}|${m}`);
 const PLANES = {
   heredia:   { semana: 8000, quincena: 12800, anual: 190000, promo: [18000, 30000] },
   sanrafael: { semana: 8000, quincena: 12800, anual: 205000, promo: null }
@@ -627,8 +636,8 @@ function pintarClases() {
   $("#filtros").innerHTML = [["todas", "Todas"], ...Object.entries(TIPOS).map(([k, v]) => [k, v.n])].map(([k, n]) => `<button class="${filtro === k ? "on" : ""}" data-filtro="${k}">${n}</button>`).join("");
   const d = hoyDow(), m = ahoraMin(), ap = apartadas();
   $("#semana").innerHTML = [1, 2, 3, 4, 5, 6].map(dd => { const l = CLASES[csede].filter(c => c[0] === dd && (filtro === "todas" || c[2] === filtro)).sort((a, b) => a[1] - b[1]);
-    return `<div class="dia ${dd === d ? "hoy" : ""}"><h4>${DIAS[dd].slice(0, 3)}${dd === d ? "<small>HOY</small>" : ""}</h4>${l.length ? l.map(([, mm, t]) => { const k = `${csede}|${dd}|${mm}|${t}`, oc = ocupados(csede, dd, mm) + (ap[k] ? 1 : 0), pas = dd === d && mm <= m;
-      return `<button class="clase ${pas ? "pasada" : ""}" style="--c:${TIPOS[t].c}" data-apartar="${k}"><b>${TIPOS[t].n}${ap[k] ? " ✓" : ""}</b><small>${h12(mm)} · ${CUPO - oc} espacios</small><span class="cupo"><i style="width:${oc / CUPO * 100}%"></i></span></button>`; }).join("") : `<p class="vacia">Sin clases${filtro === "todas" ? "" : " de " + TIPOS[filtro].n.toLowerCase()}</p>`}</div>`; }).join("");
+    return `<div class="dia ${dd === d ? "hoy" : ""}"><h4>${DIAS[dd].slice(0, 3)}${dd === d ? "<small>HOY</small>" : ""}</h4>${l.length ? l.map(([, mm, t]) => { const k = `${csede}|${dd}|${mm}|${t}`, f = fechaDia(dd), cu = cupoClase(csede, f, mm), ce = cerrada(csede, f, mm), oc = Math.min(cu, ocupados(csede, dd, mm) + (ap[k] ? 1 : 0)), pas = dd === d && mm <= m;
+      return `<button class="clase ${pas ? "pasada" : ""}" style="--c:${TIPOS[t].c}" data-apartar="${k}"><b>${TIPOS[t].n}${ap[k] ? " ✓" : ""}</b><small>${h12(mm)} · ${ce ? "cerrada" : `${cu - oc} espacios`}</small><span class="cupo"><i style="width:${ce ? 100 : oc / cu * 100}%"></i></span></button>`; }).join("") : `<p class="vacia">Sin clases${filtro === "todas" ? "" : " de " + TIPOS[filtro].n.toLowerCase()}</p>`}</div>`; }).join("");
   tick();
 }
 $$("[data-csede]").forEach(b => b.onclick = () => { csede = b.dataset.csede; $$("[data-csede]").forEach(x => x.classList.toggle("on", x === b)); pintarClases(); if (M) M.animate(".dia", { opacity: [0, 1], y: [16, 0] }, { delay: M.stagger(.05), duration: .4 }); });
@@ -685,9 +694,9 @@ const ocupSala = (k, f, m) => { let x = 3; for (const c of k + f + m) x = (x * 3
 function slotsDe() {
   const s = SEDES[R.sede], d = diaDe(R.fecha).getUTCDay(), hoy = R.fecha === isoCR(cr()), m = ahoraMin(), mias = lasMias();
   if (R.que === "clase") return CLASES[R.sede].filter(c => c[0] === d).sort((a, b) => a[1] - b[1]).map(([, mm, t]) => { const yo = mias.some(x => x.sede === R.sede && x.fecha === R.fecha && x.min === mm);
-    const oc = ocupados(R.sede, d, mm) + (yo ? 1 : 0); return { min: mm, tipo: t, libres: CUPO - oc, total: CUPO, pas: hoy && mm <= m, yo }; });
+    const tot = cupoClase(R.sede, R.fecha, mm), oc = Math.min(tot, ocupados(R.sede, d, mm) + (yo ? 1 : 0)); return { min: mm, tipo: t, libres: tot - oc, total: tot, pas: hoy && mm <= m, yo, cerr: cerrada(R.sede, R.fecha, mm) }; });
   const [a, c] = s.horario[d], out = [];
-  for (let mm = a; mm + 60 <= c; mm += 60) { const yo = mias.some(x => x.sede === R.sede && x.fecha === R.fecha && x.min === mm); const oc = ocupSala(R.sede, R.fecha, mm) + (yo ? 1 : 0); out.push({ min: mm, libres: AFORO - oc, total: AFORO, pas: hoy && mm + 30 <= m, yo }); }
+  for (let mm = a; mm + 60 <= c; mm += 60) { const yo = mias.some(x => x.sede === R.sede && x.fecha === R.fecha && x.min === mm); const tot = aforoDe(R.sede, R.fecha, mm), oc = Math.min(tot, ocupSala(R.sede, R.fecha, mm) + (yo ? 1 : 0)); out.push({ min: mm, libres: tot - oc, total: tot, pas: hoy && mm + 30 <= m, yo, cerr: cerrada(R.sede, R.fecha, mm) }); }
   return out;
 }
 const ICS = { sala: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12"/></svg>', clase: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="7" r="3"/><circle cx="17" cy="8" r="2.4"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 5.5 2.2 5.5 5.5"/></svg>', pin: '<svg viewBox="0 0 24 24"><use href="#pin"/></svg>' };
@@ -697,12 +706,12 @@ function pintarWiz(dir = 1) {
   if (P === 0) h = `<h3>¿En qué sede?</h3><p class="sub">Paso 1 de 5</p><div class="ops">${Object.entries(SEDES).map(([k, s]) => { const e = estadoSede(k); return `<button class="op ${R.sede === k ? "on" : ""}" data-r-sede="${k}"><span class="ic">${ICS.pin}</span><b>${s.nombre}</b><small>${e.txt}</small></button>`; }).join("")}</div>`;
   if (P === 1) h = `<h3>¿Qué vas a hacer?</h3><p class="sub">Paso 2 de 5 · sede ${SEDES[R.sede].nombre}</p><div class="ops">
     <button class="op ${R.que === "sala" ? "on" : ""}" data-r-que="sala"><span class="ic">${ICS.sala}</span><b>Entrenar en sala</b><small>Pesas, máquinas y cardio. Reservás la hora en que llegás.</small></button>
-    <button class="op ${R.que === "clase" ? "on" : ""}" data-r-que="clase"><span class="ic">${ICS.clase}</span><b>Clase grupal</b><small>Baile, funcional o GAP. Cupo de ${CUPO} personas.</small></button></div>`;
+    <button class="op ${R.que === "clase" ? "on" : ""}" data-r-que="clase"><span class="ic">${ICS.clase}</span><b>Clase grupal</b><small>Baile, funcional o GAP. Cupo de ${CFG.cupo || 22} personas.</small></button></div>`;
   if (P === 2) { const base = cr(); h = `<h3>¿Qué día?</h3><p class="sub">Paso 3 de 5 · ${R.que === "clase" ? "clase grupal" : "entrenar en sala"}</p><div class="dias7">${Array.from({ length: 10 }, (_, i) => { const d = new Date(base.getTime() + i * 864e5), f = isoCR(d), dw = d.getUTCDay();
       const hay = R.que === "clase" ? CLASES[R.sede].some(c => c[0] === dw) : true; return `<button data-r-fecha="${f}" class="${R.fecha === f ? "on" : ""}" ${hay ? "" : "disabled"}>${i === 0 ? "Hoy" : i === 1 ? "Mañana" : DC[dw]}<b>${d.getUTCDate()}</b>${hay ? "" : "sin clases"}</button>`; }).join("")}</div>
     <p class="sub" style="margin-top:16px">${R.que === "clase" ? "Solo se pueden elegir los días que hay clase en esta sede." : "Abierto todos los días; el domingo con horario corto."}</p>`; }
   if (P === 3) { const l = slotsDe(); h = `<h3>¿A qué hora?</h3><p class="sub">Paso 4 de 5 · ${fechaTxt(R.fecha)}</p>${l.length ? `<div class="slots">${l.map(x => { const lleno = x.libres <= 0 && !x.yo, c = x.tipo ? TIPOS[x.tipo].c : (x.libres < 8 ? "#ffb020" : "var(--ok)");
-      return `<button class="slot ${R.slot === x.min ? "on" : ""}" style="--c:${c}" data-r-slot="${x.min}" ${x.pas || lleno || x.yo ? "disabled" : ""}>${x.tipo ? `<span class="tipo">${TIPOS[x.tipo].n}</span>` : ""}<b>${h12(x.min)}</b><small>${x.yo ? "Ya la reservaste" : x.pas ? "Ya pasó" : lleno ? "Lleno" : `${x.libres} de ${x.total} libres`}</small><span class="bar"><i style="width:${(x.total - x.libres) / x.total * 100}%"></i></span></button>`; }).join("")}</div>` : `<p class="sub">No hay horas ese día. Elegí otro.</p>`}`; }
+      return `<button class="slot ${R.slot === x.min ? "on" : ""}" style="--c:${c}" data-r-slot="${x.min}" ${x.pas || lleno || x.yo || x.cerr ? "disabled" : ""}>${x.tipo ? `<span class="tipo">${TIPOS[x.tipo].n}</span>` : ""}<b>${h12(x.min)}</b><small>${x.yo ? "Ya la reservaste" : x.cerr ? "Cerrado" : x.pas ? "Ya pasó" : lleno ? "Lleno" : `${x.libres} de ${x.total} libres`}</small><span class="bar"><i style="width:${(x.total - x.libres) / x.total * 100}%"></i></span></button>`; }).join("")}</div>` : `<p class="sub">No hay horas ese día. Elegí otro.</p>`}`; }
   if (P === 4) { const x = slotsDe().find(z => z.min === R.slot); let guardado = {}; try { guardado = JSON.parse(localStorage.getItem("pg_yo")) || {}; } catch {}
     h = `<h3>Tus datos</h3><p class="sub">Paso 5 de 5 · casi listo</p><div class="resumen"><div><span>Sede</span><b>${SEDES[R.sede].nombre}</b></div><div><span>Qué</span><b>${R.que === "clase" ? TIPOS[x.tipo].larga : "Entrenar en sala"}</b></div><div><span>Cuándo</span><b>${fechaTxt(R.fecha)} · ${h12(R.slot)}</b></div></div>
     <form id="fRes"><label class="campo">Nombre completo<input name="n" required maxlength="40" value="${esc(guardado.n || "")}" autocomplete="name"></label><label class="campo">WhatsApp<input name="t" required inputmode="tel" placeholder="8888 8888" value="${esc(guardado.t || "")}" autocomplete="tel"></label><div class="err" id="eRes"></div>
@@ -744,6 +753,8 @@ document.addEventListener("submit", e => { if (e.target.id !== "fRes") return; e
 window.reservarClase = (k, dd, mm, t) => { const base = cr(); let f = null; for (let i = 0; i < 8; i++) { const d = new Date(base.getTime() + i * 864e5); if (d.getUTCDay() === dd && (i > 0 || mm > ahoraMin())) { f = isoCR(d); break; } }
   Object.assign(R, { sede: k, que: "clase", fecha: f, slot: mm, paso: 4 }); pintarWiz(1); $("#reservar").scrollIntoView({ behavior: "smooth" }); };
 pintarWiz();
+
+addEventListener("storage", e => { if (!e.key || !e.key.startsWith("pg_")) return; leerCFG(); pintarClases(); if (R.paso >= 2 && R.paso <= 3) pintarWiz(0); pintarMias(); pintarMem(); });
 
 // ================== MI MEMBRESÍA (demostración en este celular) ==================
 function qrFalso(txt) { // patrón tipo QR, fijo para cada número (solo para la demostración)

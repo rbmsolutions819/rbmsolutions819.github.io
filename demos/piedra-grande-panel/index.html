@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="es-CR" class="mo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Panel · Gimnasio Piedra Grande</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="icon" href="../piedra-grande/img/icon.png"><link rel="apple-touch-icon" href="../piedra-grande/img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/motion@15.0.2/dist/motion.js"></script>
+<style>
+:root{--n:#0b0b0b;--n2:#141414;--n3:#1d1d1d;--l:rgba(255,255,255,.09);--l2:rgba(255,255,255,.16);--f:#f4f2ef;--f2:#c9c5bf;--m:#8f8a84;--r:#e3101c;--r2:#ff2d38;--ok:#2fd06b;--am:#ffb020;--az:#4aa8ff;--disp:"Anton",Impact,sans-serif;--sans:"Inter",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%;overflow-x:clip}
+body{background:var(--n);color:var(--f);font:400 15px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}
+[hidden]{display:none!important}
+.d{font-family:var(--disp);font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:1.02}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:6px;padding:11px 16px;font:800 12.5px var(--sans);letter-spacing:.07em;text-transform:uppercase}
+.btn:active{transform:scale(.97)}
+.btn-r{background:var(--r);color:#fff}.btn-r:hover{background:var(--r2)}
+.btn-s{background:rgba(255,255,255,.07);color:var(--f)}.btn-s:hover{background:rgba(255,255,255,.12)}
+.btn-ok{background:var(--ok);color:#052713}
+.btn-wa{background:#25d366;color:#06301a}
+.btn.ch{padding:7px 11px;font-size:11px}
+.btn svg{width:16px;height:16px}
+
+/* entrada */
+.entrada{min-height:100svh;display:grid;place-items:center;padding:24px;background:radial-gradient(60% 45% at 50% 0%,rgba(227,16,28,.25),transparent 70%),var(--n)}
+.entrada form{width:min(360px,100%);text-align:center}
+.entrada img{width:96px;height:96px;border-radius:50%;background:#fff;margin:0 auto 14px}
+.entrada h1{font-size:44px}
+.entrada p{color:var(--m);margin:4px 0 22px}
+.entrada input{width:100%;padding:15px;border-radius:8px;border:1px solid var(--l2);background:var(--n2);text-align:center;font-size:17px;letter-spacing:.2em}
+.entrada input:focus{outline:none;border-color:var(--r)}
+.entrada .btn{width:100%;margin-top:10px;padding:15px}
+.err{color:#ff7a80;font-size:13.5px;min-height:20px;margin-top:8px}
+.entrada small{display:block;color:var(--m);margin-top:14px;font-size:12.5px}
+
+/* estructura */
+.app{display:grid;grid-template-columns:240px 1fr;min-height:100svh}
+.lat{position:sticky;top:0;height:100svh;background:var(--n2);border-right:1px solid var(--l);padding:18px 12px;display:flex;flex-direction:column;gap:3px}
+.lat .marca{display:flex;align-items:center;gap:10px;padding:0 6px 18px}
+.lat .marca img{width:44px;height:44px;border-radius:50%;background:#fff}
+.lat .marca b{font-family:var(--disp);font-weight:400;font-size:21px;line-height:1;text-transform:uppercase}
+.lat .marca small{display:block;font:700 10px var(--sans);letter-spacing:.2em;color:var(--r2);text-transform:uppercase}
+.nav{display:flex;align-items:center;gap:12px;padding:11px 12px;border:0;border-radius:8px;background:none;color:var(--f2);font-weight:600;text-align:left}
+.nav svg{width:19px;height:19px;flex:none}
+.nav:hover{background:rgba(255,255,255,.04)}
+.nav.on{background:rgba(227,16,28,.16);color:#fff}
+.nav .cnt{margin-left:auto;min-width:21px;height:21px;padding:0 6px;border-radius:999px;background:var(--r);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center}
+.lat .pie{margin-top:auto;display:grid;gap:8px;padding:6px;font-size:13px}
+.lat .pie a,.lat .pie button{color:var(--m);background:none;border:0;text-align:left}
+.main{min-width:0}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:14px 26px;background:rgba(11,11,11,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--l)}
+.top h2{font-family:var(--disp);font-weight:400;font-size:30px;text-transform:uppercase;line-height:1}
+.sedesel{display:flex;gap:4px;padding:4px;border-radius:8px;background:var(--n2);border:1px solid var(--l);margin-left:auto}
+.sedesel button{border:0;background:none;border-radius:5px;padding:8px 14px;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--f2)}
+.sedesel button.on{background:var(--r);color:#fff}
+.top .reloj{text-align:right}.top .reloj b{display:block;font-weight:800;font-variant-numeric:tabular-nums}.top .reloj span{font-size:12px;color:var(--m)}
+.vista{display:none;padding:22px 26px 120px}.vista.on{display:block}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.kpi{background:var(--n2);border:1px solid var(--l);border-radius:12px;padding:16px;min-width:0}
+.kpi small{color:var(--m);font-size:12.5px;font-weight:600}
+.kpi b{display:block;font-family:var(--disp);font-weight:400;font-size:40px;line-height:1.05;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi span{font-size:12px;color:var(--m)}
+.kpi.r b{color:var(--r2)}.kpi.ok b{color:var(--ok)}.kpi.am b{color:var(--am)}
+.g2{display:grid;grid-template-columns:1fr 1.25fr;gap:16px}
+.card{background:var(--n2);border:1px solid var(--l);border-radius:12px;padding:18px;min-width:0}
+.card h3{font-family:var(--disp);font-weight:400;font-size:24px;text-transform:uppercase;display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.card h3 small{margin-left:auto;font:600 12px var(--sans);text-transform:none;color:var(--m)}
+.vacio{border:1px dashed var(--l2);border-radius:10px;padding:16px;text-align:center;color:var(--m);font-size:14px}
+
+/* check-in */
+.chk{display:flex;gap:8px}
+.chk input{flex:1;min-width:0;padding:14px;border-radius:8px;border:1px solid var(--l2);background:var(--n3);font-size:16px;letter-spacing:.06em}
+.chk input:focus{outline:none;border-color:var(--r)}
+.res-chk{margin-top:12px;border-radius:10px;padding:16px;display:flex;align-items:center;gap:14px}
+.res-chk.ok{background:rgba(47,208,107,.12);border:1px solid rgba(47,208,107,.5)}
+.res-chk.no{background:rgba(255,45,56,.12);border:1px solid rgba(255,45,56,.5)}
+.res-chk .ic{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:24px;font-weight:900;flex:none}
+.res-chk.ok .ic{background:var(--ok);color:#052713}.res-chk.no .ic{background:var(--r);color:#fff}
+.res-chk b{display:block;font-size:17px}.res-chk small{color:var(--f2)}
+.ingresos{display:grid;gap:6px;margin-top:14px;max-height:220px;overflow:auto}
+.ingresos div{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:7px 10px;border-radius:6px;background:var(--n3)}
+.ingresos span{color:var(--m)}
+
+/* franjas del día */
+.dias{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none;margin-bottom:6px}
+.dias::-webkit-scrollbar{display:none}
+.dias button{flex:0 0 auto;min-width:62px;padding:8px;border-radius:8px;border:1px solid var(--l2);background:var(--n2);font-size:12px;font-weight:700;color:var(--f2);line-height:1.2}
+.dias button b{display:block;font-family:var(--disp);font-weight:400;font-size:24px;color:#fff}
+.dias button.on{background:var(--r);border-color:var(--r);color:#fff}
+.franja{display:grid;grid-template-columns:86px 1fr auto;gap:12px;align-items:center;padding:10px 12px;border-radius:10px;background:var(--n3);margin-bottom:8px;cursor:pointer;border:1px solid transparent;transition:border-color .2s}
+.franja:hover{border-color:var(--l2)}
+.franja .h{font-weight:800;font-variant-numeric:tabular-nums}
+.franja .h small{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--c,var(--m))}
+.franja .bar{height:9px;border-radius:9px;background:rgba(255,255,255,.07);overflow:hidden}
+.franja .bar i{display:block;height:100%;border-radius:9px;background:var(--c,var(--ok))}
+.franja .n{font-size:13px;color:var(--f2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.franja.lleno .bar i{background:var(--r)}
+.franja.cerr{opacity:.5}.franja.cerr .bar i{background:repeating-linear-gradient(-45deg,#555 0 6px,#333 6px 12px)}
+.franja.pas{opacity:.45}
+.franja.ahora{border-color:var(--r)}
+
+/* hoja lateral */
+.velo{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.6);display:none}.velo.on{display:block}
+.hoja{position:fixed;z-index:51;top:0;right:0;bottom:0;width:min(470px,100%);background:var(--n2);border-left:1px solid var(--l);padding:24px;overflow:auto;display:none}
+.hoja.on{display:block}
+.hoja .x{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;border:1px solid var(--l2);background:none;font-size:20px}
+.hoja h3{font-family:var(--disp);font-weight:400;font-size:34px;text-transform:uppercase;line-height:1;padding-right:44px}
+.hoja .sub{color:var(--m);margin:6px 0 14px}
+.ocup{display:flex;align-items:center;gap:14px;padding:14px;border-radius:10px;background:var(--n3);margin-bottom:12px}
+.ocup b{font-family:var(--disp);font-weight:400;font-size:42px;line-height:1}
+.ocup .bar{flex:1;height:10px;border-radius:10px;background:rgba(255,255,255,.07);overflow:hidden}.ocup .bar i{display:block;height:100%;background:var(--ok)}
+.accs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+.persona{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--l)}
+.persona .av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--n3);color:var(--f2);flex:none;font-size:13px}
+.persona.real .av{background:var(--r);color:#fff}
+.persona div{flex:1;min-width:0}.persona div b{display:block;font-size:14px}.persona div small{color:var(--m);font-size:12px}
+.chip{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:999px;background:rgba(255,255,255,.07);color:var(--f2);white-space:nowrap}
+.chip.ok{background:rgba(47,208,107,.15);color:var(--ok)}.chip.r{background:rgba(255,45,56,.15);color:#ff7a80}.chip.am{background:rgba(255,176,32,.15);color:var(--am)}
+.campo{display:grid;gap:6px;margin-top:10px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--m)}
+.campo input,.campo select{padding:11px 12px;border-radius:6px;border:1px solid var(--l2);background:var(--n3);font-size:15px;letter-spacing:0;text-transform:none;color:var(--f)}
+.campo select option{color:#111}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dos>*{min-width:0}
+
+/* horarios */
+.edit-dias{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.ed{background:var(--n2);border:1px solid var(--l);border-radius:10px;padding:12px}
+.ed h4{font-family:var(--disp);font-weight:400;font-size:22px;text-transform:uppercase;margin-bottom:8px}
+.ed .cl{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 9px;border-radius:7px;background:var(--n3);margin-bottom:6px;border-left:4px solid var(--c);font-size:13px}
+.ed .cl b{font-weight:700}.ed .cl small{color:var(--m);display:block}
+.ed .cl button{border:0;background:none;color:var(--m);font-size:18px;line-height:1}
+.ed .add{width:100%;border:1px dashed var(--l2);background:none;border-radius:7px;padding:8px;color:var(--f2);font-size:12.5px;font-weight:700}
+.ajustes{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;margin-bottom:16px}
+.ajustes .campo{margin:0;min-width:160px}
+
+/* membresías */
+.busca{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.busca input{flex:1;min-width:200px;padding:11px 14px;border-radius:8px;border:1px solid var(--l2);background:var(--n2)}
+.busca button{border:1px solid var(--l2);background:var(--n2);border-radius:999px;padding:8px 14px;font-weight:700;font-size:13px;color:var(--f2)}
+.busca button.on{background:#fff;color:#111;border-color:#fff}
+.mem{display:grid;grid-template-columns:44px 1fr auto auto;gap:12px;align-items:center;padding:12px 14px;border-radius:10px;background:var(--n2);border:1px solid var(--l);margin-bottom:8px}
+.mem .av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:var(--disp);font-size:20px;background:var(--n3)}
+.mem b{display:block}.mem small{color:var(--m);font-size:13px}
+.dl{text-align:center;min-width:70px}.dl b{font-family:var(--disp);font-weight:400;font-size:30px;line-height:1}.dl small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.dl.ok b{color:var(--ok)}.dl.am b{color:var(--am)}.dl.r b{color:var(--r2)}
+.mem .acc{display:flex;gap:6px}
+
+/* ganancias */
+.per{display:inline-flex;gap:4px;padding:4px;border-radius:8px;background:var(--n2);border:1px solid var(--l);margin-bottom:14px}
+.per button{border:0;background:none;border-radius:5px;padding:8px 14px;font-weight:800;font-size:12px;text-transform:uppercase;color:var(--f2)}
+.per button.on{background:#fff;color:#111}
+.graf{position:relative}.graf svg{display:block;width:100%;height:auto}
+.graf .ax{font:500 11px var(--sans);fill:#8b8680}.graf .gl{stroke:rgba(255,255,255,.06)}.graf .base{stroke:rgba(255,255,255,.22)}
+.graf .hit{fill:transparent;cursor:pointer}.graf .hit:hover,.graf .hit.on{fill:rgba(255,255,255,.04)}
+.graf path,.graf rect{transform-box:fill-box;transform-origin:50% 100%}
+.tip{position:absolute;pointer-events:none;background:#050505;border:1px solid var(--l2);border-radius:8px;padding:10px 12px;font-size:13px;min-width:180px;z-index:5}
+.tip b{display:block;margin-bottom:4px}.tip div{display:flex;justify-content:space-between;gap:10px}.tip div span{display:flex;align-items:center;gap:6px;color:var(--f2)}.tip i{width:10px;height:10px;border-radius:3px}
+.ley{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--f2);margin:-2px 0 10px}.ley span{display:flex;align-items:center;gap:6px}.ley i{width:11px;height:11px;border-radius:3px}
+.hb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:7px 0}.hb small{color:var(--m)}
+.hb .bar{grid-column:1/-1;height:7px;border-radius:0 4px 4px 0;background:rgba(255,255,255,.05)}.hb .bar i{display:block;height:100%;border-radius:0 4px 4px 0}
+.nota{color:var(--m);font-size:12.5px;margin-top:12px}
+.toast{position:fixed;left:50%;top:16px;translate:-50% 0;z-index:90;width:max-content;max-width:calc(100vw - 24px);background:#fff;color:#111;font-weight:700;padding:12px 18px;border-radius:8px;box-shadow:0 14px 30px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .3s}
+.toast.on{opacity:1}
+.tabs{display:none}
+@media (max-width:1100px){.kpis{grid-template-columns:1fr 1fr}.g2{grid-template-columns:1fr}.edit-dias{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:820px){
+  .app{grid-template-columns:1fr}.lat{display:none}
+  .top{padding:12px 14px;flex-wrap:wrap}.top h2{font-size:24px}.top .reloj{display:none}
+  .sedesel{margin-left:auto}
+  .vista{padding:14px 12px 120px}.kpi b{font-size:30px}
+  .edit-dias{grid-template-columns:1fr 1fr}
+  .mem{grid-template-columns:40px 1fr auto}.mem .acc{grid-column:1/-1}
+  .franja{grid-template-columns:72px 1fr}.franja .n{grid-column:2}
+  .tabs{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(20,20,20,.97);border-top:1px solid var(--l);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  .tabs .nav{flex:1;flex-direction:column;gap:3px;padding:7px 2px;font-size:10.5px;text-align:center}
+  .tabs .nav .cnt{position:absolute;margin:0;transform:translate(14px,-6px);min-width:17px;height:17px;font-size:10px}
+  .tabs .nav{position:relative}
+}
+.mo .ani{opacity:0}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-hoy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12"/></g></symbol>
+  <symbol id="i-res" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></g></symbol>
+  <symbol id="i-hor" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
+  <symbol id="i-mem" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.5-1.5 1.6-2.2 3-2.2s2.5.7 3 2.2M15 10h3M15 13h3"/></g></symbol>
+  <symbol id="i-gan" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V11M10 20V5M16 20v-6M22 20H2"/></g></symbol>
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></symbol>
+</svg>
+
+<section class="entrada" id="entrada"><form id="fEnt">
+  <img src="../piedra-grande/img/logo.jpg" alt="Gimnasio Piedra Grande">
+  <h1 class="d">Panel del gimnasio</h1>
+  <p>Entradas, reservas, cupos, membresías y ganancias.</p>
+  <input id="clave" type="password" placeholder="Clave" aria-label="Clave">
+  <div class="err" id="eEnt"></div>
+  <button class="btn btn-r">Entrar</button>
+  <small>Demostración: la clave es demo1234</small>
+</form></section>
+
+<div class="app" id="app" hidden>
+  <aside class="lat">
+    <div class="marca"><img src="../piedra-grande/img/logo.jpg" alt=""><b>Piedra Grande<small>Panel</small></b></div>
+    <button class="nav on" data-v="hoy"><svg><use href="#i-hoy"/></svg>Hoy y entradas</button>
+    <button class="nav" data-v="reservas"><svg><use href="#i-res"/></svg>Reservas y cupos<span class="cnt" data-c="res" hidden></span></button>
+    <button class="nav" data-v="horarios"><svg><use href="#i-hor"/></svg>Horarios de clases</button>
+    <button class="nav" data-v="membresias"><svg><use href="#i-mem"/></svg>Membresías<span class="cnt" data-c="venc" hidden></span></button>
+    <button class="nav" data-v="ganancias"><svg><use href="#i-gan"/></svg>Ganancias</button>
+    <div class="pie"><a href="../piedra-grande/" target="_blank" rel="noopener">Ver la página de clientes ↗</a><button id="salir">Salir</button></div>
+  </aside>
+  <main class="main">
+    <header class="top"><h2 id="titulo">Hoy y entradas</h2><div class="sedesel" id="sedesel"><button data-s="heredia" class="on">Heredia</button><button data-s="sanrafael">San Rafael</button></div><div class="reloj"><b id="hora"></b><span id="fecha"></span></div></header>
+
+    <section class="vista on" id="v-hoy">
+      <div class="kpis">
+        <div class="kpi r ani"><small>En el gimnasio ahora</small><b id="kDentro">0</b><span id="kDentroS"></span></div>
+        <div class="kpi ani"><small>Reservas de hoy</small><b id="kRes">0</b><span id="kResS"></span></div>
+        <div class="kpi ok ani"><small>Ventas de hoy</small><b id="kVen">₡0</b><span id="kVenS"></span></div>
+        <div class="kpi am ani"><small>Membresías por vencer</small><b id="kVenc">0</b><span>en los próximos 7 días</span></div>
+      </div>
+      <div class="g2">
+        <div class="card ani"><h3>Registrar entrada</h3>
+          <form class="chk" id="fChk"><input id="chkIn" placeholder="Código PG-XXXX o teléfono" aria-label="Código o teléfono"><button class="btn btn-r">Entrar</button></form>
+          <div id="chkRes"></div>
+          <p class="nota">Pruebe con el código de una reserva hecha en la página, o con un teléfono de la lista de membresías (por ejemplo 8801 2001).</p>
+          <div class="ingresos" id="ingresos"></div></div>
+        <div class="card ani"><h3>Hoy por hora <small id="hoyN"></small></h3><div id="franjasHoy"></div></div>
+      </div>
+    </section>
+
+    <section class="vista" id="v-reservas">
+      <div class="dias" id="rDias"></div>
+      <p class="nota" style="margin:0 0 12px">Toque una hora para ver quién reservó, marcar llegadas, liberar espacios, sumar cupos o cerrar la hora.</p>
+      <div class="g2"><div class="card"><h3>Sala de pesas</h3><div id="rSala"></div></div><div class="card"><h3>Clases grupales</h3><div id="rClases"></div></div></div>
+    </section>
+
+    <section class="vista" id="v-horarios">
+      <div class="ajustes">
+        <label class="campo">Aforo de sala por hora<input type="number" id="aforo" min="5" max="200"></label>
+        <label class="campo">Cupo por clase<input type="number" id="cupo" min="5" max="100"></label>
+        <button class="btn btn-r" id="gAjustes">Guardar</button>
+        <button class="btn btn-s" id="restaurar">Volver al horario original</button>
+      </div>
+      <div class="edit-dias" id="editDias"></div>
+      <p class="nota">Los cambios se ven de una vez en la página de clientes: en el horario de clases y en las reservas.</p>
+    </section>
+
+    <section class="vista" id="v-membresias">
+      <div class="busca"><input id="mBus" placeholder="Buscar por nombre o teléfono"><button data-mf="todas" class="on">Todas</button><button data-mf="vencen">Vencen en 7 días</button><button data-mf="vencidas">Vencidas</button><button class="btn btn-r" id="nuevaMem" style="margin-left:auto">+ Registrar pago</button></div>
+      <div id="mLista"></div>
+    </section>
+
+    <section class="vista" id="v-ganancias">
+      <div class="per" id="gPer"><button data-p="1" class="on">Hoy</button><button data-p="7">7 días</button><button data-p="30">30 días</button></div>
+      <div class="kpis" id="gKpis"></div>
+      <div class="card"><h3 id="gTit">Ventas por día</h3><div class="ley" id="gLey"></div><div class="graf" id="gGraf"></div></div>
+      <div class="g2" style="margin-top:16px"><div class="card"><h3>Por plan</h3><div id="gPlan"></div></div><div class="card"><h3>Por sede</h3><div id="gSede"></div></div></div>
+      <p class="nota">Incluye ventas de ejemplo para la demostración, más los pagos que se registren en este panel. La mensualidad usa un precio de ejemplo de ₡20.000 porque no está publicado.</p>
+    </section>
+  </main>
+  <nav class="tabs">
+    <button class="nav on" data-v="hoy"><svg><use href="#i-hoy"/></svg>Hoy</button>
+    <button class="nav" data-v="reservas"><svg><use href="#i-res"/></svg>Reservas<span class="cnt" data-c="res" hidden></span></button>
+    <button class="nav" data-v="horarios"><svg><use href="#i-hor"/></svg>Horarios</button>
+    <button class="nav" data-v="membresias"><svg><use href="#i-mem"/></svg>Miembros<span class="cnt" data-c="venc" hidden></span></button>
+    <button class="nav" data-v="ganancias"><svg><use href="#i-gan"/></svg>Ganancias</button>
+  </nav>
+</div>
+<div class="velo" id="velo"></div>
+<div class="hoja" id="hoja"><button class="x" data-cerrar aria-label="Cerrar">×</button><div id="hojaC"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const M = window.Motion && !matchMedia("(prefers-reduced-motion: reduce)").matches ? window.Motion : null;
+if (!M) document.documentElement.classList.remove("mo");
+const esc = t => String(t ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+const col = n => "₡" + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+const lee = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+const guarda = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+let tT; function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(tT); tT = setTimeout(() => el.classList.remove("on"), 2600); }
+
+// ===== mismos datos que la página de clientes =====
+const SEDES = { heredia: { nombre: "Heredia", tel: "50686177440", horario: [[540, 780], [300, 1320], [300, 1320], [300, 1320], [300, 1320], [300, 1260], [480, 960]] },
+  sanrafael: { nombre: "San Rafael", tel: "50687723740", horario: [[540, 780], [300, 1320], [300, 1320], [300, 1320], [300, 1320], [300, 1260], [480, 900]] } };
+const TIPOS = { baile: { n: "Baile", c: "#ff2d38" }, funcional: { n: "Funcional", c: "#ffb020" }, gap: { n: "GAP", c: "#4aa8ff" } };
+const CLASES0 = { heredia: [[1, 1140, "baile"], [2, 1140, "gap"], [3, 1080, "funcional"], [4, 1140, "baile"], [6, 540, "funcional"]],
+  sanrafael: [[1, 480, "baile"], [1, 1140, "baile"], [2, 480, "baile"], [2, 1080, "gap"], [3, 480, "funcional"], [3, 1140, "baile"], [4, 480, "baile"], [4, 1080, "funcional"], [4, 1140, "baile"], [6, 540, "funcional"]] };
+const ANUAL = { heredia: 190000, sanrafael: 205000 };
+const PRECIO = { semana: 8000, quincena: 12800, mensual: 20000, nuevo: 18000 };
+const PLAN_N = { semana: "Semana", quincena: "Quincena", mensual: "Mensualidad", anual: "Anualidad", nuevo: "Nuevo ingreso" };
+const PLAN_D = { semana: 7, quincena: 15, mensual: 30, anual: 365, nuevo: 30 };
+const PLAN_C = { mensual: "#338ced", quincena: "#e76624", semana: "#00a888", anual: "#d28e05", nuevo: "#a35bd6" };
+const DIAS = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"], DC = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
+const h12 = m => { let a = Math.floor(m / 60), b = m % 60; const pm = a >= 12; a = a % 12 || 12; return `${a}:${String(b).padStart(2, "0")} ${pm ? "p. m." : "a. m."}`; };
+const cr = () => new Date(Date.now() - 6 * 3600e3), isoCR = d => d.toISOString().slice(0, 10), hoy = () => isoCR(cr());
+const diaDe = f => new Date(f + "T00:00:00Z"), ahoraMin = () => { const d = cr(); return d.getUTCHours() * 60 + d.getUTCMinutes(); };
+const fechaTxt = f => { const d = diaDe(f); return `${DIAS[d.getUTCDay()]} ${d.getUTCDate()}`; };
+const ocupados = (k, d, m) => { let x = 7; for (const ch of k + d + m + Math.floor(Date.now() / 6048e5)) x = (x * 31 + ch.charCodeAt(0)) % 997; return 6 + x % 13; };
+const ocupSala = (k, f, m) => { let x = 3; for (const c of k + f + m) x = (x * 37 + c.charCodeAt(0)) % 1009; const pico = m >= 1020 && m <= 1200 ? 14 : m <= 420 ? 8 : 0; return Math.min(35, 6 + pico + x % 14); };
+const cfg = () => lee("pg_cfg", {});
+const clasesDe = k => (cfg().clases || {})[k] || CLASES0[k];
+const cupoClase = (k, f, m) => (cfg().cupo || 22) + ((cfg().extra || {})[`c|${k}|${f}|${m}`] || 0);
+const aforoDe = (k, f, m) => ((cfg().aforo || {})[k] || 35) + ((cfg().extra || {})[`s|${k}|${f}|${m}`] || 0);
+const cerrada = (k, f, m) => (cfg().cerradas || []).includes(`${k}|${f}|${m}`);
+const setCfg = fn => { const c = cfg(); fn(c); guarda("pg_cfg", c); };
+const NOMBRES = ["Andrea Mora", "José Pablo Solís", "Valeria Rojas", "Kevin Salas", "Daniela Castro", "Fabián Gómez", "María Fernanda Vargas", "Esteban Quesada", "Paola Jiménez", "Diego Herrera", "Sofía Araya", "Luis Alfaro", "Natalia Brenes", "Carlos Méndez", "Melissa Picado", "Andrés Ulate", "Karla Calderón", "Javier Chaves", "Gabriela Segura", "Ricardo Fallas", "Tatiana Monge", "Óscar Vega", "Laura Campos", "Mauricio Arias", "Fiorella Solano", "Bryan Ramírez", "Ximena Torres", "Allan Cordero", "Stephanie Zúñiga", "Jason Murillo", "Priscilla León", "Randall Sánchez", "Wendy Navarro", "Pablo Elizondo", "Cristina Badilla", "Gerardo Porras"];
+let SEDE = "heredia";
+
+// ===== reservas: las reales (de la página) y las de ejemplo =====
+const reales = () => lee("pg_reservas", []);
+function lugar(k, f, m, tipo) {   // personas en una hora o clase
+  const d = diaDe(f).getUTCDay(), base = tipo ? ocupados(k, d, m) : ocupSala(k, f, m), quit = lee("pg_liberados", {})[`${k}|${f}|${m}`] || [];
+  let x = 11; for (const c of k + f + m) x = (x * 29 + c.charCodeAt(0)) % 9973;
+  const demo = Array.from({ length: base }, (_, i) => ({ id: `D${x}-${i}`, nombre: NOMBRES[(x + i * 7) % NOMBRES.length], demo: true })).filter(p => !quit.includes(p.id));
+  const rr = reales().filter(r => r.sede === k && r.fecha === f && r.min === m).map(r => ({ id: r.id, nombre: r.nombre, tel: r.tel, real: true }));
+  const total = tipo ? cupoClase(k, f, m) : aforoDe(k, f, m);
+  return { gente: [...rr, ...demo].slice(0, total), total, cerr: cerrada(k, f, m) };
+}
+function franjasDe(k, f) {
+  const d = diaDe(f).getUTCDay(), [a, c] = SEDES[k].horario[d], out = [];
+  for (let m = a; m + 60 <= c; m += 60) out.push({ min: m, tipo: null, ...lugar(k, f, m, null) });
+  clasesDe(k).filter(x => x[0] === d).forEach(([, m, t]) => out.push({ min: m, tipo: t, ...lugar(k, f, m, t) }));
+  return out.sort((x, y) => x.min - y.min || (x.tipo ? 1 : -1));
+}
+const lleg = () => lee("pg_checkin", []);
+
+// ===== membresías: las de ejemplo + pagos registrados aquí =====
+function miembros() {
+  const pagos = lee("pg_pagos", []), out = {};
+  NOMBRES.forEach((n, i) => { const tel = String(88012001 + i * 11), sede = i % 3 ? "heredia" : "sanrafael", plan = ["mensual", "mensual", "quincena", "anual", "mensual", "semana", "nuevo"][i % 7];
+    const dur = PLAN_D[plan], quedan = [-4, 2, 5, 11, 18, 26, 1, 9, 23, 140, 29, 3][i % 12] * (plan === "anual" ? 6 : 1), ini = Date.now() - (dur - Math.min(dur, quedan)) * 864e5;
+    out[tel] = { nombre: n, tel, sede, plan, ini: quedan > dur ? Date.now() - 2 * 864e5 : ini, dur }; });
+  const m = lee("pg_mem", null); if (m) out[m.tel] = { nombre: m.nombre, tel: m.tel, sede: m.sede, plan: m.dias > 100 ? "anual" : "mensual", ini: m.inicio, dur: m.dias };
+  pagos.forEach(p => { out[p.tel] = { nombre: p.nombre, tel: p.tel, sede: p.sede, plan: p.plan, ini: p.t, dur: PLAN_D[p.plan] }; });
+  return Object.values(out).map(x => ({ ...x, quedan: Math.ceil((x.ini + x.dur * 864e5 - Date.now()) / 864e5) }));
+}
+
+// ===== ventas: ejemplo por día + pagos reales =====
+function ventasDia(f, hastaMin) {
+  const out = []; let x = 5; for (const c of f) x = (x * 41 + c.charCodeAt(0)) % 99991;
+  const rnd = () => (x = (x * 16807) % 2147483647) / 2147483647, d = diaDe(f).getUTCDay(), mult = [0.4, 1.4, 1.2, 1, 1, .9, .6][d];
+  Object.keys(SEDES).forEach(k => { const cant = { mensual: 4, quincena: 2, semana: 2, nuevo: 1.2, anual: .18 };
+    Object.entries(cant).forEach(([pl, n]) => { const veces = Math.round(n * mult * (.5 + rnd())); for (let i = 0; i < veces; i++) { const min = 330 + Math.floor(rnd() * 900); if (hastaMin != null && min > hastaMin) continue; out.push({ plan: pl, sede: k, monto: pl === "anual" ? ANUAL[k] : PRECIO[pl], min }); } }); });
+  lee("pg_pagos", []).filter(p => isoCR(new Date(p.t - 6 * 3600e3)) === f).forEach(p => out.push({ plan: p.plan, sede: p.sede, monto: p.monto, real: true }));
+  return out;
+}
+
+// ================== ENTRADA ==================
+const entrar = () => { $("#entrada").hidden = true; $("#app").hidden = false; ir("hoy"); setInterval(reloj, 1000); reloj(); setInterval(pintar, 20000);
+  addEventListener("storage", e => { if (e.key && e.key.startsWith("pg_")) pintar(); }); };
+$("#fEnt").addEventListener("submit", e => { e.preventDefault(); if ($("#clave").value === "demo1234") { try { sessionStorage.setItem("pg-panel", 1); } catch {} M ? M.animate("#fEnt", { opacity: 0, scale: .96 }, { duration: .25 }).then(entrar) : entrar(); }
+  else { $("#eEnt").textContent = "Clave incorrecta. En la demostración es demo1234."; } });
+$("#salir").onclick = () => { try { sessionStorage.removeItem("pg-panel"); } catch {} location.reload(); };
+if (M) M.animate("#fEnt > *", { opacity: [0, 1], y: [16, 0] }, { delay: M.stagger(.06), duration: .5 });
+function reloj() { const a = new Date(); $("#hora").textContent = a.toLocaleTimeString("es-CR", { hour: "numeric", minute: "2-digit", timeZone: "America/Costa_Rica" }); $("#fecha").textContent = a.toLocaleDateString("es-CR", { weekday: "long", day: "numeric", month: "long", timeZone: "America/Costa_Rica" }); }
+
+// ================== NAVEGACIÓN ==================
+const TIT = { hoy: "Hoy y entradas", reservas: "Reservas y cupos", horarios: "Horarios de clases", membresias: "Membresías", ganancias: "Ganancias" };
+let vista = "hoy";
+function ir(v) { vista = v; $$(".nav[data-v]").forEach(b => b.classList.toggle("on", b.dataset.v === v)); $$(".vista").forEach(s => s.classList.toggle("on", s.id === "v-" + v)); $("#titulo").textContent = TIT[v];
+  $("#sedesel").style.visibility = v === "ganancias" ? "hidden" : ""; pintar(); scrollTo(0, 0);
+  if (M) M.animate($("#v-" + v).querySelectorAll(".kpi, .card, .ani, .mem, .ed"), { opacity: [0, 1], y: [14, 0] }, { delay: M.stagger(.03), duration: .4 }); else $$(".ani").forEach(x => x.style.opacity = 1); }
+document.addEventListener("click", e => { const b = e.target.closest(".nav[data-v]"); if (b) ir(b.dataset.v); const s = e.target.closest("[data-s]"); if (s) { SEDE = s.dataset.s; $$("[data-s]").forEach(x => x.classList.toggle("on", x === s)); pintar(); } });
+function pintar() { ({ hoy: pintarHoy, reservas: pintarReservas, horarios: pintarHorarios, membresias: pintarMiembros, ganancias: pintarGanancias })[vista]();
+  const n = reales().filter(r => r.fecha >= hoy()).length; $$("[data-c=res]").forEach(c => { c.textContent = n; c.hidden = !n; });
+  const v = miembros().filter(m => m.quedan >= 0 && m.quedan <= 7).length; $$("[data-c=venc]").forEach(c => { c.textContent = v; c.hidden = !v; }); }
+
+// ================== HOY ==================
+function filaFranja(k, f, x) {
+  const m = ahoraMin(), esHoy = f === hoy(), pas = esHoy && x.min + 60 <= m, ahora = esHoy && !x.tipo && x.min <= m && m < x.min + 60, n = x.gente.length, c = x.tipo ? TIPOS[x.tipo].c : n / x.total > .85 ? "var(--r)" : n / x.total > .6 ? "var(--am)" : "var(--ok)";
+  return `<div class="franja ${x.cerr ? "cerr" : ""} ${pas ? "pas" : ""} ${ahora ? "ahora" : ""} ${n >= x.total ? "lleno" : ""}" style="--c:${c}" data-fr="${k}|${f}|${x.min}|${x.tipo || ""}"><span class="h">${h12(x.min)}<small>${x.tipo ? TIPOS[x.tipo].n : ahora ? "Ahora" : "Sala"}</small></span><span class="bar"><i style="width:${x.cerr ? 100 : Math.min(100, n / x.total * 100)}%"></i></span><span class="n">${x.cerr ? "Cerrada" : `${n} / ${x.total}`}</span></div>`;
+}
+function pintarHoy() {
+  const f = hoy(), fr = franjasDe(SEDE, f), m = ahoraMin(), ll = lleg().filter(c => c.sede === SEDE && Date.now() - c.t < 90 * 60000);
+  const actual = fr.find(x => !x.tipo && x.min <= m && m < x.min + 60);
+  $("#kDentro").textContent = (actual ? Math.round(actual.gente.length * .8) : 0) + ll.length; $("#kDentroS").textContent = actual ? `de ${actual.total} de aforo · ${ll.length} entradas registradas aquí` : "La sede está cerrada a esta hora";
+  const rr = reales().filter(r => r.sede === SEDE && r.fecha === f); $("#kRes").textContent = fr.reduce((t, x) => t + x.gente.length, 0); $("#kResS").textContent = rr.length ? `${rr.length} hechas en la página` : "incluye reservas de ejemplo";
+  const v = ventasDia(f, m).filter(x => x.sede === SEDE); $("#kVen").textContent = col(v.reduce((t, x) => t + x.monto, 0)); $("#kVenS").textContent = `${v.length} pagos en ${SEDES[SEDE].nombre}`;
+  $("#kVenc").textContent = miembros().filter(x => x.sede === SEDE && x.quedan >= 0 && x.quedan <= 7).length;
+  $("#hoyN").textContent = `${SEDES[SEDE].nombre} · ${fr.length} franjas`;
+  $("#franjasHoy").innerHTML = fr.length ? fr.map(x => filaFranja(SEDE, f, x)).join("") : `<div class="vacio">Hoy la sede no abre.</div>`;
+  $("#ingresos").innerHTML = lleg().filter(c => c.sede === SEDE).slice(-12).reverse().map(c => `<div><b>${esc(c.nombre)}</b><span>${esc(c.que)} · ${new Date(c.t).toLocaleTimeString("es-CR", { hour: "numeric", minute: "2-digit", timeZone: "America/Costa_Rica" })}</span></div>`).join("");
+}
+$("#fChk").addEventListener("submit", e => { e.preventDefault(); const q = $("#chkIn").value.trim().toUpperCase(), tel = q.replace(/\D/g, "").slice(-8); let html;
+  const r = reales().find(x => x.id === q || (tel.length === 8 && x.tel === tel && x.fecha === hoy()));
+  const mb = miembros().find(x => tel.length === 8 && x.tel === tel) || (r && miembros().find(x => x.tel === r.tel));
+  if (r) { const l = lleg(); l.push({ t: Date.now(), nombre: r.nombre, sede: r.sede, que: r.que + " · " + h12(r.min), id: r.id }); guarda("pg_checkin", l);
+    html = `<div class="res-chk ok"><span class="ic">✓</span><div><b>Adelante, ${esc(r.nombre.split(" ")[0])}</b><small>Reserva ${r.id} · ${esc(r.que)} a las ${h12(r.min)} · ${SEDES[r.sede].nombre}</small></div></div>`; }
+  else if (mb && mb.quedan >= 0) { const l = lleg(); l.push({ t: Date.now(), nombre: mb.nombre, sede: SEDE, que: PLAN_N[mb.plan] }); guarda("pg_checkin", l);
+    html = `<div class="res-chk ok"><span class="ic">✓</span><div><b>Adelante, ${esc(mb.nombre.split(" ")[0])}</b><small>${PLAN_N[mb.plan]} · le quedan ${mb.quedan} día${mb.quedan === 1 ? "" : "s"}${mb.quedan <= 5 ? " · recuérdele renovar" : ""}</small></div></div>`; }
+  else if (mb) html = `<div class="res-chk no"><span class="ic">!</span><div><b>${esc(mb.nombre)}: membresía vencida</b><small>Venció hace ${-mb.quedan} día${mb.quedan === -1 ? "" : "s"}. <a href="#" data-pagar="${mb.tel}" style="color:#fff;text-decoration:underline">Registrar pago</a></small></div></div>`;
+  else html = `<div class="res-chk no"><span class="ic">?</span><div><b>No lo encontramos</b><small>Revise el código o el teléfono, o registre un pago nuevo.</small></div></div>`;
+  $("#chkRes").innerHTML = html; $("#chkIn").value = ""; if (M) M.animate("#chkRes .res-chk", { scale: [.94, 1], opacity: [0, 1] }, { type: "spring", stiffness: 400, damping: 22 }); pintarHoy(); });
+
+// ================== RESERVAS Y CUPOS ==================
+let rFecha = hoy();
+function pintarReservas() {
+  const b = cr(); $("#rDias").innerHTML = Array.from({ length: 8 }, (_, i) => { const d = new Date(b.getTime() + i * 864e5), f = isoCR(d); return `<button data-rf="${f}" class="${f === rFecha ? "on" : ""}">${i ? DC[d.getUTCDay()] : "Hoy"}<b>${d.getUTCDate()}</b></button>`; }).join("");
+  const fr = franjasDe(SEDE, rFecha);
+  $("#rSala").innerHTML = fr.filter(x => !x.tipo).map(x => filaFranja(SEDE, rFecha, x)).join("") || `<div class="vacio">La sede no abre ese día.</div>`;
+  $("#rClases").innerHTML = fr.filter(x => x.tipo).map(x => filaFranja(SEDE, rFecha, x)).join("") || `<div class="vacio">No hay clases ese día.</div>`;
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-rf]"); if (b) { rFecha = b.dataset.rf; pintarReservas(); } });
+function verFranja(key) {
+  const [k, f, m, t] = key.split("|"), x = lugar(k, f, +m, t || null), n = x.gente.length, ll = new Set(lleg().map(c => c.id));
+  abrirHoja(`<h3>${t ? TIPOS[t].n : "Sala"} · ${h12(+m)}</h3><p class="sub">${SEDES[k].nombre} · ${fechaTxt(f)}</p>
+    <div class="ocup"><b>${n}<span style="font-size:20px;color:var(--m)">/${x.total}</span></b><span class="bar"><i style="width:${Math.min(100, n / x.total * 100)}%;background:${n >= x.total ? "var(--r)" : "var(--ok)"}"></i></span><span class="chip ${x.cerr ? "r" : n >= x.total ? "am" : "ok"}">${x.cerr ? "Cerrada" : n >= x.total ? "Llena" : `${x.total - n} libres`}</span></div>
+    <div class="accs"><button class="btn btn-s" data-extra="${key}|5">+5 espacios</button><button class="btn btn-s" data-extra="${key}|-5">−5 espacios</button><button class="btn ${x.cerr ? "btn-ok" : "btn-s"}" data-cerrar-h="${key}" style="grid-column:1/-1">${x.cerr ? "Abrir esta hora otra vez" : "Cerrar esta hora para reservas"}</button></div>
+    <h4 class="d" style="font-size:20px;margin-bottom:4px">Quién reservó</h4>
+    ${x.gente.map(p => `<div class="persona ${p.real ? "real" : ""}"><span class="av">${esc(p.nombre[0])}</span><div><b>${esc(p.nombre)}</b><small>${p.real ? `Reservó en la página · ${p.id}` : "Reserva de ejemplo"}</small></div>${ll.has(p.id) ? `<span class="chip ok">Llegó</span>` : `<button class="btn btn-ok ch" data-llego="${key}|${p.id}|${esc(p.nombre)}">Llegó</button>`}<button class="btn btn-s ch" data-liberar="${key}|${p.id}|${p.real ? 1 : 0}" title="Liberar el espacio">Liberar</button></div>`).join("") || `<div class="vacio">Nadie ha reservado todavía.</div>`}`);
+}
+function abrirHoja(h) { $("#hojaC").innerHTML = h; $("#hoja").classList.add("on"); $("#velo").classList.add("on"); if (M) M.animate("#hoja", { x: [50, 0], opacity: [0, 1] }, { type: "spring", stiffness: 320, damping: 32 }); }
+const cerrarHoja = () => { $("#hoja").classList.remove("on"); $("#velo").classList.remove("on"); };
+$("#velo").onclick = cerrarHoja;
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-fr],[data-cerrar],[data-extra],[data-cerrar-h],[data-llego],[data-liberar],[data-pagar],[data-quitar-cl],[data-add-cl],[data-wa-rec]"); if (!t) return; const d = t.dataset;
+  if (d.fr) return verFranja(d.fr);
+  if (d.cerrar !== undefined) return cerrarHoja();
+  if (d.extra) { const p = d.extra.split("|"), key = p.slice(0, 4).join("|"), [k, f, m, tp] = p, n = +p[4]; setCfg(c => { c.extra = c.extra || {}; const kk = `${tp ? "c" : "s"}|${k}|${f}|${m}`; c.extra[kk] = (c.extra[kk] || 0) + n; });
+    toast(n > 0 ? `Se abrieron ${n} espacios más` : `Se quitaron ${-n} espacios`); verFranja(key); pintar(); return; }
+  if (d.cerrarH) { const [k, f, m] = d.cerrarH.split("|"), id = `${k}|${f}|${m}`; setCfg(c => { c.cerradas = c.cerradas || []; const i = c.cerradas.indexOf(id); i >= 0 ? c.cerradas.splice(i, 1) : c.cerradas.push(id); });
+    toast(cerrada(k, f, +m) ? "Hora cerrada: en la página ya no se puede reservar" : "Hora abierta otra vez"); verFranja(d.cerrarH); pintar(); return; }
+  if (d.llego) { const p = d.llego.split("|"), [k, f, m, tp] = p, id = p[4], nombre = p[5]; const l = lleg(); l.push({ t: Date.now(), nombre, sede: k, que: (tp ? TIPOS[tp].n : "Sala") + " · " + h12(+m), id }); guarda("pg_checkin", l); toast(`${nombre} llegó`); verFranja(p.slice(0, 4).join("|")); pintar(); return; }
+  if (d.liberar) { const p = d.liberar.split("|"), key = p.slice(0, 4).join("|"), id = p[4], real = p[5] === "1", [k, f, m] = p;
+    if (real) guarda("pg_reservas", reales().filter(r => r.id !== id)); else { const L = lee("pg_liberados", {}), kk = `${k}|${f}|${m}`; (L[kk] = L[kk] || []).push(id); guarda("pg_liberados", L); }
+    toast("Espacio liberado: ya lo puede tomar otra persona"); verFranja(key); pintar(); return; }
+  if (d.pagar) { e.preventDefault(); formPago(d.pagar); return; }
+  if (d.quitarCl) { const [k, i] = d.quitarCl.split("|"); setCfg(c => { c.clases = c.clases || {}; const l = (c.clases[k] || CLASES0[k]).slice(); l.splice(+i, 1); c.clases[k] = l; }); toast("Clase quitada del horario"); pintarHorarios(); return; }
+  if (d.addCl) return formClase(+d.addCl);
+});
+
+// ================== HORARIOS ==================
+function pintarHorarios() {
+  const c = cfg(); $("#aforo").value = (c.aforo || {})[SEDE] || 35; $("#cupo").value = c.cupo || 22;
+  const l = clasesDe(SEDE);
+  $("#editDias").innerHTML = [1, 2, 3, 4, 5, 6].map(dd => `<div class="ed"><h4>${DIAS[dd]}</h4>${l.map((x, i) => [x, i]).filter(([x]) => x[0] === dd).sort((a, b) => a[0][1] - b[0][1]).map(([x, i]) => `<div class="cl" style="--c:${TIPOS[x[2]].c}"><span><b>${TIPOS[x[2]].n}</b><small>${h12(x[1])}</small></span><button data-quitar-cl="${SEDE}|${i}" aria-label="Quitar">×</button></div>`).join("")}<button class="add" data-add-cl="${dd}">+ Agregar clase</button></div>`).join("");
+}
+function formClase(dd) {
+  const [a, c] = SEDES[SEDE].horario[dd], hs = []; for (let m = a; m + 60 <= c; m += 30) hs.push(m);
+  abrirHoja(`<h3>Nueva clase</h3><p class="sub">${DIAS[dd]} · sede ${SEDES[SEDE].nombre}</p><form id="fCl"><label class="campo">Clase<select name="t">${Object.entries(TIPOS).map(([k, v]) => `<option value="${k}">${v.n}</option>`).join("")}</select></label><label class="campo">Hora<select name="m">${hs.map(m => `<option value="${m}" ${m === 1080 ? "selected" : ""}>${h12(m)}</option>`).join("")}</select></label><button class="btn btn-r" style="width:100%;margin-top:14px">Agregar al horario</button></form>`);
+  $("#fCl").onsubmit = e => { e.preventDefault(); setCfg(c => { c.clases = c.clases || {}; c.clases[SEDE] = [...clasesDe(SEDE), [dd, +e.target.m.value, e.target.t.value]]; }); cerrarHoja(); toast("Clase agregada: ya sale en la página"); pintarHorarios(); };
+}
+$("#gAjustes").onclick = () => { const af = Math.max(5, +$("#aforo").value || 35), cu = Math.max(5, +$("#cupo").value || 22); setCfg(c => { c.aforo = c.aforo || {}; c.aforo[SEDE] = af; c.cupo = cu; }); toast("Guardado: la página ya usa estos cupos"); };
+$("#restaurar").onclick = () => { setCfg(c => { if (c.clases) delete c.clases[SEDE]; }); toast("Horario original de " + SEDES[SEDE].nombre); pintarHorarios(); };
+
+// ================== MEMBRESÍAS ==================
+let mf = "todas";
+function pintarMiembros() {
+  const q = $("#mBus").value.trim().toLowerCase(), qd = q.replace(/\D/g, "");
+  let l = miembros().filter(x => x.sede === SEDE && (!q || x.nombre.toLowerCase().includes(q) || (qd && x.tel.includes(qd))));
+  if (mf === "vencen") l = l.filter(x => x.quedan >= 0 && x.quedan <= 7); if (mf === "vencidas") l = l.filter(x => x.quedan < 0);
+  l.sort((a, b) => a.quedan - b.quedan);
+  $("#mLista").innerHTML = l.length ? l.map(x => { const k = x.quedan < 0 ? "r" : x.quedan <= 7 ? "am" : "ok", msg = x.quedan < 0 ? `¡Hola ${x.nombre.split(" ")[0]}! 💪 Te extrañamos en Piedra Grande. Tu ${PLAN_N[x.plan].toLowerCase()} venció; renovala y seguí avanzando.` : `¡Hola ${x.nombre.split(" ")[0]}! 💪 Te recordamos que a tu ${PLAN_N[x.plan].toLowerCase()} en Piedra Grande le quedan ${x.quedan} día${x.quedan === 1 ? "" : "s"}. Renovala para no perder ni un entreno.`;
+    return `<div class="mem"><span class="av">${esc(x.nombre[0])}</span><div><b>${esc(x.nombre)}</b><small>${PLAN_N[x.plan]} · ${x.tel.slice(0, 4)} ${x.tel.slice(4)}</small></div><div class="dl ${k}"><b>${Math.abs(x.quedan)}</b><small>${x.quedan < 0 ? "días vencida" : "días"}</small></div>
+      <div class="acc">${k !== "ok" ? `<a class="btn btn-wa ch" href="https://wa.me/506${x.tel}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Recordar</a>` : ""}<button class="btn btn-s ch" data-pagar="${x.tel}">Registrar pago</button></div></div>`; }).join("") : `<div class="vacio">No hay membresías con ese filtro.</div>`;
+}
+$("#mBus").oninput = pintarMiembros;
+$$("[data-mf]").forEach(b => b.onclick = () => { mf = b.dataset.mf; $$("[data-mf]").forEach(x => x.classList.toggle("on", x === b)); pintarMiembros(); });
+$("#nuevaMem").onclick = () => formPago();
+function formPago(tel) {
+  const x = tel ? miembros().find(m => m.tel === tel) : null, sede = x ? x.sede : SEDE;
+  abrirHoja(`<h3>Registrar pago</h3><p class="sub">${x ? esc(x.nombre) : "Cliente nuevo o que renueva"}</p><form id="fPago">
+    <label class="campo">Nombre<input name="n" required value="${esc(x?.nombre || "")}"></label><label class="campo">Teléfono<input name="t" required inputmode="tel" value="${esc(x?.tel || "")}"></label>
+    <div class="dos"><label class="campo">Plan<select name="p">${Object.keys(PLAN_N).map(k => `<option value="${k}" ${x && x.plan === k ? "selected" : !x && k === "mensual" ? "selected" : ""}>${PLAN_N[k]}</option>`).join("")}</select></label><label class="campo">Sede<select name="s">${Object.entries(SEDES).map(([k, s]) => `<option value="${k}" ${k === sede ? "selected" : ""}>${s.nombre}</option>`).join("")}</select></label></div>
+    <label class="campo">Monto<input name="m" inputmode="numeric"></label><label class="campo">Método<select name="me"><option>SINPE Móvil</option><option>Efectivo</option><option>Tarjeta</option></select></label>
+    <div class="err" id="ePago"></div><button class="btn btn-r" style="width:100%;margin-top:12px">Guardar pago</button></form>`);
+  const f = $("#fPago"), precio = () => f.p.value === "anual" ? ANUAL[f.s.value] : PRECIO[f.p.value]; f.m.value = precio();
+  f.p.onchange = f.s.onchange = () => f.m.value = precio();
+  f.onsubmit = e => { e.preventDefault(); const t = f.t.value.replace(/\D/g, "").slice(-8); if (f.n.value.trim().length < 2 || t.length !== 8) { $("#ePago").textContent = "Nombre y teléfono de 8 dígitos."; return; }
+    const l = lee("pg_pagos", []); l.push({ t: Date.now(), nombre: f.n.value.trim(), tel: t, plan: f.p.value, sede: f.s.value, monto: +String(f.m.value).replace(/\D/g, "") || precio(), metodo: f.me.value }); guarda("pg_pagos", l);
+    cerrarHoja(); toast(`Pago guardado: ${PLAN_N[f.p.value]} por ${PLAN_D[f.p.value]} días`); pintar(); };
+}
+
+// ================== GANANCIAS ==================
+let gP = 1;
+function pintarGanancias() {
+  const dias = Array.from({ length: gP }, (_, i) => isoCR(new Date(cr().getTime() - (gP - 1 - i) * 864e5))), prev = Array.from({ length: gP }, (_, i) => isoCR(new Date(cr().getTime() - (2 * gP - 1 - i) * 864e5)));
+  const vd = f => ventasDia(f, f === hoy() ? ahoraMin() : null), act = dias.map(f => [f, vd(f)]), todo = act.flatMap(x => x[1]), tot = todo.reduce((t, x) => t + x.monto, 0);
+  const tp = prev.flatMap(f => ventasDia(f, gP === 1 ? ahoraMin() : null)).reduce((t, x) => t + x.monto, 0), pct = tp ? Math.round((tot - tp) / tp * 100) : null;
+  const porPlan = {}; todo.forEach(x => { porPlan[x.plan] = porPlan[x.plan] || { n: 0, m: 0 }; porPlan[x.plan].n++; porPlan[x.plan].m += x.monto; });
+  $("#gKpis").innerHTML = `<div class="kpi ok"><small>Total ${gP === 1 ? "de hoy" : `de ${gP} días`}</small><b>${col(tot)}</b><span>${pct == null ? "" : `${pct >= 0 ? "▲" : "▼"} ${Math.abs(pct)} % contra ${gP === 1 ? "ayer a esta hora" : "el periodo anterior"}`}</span></div>
+    <div class="kpi"><small>Pagos</small><b>${todo.length}</b><span>${todo.filter(x => x.real).length} registrados en el panel</span></div>
+    <div class="kpi"><small>Nuevos ingresos</small><b>${porPlan.nuevo?.n || 0}</b><span>personas que empezaron</span></div>
+    <div class="kpi am"><small>Anualidades</small><b>${porPlan.anual?.n || 0}</b><span>${col(porPlan.anual?.m || 0)}</span></div>`;
+  $("#gLey").innerHTML = Object.keys(PLAN_C).map(k => `<span><i style="background:${PLAN_C[k]}"></i>${PLAN_N[k]}</span>`).join("");
+  let cubos; if (gP === 1) { $("#gTit").textContent = "Ventas por hora · hoy"; const hs = {}; todo.forEach(x => { const h = x.min != null ? Math.floor(x.min / 60) : Math.floor(ahoraMin() / 60); (hs[h] = hs[h] || []).push(x); }); cubos = Array.from({ length: 18 }, (_, i) => i + 5).map(h => [h12(h * 60).replace(":00", ""), hs[h] || [], h12(h * 60)]); }
+  else { $("#gTit").textContent = `Ventas por día · ${gP} días`; cubos = act.map(([f, v]) => [String(diaDe(f).getUTCDate()), v, fechaTxt(f)]); }
+  graf(cubos);
+  const mx = Math.max(1, ...Object.values(porPlan).map(x => x.m));
+  $("#gPlan").innerHTML = Object.keys(PLAN_C).filter(k => porPlan[k]).sort((a, b) => porPlan[b].m - porPlan[a].m).map(k => `<div class="hb"><b>${PLAN_N[k]}</b><small>${porPlan[k].n} · <b style="color:#fff">${col(porPlan[k].m)}</b></small><div class="bar"><i style="width:${porPlan[k].m / mx * 100}%;background:${PLAN_C[k]}"></i></div></div>`).join("") || `<div class="vacio">Sin ventas.</div>`;
+  const ps = {}; todo.forEach(x => ps[x.sede] = (ps[x.sede] || 0) + x.monto); const ms = Math.max(1, ...Object.values(ps));
+  $("#gSede").innerHTML = Object.keys(SEDES).map(k => `<div class="hb"><b>${SEDES[k].nombre}</b><small><b style="color:#fff">${col(ps[k] || 0)}</b> · ${tot ? Math.round((ps[k] || 0) / tot * 100) : 0} %</small><div class="bar"><i style="width:${(ps[k] || 0) / ms * 100}%;background:var(--r)"></i></div></div>`).join("");
+}
+function graf(cubos) {
+  const box = $("#gGraf"), W = Math.max(300, box.clientWidth || 700), H = W < 560 ? 220 : 260, pl = 58, pr = 6, pt = 10, pb = 26, iw = W - pl - pr, ih = H - pt - pb, orden = Object.keys(PLAN_C);
+  const sum = v => v.reduce((t, x) => t + x.monto, 0), tots = cubos.map(([, v]) => sum(v)), max = Math.max(1, ...tots), paso = [1e4, 2e4, 5e4, 1e5, 2e5, 5e5, 1e6].find(p => max / p <= 4) || 2e6, top = Math.ceil(max / paso) * paso, y = v => pt + ih - v / top * ih;
+  const bw = iw / cubos.length, w = Math.max(4, Math.min(34, bw * .6)), cada = cubos.length > 16 ? (W < 560 ? 5 : 3) : W < 560 && cubos.length > 10 ? 2 : 1;
+  let g = ""; for (let v = 0; v <= top; v += paso) g += `<line class="${v ? "gl" : "base"}" x1="${pl}" x2="${W - pr}" y1="${y(v)}" y2="${y(v)}"/><text class="ax" x="${pl - 8}" y="${y(v) + 4}" text-anchor="end">${v ? "₡" + (v >= 1e6 ? (v / 1e6).toLocaleString("es-CR") + " M" : v / 1000 + " mil") : "₡0"}</text>`;
+  cubos.forEach(([lb, v], i) => { const x = pl + i * bw + (bw - w) / 2, seg = orden.map(k => [k, v.filter(z => z.plan === k).reduce((t, z) => t + z.monto, 0)]).filter(s => s[1] > 0); let base = 0;
+    seg.forEach(([k, val], j) => { const y0 = y(base), y1 = y(base + val); base += val; const h = Math.max(0, y0 - y1 - (j ? 2 : 0)), r = Math.min(4, w / 2, h);
+      g += j === seg.length - 1 && h > 0 ? `<path d="M${x} ${y1 + h}V${y1 + r}Q${x} ${y1} ${x + r} ${y1}H${x + w - r}Q${x + w} ${y1} ${x + w} ${y1 + r}V${y1 + h}Z" fill="${PLAN_C[k]}"/>` : h > 0 ? `<rect x="${x}" y="${y1}" width="${w}" height="${h}" fill="${PLAN_C[k]}"/>` : ""; });
+    if (i % cada === 0) g += `<text class="ax" x="${pl + i * bw + bw / 2}" y="${H - 7}" text-anchor="middle">${lb}</text>`; g += `<rect class="hit" data-i="${i}" x="${pl + i * bw}" y="${pt}" width="${bw}" height="${ih}"/>`; });
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Ventas por plan">${g}</svg><div class="tip" hidden></div>`;
+  const tip = box.querySelector(".tip"), ver = el => { box.querySelectorAll(".hit.on").forEach(z => z.classList.remove("on")); if (!el) { tip.hidden = true; return; } el.classList.add("on"); const [, v, lt] = cubos[+el.dataset.i];
+    tip.innerHTML = `<b>${lt}</b>${orden.slice().reverse().map(k => { const m = v.filter(z => z.plan === k).reduce((t, z) => t + z.monto, 0); return m ? `<div><span><i style="background:${PLAN_C[k]}"></i>${PLAN_N[k]}</span>${col(m)}</div>` : ""; }).join("")}<div style="border-top:1px solid var(--l);margin-top:4px;padding-top:4px;font-weight:800"><span>Total</span>${col(sum(v))}</div>`;
+    tip.hidden = false; const bx = box.getBoundingClientRect(), r = el.getBoundingClientRect(); let left = r.left - bx.left + r.width / 2 + 10; if (left + tip.offsetWidth > bx.width) left = r.left - bx.left + r.width / 2 - tip.offsetWidth - 10; tip.style.left = Math.max(0, left) + "px"; tip.style.top = "4px"; };
+  box.onpointermove = e => ver(e.target.closest(".hit")); box.onpointerleave = () => ver(null); box.onclick = e => ver(e.target.closest(".hit"));
+  if (M) M.animate(box.querySelectorAll("path,rect:not(.hit)"), { opacity: [0, 1], transform: ["scaleY(0)", "scaleY(1)"] }, { delay: M.stagger(.008), duration: .45 });
+}
+$$("[data-p]").forEach(b => b.onclick = () => { gP = +b.dataset.p; $$("[data-p]").forEach(x => x.classList.toggle("on", x === b)); pintarGanancias(); });
+
+let ok0 = false; try { ok0 = sessionStorage.getItem("pg-panel") === "1"; } catch {}
+if (ok0) entrar();
+</script>
+</body>
+</html>
