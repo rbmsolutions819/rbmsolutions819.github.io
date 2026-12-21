@@ -1,19 +1,19 @@
 {
-  "fecha": "2026-12-14T10:55:00-06:00",
-  "titulo": "WhatsApp DEMO · enero · ₡3.000/día",
-  "resumen": "Campaña de Mensajes a WhatsApp con el ángulo «que la clienta de diciembre vuelva en enero». ₡3.000 por día durante 7 días, del martes 15 al lunes 21 de diciembre (₡21.000). Mismo monto y público que las 2 semanas pasadas para comparar el costo por conversación y saber si este ángulo funciona mejor o peor. Paramos antes de Navidad porque esos días las dueñas no revisan propuestas.",
+  "fecha": "2026-12-21T10:55:00-06:00",
+  "titulo": "WhatsApp DEMO · vacaciones · ₡2.500/día",
+  "resumen": "Campaña de Mensajes a WhatsApp con el ángulo «Cerrás por vacaciones, tu agenda no». ₡2.500 por día durante 7 días, del sábado 26 de diciembre al viernes 1 de enero (₡17.500). No pautamos del 22 al 25 porque en Navidad las dueñas no revisan propuestas; del 26 en adelante muchas están en pausa, con tiempo para el celular y pensando en enero. Bajamos un poco el monto porque son días festivos y queremos probar sin arriesgar mucho.",
   "puntos": [
-    "1) Objetivo: Interacción → Mensajes · destino WhatsApp (6157-2339)",
+    "1) Objetivo: Interacción → Mensajes · destino WhatsApp (6157-2339) · inicio sáb 26 dic, fin vie 1 ene",
     "2) Público: Costa Rica (GAM: San José, Heredia, Alajuela, Cartago), mujeres 22–45, intereses: extensiones de pestañas, manicura/uñas, salón de belleza, cosmetología, emprendimiento · ubicaciones automáticas",
-    "3) Presupuesto: ₡3.000 diarios · 7 días (mar 15 al lun 21 dic) · total ₡21.000",
-    "4) Anuncio: promocionar el reel «Diciembre te llena la agenda. ¿Y enero?» apenas se publique; si no está, el carrusel del viernes 11 (11 p. m.) si fue el de más guardados",
-    "5) Texto: «Diciembre te trajo clientas nuevas. ¿Cómo hacés que vuelvan en enero? Con tu propia página se llevan tu estudio en el celular, juntan sellos que no se pierden y reservan solas en 3 toques. Escribime DEMO y te armo la tuya gratis.» · Titular: «Que tu clienta de diciembre vuelva»",
-    "6) Pregunta frecuente del chat: «Quiero la demo de mi estudio» · Antes de crearla, anotá el costo por conversación de la campaña pasada; a los 3 días comparalo con esta"
+    "3) Presupuesto: ₡2.500 diarios · 7 días · total ₡17.500",
+    "4) Anuncio: promocionar el reel del lunes 21 «¿Cerrás en vacaciones? Tu agenda no tiene por qué cerrar»; si no salió, el carrusel del miércoles 23",
+    "5) Texto: «¿Cerrás unos días en vacaciones? Con tu propia página marcás tus días libres y tus clientas apartan solas su cita de enero, con depósito por SINPE. Vos solo recibís el aviso. Escribime DEMO y te armo la tuya gratis.» · Titular: «Descansá y volvé con citas de enero»",
+    "6) Pregunta frecuente del chat: «Quiero la demo de mi estudio» · Hoy termina la campaña pasada: anotá su costo por conversación para compararlo con esta"
   ],
   "links": [
     "https://adsmanager.facebook.com",
     "https://rbmsolutionscr.com"
   ],
-  "pendiente": "Crear la campaña en Instagram (₡3.000 por día, 7 días)",
+  "pendiente": "Crear la campaña en Instagram (₡2.500 por día, 7 días, desde el sáb 26 dic)",
   "hecho": false
 }

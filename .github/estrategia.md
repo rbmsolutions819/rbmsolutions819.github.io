@@ -4,6 +4,33 @@ La tarea de contenido (copywriter y creativo) lee la semana más reciente (la de
 
 ---
 
+## Semana del 21 de diciembre de 2026
+
+**Ángulo:** "Cerrás por vacaciones, tu agenda no." Entre Navidad y Año Nuevo muchos estudios cierran unos días. Las clientas igual escriben para pedir cita de enero, y la dueña vuelve el primer día con el chat lleno, contestando uno por uno, mientras algunas ya se fueron con otra. Con tu propia página bloqueás tus días de descanso y dejás enero abierto: la clienta ve los espacios libres de enero, aparta sola con depósito SINPE y a vos solo te llega el aviso al celular. Volvés de vacaciones con citas apartadas, no con mensajes pendientes.
+
+- **Dolor concreto:** no poder descansar en vacaciones sin estar pendiente del celular; volver en enero con el chat lleno y la agenda vacía (la "cuesta de enero").
+- **Función que lo resuelve:** agenda en línea: en el panel marcás los días que cerrás (con motivo "Vacaciones", y la página les avisa a las clientas "Cerrado del … al …") y enero queda abierto para reservar + depósito SINPE con comprobante + aviso al celular de cada cita nueva + recordatorio 20 min antes. Se instala en el celular como app.
+- **Público:** dueñas de estudios pequeños de pestañas, cejas y uñas (también cabello) en Costa Rica, 22–45 años, que trabajan solas y van a cerrar algunos días entre el 24 de diciembre y el 1 de enero.
+
+**3 ganchos (primeros 2 segundos):**
+1. "¿Cerrás en vacaciones? Tu agenda no tiene por qué cerrar."
+2. "Volvés de vacaciones… y el chat está lleno de '¿tiene espacio en enero?'" (toma: celular con la pantalla de mensajes sin leer subiendo)
+3. "Que enero te encuentre con la agenda apartada." (visual: calendario de enero que se va llenando solo mientras se ve una hamaca, la playa o la mesa de Navidad)
+
+**CTA:** "Escribime DEMO al WhatsApp 6157-2339 y te armo la demo de tu estudio gratis, sin compromiso, para que arranqués enero con ella."
+
+**Ideas de piezas:**
+- Reel (lunes 21): la dueña cierra el estudio (cartel "Volvemos el 4 de enero") → corte a una clienta reservando sola en la página un espacio de enero y subiendo el comprobante SINPE → cae el aviso "Cita nueva: martes 5 de enero" en un celular sobre la mesa de Navidad.
+- Carrusel (miércoles 23): "Antes de cerrar por vacaciones, dejá esto listo": 1) bloqueá tus días libres, 2) abrí los espacios de enero, 3) pedí depósito para apartar, 4) dejá que el aviso te llegue solo → última lámina: la demo.
+- Viernes 25 es Navidad: publicar algo liviano (historia de felices fiestas + "tu agenda de enero sigue abierta") o pasar la pieza al sábado 26.
+- Historia con encuesta: "¿Vas a cerrar unos días en vacaciones? Sí / No, trabajo todo diciembre". Otra: "¿Cómo te piden cita cuando estás cerrada? WhatsApp / Instagram / Llamadas".
+
+**Por qué:** las 3 semanas anteriores fueron plantones (depósito), contestar el chat y que la clienta de diciembre vuelva; todos sus ganchos ya se usaron. Esta semana casi nadie está pensando en "comprar una página": están trabajando a full o por cerrar. Por eso el ángulo es de temporada y útil: descansar sin perder enero. Las guías del sector para la cuesta de enero (Treatwell, Zenoti) repiten la misma receta: dejar la próxima cita reservada antes de que la clienta se vaya y usar enlaces de reserva en línea con cuenta regresiva. Nuestra página hace justo eso, con SINPE y sin pagar una plataforma cara. Seguimos la línea de "enero" de la semana pasada, así que no es un cambio grande. No usamos estadísticas de proveedores extranjeros en público (no son de Costa Rica ni tienen fuente independiente).
+
+**Campaña pagada sugerida:** Mensajes a WhatsApp, ₡2.500/día por 7 días (sáb 26 dic al vie 1 ene, ₡17.500), promocionando el reel del lunes ("¿Cerrás en vacaciones? Tu agenda no tiene por qué cerrar"). No se pauta del 22 al 25 (Navidad, las dueñas no revisan propuestas); del 26 en adelante muchas están en pausa, con tiempo para ver el celular y pensando en cómo arrancar enero.
+
+---
+
 ## Semana del 14 de diciembre de 2026
 
 **Ángulo:** "Que la clienta nueva de diciembre vuelva en enero." Diciembre te trae clientas que nunca habían venido (regalo, fiesta, graduación). Si se van sin un motivo para volver, en enero la agenda se vacía. Con tu propia página, la clienta se lleva tu estudio en el celular (se instala como app), junta sellos en una tarjeta digital que no se pierde, y vuelve a reservar sola en 3 toques.
