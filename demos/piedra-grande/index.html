@@ -31,25 +31,28 @@ img{display:block;max-width:100%}
 .btn-l:hover{background:#fff;color:#111}
 .btn-wa{background:#25d366;color:#06301a}
 .btn svg{width:20px;height:20px;flex:none}
-.tag{display:inline-flex;align-items:center;gap:8px;font:800 12px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--r2)}
+.tag{display:flex;width:max-content;max-width:100%;margin-bottom:14px;align-items:center;gap:8px;font:800 12px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--r2)}
 .tag::before{content:"";width:28px;height:3px;background:var(--r)}
 .sec{padding:110px 0;position:relative}
-.sec h2{font-size:clamp(46px,8vw,96px)}
+.sec h2{font-size:clamp(46px,8vw,96px);line-height:1.06;padding-top:.06em}
 .sec .lead{color:var(--f2);font-size:18px;max-width:620px;margin-top:16px}
 
-/* ---------- intro: la piedra cae ---------- */
-#intro{position:fixed;inset:0;z-index:300;background:#050505;display:grid;place-items:center;overflow:hidden}
-#intro .escena{position:relative;width:min(560px,92vw);height:min(560px,92vw);display:grid;place-items:center}
-#intro .piedra{position:absolute;left:50%;top:22%;width:46%;translate:-50% -50%}
-#intro .piso{position:absolute;left:0;right:0;top:62%;height:2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);opacity:0}
-#intro .grietas{position:absolute;left:50%;top:62%;width:120%;translate:-50% -50%;opacity:0}
-#intro .grietas path{fill:none;stroke:var(--r);stroke-width:2.2;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(255,45,56,.8))}
-#intro .polvo{position:absolute;left:50%;top:62%;width:8px;height:8px;border-radius:50%;background:#bdb6ad;opacity:0}
-#intro .titulo{position:absolute;left:0;right:0;top:70%;text-align:center}
-#intro .titulo div{font-size:clamp(46px,13vw,104px);display:flex;justify-content:center;gap:.04em}
-#intro .titulo span{display:inline-block;opacity:0}
-#intro .titulo p{font:700 clamp(12px,3vw,15px) var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--f2);opacity:0;margin-top:10px}
-#intro .flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 62%,rgba(255,45,56,.55),transparent 55%);opacity:0;pointer-events:none}
+/* ---------- intro: la barra y el corte ---------- */
+#intro{position:fixed;inset:0;z-index:300;overflow:hidden;pointer-events:auto}
+#intro .mitad{position:absolute;left:0;right:0;height:50.5%;background:#060606}
+#intro .mitad.ar{top:0;background:radial-gradient(80% 120% at 50% 100%,#1a0507,#060606 70%)}
+#intro .mitad.ab{bottom:0;background:radial-gradient(80% 120% at 50% 0%,#1a0507,#060606 70%)}
+#intro .barra{position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:linear-gradient(90deg,transparent,var(--r2) 20%,#fff 50%,var(--r2) 80%,transparent);box-shadow:0 0 18px 2px rgba(255,45,56,.75);transform:scaleX(0)}
+#intro .centro{position:absolute;inset:0;display:grid;place-items:center;text-align:center;pointer-events:none}
+#intro .logo{width:clamp(84px,16vw,118px);height:auto;aspect-ratio:1;border-radius:50%;background:#fff;object-fit:contain;margin:0 auto;box-shadow:0 0 0 0 rgba(255,45,56,.6);opacity:0}
+#intro .nombre{overflow:hidden;margin-top:18px;padding:0 10px}
+#intro .nombre h2{font-size:clamp(48px,11.5vw,132px);line-height:1.02;white-space:nowrap}
+#intro .nombre h2 span{display:inline-block}
+@media (max-width:560px){#intro .lema{letter-spacing:.22em!important}}
+#intro .lema{margin-top:12px;font:700 clamp(11px,2.6vw,14px) var(--sans);letter-spacing:.42em;text-transform:uppercase;color:var(--f2);opacity:0;padding-left:.42em}
+#intro .sedes{margin-top:22px;display:flex;gap:10px;justify-content:center;opacity:0}
+#intro .sedes span{font:800 11px var(--sans);letter-spacing:.22em;text-transform:uppercase;padding:7px 12px;border:1px solid rgba(255,255,255,.2);border-radius:999px;color:#fff}
+#intro .grano{position:absolute;inset:0;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");pointer-events:none}
 #saltar{position:absolute;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.4);color:#fff;border-radius:999px;padding:9px 16px;font:700 11px var(--sans);letter-spacing:.18em;text-transform:uppercase;z-index:2}
 .espera .hero *{animation-play-state:paused!important}
 
@@ -226,7 +229,8 @@ section[id]{scroll-margin-top:72px}
 /* ---------- final ---------- */
 .final{text-align:center;padding:130px 20px;position:relative;overflow:hidden;isolation:isolate}
 .final::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(50% 60% at 50% 50%,rgba(227,16,28,.35),transparent 70%)}
-.final h2{font-size:clamp(56px,11vw,150px)}
+.final h2{font-size:clamp(56px,11vw,150px);line-height:1.06}
+.final .tag{margin-left:auto;margin-right:auto}
 .final .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
 footer{border-top:1px solid var(--l);padding:40px 0 110px;color:var(--m);font-size:14px}
 footer .cont{display:flex;gap:30px;flex-wrap:wrap;justify-content:space-between;align-items:center}
@@ -358,13 +362,14 @@ footer .cont{display:flex;gap:30px;flex-wrap:wrap;justify-content:space-between;
 
 <!-- intro -->
 <div id="intro" aria-hidden="true">
-  <div class="escena">
-    <div class="flash"></div>
-    <i class="piso"></i>
-    <svg class="grietas" viewBox="0 0 400 60"><path d="M200 30 L170 22 L150 34 L118 26 L90 38"/><path d="M200 30 L232 20 L250 34 L286 24 L312 36"/><path d="M200 30 L196 48 L184 58"/><path d="M200 30 L214 50"/></svg>
-    <svg class="piedra" viewBox="0 0 200 170"><use href="#roca"/></svg>
-    <div class="titulo"><div class="d"><span>P</span><span>I</span><span>E</span><span>D</span><span>R</span><span>A</span>&nbsp;<span class="rojo">G</span><span class="rojo">R</span><span class="rojo">A</span><span class="rojo">N</span><span class="rojo">D</span><span class="rojo">E</span></div><p>Grande en fuerza · firme como piedra</p></div>
-  </div>
+  <div class="mitad ar"></div><div class="mitad ab"></div><div class="grano"></div>
+  <i class="barra"></i>
+  <div class="centro"><div>
+    <img class="logo" src="img/logo.jpg" alt="">
+    <div class="nombre"><h2 class="d"><span>Piedra</span> <span class="rojo">Grande</span></h2></div>
+    <p class="lema">Grande en fuerza · firme como piedra</p>
+    <div class="sedes"><span>Heredia</span><span>San Rafael</span></div>
+  </div></div>
   <button id="saltar" type="button">Saltar</button>
 </div>
 
@@ -540,30 +545,37 @@ function estadoSede(k) { const s = SEDES[k], d = hoyDow(), m = ahoraMin(), [a, c
 }
 let tT; function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(tT); tT = setTimeout(() => el.classList.remove("on"), 2600); }
 
-// ================== INTRO: LA PIEDRA CAE ==================
+// ================== INTRO: LA BARRA Y EL CORTE ==================
 const intro = $("#intro"); let introFin = false;
 function terminarIntro() { if (introFin) return; introFin = true;
-  const quitar = () => { intro.remove(); document.documentElement.classList.remove("espera"); entradaPortada(); };
-  if (M) M.animate(intro, { clipPath: ["inset(0 0 0% 0)", "inset(0 0 100% 0)"] }, { duration: .8, ease: [.8, 0, .2, 1] }).then(quitar); else quitar(); }
+  const quitar = () => { intro.remove(); document.documentElement.classList.remove("espera"); };
+  if (!M) return quitar();
+  // el contenido se va, la barra brilla y la pantalla se parte en dos como una puerta
+  M.animate("#intro .centro", { opacity: [1, 0], scale: [1, 1.06], filter: ["blur(0px)", "blur(6px)"] }, { duration: .35 });
+  M.animate("#intro .barra", { scaleY: [1, 3, 1], opacity: [1, 1, 0] }, { duration: .7, delay: .2 });
+  M.animate("#intro .mitad.ar", { y: ["0%", "-101%"] }, { duration: .85, delay: .3, ease: [.76, 0, .24, 1] });
+  M.animate("#intro .mitad.ab", { y: ["0%", "101%"] }, { duration: .85, delay: .3, ease: [.76, 0, .24, 1] }).then(quitar);
+  setTimeout(entradaPortada, 550);
+}
 if (!M) intro.remove();
 else {
   document.documentElement.classList.add("espera");
   $("#saltar").addEventListener("click", terminarIntro);
-  const esc_ = $("#intro .escena");
-  // la piedra cae con peso, rebota apenas y tiembla todo
-  M.animate("#intro .piedra", { y: ["-120vh", "0vh", "-3vh", "0vh"], rotate: [-25, 4, 2, 0] }, { duration: 1.05, times: [0, .62, .8, 1], ease: ["easeIn", "easeOut", "easeIn"] });
-  setTimeout(() => {
-    M.animate(esc_, { x: [0, -14, 12, -8, 6, -3, 0], y: [0, 8, -6, 4, -2, 0, 0] }, { duration: .5 });
-    M.animate("#intro .flash", { opacity: [0, 1, 0] }, { duration: .7 });
-    M.animate("#intro .piso", { opacity: [0, 1, .5], scaleX: [.2, 1.2, 1] }, { duration: .6 });
-    const g = $$("#intro .grietas path"); M.animate("#intro .grietas", { opacity: [0, 1] }, { duration: .1 });
-    g.forEach(p => { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; M.animate(p, { strokeDashoffset: [L, 0] }, { duration: .35, ease: "easeOut" }); });
-    for (let i = 0; i < 22; i++) { const p = document.createElement("i"); p.className = "polvo"; esc_.appendChild(p); const ang = Math.PI * (1 + Math.random()), d = 80 + Math.random() * 170, s = .4 + Math.random() * 1.6;
-      M.animate(p, { x: [0, Math.cos(ang) * d], y: [0, Math.sin(ang) * d * .55], opacity: [.9, 0], scale: [s, s * 2.4] }, { duration: .9 + Math.random() * .6, ease: [.1, .7, .3, 1] }); }
-    M.animate("#intro .titulo span", { opacity: [0, 1], y: [-70, 0], scale: [1.6, 1], filter: ["blur(8px)", "blur(0px)"] }, { delay: M.stagger(.045, { startDelay: .12 }), duration: .45, ease: [.2, .9, .3, 1.2] });
-    M.animate("#intro .titulo p", { opacity: [0, 1], letterSpacing: [".6em", ".32em"] }, { duration: .8, delay: .75 });
-  }, 650);
-  setTimeout(terminarIntro, 2900);
+  const e = [.16, 1, .3, 1];
+  // 1. la barra roja se enciende de centro a los lados
+  M.animate("#intro .barra", { transform: ["scaleX(0)", "scaleX(1)"] }, { duration: .8, ease: e });
+  // 2. el logo aparece con un pulso de luz
+  M.animate("#intro .logo", { opacity: [0, 1], scale: [.7, 1], y: [20, 0] }, { duration: .7, delay: .35, ease: e });
+  M.animate("#intro .logo", { boxShadow: ["0 0 0 0 rgba(255,45,56,.7)", "0 0 0 26px rgba(255,45,56,0)"] }, { duration: 1, delay: .6 });
+  // 3. el nombre sube desde atrás de la barra, palabra por palabra
+  M.animate("#intro .nombre h2 span", { y: ["110%", "0%"], opacity: [0, 1] }, { duration: .8, delay: M.stagger(.12, { startDelay: .9 }), ease: e });
+  M.animate("#intro .nombre h2", { letterSpacing: [".14em", ".01em"] }, { duration: 1.4, delay: .7, ease: e });
+  // 4. el lema y las sedes
+  M.animate("#intro .lema", { opacity: [0, 1], letterSpacing: [".9em", ".42em"] }, { duration: 1, delay: 1.25, ease: e });
+  M.animate("#intro .sedes", { opacity: [0, 1], y: [10, 0] }, { duration: .6, delay: 1.6, ease: e });
+  // la barra se aparta para dejar sitio al texto
+  M.animate("#intro .barra", { y: [0, "min(150px, 22vw)"], opacity: [1, .55] }, { duration: .6, delay: .55, ease: e });
+  setTimeout(terminarIntro, 2700);
   setTimeout(() => { if (!introFin && document.timeline && document.timeline.currentTime < 300) { intro.remove(); document.documentElement.classList.remove("espera", "mo"); introFin = true; } }, 3200);
 }
 function entradaPortada() {
