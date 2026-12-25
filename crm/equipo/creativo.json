@@ -1,12 +1,12 @@
 {
-  "fecha": "2026-12-23T13:08:45-06:00",
-  "titulo": "Carrusel de 9 láminas + 3 historias",
-  "resumen": "Carrusel 1080x1350 «Antes de cerrar por vacaciones, dejá esto listo»: portada con chat lleno de «¿tiene espacio en enero?», lista de 4 cosas, panel con los días libres (24 dic al 3 ene, motivo Vacaciones), lo que ven las clientas (aviso en la página y en la agenda), enero abierto con horas libres, depósito SINPE con comprobante, avisos «Cita nueva» en la pantalla de bloqueo, antes y después, y cierre con DEMO al 6157-2339. Demo genérica con nombre y logo reemplazados por «Tu Estudio».",
+  "fecha": "2026-12-25T13:03:56-06:00",
+  "titulo": "Reel de 23 s + 3 historias",
+  "resumen": "Reel 1080x1920 «Que enero te encuentre con la agenda apartada»: calendario de enero 2027 que se llena solo, aviso de cierre por vacaciones en la página, enero abierto, la clienta reserva sola y aparta con depósito SINPE, avisos «Cita nueva» en la pantalla de bloqueo y cierre con DEMO al 6157-2339. Demo genérica con nombre y logo reemplazados por «Tu Estudio».",
   "puntos": [
-    "carrusel-01-portada.jpg a carrusel-09-demo.jpg: subir en ese orden como un solo post",
-    "historia-1-encuesta.jpg: sticker de ENCUESTA en el espacio libre del centro: «¿Cómo te piden cita cuando estás cerrada?» · WhatsApp / Instagram / Llamadas",
-    "historia-2-nuevo-post.jpg: subirla justo después de publicar el carrusel; compartí el post encima de la imagen o agregá mención @rbmsolutionscr",
-    "historia-3-demo.jpg: sticker de ENLACE debajo de la flecha: https://wa.me/50661572339?text=DEMO con el texto «Quiero mi demo»"
+    "reel-enero-apartado.mp4: reel principal (23,4 s, con pista de audio silenciosa; agregá una canción suave desde Instagram)",
+    "historia-1-felices-fiestas.jpg: hoy 25 dic, sin sticker (opcional: sticker de mención @rbmsolutionscr)",
+    "historia-2-encuesta.jpg: hoy 25 dic, sticker de ENCUESTA en el recuadro: «¿Ya tenés citas apartadas para enero?» · Sí, varias / Todavía no",
+    "historia-3-demo.jpg: sáb 26 dic después del reel, sticker de ENLACE en el recuadro bajo la flecha: https://wa.me/50661572339?text=DEMO con el texto «Quiero mi demo»"
   ],
   "links": [],
   "pendiente": "Publicar hoy entre 6 y 8 p. m.",
