@@ -1,0 +1,16 @@
+{
+ "nota": "Lista de contenido listo para Ricardo. n8n la revisa cada 15 minutos y manda por WhatsApp cada entrega nueva (una por id). Solo contenido de marketing de RBM: sin nombres, fotos ni datos de clientas.",
+ "entregas": [
+  {
+   "id": "2026-12-26-enero-ya-viene",
+   "fecha": "2026-12-26",
+   "titulo": "Reel «Enero ya viene» (20 s)",
+   "archivos": [
+    "https://rbmsolutionscr.com/videos/reel-enero-ya-viene.mp4"
+   ],
+   "cuando": "Domingo 27 o lunes 28, entre 6 y 8 p. m.",
+   "caption": "Enero ya viene. ¿Tu agenda ya está abierta? 📅\n\nMientras vos descansás estos días, tus clientas pueden ver tus espacios libres de enero, apartar solas con depósito SINPE y a vos solo te llega el aviso al celular.\n\nEscribime DEMO al WhatsApp 6157-2339 y te armo la demo de tu estudio gratis, sin compromiso.\n\n#pestañascr #cejascr #uñascr #lashistacr #salondebellezacr #esteticacr #emprendedorascr #costarica #heredia #sanjosecr #agendaenlinea #citasenlinea #sinpemovil #negociosdebelleza",
+   "extra": ""
+  }
+ ]
+}
