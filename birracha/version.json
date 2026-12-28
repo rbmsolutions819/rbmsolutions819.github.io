@@ -1,7 +1,7 @@
 {
- "web": 12,
- "apk": 7,
+ "web": 13,
+ "apk": 8,
  "minimo": 3,
- "sha": "c298ab7421bdc885d22feeb67919a329178f7e680b070cc658acc5efc474a327",
- "novedades": "Fotos de cada salida, gasto, apuntar hablando, noche en vivo, respaldo solo, avisos con la app cerrada, Spotify y el muñeco se viste"
+ "sha": "1b638e80265ce9f1724cbf47ccd6c25a54652ca81f6407a26900547a989a0d0b",
+ "novedades": "Invite a su compa por WhatsApp con su ubicación. Él contesta si va o no"
 }
