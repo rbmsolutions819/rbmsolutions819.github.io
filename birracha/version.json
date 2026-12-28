@@ -1,7 +1,7 @@
 {
- "web": 10,
+ "web": 11,
  "apk": 6,
  "minimo": 3,
- "sha": "f28db08dc710336130e9052b4e221a7d380feb70ff8f111690b7572d369568d7",
- "novedades": "Birracha 0.6: muñeco en 3D, otro trago, calendario, medallas, resumen del año y celulares unidos."
+ "sha": "b7fc2ef559d565c398dd5caac0c0b92083d9260ad95aaed10d75fa8bfc8e0f81",
+ "novedades": "Birracha 0.6: PIN de entrada, muñeco en 3D, otro trago, calendario, medallas, resumen del año y celulares unidos."
 }
