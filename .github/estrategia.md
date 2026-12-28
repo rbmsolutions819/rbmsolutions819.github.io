@@ -4,6 +4,33 @@ La tarea de contenido (copywriter y creativo) lee la semana más reciente (la de
 
 ---
 
+## Semana del 28 de diciembre de 2026
+
+**Ángulo:** "2027 arranca ordenado: se acabó la agenda en libreta y los comprobantes perdidos en la galería." Hoy muchas dueñas llevan las citas en una libreta o en el chat, los comprobantes de SINPE quedan revueltos entre las fotos del celular y para saber quién pagó el depósito hay que ponerse a buscar capturas. En enero, con el propósito de año nuevo fresco, es el momento de ordenar. Con tu propia página cada cita entra sola a tu panel con el nombre de la clienta, el servicio, la hora y su comprobante SINPE pegado a la cita. Abrís el panel y ves tu semana completa, sin libreta y sin buscar en la galería.
+
+- **Dolor concreto:** desorden: citas en libreta o regadas en el chat, dos clientas a la misma hora, comprobantes de SINPE perdidos entre las fotos, no saber de un vistazo quién ya pagó.
+- **Función que lo resuelve:** panel de administración: todas las citas en un solo lugar, cada una con su comprobante SINPE adjunto; la agenda no deja que dos clientas aparten la misma hora; aviso al celular de cada cita nueva y recordatorio 20 min antes. Se instala en el celular como app.
+- **Público:** dueñas de estudios pequeños de pestañas, cejas, uñas y cabello en Costa Rica, 22–45 años, que trabajan solas o con 1–2 personas, y que hoy agendan por WhatsApp con libreta o notas del celular.
+
+**3 ganchos (primeros 2 segundos):**
+1. "¿Tu agenda de 2027 va a ser otra libreta?" (toma: libreta llena de tachones y flechas)
+2. "¿Quién te pagó el depósito? …y empezás a buscar en la galería." (toma: dedo bajando rápido por fotos de comprobantes, selfies y capturas mezcladas)
+3. "Propósito 2027: que tu agenda se ordene sola." (visual: libreta cerrándose → corte al panel con la semana completa y el comprobante en cada cita)
+
+**CTA:** "Escribime DEMO al WhatsApp 6157-2339 (o comentá DEMO) y te armo la demo de tu estudio gratis, sin compromiso."
+
+**Ideas de piezas:**
+- Carrusel (lunes 28): "Libreta vs. tu propia página": 1) gancho 1, 2) la libreta: tachones, citas encima de otras, 3) la galería: el comprobante perdido, 4) el panel: tu semana completa y el comprobante en cada cita, 5) la clienta aparta sola, 6) DEMO.
+- Reel (miércoles 30): gancho 2, buscando el comprobante en la galería → corte al panel donde se toca la cita y aparece el comprobante.
+- Viernes 1 de enero es feriado: historia liviana de feliz año ("Propósito 2027: agenda ordenada") o pasar la pieza al sábado 2, cuando arranca la campaña pagada.
+- Historia con encuesta: "¿Dónde apuntás tus citas? Libreta / Chat / Notas del celular / Una app". Otra: "¿Alguna vez te agendaron dos clientas a la misma hora? Sí / Nunca".
+
+**Por qué:** las 4 semanas anteriores fueron plantones (depósito), contestar el chat, que la clienta de diciembre vuelva y vacaciones; el desorden (libreta, comprobantes, doble cita) todavía no lo usamos y es uno de los dolores que más repiten los artículos del sector: una nota de El Financiero sobre un salón tico cuenta que la dueña "empezó con una agenda comprada en una librería" y que al crecer ya no veía su negocio completo; el blog de AgendaPro pone como error número uno depender de agendas en papel (citas perdidas y dos clientas a la misma hora). Lo de los comprobantes SINPE es nuestro diferenciador: las plataformas extranjeras no lo resuelven. Enero es el mes de los propósitos y de "empezar ordenada", así que el mensaje cae natural. Seguimos en la línea de "arrancar bien enero", así que no es un cambio grande. No usamos cifras de proveedores extranjeros en público (no son de Costa Rica ni tienen fuente independiente). Nunca mostrar libretas, chats o comprobantes reales de clientas: todo con datos inventados.
+
+**Campaña pagada sugerida:** Mensajes a WhatsApp, ₡3.000/día por 7 días (sáb 2 al vie 8 de enero, ₡21.000), promocionando el carrusel del lunes 28 ("¿Tu agenda de 2027 va a ser otra libreta?") o el reel del miércoles 30 si sale mejor. No se pauta el 31 ni el 1 (fiestas); la campaña anterior termina el 1 de enero. Del 2 en adelante las dueñas vuelven a abrir y piensan en cómo arrancar el año.
+
+---
+
 ## Semana del 21 de diciembre de 2026
 
 **Ángulo:** "Cerrás por vacaciones, tu agenda no." Entre Navidad y Año Nuevo muchos estudios cierran unos días. Las clientas igual escriben para pedir cita de enero, y la dueña vuelve el primer día con el chat lleno, contestando uno por uno, mientras algunas ya se fueron con otra. Con tu propia página bloqueás tus días de descanso y dejás enero abierto: la clienta ve los espacios libres de enero, aparta sola con depósito SINPE y a vos solo te llega el aviso al celular. Volvés de vacaciones con citas apartadas, no con mensajes pendientes.
