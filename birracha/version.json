@@ -1,7 +1,7 @@
 {
- "web": 16,
+ "web": 17,
  "apk": 9,
  "minimo": 3,
- "sha": "6345faa6c7d13c4f03a44fdfe8e509c304ee1ad9568718016bff9def50c1a7a0",
- "novedades": "Birracha ya puede mandarle mensajes aunque la tenga cerrada."
+ "sha": "9c227418630ab04d3a97714a392fd010832187b0d42c6aa5d32c18c4498720a2",
+ "novedades": "Ya no pide PIN al entrar. Y ahora le muestra qué está sonando y guarda cada canción con los tragos que llevaba."
 }
