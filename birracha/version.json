@@ -1,7 +1,7 @@
 {
- "web": 6,
- "apk": 4,
+ "web": 7,
+ "apk": 5,
  "minimo": 3,
- "sha": "1c9bfe2275f1ee7f7a5cb8dcbecd30165c0636110a22106321477c2d067592f0",
- "novedades": "Llegó Corra, Birracha: un juego en 3D con el volcán y el río."
+ "sha": "a0ca455a9c2c8f1590812c26d76a7fc783ab86dab62d330f8769f95e9dc77ec0",
+ "novedades": "Juego Corra, Birracha en 3D y un botón para buscar actualizaciones."
 }

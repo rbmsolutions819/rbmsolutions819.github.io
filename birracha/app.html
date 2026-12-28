@@ -64,7 +64,7 @@ main.w{padding-top:28px;padding-bottom:44px}.cols{display:grid;grid-template-col
 <button id="guardar"></button>
 <p class="note" id="care"></p><p class="note">Antes de guardar puede corregir con el −. Ya guardado, solo se suma: no se borra.</p></section>
 <section><div class="yr"><h2 id="yeart">El año</h2><select id="year" aria-label="Año"></select></div><div id="board"></div>
-<p class="lb">Apariencia</p><div class="who tema" id="tema"><button data-t="auto">Automática</button><button data-t="claro">Clara</button><button data-t="oscuro">Oscura</button></div><br><label class="note" for="yo">Su nombre</label><br><input id="yo" maxlength="18" autocomplete="off" style="width:100%;margin:4px 0 12px"><br><label class="note" for="pal">Nombre de su compa</label><br><input id="pal" maxlength="18" autocomplete="off" style="width:100%;margin-top:4px"></section>
+<p class="lb">Apariencia</p><div class="who tema" id="tema"><button data-t="auto">Automática</button><button data-t="claro">Clara</button><button data-t="oscuro">Oscura</button></div><br><label class="note" for="yo">Su nombre</label><br><input id="yo" maxlength="18" autocomplete="off" style="width:100%;margin:4px 0 12px"><br><label class="note" for="pal">Nombre de su compa</label><br><input id="pal" maxlength="18" autocomplete="off" style="width:100%;margin-top:4px"><div id="ver" class="tools" hidden><button id="busca" hidden>Buscar actualización</button><p class="note" style="margin:0"></p></div></section>
 <section style="grid-column:1/-1"><h2 id="rkt"></h2><div id="rank"></div><p class="note" id="rkn"></p></section>
 </div></main>
 
@@ -241,6 +241,7 @@ else if(D.e){if(!ir(D.e))return;peek=null;go();$('dayt').scrollIntoView({behavio
 else if(b.id=='guardar')guardar()
 else if(b.id=='jugar'||b.id=='jug2')jugar()
 else if(b.id=='back'){peek=null;go()}
+else if(b.id=='busca'){toast('Buscando…');N.buscar()}
 else if(b.id=='avis')N.pedirAvisos();else if(b.id=='prob')N.probarAviso();
 else if(b.id=='otra'){scrollTo(0,0);intro()}
 else if(b.id=='reset'&&S.ej){S={yo:S.yo,pal:S.pal,tema:S.tema,gente:S.gente,juego:S.juego,con:{},lug:{},geo:{},o:{},ej:false};nuevo(day=today());peek=null;go();toast('Todo en cero',old)}
@@ -258,6 +259,7 @@ window.dice=t=>toast(t);
 window.hayNuevo=(apk,que)=>{const d=$('nueva'),k=d.querySelector('button');d.querySelector('b').textContent=apk?'Hay una versión nueva':'Birracha se actualizó';d.querySelector('span').textContent=que;k.textContent=apk?'Actualizar':'Ver cambios';k.onclick=()=>{save();apk?N.instalar():N.reabrir()};d.hidden=false};
 window.alVolver=()=>{recoger();if(!falta())nuevo(day=today());go()};
 if(N&&!S.yo){$('quien').hidden=false;$('quien').addEventListener('click',e=>{const q=e.target.closest('button')?.dataset.q;if(!q)return;S.yo=q;S.pal=q=='TravaGazo'?'Trava Richard':'TravaGazo';$('yo').value=S.yo;$('pal').value=S.pal;$('quien').hidden=true;go();if(N.avisos&&!N.avisos())N.pedirAvisos()})}
+if(N&&N.version){$('ver').hidden=false;$('busca').hidden=!N.buscar;$('ver').querySelector('p').textContent='Versión 0.'+N.version()}
 recoger();if(!falta())nuevo(day);save();draw();
 /* ---------- Intro: se sirve la birra, sale el muñeco y se vacía sobre la app ---------- */
 const intro=()=>{const box=$('intro'),cv=$('ola'),g=cv.getContext('2d'),logo=$('ilogo');
