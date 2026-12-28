@@ -1,12 +1,12 @@
 {
-  "fecha": "2026-12-25T13:03:56-06:00",
-  "titulo": "Reel de 23 s + 3 historias",
-  "resumen": "Reel 1080x1920 «Que enero te encuentre con la agenda apartada»: calendario de enero 2027 que se llena solo, aviso de cierre por vacaciones en la página, enero abierto, la clienta reserva sola y aparta con depósito SINPE, avisos «Cita nueva» en la pantalla de bloqueo y cierre con DEMO al 6157-2339. Demo genérica con nombre y logo reemplazados por «Tu Estudio».",
+  "fecha": "2026-12-28T13:06:52-06:00",
+  "titulo": "Carrusel de 7 láminas + 3 historias",
+  "resumen": "Carrusel 1080x1350 «Libreta vs. tu propia página»: libreta con tachones, comprobante perdido en la galería, panel con la semana completa, comprobante SINPE en cada cita, la clienta aparta solo espacios libres y cierre con DEMO. Demo genérica con nombre y logo cambiados por «Tu Estudio»; clientas y comprobantes inventados.",
   "puntos": [
-    "reel-enero-apartado.mp4: reel principal (23,4 s, con pista de audio silenciosa; agregá una canción suave desde Instagram)",
-    "historia-1-felices-fiestas.jpg: hoy 25 dic, sin sticker (opcional: sticker de mención @rbmsolutionscr)",
-    "historia-2-encuesta.jpg: hoy 25 dic, sticker de ENCUESTA en el recuadro: «¿Ya tenés citas apartadas para enero?» · Sí, varias / Todavía no",
-    "historia-3-demo.jpg: sáb 26 dic después del reel, sticker de ENLACE en el recuadro bajo la flecha: https://wa.me/50661572339?text=DEMO con el texto «Quiero mi demo»"
+    "01.jpg a 07.jpg: carrusel en ese orden",
+    "historia-1.jpg: sticker de ENCUESTA «¿Dónde apuntás tus citas?» · Libreta / Chat / Notas del celular / Una app",
+    "historia-2.jpg: compartir encima el carrusel recién publicado",
+    "historia-3.jpg: sticker de ENLACE https://wa.me/50661572339?text=DEMO «Quiero mi demo»"
   ],
   "links": [],
   "pendiente": "Publicar hoy entre 6 y 8 p. m.",

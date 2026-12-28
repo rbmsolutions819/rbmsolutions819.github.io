@@ -1,16 +1,36 @@
 {
- "nota": "Lista de contenido listo para Ricardo. n8n la revisa cada 15 minutos y manda por WhatsApp cada entrega nueva (una por id). Solo contenido de marketing de RBM: sin nombres, fotos ni datos de clientas.",
- "entregas": [
-  {
-   "id": "2026-12-26-enero-ya-viene",
-   "fecha": "2026-12-26",
-   "titulo": "Reel «Enero ya viene» (20 s)",
-   "archivos": [
-    "https://rbmsolutionscr.com/videos/reel-enero-ya-viene.mp4"
-   ],
-   "cuando": "Domingo 27 o lunes 28, entre 6 y 8 p. m.",
-   "caption": "Enero ya viene. ¿Tu agenda ya está abierta? 📅\n\nMientras vos descansás estos días, tus clientas pueden ver tus espacios libres de enero, apartar solas con depósito SINPE y a vos solo te llega el aviso al celular.\n\nEscribime DEMO al WhatsApp 6157-2339 y te armo la demo de tu estudio gratis, sin compromiso.\n\n#pestañascr #cejascr #uñascr #lashistacr #salondebellezacr #esteticacr #emprendedorascr #costarica #heredia #sanjosecr #agendaenlinea #citasenlinea #sinpemovil #negociosdebelleza",
-   "extra": ""
-  }
- ]
+  "nota": "Lista de contenido listo para Ricardo. n8n la revisa cada 15 minutos y manda por WhatsApp cada entrega nueva (una por id). Solo contenido de marketing de RBM: sin nombres, fotos ni datos de clientas.",
+  "entregas": [
+    {
+      "id": "2026-12-28-libreta-vs-pagina",
+      "fecha": "2026-12-28",
+      "titulo": "Carrusel «¿Tu agenda de 2027 va a ser otra libreta?» (7 láminas) + 3 historias",
+      "archivos": [
+        "https://rbmsolutionscr.com/entregas/2026-12-28-libreta-vs-pagina/01.jpg",
+        "https://rbmsolutionscr.com/entregas/2026-12-28-libreta-vs-pagina/02.jpg",
+        "https://rbmsolutionscr.com/entregas/2026-12-28-libreta-vs-pagina/03.jpg",
+        "https://rbmsolutionscr.com/entregas/2026-12-28-libreta-vs-pagina/04.jpg",
+        "https://rbmsolutionscr.com/entregas/2026-12-28-libreta-vs-pagina/05.jpg",
+        "https://rbmsolutionscr.com/entregas/2026-12-28-libreta-vs-pagina/06.jpg",
+        "https://rbmsolutionscr.com/entregas/2026-12-28-libreta-vs-pagina/07.jpg",
+        "https://rbmsolutionscr.com/entregas/2026-12-28-libreta-vs-pagina/historia-1.jpg",
+        "https://rbmsolutionscr.com/entregas/2026-12-28-libreta-vs-pagina/historia-2.jpg",
+        "https://rbmsolutionscr.com/entregas/2026-12-28-libreta-vs-pagina/historia-3.jpg"
+      ],
+      "cuando": "Hoy lunes 28 de diciembre, entre 6:30 y 7:30 p. m.",
+      "caption": "¿Tu agenda de 2027 va a ser otra libreta?\n\nTachones, flechas, dos clientas apuntadas a la misma hora… y cuando querés saber quién te pagó el depósito, a buscar el comprobante entre las fotos del celular.\n\nCon tu propia página:\n• Abrís el panel y ves tu semana completa.\n• Cada cita trae su comprobante SINPE pegado.\n• La clienta solo puede apartar espacios libres, así nadie te agarra una hora ocupada.\n• Te llega un aviso al celular con cada cita nueva y otro 20 minutos antes.\n\nGuardá este post para cuando armés tu agenda de enero.\n\nComentá DEMO o escribime DEMO al WhatsApp 6157-2339 y te armo la demo de tu estudio gratis, sin compromiso.\n\n#emprendedorascr #costarica #pestañascr #lashescr #cejascr #uñascr #salondebellezacr #esteticacr #sinpemovil #agendadecitas #pymescr #negocioscr #emprendimientocr #belleza2027",
+      "extra": "Historia 1 (hoy, antes del post): sticker de ENCUESTA en el recuadro: «¿Dónde apuntás tus citas?» · Libreta / Chat / Notas del celular / Una app.\nHistoria 2 (justo después de publicar): compartí el carrusel encima de la imagen (avión de papel > Agregar a tu historia).\nHistoria 3 (mañana): sticker de ENLACE en el recuadro: https://wa.me/50661572339?text=DEMO con el texto «Quiero mi demo».\nRespuesta a DEMO: «¡Hola! Con gusto. Decime el nombre de tu estudio y qué servicios hacés, y te armo la demo con tu agenda, tus precios y el depósito por SINPE. No tiene costo ni compromiso.»\nAprende hoy: la portada con pregunta + «Desliza» hace que la gente pase láminas, y cada lámina vista y cada «guardar» le dicen a Instagram que el post vale la pena. En carruseles, lo que más pesa es Guardados y Compartidos, no los «me gusta».\nTarea: el jueves abrí las estadísticas del carrusel y anotá Guardados, Compartidos y cuántos llegaron a la última lámina (si sale «Interacciones con la publicación»)."
+    },
+    {
+      "id": "2026-12-26-enero-ya-viene",
+      "fecha": "2026-12-26",
+      "titulo": "Reel «Enero ya viene» (20 s)",
+      "archivos": [
+        "https://rbmsolutionscr.com/videos/reel-enero-ya-viene.mp4"
+      ],
+      "cuando": "Domingo 27 o lunes 28, entre 6 y 8 p. m.",
+      "caption": "Enero ya viene. ¿Tu agenda ya está abierta? 📅\n\nMientras vos descansás estos días, tus clientas pueden ver tus espacios libres de enero, apartar solas con depósito SINPE y a vos solo te llega el aviso al celular.\n\nEscribime DEMO al WhatsApp 6157-2339 y te armo la demo de tu estudio gratis, sin compromiso.\n\n#pestañascr #cejascr #uñascr #lashistacr #salondebellezacr #esteticacr #emprendedorascr #costarica #heredia #sanjosecr #agendaenlinea #citasenlinea #sinpemovil #negociosdebelleza",
+      "extra": ""
+    }
+  ]
 }
