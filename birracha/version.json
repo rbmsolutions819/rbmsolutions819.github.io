@@ -1,7 +1,7 @@
 {
- "web": 7,
+ "web": 8,
  "apk": 5,
  "minimo": 3,
- "sha": "a0ca455a9c2c8f1590812c26d76a7fc783ab86dab62d330f8769f95e9dc77ec0",
- "novedades": "Juego Corra, Birracha en 3D y un botón para buscar actualizaciones."
+ "sha": "dede4ed7da952c0adb73c4e04b56e290d4aa729afa58a7833a4cb226e1de038a",
+ "novedades": "Nuevos juegos: trivia, ajedrez en línea, Le tocó mae y más. Y el conteo empieza desde cero."
 }
