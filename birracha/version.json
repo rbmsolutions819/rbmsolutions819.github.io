@@ -1,7 +1,7 @@
 {
- "web": 8,
+ "web": 9,
  "apk": 5,
  "minimo": 3,
- "sha": "dede4ed7da952c0adb73c4e04b56e290d4aa729afa58a7833a4cb226e1de038a",
- "novedades": "Nuevos juegos: trivia, ajedrez en línea, Le tocó mae y más. Y el conteo empieza desde cero."
+ "sha": "04d88ea5ee3c9e4252ca154e0b0526d898a98a734afe5020f908ea1ccb8d15ac",
+ "novedades": "Arreglada la ruleta de la trivia."
 }
