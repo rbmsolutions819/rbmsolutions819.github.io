@@ -1,0 +1,139 @@
+{
+ "slug": "marel-estetic",
+ "nombre": "Marel Estetic & Beauty",
+ "corto": "Marel",
+ "rubro": "estetica",
+ "zona": "San Pedro, Escazú y Cartago",
+ "color": "#a5785f",
+ "wa": "63567195",
+ "ig": "marel_estetic",
+ "lema": "Rejuvenecer con ciencia y naturalidad",
+ "intro": "Tratamientos faciales, capilares y corporales, planeados para usted después de una valoración personalizada.",
+ "frase": "Más que belleza, una transformación integral.",
+ "duena": {
+  "n": "Marel",
+  "r": "Msc. Int. Dermatología y Medicina Estética",
+  "t": "Cada tratamiento empieza con una valoración personalizada: se revisa su piel, se conversa sobre lo que quiere lograr y de ahí sale su plan. Sin apuros y sin recetas iguales para todo el mundo."
+ },
+ "datos": [
+  [
+   "3",
+   "sedes"
+  ],
+  [
+   "Facial, capilar y corporal",
+   "en un mismo lugar"
+  ]
+ ],
+ "servicios": [
+  {
+   "cat": "Primera cita",
+   "n": "Valoración personalizada",
+   "d": "El punto de partida de todo tratamiento"
+  },
+  {
+   "cat": "Facial",
+   "n": "Diagnóstico facial",
+   "d": "Para conocer su piel antes de tratarla"
+  },
+  {
+   "cat": "Facial",
+   "n": "Morpheus8",
+   "d": "Microagujas con radiofrecuencia"
+  },
+  {
+   "cat": "Facial",
+   "n": "Botox",
+   "d": "Con valoración previa"
+  },
+  {
+   "cat": "Facial",
+   "n": "BTX + DMAE"
+  },
+  {
+   "cat": "Facial",
+   "n": "Luxe Consult",
+   "d": "Consulta completa con plan a su medida"
+  },
+  {
+   "cat": "Corporal",
+   "n": "Glúteos UP"
+  },
+  {
+   "cat": "Corporal",
+   "n": "Tensado abdominal"
+  },
+  {
+   "cat": "Corporal",
+   "n": "Morpheus8 corporal",
+   "d": "Microagujas con radiofrecuencia"
+  },
+  {
+   "cat": "Capilar",
+   "n": "Tratamiento para calvicie",
+   "d": "Con valoración previa"
+  }
+ ],
+ "sedes": [
+  {
+   "n": "San Pedro, Barrio Dent",
+   "d": "Boulevard de Los Yoses, en Grupo Bonanza. Amplio parqueo.",
+   "m": "Boulevard Los Yoses San Pedro Costa Rica"
+  },
+  {
+   "n": "Escazú",
+   "d": "Con cita previa"
+  },
+  {
+   "n": "Cartago",
+   "d": "Con cita previa"
+  }
+ ],
+ "horario": [
+  [
+   "Atención",
+   "Con cita previa"
+  ]
+ ],
+ "fotos": [
+  {
+   "s": "fotos/clinica.jpg",
+   "t": "retrato",
+   "p": "50% 48%"
+  },
+  {
+   "s": "fotos/marel.jpg",
+   "t": "retrato",
+   "p": "50% 30%",
+   "arco": 1
+  },
+  {
+   "s": "fotos/tratamiento.jpg",
+   "p": "60% 30%"
+  },
+  {
+   "s": "fotos/retrato.jpg",
+   "p": "50% 20%"
+  }
+ ],
+ "cierre": "Su valoración está a unos toques",
+ "faq": [
+  [
+   "¿Con qué cita empiezo?",
+   "Con la valoración personalizada. Ahí se define qué tratamiento le conviene."
+  ],
+  [
+   "¿Puedo escoger la sede?",
+   "Sí. Al reservar escoge San Pedro, Escazú o Cartago."
+  ],
+  [
+   "¿Puedo cambiar mi cita?",
+   "Sí. Escríbanos por WhatsApp con tiempo y le buscamos otro espacio."
+  ]
+ ],
+ "modelos": [
+  1,
+  2,
+  5
+ ]
+}

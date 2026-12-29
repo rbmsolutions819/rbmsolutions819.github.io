@@ -2,6 +2,7 @@
 // · Las tareas escriben una lista [{ tipo:"prospecto"|"reporte", datos:{...} }] en un archivo JSON y corren:
 //     node .github/scripts/buzon.mjs cifrar lista.json
 //   Eso crea .github/buzon/<fecha>.enc CIFRADO (nadie lo puede leer en el repo público). Luego commit + push.
+// · tipo "whatsapp": va al n8n de Ricardo, que le manda UN mensaje por negocio. La dirección (datos.gancho) solo viaja cifrada.
 // · El workflow "Buzón del CRM" lo descifra con la llave de Firebase (secreto FIREBASE_SERVICE_ACCOUNT),
 //   lo deja en la colección crm_buzon y borra el archivo. El CRM lo procesa al abrirse.
 import crypto from "node:crypto"; import fs from "node:fs"; import path from "node:path";
@@ -12,7 +13,7 @@ function cifrar(archivo) {
   const items = JSON.parse(fs.readFileSync(archivo, "utf8"));
   if (!Array.isArray(items) || !items.length) throw new Error("La lista está vacía o no es un arreglo");
   for (const x of items) {
-    if (!["prospecto", "reporte"].includes(x.tipo) || typeof x.datos !== "object") throw new Error("Cada item necesita tipo (prospecto|reporte) y datos");
+    if (!["prospecto", "reporte", "whatsapp"].includes(x.tipo) || typeof x.datos !== "object") throw new Error("Cada item necesita tipo (prospecto|reporte|whatsapp) y datos");
     if (Object.keys(x.datos).length > 12) throw new Error("datos admite máximo 12 campos");
   }
   const pub = fs.readFileSync(PUB, "utf8");
@@ -57,7 +58,16 @@ async function enviar() {
       const r = await fetch(`https://firestore.googleapis.com/v1/${base}:commit`, { method: "POST", headers: { Authorization: "Bearer " + tk, "Content-Type": "application/json" }, body: JSON.stringify({ writes }) });
       if (!r.ok) throw new Error(f + ": " + r.status + " " + (await r.text()));
     }
-    fs.unlinkSync(p); console.log(f, "→", writes.length, "al buzón del CRM");
+    // un aviso por negocio al n8n; si n8n no responde, el CRM igual queda al día
+    let av = 0; for (const x of items.filter(x => x.tipo === "whatsapp" && /^https:\/\/n8n\.rbmsolutionscr\.com\/webhook\/[\w-]+$/.test(x.datos?.gancho || ""))) {
+      const { gancho, ...datos } = x.datos;
+      for (let i = 0; i < 4; i++) {
+        try { const r = await fetch(gancho, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(datos), signal: AbortSignal.timeout(20000) }); if (r.ok) { av++; break; } console.log("n8n respondió", r.status); } catch (e) { console.log("n8n no contestó"); }
+        await new Promise(r => setTimeout(r, 15000));
+      }
+      await new Promise(r => setTimeout(r, 12000));
+    }
+    fs.unlinkSync(p); console.log(f, "→", writes.length, "al buzón del CRM,", av, "avisos a n8n");
   }
 }
 if (modo === "cifrar") cifrar(process.argv[3]);

@@ -22,3 +22,4 @@
 2026-12-03 · Heredia · clínica dental · demos/dra-amanda-zamora (+2, +3) · ig:- · wa:sí · orden:4 · fotos: sin IG
 2026-12-03 tarde · Cartago · pestañas y cejas · demos/claudia-rivas-lash (+2, +3) · ig:crhlash.brow.artist · wa:sí · orden:- · fotos: sí
 2026-12-03 tarde · Alajuela · clínica estética y spa · demos/sundara-clinica (+2, +3) · ig:sundaracr · wa:sí · orden:- · fotos: sí
+2026-12-28 pedido · San Pedro, Escazú y Cartago · estética · demos/marel-estetic (3 versiones, modelos 1,2,5) · ig:marel_estetic · wa:sí · fotos: sí
