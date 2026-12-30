@@ -1,12 +1,12 @@
 {
-  "fecha": "2026-12-28T13:06:52-06:00",
-  "titulo": "Carrusel de 7 láminas + 3 historias",
-  "resumen": "Carrusel 1080x1350 «Libreta vs. tu propia página»: libreta con tachones, comprobante perdido en la galería, panel con la semana completa, comprobante SINPE en cada cita, la clienta aparta solo espacios libres y cierre con DEMO. Demo genérica con nombre y logo cambiados por «Tu Estudio»; clientas y comprobantes inventados.",
+  "fecha": "2026-12-30T13:05:28-06:00",
+  "titulo": "Reel de 24 s + 3 historias",
+  "resumen": "Reel vertical 1080x1920 (24 s, 30 fps): dedo bajando por la galería → panel del mes → cita → comprobante SINPE en grande → depósito confirmado → DEMO. Demo genérica, datos inventados.",
   "puntos": [
-    "01.jpg a 07.jpg: carrusel en ese orden",
-    "historia-1.jpg: sticker de ENCUESTA «¿Dónde apuntás tus citas?» · Libreta / Chat / Notas del celular / Una app",
-    "historia-2.jpg: compartir encima el carrusel recién publicado",
-    "historia-3.jpg: sticker de ENLACE https://wa.me/50661572339?text=DEMO «Quiero mi demo»"
+    "entregas/2026-12-30-comprobante-galeria/reel.mp4 (24 s, sin sonido: agregar canción en tendencia al publicar)",
+    "historia-1.jpg: sticker de ENCUESTA en el recuadro (En la galería / En el chat / En una carpeta / No los guardo)",
+    "historia-2.jpg: antes vs. ahora; compartir el reel encima",
+    "historia-3.jpg: sticker de ENLACE a wa.me/50661572339?text=DEMO con «Quiero mi demo»"
   ],
   "links": [],
   "pendiente": "Publicar hoy entre 6 y 8 p. m.",
