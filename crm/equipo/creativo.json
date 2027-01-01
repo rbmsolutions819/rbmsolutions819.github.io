@@ -1,14 +1,14 @@
 {
-  "fecha": "2026-12-30T13:05:28-06:00",
-  "titulo": "Reel de 24 s + 3 historias",
-  "resumen": "Reel vertical 1080x1920 (24 s, 30 fps): dedo bajando por la galería → panel del mes → cita → comprobante SINPE en grande → depósito confirmado → DEMO. Demo genérica, datos inventados.",
+  "fecha": "2027-01-01T13:08:45-06:00",
+  "titulo": "Carrusel de 8 láminas + 3 historias",
+  "resumen": "Carrusel 1080x1350 tipo lista de propósitos: portada con 5 casillas vacías → un propósito por lámina con captura real del sistema (demo genérica «Tu Estudio», datos inventados) → lista completa marcada → DEMO.",
   "puntos": [
-    "entregas/2026-12-30-comprobante-galeria/reel.mp4 (24 s, sin sonido: agregar canción en tendencia al publicar)",
-    "historia-1.jpg: sticker de ENCUESTA en el recuadro (En la galería / En el chat / En una carpeta / No los guardo)",
-    "historia-2.jpg: antes vs. ahora; compartir el reel encima",
+    "entregas/2027-01-01-propositos-2027/01.jpg a 08.jpg (carrusel, en ese orden)",
+    "entregas/2027-01-01-propositos-2027/historia-1.jpg: Feliz 2027, sin sticker (publicar hoy 7 p. m.)",
+    "historia-2.jpg: sticker de ENCUESTA en el recuadro (Sí, me pasó / Nunca)",
     "historia-3.jpg: sticker de ENLACE a wa.me/50661572339?text=DEMO con «Quiero mi demo»"
   ],
   "links": [],
-  "pendiente": "Publicar hoy entre 6 y 8 p. m.",
+  "pendiente": "Publicar hoy entre 6 y 8 p. m. la historia 1; el carrusel y las historias 2 y 3 el sábado 2 a las 7 p. m.",
   "hecho": false
 }

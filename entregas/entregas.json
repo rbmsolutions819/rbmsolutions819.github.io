@@ -2,6 +2,27 @@
   "nota": "Lista de contenido listo para Ricardo. n8n la revisa cada 15 minutos y manda por WhatsApp cada entrega nueva (una por id). Solo contenido de marketing de RBM: sin nombres, fotos ni datos de clientas.",
   "entregas": [
     {
+      "id": "2027-01-01-propositos-2027",
+      "fecha": "2027-01-01",
+      "titulo": "Carrusel «Propósito 2027: que tu agenda se ordene sola» (8 láminas) + 3 historias",
+      "archivos": [
+        "https://rbmsolutionscr.com/entregas/2027-01-01-propositos-2027/01.jpg",
+        "https://rbmsolutionscr.com/entregas/2027-01-01-propositos-2027/02.jpg",
+        "https://rbmsolutionscr.com/entregas/2027-01-01-propositos-2027/03.jpg",
+        "https://rbmsolutionscr.com/entregas/2027-01-01-propositos-2027/04.jpg",
+        "https://rbmsolutionscr.com/entregas/2027-01-01-propositos-2027/05.jpg",
+        "https://rbmsolutionscr.com/entregas/2027-01-01-propositos-2027/06.jpg",
+        "https://rbmsolutionscr.com/entregas/2027-01-01-propositos-2027/07.jpg",
+        "https://rbmsolutionscr.com/entregas/2027-01-01-propositos-2027/08.jpg",
+        "https://rbmsolutionscr.com/entregas/2027-01-01-propositos-2027/historia-1.jpg",
+        "https://rbmsolutionscr.com/entregas/2027-01-01-propositos-2027/historia-2.jpg",
+        "https://rbmsolutionscr.com/entregas/2027-01-01-propositos-2027/historia-3.jpg"
+      ],
+      "cuando": "Historia 1 (Feliz 2027): hoy viernes 1 de enero, a las 7:00 p. m. Carrusel: sábado 2 de enero a las 7:00 p. m. (hoy es feriado y casi nadie está viendo negocios; el sábado arranca la campaña pagada). Historias 2 y 3: el sábado, justo después del carrusel.",
+      "caption": "Propósito 2027: que tu agenda se ordene sola.\n\nSi este año querés trabajar más tranquila, estos 5 propósitos los cumple tu propia página por vos:\n\n1. Soltar la libreta: cada cita entra sola a tu panel.\n2. Cero clientas a la misma hora: la página solo ofrece horas libres.\n3. Depósito antes de apartar: la clienta paga por SINPE y sube el comprobante en la misma reserva.\n4. Publicar tus espacios libres: la imagen para historias sale con un toque.\n5. Dejar de vivir pegada al chat: te llega un aviso al celular con cada cita nueva y 20 minutos antes de cada una.\n\nY se instala en el celular como app.\n\n¿Querés verlo con el nombre de tu estudio? Comentá DEMO o escribime al WhatsApp 6157-2339 y te armo la demo gratis, sin compromiso.\n\nGuardá este post para cuando planeés tu año.\n\n#emprendedorascr #costarica #pestañascr #cejascr #uñascr #salondebellezacr #lashistacr #estilistacr #agendaenlinea #citasenlinea #sinpemovil #negocioscr #emprendimientocr #propositos2027",
+      "extra": "Historia 1: Feliz 2027, sin sticker (opcional: sticker de música suave).\nHistoria 2: sticker de ENCUESTA en el recuadro: «¿Alguna vez te agendaron dos clientas a la misma hora?» Sí, me pasó / Nunca.\nHistoria 3: sticker de ENLACE en el óvalo a wa.me/50661572339?text=DEMO con el texto «Quiero mi demo»; compartí el carrusel encima o debajo.\nRespuesta para comentarios o DMs: «¡Hola! Con gusto. Te armo la demo con el nombre de tu estudio, tus servicios y precios, gratis y sin compromiso. ¿Cómo se llama tu estudio y qué servicios das?»\nAprende hoy: la portada muestra 5 casillas vacías y la lámina 7 las marca todas. El cerebro quiere cerrar lo que queda abierto (efecto Zeigarnik), por eso dan ganas de deslizar hasta el final y de guardar el post.\nTarea: el lunes 4 abrí Estadísticas del carrusel y anotá Guardados y Compartidos; compáralos con el carrusel de la libreta (28 dic)."
+    },
+    {
       "id": "2026-12-30-comprobante-galeria",
       "fecha": "2026-12-30",
       "titulo": "Reel «¿Quién te pagó el depósito?» (24 s) + 3 historias",
